@@ -303,6 +303,10 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: summer deals**
   - [Svbony Presenta Ofertas Veraniegas Oficiales](https://www.youtube.com/shorts/5eX7wb6gLBQ) (2026-08-10)
 
+### CAMERAS
+- **Modelo: SV571CC**
+  - [Cámara de Astrofotografía SV571CC con Enfriamiento Profundo](https://www.youtube.com/shorts/YN8g2FwuOv0) (2026-11-28)
+
 ### TELESCOPES
 - **Modelo: MK127**
   - [SVBONY MK127 + SC571CC: Un equipo compacto de cielo profundo ensamblado](https://www.youtube.com/watch?v=p79AsdwipG0) (2026-08-27)
@@ -311,6 +315,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: SV503**
   - [Descuento en Telescopio Svbony SV503](https://www.youtube.com/shorts/kKtTs1HjgeM) (2026-11-19)
 - **Modelo: SV530**
+  - [Revisión del Telescopio Refractor SV530 ED: Ideal para Principiantes en Astrofotografía](https://www.youtube.com/watch?v=cMs26tWSIto) (2026-11-28)
   - [Nuevo Telescopio Refractor SVBONY SV530 80mm ED: Desempaquetado, Montaje y Configuración para Observación Visual](https://www.youtube.com/watch?v=46mQmVGOW9s) (2026-09-02)
 - **Modelo: SV550**
   - [SVBONY SV550 80mm Triplet APO: Desempaquetado y Ensamblaje](https://www.youtube.com/watch?v=la9dpejHKxA) (2026-08-01)
