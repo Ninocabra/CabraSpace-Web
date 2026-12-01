@@ -360,13 +360,22 @@ def lam_meta(o, lang, year=False):
             f'<span class="fell">{tr(KIND[o["kind"]], lang)} · {d}</span>{part}</span>')
 
 
+RET = '<span class="ret" aria-hidden="true"><i></i></span>'
+
+
+def lam_img(img, extra=""):
+    """Image of a plate card inside its fixed frame: .lam-img is the box of the picture (the hover zoom stays inside it) and
+    .ret, in it, the viewfinder reticle (atlas2.css §10, «ajustar con precisión»). `extra` (the video badge) follows."""
+    return f'<span class="lam-img">{img}{RET}</span>{extra}'
+
+
 def lam_card(o, lang, cls="lam", kind_attr=True):
     """<a class="lam"> plate card (atlas2.css §10). data-kind lets the Observations filters hide it."""
     thumb = thumb_src(o)
     enc = ' class="encaja"' if o["kind"] == "transit" else ""
     img = f'<img{enc} src="{thumb}" alt="{esc(thumb_alt(o, lang))}" loading="lazy">' if thumb else ""
     da = f' data-kind="{o["kind"]}"' if kind_attr else ""
-    return (f'<a class="{cls}" href="{fname(obs_page(o), lang)}"{da}><span class="lam-marco">{img}</span>'
+    return (f'<a class="{cls}" href="{fname(obs_page(o), lang)}"{da} data-vt="{o["slug"]}"><span class="lam-marco">{lam_img(img)}</span>'
             f'{lam_meta(o, lang)}<span class="lam-t">{nb_title(o, lang)}</span></a>')
 
 
@@ -549,8 +558,9 @@ def serie_card(o, lang):
     text = SERIE_TEXT.get(o["slug"])
     text = tr(text, lang) if text else esc((o.get("description") or {}).get(lang, ""))
     title = (o.get("title_html") or {}).get(lang) or esc(obs_title(o, lang))
-    return (f'<a class="serie" href="{fname(obs_page(o), lang)}" id="serie" data-kind="{o["kind"]}">'
-            f'<span class="lam-marco"><img src="{img}" alt="{esc(thumb_alt(o, lang))}" loading="lazy">{badge}</span>'
+    pic = f'<img src="{img}" alt="{esc(thumb_alt(o, lang))}" loading="lazy">'
+    return (f'<a class="serie" href="{fname(obs_page(o), lang)}" id="serie" data-kind="{o["kind"]}" data-vt="{o["slug"]}">'
+            f'<span class="lam-marco">{lam_img(pic, badge)}</span>'
             f'<span class="serie-tx"><span class="etq">{T("Serie", "Series")(lang)}</span>{lam_meta(o, lang, year=True)}'
             f'<span class="tit-2">{title}</span><p>{text}</p>'
             f'<span class="lnk">{T("Ver la serie", "Watch the series")(lang)}{ARROW}</span></span></a>')
@@ -1040,7 +1050,7 @@ def plate_figures(o, lang):
             fig = (f'<figure class="{cls}">\n      <a class="lam-marco" href="{m.get("full", m["src"])}" target="_blank" rel="noopener">'
                    f'<img{enc} src="{m["src"]}" alt="{alt}"{wh(img_size(m["src"]))}{lazy}></a>\n      {fig_pie(n, cap)}\n    </figure>')
         if n == 1:
-            main = fig
+            main = fig.replace("<figure ", f'<figure data-vt="{o["slug"]}" ', 1)   # the plate's hero: atlas2.js pairs it with the thumbnail that opened it
         else:
             rest.append(fig)
     return main, rest
@@ -1051,8 +1061,8 @@ def phases_block(o, lang):
     if not ph:
         return ""
     items = "\n        ".join(
-        f'<li><a href="{p["src"]}" target="_blank" rel="noopener"><img src="{p["src"]}" alt="{T("El Sol a las", "The Sun at")(lang)} {p["time"]} UTC"'
-        f'{wh(img_size(p["src"]))} loading="lazy"><span class="fell">{esc((p.get("label") or {}).get(lang, p["time"]))}</span></a></li>' for p in ph)
+        f'<li><a href="{p["src"]}" target="_blank" rel="noopener"><span class="fase"><img src="{p["src"]}" alt="{T("El Sol a las", "The Sun at")(lang)} {p["time"]} UTC"'
+        f'{wh(img_size(p["src"]))} loading="lazy">{RET}</span><span class="fell">{esc((p.get("label") or {}).get(lang, p["time"]))}</span></a></li>' for p in ph)
     return (f'<div class="panel fases">\n      <span class="caps rotulo">{T("Las fases · hora UTC", "The phases · UTC time")(lang)}</span>\n'
             f'      <ol class="fases-l">\n        {items}\n      </ol>\n    </div>')
 

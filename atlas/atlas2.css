@@ -109,20 +109,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* ---------------------------------------------------------------- 3. hoja y orla · 4. cabecera -> atlas2-marco.css
    Boton de icono (lo usan tambien piezas del interior, p. ej. .cap-play): */
 .ic { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--t2); cursor: pointer; transition: color .2s; }
-.ic:hover { color: var(--gold2); }
+@media (hover: hover) { .ic:hover { color: var(--gold2); } }
 .ic svg { width: 20px; height: 20px; }
 
 /* ---------------------------------------------------------------- 5. botones y enlaces */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 0; background: var(--gold); color: var(--ink); font-size: 15.5px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color .2s; }
-.btn:hover, a:hover > .btn { background: var(--gold2); }
-.btn-linea { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid var(--line); background: none; color: var(--t2); font-size: 15px; white-space: nowrap; cursor: pointer; transition: border-color .2s, color .2s; }
-.btn-linea:hover { border-color: var(--gold); color: var(--gold2); }
+@media (hover: hover) { .btn:hover, a:hover > .btn { background: var(--gold2); } }
+/* «ajustar con precision» (A, 2-XII-2026): un solo verbo en toda la web, un gesto por papel. Boton de linea: el oro entra desde la
+   izquierda (::before, solo transform). Mismo gesto en :focus-visible; el movimiento solo cuando hay raton (hover: hover). */
+.btn-linea { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid var(--line); background: none; color: var(--t2); font-size: 15px; white-space: nowrap; cursor: pointer; transition: color .35s var(--ease); }
+.btn-linea::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.btn-linea:not(:disabled):focus-visible { color: var(--ink); }
+.btn-linea:not(:disabled):focus-visible::before { transform: scaleX(1); }
+@media (hover: hover) {
+  .btn-linea:not(:disabled):hover { color: var(--ink); }
+  .btn-linea:not(:disabled):hover::before { transform: scaleX(1); }
+}
 /* deshabilitados: se ven, pero apagados y sin reaccionar al raton */
 .btn:disabled, .btn-linea:disabled { opacity: .42; cursor: not-allowed; }
-.btn:disabled:hover { background: var(--gold); }
-.btn-linea:disabled:hover { border-color: var(--line); color: var(--t2); }
+@media (hover: hover) { .btn:disabled:hover { background: var(--gold); } }
 .lnk { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15.5px; font-weight: 500; color: var(--gold2); transition: gap .2s, color .2s; }
-.lnk:hover { gap: 15px; }
+@media (hover: hover) { .lnk:hover { gap: 15px; } }
 .lnk svg, .btn svg, .herr-ir svg { flex: none; }
 .etq { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border: 1px solid var(--gold); font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold2); white-space: nowrap; }
 .etq--pt { border-style: dashed; border-color: var(--t3); color: var(--t2); }
@@ -177,7 +184,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .aviso-k { display: flex; align-items: center; padding: 0 16px; font-family: var(--f-fell); font-style: italic; font-size: 20px; color: var(--gold2); border-right: 1px solid var(--line); }
 .aviso-t { display: flex; align-items: center; padding: 8px 18px; font-size: 15px; line-height: 1.45; color: var(--t2); }
 .aviso-b { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; background: var(--gold); color: var(--ink); font-size: 15.5px; font-weight: 600; white-space: nowrap; transition: background-color .2s; }
-.aviso:hover .aviso-b { background: var(--gold2); }
+@media (hover: hover) { .aviso:hover .aviso-b { background: var(--gold2); } }
 /* pie de la carta: rotulo y control de tiempo, centrados bajo la figura */
 .heroe-pie { position: absolute; z-index: 1; left: var(--cap-x); bottom: 18px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: max-content; max-width: 470px; }
 .heroe-pie figcaption { display: flex; align-items: baseline; gap: 12px; padding: 0 12px; background: radial-gradient(closest-side, rgba(var(--bg-rgb), .92), rgba(var(--bg-rgb), 0)); }
@@ -193,7 +200,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* D1 (Nino, 12-11-2026): con «reducir movimiento» la figura arranca quieta; el ▶ tiene que verse bien: en pausa,
    el boton se rellena de oro (el mismo trato que la accion principal) y el icono crece. */
 .cap-play.paused, .cap-play.paused:hover { background: var(--gold); color: var(--ink); border-right-color: var(--gold); }
-.cap-play.paused:hover { background: var(--gold2); }
+@media (hover: hover) { .cap-play.paused:hover { background: var(--gold2); } }
 .cap-play.paused svg { width: 17px; height: 17px; }
 .cap-track { position: relative; flex: 0 0 120px; height: 14px; }
 .cap-bar { position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--t3); opacity: .6; }
@@ -255,21 +262,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .herr-lado .sec-cab { margin-bottom: 0; }
 .herr-lado .armilar { width: 100%; margin: 18px 0 0; }
 .bento { display: grid; grid-template-columns: minmax(0, 2.1fr) repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(280px, auto); gap: 16px; }
-.herr { position: relative; display: flex; flex-direction: column; padding: 20px 20px 14px; overflow: hidden; background: var(--s1); border: 1px solid var(--line); transition: border-color .25s, background-color .25s; }
-.herr::before, .herr::after { content: ""; position: absolute; z-index: 1; width: 9px; height: 9px; border: 1px solid var(--gold); opacity: .7; }
+.herr { position: relative; display: flex; flex-direction: column; padding: 20px 20px 14px; overflow: hidden; background: var(--s1); border: 1px solid var(--line); }
+.herr::before, .herr::after { content: ""; position: absolute; z-index: 1; width: 9px; height: 9px; border: 1px solid var(--gold); opacity: .7; transition: transform .5s var(--ease), opacity .4s; }
 .herr::before { top: 5px; left: 5px; border-right: 0; border-bottom: 0; }
 .herr::after { bottom: 5px; right: 5px; border-left: 0; border-top: 0; }
-a.herr:hover { border-color: var(--gold); background: var(--s2); }
+/* gesto de la tarjeta: las escuadras de mira se ciñen 3 px y el grabado de fondo se desplaza 3 px (solo transform) */
+a.herr:focus-visible::before { transform: translate(3px, 3px); opacity: 1; }
+a.herr:focus-visible::after { transform: translate(-3px, -3px); opacity: 1; }
+a.herr:focus-visible .herr-lam { transform: translateX(-3px); }
+@media (hover: hover) {
+  a.herr:hover::before { transform: translate(3px, 3px); opacity: 1; }
+  a.herr:hover::after { transform: translate(-3px, -3px); opacity: 1; }
+  a.herr:hover .herr-lam { transform: translateX(-3px); }
+}
 .herr-n { font-family: var(--f-fell); font-style: italic; font-size: 19px; line-height: 1.2; color: var(--gold); }
 .herr-t { position: relative; margin-top: 12px; font-family: var(--f-disp); font-size: 21px; font-weight: 500; line-height: 1.16; }
 .herr-d { position: relative; margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: var(--t2); }
-.herr-lam { position: absolute; right: 8px; bottom: 10px; width: 122px; --grab: .3; transition: opacity .25s; }
-a.herr:hover .herr-lam { opacity: .5; }
+.herr-lam { position: absolute; right: 8px; bottom: 10px; width: 122px; --grab: .3; transition: transform .5s var(--ease); }
 .herr-ir { position: relative; display: inline-flex; align-items: center; align-self: flex-start; gap: 9px; min-height: 44px; margin-top: auto; padding-top: 12px; font-size: 14.5px; font-weight: 500; color: var(--gold2); }
-.herr-ir svg { transition: transform .25s; }
-a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
 .herr--mayor { grid-row: span 2; padding: 0; border-color: var(--c); }
-.herr--mayor::before, .herr--mayor::after { display: none; }
+.herr--mayor::before, .herr--mayor::after { opacity: 0; }   /* la principal (con captura) no lleva escuadras en reposo: aparecen y se ciñen con el gesto */
 .herr-captura { display: block; border-bottom: 1px solid var(--line); background: #0d0a07; }
 .herr-captura img { width: 100%; aspect-ratio: 1200 / 680; object-fit: cover; object-position: left top; }
 .herr-cuerpo { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; padding: 20px 24px 24px; }
@@ -308,16 +320,35 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
      <span class="lam-t">Titulo</span></a> */
 .laminas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
 .lam { display: flex; flex-direction: column; color: var(--tx); }
-.lam-marco { position: relative; display: block; padding: 8px; border: 1px solid var(--c2); background: var(--s1); transition: border-color .25s; }
-.lam:hover .lam-marco { border-color: var(--gold); }
+.lam-marco { position: relative; display: block; padding: 8px; border: 1px solid var(--c2); background: var(--s1); }
 .lam-marco img { width: 100%; height: 172px; object-fit: cover; outline: 1px solid var(--line); }
-.lam-marco img.encaja { object-fit: contain; background: #1b140e; }
+/* gesto de la lamina, «ajustar con precision» (A, 2-XII-2026): reticula de buscador. Cuatro esquinas finas de oro claro (.ret) que se
+   cierran sobre la imagen desde fuera (de -8 a +6 px) y un acercamiento de 1,025 de la imagen dentro de su marco, que no se mueve.
+   .lam-img es la caja de la imagen (el marco le da el relleno); .ret la ocupa y sus esquinas son ::before/::after suyos y de su <i>.
+   --k (0 reposo, 1 gesto) lo pone el enlace; todo es transform, opacity y clip-path. El clip-path (inset 1,22 % = (1 - 1/1,025) / 2)
+   deja el zoom exactamente dentro de la caja; el outline va en .lam-img, fuera del recorte. */
+.lam-img { position: relative; display: block; outline: 1px solid var(--line); }
+.lam-img img { outline: 0; clip-path: inset(0); transition: transform .6s var(--ease), clip-path .6s var(--ease); }
+.ret, .ret i { position: absolute; inset: 0; display: block; pointer-events: none; }
+.ret { --k: 0; }
+.ret::before, .ret::after, .ret i::before, .ret i::after { content: ""; position: absolute; width: 16px; height: 16px; border: 1px solid var(--gold2); opacity: var(--k); transition: transform .5s var(--ease), opacity .4s; }
+.ret::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; transform: translate(calc(var(--k) * 14px), calc(var(--k) * 14px)); }
+.ret::after { top: -8px; right: -8px; border-left: 0; border-bottom: 0; transform: translate(calc(var(--k) * -14px), calc(var(--k) * 14px)); }
+.ret i::before { bottom: -8px; left: -8px; border-right: 0; border-top: 0; transform: translate(calc(var(--k) * 14px), calc(var(--k) * -14px)); }
+.ret i::after { bottom: -8px; right: -8px; border-left: 0; border-top: 0; transform: translate(calc(var(--k) * -14px), calc(var(--k) * -14px)); }
+:is(.lam, .serie, .fases-l a):focus-visible .ret { --k: 1; }
+:is(.lam, .serie):focus-visible .lam-img img { transform: scale(1.025); clip-path: inset(1.22%); }
+@media (hover: hover) {
+  :is(.lam, .serie, .fases-l a):hover .ret { --k: 1; }
+  :is(.lam, .serie):hover .lam-img img { transform: scale(1.025); clip-path: inset(1.22%); }
+}
+/* reducir movimiento: sin transiciones (regla de §17); la reticula aparece sin desplazarse y la imagen no se acerca */
+@media (prefers-reduced-motion: reduce) { .lam-img img { transform: none !important; clip-path: inset(0) !important; } }
 .lam-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; }
 .lam-meta .caps { color: var(--gold); }
 .lam-meta .fell { font-size: 16.5px; line-height: 1.2; color: var(--t2); }
-.lam-t { margin-top: 6px; font-family: var(--f-disp); font-size: 21px; line-height: 1.18; transition: color .25s; }
-.lam:hover .lam-t { color: var(--gold2); }
-.lam-video { position: absolute; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 11px 0 8px; background: rgba(var(--bg-rgb), .82); border: 1px solid var(--c); font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold2); }
+.lam-t { margin-top: 6px; font-family: var(--f-disp); font-size: 21px; line-height: 1.18; }
+.lam-video { position: absolute; left: 28px; bottom: 28px; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 11px 0 8px; background: rgba(var(--bg-rgb), .82); border: 1px solid var(--c); font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold2); }
 /* variantes: lamina grande (detalle, destacada) y lamina en fila (miniatura a la izquierda) */
 .lam--g .lam-marco { padding: 10px; }
 .lam--g .lam-marco img { height: clamp(260px, 34vw, 480px); }
@@ -350,11 +381,9 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
 .serie { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 56px); align-items: center; color: var(--tx); }
 .serie .lam-marco { padding: 10px; }
 .serie .lam-marco img { width: 100%; height: clamp(280px, 30vw, 420px); object-fit: contain; background: #0d0a07; outline: 1px solid var(--line); }
-.serie:hover .lam-marco { border-color: var(--gold); }
 .serie-tx { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .serie-tx p { max-width: 420px; font-size: 16.5px; line-height: 1.7; color: var(--t2); }
 .serie-tx .lam-meta { margin-top: 0; }
-.serie:hover .tit-2 { color: var(--gold2); }
 .serie + .laminas { margin-top: clamp(40px, 4.4vw, 64px); }
 /* lamina a tamano natural (la curva de una pagina de detalle), abre el original:
    <figure class="lam-natural"><a class="lam-marco" href><img class="encaja" width height></a><figcaption class="fig-pie">
@@ -380,9 +409,9 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
 .fases { margin-top: clamp(36px, 4vw, 52px); }
 .fases .rotulo { color: var(--t2); }
 .fases-l { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 22px 14px; }
-.fases-l a { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--t3); transition: color .2s; }
-.fases-l a:hover { color: var(--gold2); }
-.fases-l img { width: 100%; max-width: 120px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; outline: 1px solid var(--line); }
+.fases-l a { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--t3); }
+.fase { position: relative; display: block; width: 100%; max-width: 120px; aspect-ratio: 1; }
+.fases-l img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; outline: 1px solid var(--line); }
 .fases-l .fell { font-size: 15px; line-height: 1.25; text-align: center; }
 
 /* ---------------------------------------------------------------- 11. filas de bitacora
@@ -391,12 +420,12 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
      <span class="bit-a"><svg flecha></svg></span></a></li></ol> */
 .bit { border-top: 1px solid var(--line); }
 .bit-f { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto 20px; align-items: center; gap: 22px; min-height: 84px; padding: 16px 12px; border-bottom: 1px dotted var(--pt); transition: background-color .2s; }
-.bit-f:hover { background: var(--s1); }
+@media (hover: hover) { .bit-f:hover { background: var(--s1); } }
 .bit-d { font-family: var(--f-fell); font-style: italic; font-size: 22px; line-height: 1.1; color: var(--gold2); white-space: nowrap; }
 .bit-t { font-family: var(--f-disp); font-size: 21px; line-height: 1.25; }
 .bit-g { font-family: var(--f-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--t3); white-space: nowrap; }
 .bit-a { display: inline-flex; color: var(--gold); transition: transform .25s; }
-.bit-f:hover .bit-a { transform: translateX(4px); }
+@media (hover: hover) { .bit-f:hover .bit-a { transform: translateX(4px); } }
 /* compacta: para una columna (portada). Las filas se reparten el alto de la columna. */
 .bit--compacta { flex: 1 1 auto; display: grid; grid-auto-rows: 1fr; }
 .bit--compacta li { display: flex; }
@@ -472,7 +501,7 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
 /* lista de enlaces sobrios (catalogos): <ul class="cats"><li><a href>Texto<svg flecha></a></li></ul> */
 .cats a { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; border-bottom: 1px dotted var(--pt); font-size: 15px; line-height: 1.35; color: var(--t2); transition: color .2s; }
 .cats li:first-child a { border-top: 1px solid var(--line); }
-.cats a:hover { color: var(--gold2); }
+@media (hover: hover) { .cats a:hover { color: var(--gold2); } }
 .cats svg { flex: none; color: var(--gold); }
 /* grupos de una pagina, cada uno con su rotulo sobrio y un filete hasta el margen:
    <div class="grupo"><h2 class="grupo-t">Fotografia</h2> ... </div>  (los filtros los ocultan con hidden) */
@@ -510,7 +539,7 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
 .pag-wrap:not(.pag-wrap--cockpit) .pag-grab { position: relative; aspect-ratio: 7 / 6; }
 .pag-wrap:not(.pag-wrap--cockpit) .pag-grab .grab { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
 .miga { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-bottom: -10px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--t3); transition: color .2s; }
-.miga:hover { color: var(--gold2); }
+@media (hover: hover) { .miga:hover { color: var(--gold2); } }
 /* cabecera a la par: titulo a la izquierda y entradilla a la derecha, cuando el grabado de la pagina
    es el friso que va debajo (Herramientas, Bitacora): <div class="pag-cab pag-cab--par"><div class="pag-tx">
    ...h1</div><p class="entradilla">...</p></div> */
@@ -542,7 +571,7 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
 .prosa h2 { margin-top: 1.7em; font-family: var(--f-disp); font-weight: 400; font-size: 30px; line-height: 1.12; letter-spacing: -.01em; color: var(--tx); }
 .prosa h3 { margin-top: 1.5em; font-family: var(--f-disp); font-weight: 500; font-size: 21px; line-height: 1.2; color: var(--tx); }
 .prosa a:not(.btn):not(.btn-linea):not(.lnk) { color: var(--gold2); text-decoration: underline; text-decoration-color: var(--c2); text-underline-offset: 3px; }
-.prosa a:not(.btn):not(.btn-linea):not(.lnk):hover { text-decoration-color: var(--gold2); }
+@media (hover: hover) { .prosa a:not(.btn):not(.btn-linea):not(.lnk):hover { text-decoration-color: var(--gold2); } }
 .prosa b, .prosa strong { font-weight: 500; color: var(--tx); }
 .prosa ul { list-style: none; }
 .prosa ul li { position: relative; padding-left: 20px; }
@@ -554,7 +583,7 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
 .relato { max-width: 38em; font-size: 17px; }
 .cita { position: relative; top: -.5em; margin-left: .1em; font-family: var(--f-sans); font-size: .68em; line-height: 0; vertical-align: baseline; white-space: nowrap; color: var(--t3); }
 .prosa .cita a:not(.btn):not(.btn-linea):not(.lnk) { padding: 0 .06em; color: var(--gold2); text-decoration: none; }
-.prosa .cita a:not(.btn):not(.btn-linea):not(.lnk):hover { color: var(--tx); text-decoration: underline; }
+@media (hover: hover) { .prosa .cita a:not(.btn):not(.btn-linea):not(.lnk):hover { color: var(--tx); text-decoration: underline; } }
 .prosa .cita a.cita-inf { font-style: italic; color: var(--t3); }
 /* referencias de una lamina: lista numerada sobria, cada una con su enlace y su estado dicho en claro.
    <section class="refs" aria-labelledby="t-refs"><h2 class="caps rotulo" id="t-refs">Referencias</h2><ol>
@@ -568,7 +597,7 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
 .ref-n { padding-top: .2em; font-family: var(--f-mono); font-size: 12px; text-align: right; color: var(--gold); }
 .ref-tx i { color: var(--tx); }
 .ref-tx a { color: var(--gold2); text-decoration: underline; text-decoration-color: var(--c2); text-underline-offset: 3px; overflow-wrap: anywhere; }
-.ref-tx a:hover { text-decoration-color: var(--gold2); }
+@media (hover: hover) { .ref-tx a:hover { text-decoration-color: var(--gold2); } }
 .ref-est { display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid var(--line); font-family: var(--f-mono); font-size: 10px; line-height: 1.7; letter-spacing: .14em; text-transform: uppercase; color: var(--t3); white-space: nowrap; }
 .ref-est--preprint { border-style: dashed; border-color: var(--t3); color: var(--t2); }
 .refs-inf { margin-top: 14px; padding-left: 4px; scroll-margin-top: 24px; font-size: 14px; line-height: 1.6; color: var(--t3); }
@@ -580,7 +609,7 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
 /* filtros: <div class="chips"><button class="chip is-on">Todo</button>...</div> */
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); background: none; color: var(--t2); font-family: var(--f-sans); font-size: 15px; cursor: pointer; transition: border-color .2s, color .2s, background-color .2s; }
-.chip:hover { border-color: var(--gold); color: var(--gold2); }
+@media (hover: hover) { .chip:hover { border-color: var(--gold); color: var(--gold2); } }
 .chip.is-on, .chip[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--ink); }
 .chip small { font-family: var(--f-fell); font-style: italic; font-size: 15px; opacity: .8; }
 /* rotulo de grupo entre filtros: <span class="chips-g fell">Fotografia</span> */
@@ -620,7 +649,7 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
 .campos .campo > input[type="range"] { margin: -7px 0 0; }
 /* zona de soltar fichero: <label class="soltar"><svg></svg>Elegir archivo...<input type="file"></label> */
 .soltar { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; margin-bottom: 18px; padding: 12px; border: 1px dashed var(--t3); background: var(--bg); color: var(--gold2); font-size: 15px; font-weight: 500; cursor: pointer; transition: border-color .2s; }
-.soltar:hover { border-color: var(--gold); }
+@media (hover: hover) { .soltar:hover { border-color: var(--gold); } }
 .soltar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .soltar:focus-within { outline: 2px solid var(--gold2); outline-offset: 3px; }
 /* lienzo vacio, a la espera de una imagen: <div class="lienzo"><p>Carga una imagen...</p></div> */
@@ -636,7 +665,7 @@ a.herr:hover .herr-ir svg, a.herr:hover .btn svg { transform: translateX(4px); }
 .desplegable summary::-webkit-details-marker { display: none; }
 .desplegable summary::before { content: "+"; width: 12px; font: 16px/1 var(--f-mono); color: var(--gold); }
 .desplegable[open] summary::before { content: "\2212"; }
-.desplegable summary:hover .caps { color: var(--gold2); }
+@media (hover: hover) { .desplegable summary:hover .caps { color: var(--gold2); } }
 .desplegable .campo:last-child { margin-top: 8px; }
 /* casilla: <label class="casilla"><input type="checkbox">Texto</label> */
 .casilla { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 10px; padding-top: 6px; border-top: 1px dotted var(--pt); font-size: 14.5px; color: var(--t2); cursor: pointer; }

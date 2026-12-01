@@ -34,6 +34,7 @@
      6. Modo noche ........ fotos con el filtro SVG #cb-noche (va en la cabecera), iconos del marco
      7. (vacia desde F5b) .. antes, ajustes del interior por la cabecera ya no fija
      8. Responsive ........ 1080 / 980 / 700 px ; prefers-reduced-motion (solo el marco)
+     9. Paso de folio ..... @view-transition (View Transitions entre documentos): el marco quieto, el interior se funde
    ========================================================================== */
 
 /* ---------------------------------------------------------------- 1. tokens */
@@ -170,20 +171,33 @@ body.night-vision {
 .cab-logo img { width: 30px; height: 36px; object-fit: contain; }
 .cab-logo span { font-family: var(--f-disp); font-size: 23px; font-weight: 500; letter-spacing: .01em; color: var(--tx); }
 .cab-nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 38px); }
-.cab-l { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--t2); transition: color .2s; }
-.cab-l:hover { color: var(--gold2); }
-.cab-l[aria-current] { color: var(--tx); box-shadow: inset 0 -1px 0 var(--gold); }
+/* «ajustar con precision» (A, 2-XII-2026), enlaces del menu y del pie: un filete de oro de 1 px que se traza desde la izquierda
+   (::after, scaleX con origen a la izquierda). El mismo queda fijo en la pagina actual (aria-current): un solo indicador. */
+.cab-l, .pie-nav a { position: relative; }
+.cab-l::after, .pie-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.cab-l:focus-visible::after, .pie-nav a:focus-visible::after, .cab-l[aria-current]::after, .pie-nav a[aria-current]::after { transform: scaleX(1); }
+@media (hover: hover) { .cab-l:hover::after, .pie-nav a:hover::after { transform: scaleX(1); } }
+.cab-l { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--t2); }
+.cab-l[aria-current] { color: var(--tx); }
 .cab-r { display: flex; align-items: center; gap: 14px; }
-.cab-hw { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border: 1px solid var(--gold); color: var(--gold2); font-size: 14.5px; font-weight: 500; line-height: 1; white-space: nowrap; transition: background-color .2s, color .2s; }
+/* boton de la cabecera: el mismo relleno de oro desde la izquierda que .btn-linea (atlas2.css §5) */
+.cab-hw { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border: 1px solid var(--gold); color: var(--gold2); font-size: 14.5px; font-weight: 500; line-height: 1; white-space: nowrap; transition: color .35s var(--ease); }
+.cab-hw::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
 .cab-hw svg { flex: none; }
-.cab-hw:hover, .cab-hw[aria-current] { background: var(--gold); color: var(--ink); }
+.cab-hw:focus-visible, .cab-hw[aria-current] { color: var(--ink); }
+.cab-hw:focus-visible::before, .cab-hw[aria-current]::before { transform: scaleX(1); }
+@media (hover: hover) {
+  .cab-hw:hover { color: var(--ink); }
+  .cab-hw:hover::before { transform: scaleX(1); }
+}
 .cab .ic { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--t2); cursor: pointer; transition: color .2s; }
-.cab .ic:hover { color: var(--gold2); }
+@media (hover: hover) { .cab .ic:hover { color: var(--gold2); } }
 .cab .ic svg { width: 20px; height: 20px; }
 .cab-noche[aria-pressed="true"] { color: var(--gold2) !important; }
 .cab-lang { display: inline-flex; align-items: center; font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; color: var(--t3); }
 .cab-lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
-.cab-lang a:hover, .cab-lang a[aria-current] { color: var(--gold2); }
+.cab-lang a[aria-current] { color: var(--gold2); }
+@media (hover: hover) { .cab-lang a:hover { color: var(--gold2); } }
 .cab-burger { display: none !important; }
 /* cajon movil (#atlas-drawer): en el flujo, bajo la barra (como el menu del prototipo); solo <= 980 px.
    Indice numerado de las cuatro secciones (D2: I Herramientas · II Observaciones · III Bitacora · IV Programas). */
@@ -194,7 +208,8 @@ body.night-vision {
 .cab-cl small { grid-column: 2; font-size: 13px; line-height: 1.3; color: var(--t3); }
 .cab-burger .i-cerrar, .cab.is-open .cab-burger .i-menu { display: none; }
 .cab.is-open .cab-burger .i-cerrar { display: block; }
-.cab-cl:hover b, .cab-cl[aria-current] b { color: var(--gold2); }
+.cab-cl[aria-current] b { color: var(--gold2); }
+@media (hover: hover) { .cab-cl:hover b { color: var(--gold2); } }
 .cab-cajon-pie { display: none; align-items: center; justify-content: flex-end; padding-top: 6px; }
 
 /* ---------------------------------------------------------------- 5. pie (identico en todas las paginas)
@@ -212,14 +227,20 @@ footer.pie { position: relative; z-index: 1; display: block; margin: 0; padding:
 .pie-tr { margin-top: 16px !important; max-width: 620px; font-size: 16px; color: var(--t2); }
 .pie-src { display: block; margin-top: 12px; }
 .pie-enl { display: flex; flex-wrap: wrap; gap: 14px; }
-.pie .btn-linea { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid var(--line); background: none; color: var(--t2); font-size: 15px; white-space: nowrap; cursor: pointer; transition: border-color .2s, color .2s; }
-.pie .btn-linea:hover { border-color: var(--gold); color: var(--gold2); }
+.pie .btn-linea { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 20px; border: 1px solid var(--line); background: none; color: var(--t2); font-size: 15px; white-space: nowrap; cursor: pointer; transition: color .35s var(--ease); }
+.pie .btn-linea::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.pie .btn-linea:focus-visible { color: var(--ink); }
+.pie .btn-linea:focus-visible::before { transform: scaleX(1); }
+@media (hover: hover) {
+  .pie .btn-linea:hover { color: var(--ink); }
+  .pie .btn-linea:hover::before { transform: scaleX(1); }
+}
 .pie-base { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); }
 .pie-marca { display: inline-flex; align-items: center; gap: 12px; }
 .pie-marca img { width: 22px; height: 26px; object-fit: contain; }
 .pie-nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
-.pie-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px; color: var(--t2); transition: color .2s; }
-.pie-nav a:hover, .pie-nav a[aria-current] { color: var(--gold2); }
+.pie-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px; color: var(--t2); }
+.pie-nav a[aria-current] { color: var(--tx); }
 
 /* ---------------------------------------------------------------- 6. modo noche
    Los tokens ya lo vuelven todo rojo (texto, filetes, grabados de mascara). Aqui, lo que no es token.
@@ -274,3 +295,53 @@ body.night-vision .hoja .esq svg { opacity: var(--orla-op) !important; }
 @media (prefers-reduced-motion: reduce) {
   .cab *, .pie * { transition: none !important; }
 }
+
+/* ---------------------------------------------------------------- 9. paso de folio (A, 2-XII-2026)
+   Navegar entre paginas se lee como pasar una hoja de un libro: el MARCO (cabecera #navbar.cab, orla graduada y estrellas de
+   esquina) es la tapa y no se mueve ni parpadea; solo el interior se funde y asienta (350 ms, opacidad y 4 px).
+   Cross-document View Transitions (Chrome / Edge / Safari 18.2+): en un navegador sin soporte, o con «reducir movimiento»,
+   o sin JS, la navegacion es la de siempre. Sin JS tambien funciona el fundido; el JS (atlas2.js §6) solo empareja la
+   miniatura de una lamina con su imagen principal (nombre «obs-hero», uno solo por transicion).
+   - Cada pieza del marco lleva su propio view-transition-name: sale del fundido del interior (que es la «root») y se
+     transfiere de una pagina a la otra en su sitio. Sus grupos no animan posicion ni tamano (animation: none): la cabecera y la
+     orla de arriba son identicas en todas las paginas, y la de los lados, de distinta altura segun la pagina, se queda en el
+     sitio de la nueva y solo cambia su contenido, fundido.
+   - La «root» (todo lo que no es marco) lleva el fundido. El asentamiento (4 px de abajo a 0) NO va en la capa nueva de la root
+     porque movera tambien los filetes de la hoja: lo hace <main> en la pagina nueva (html.vt-in, que pone atlas2.js §6 solo
+     mientras dura la transicion; el pseudoselector :active-view-transition tambien casaria en la pagina que se va y desplazaria
+     su captura).
+   - Nombres distintos para cada pieza de la orla: dos elementos con el mismo nombre anulan la transicion entera. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  #navbar.cab { view-transition-name: vt-cab; }
+  .hoja > .orla-t { view-transition-name: vt-orla-t; }
+  .hoja > .orla-b { view-transition-name: vt-orla-b; }
+  .hoja > .orla-l { view-transition-name: vt-orla-l; }
+  .hoja > .orla-r { view-transition-name: vt-orla-r; }
+  .hoja > .esq-tl { view-transition-name: vt-esq-tl; }
+  .hoja > .esq-tr { view-transition-name: vt-esq-tr; }
+  .hoja > .esq-bl { view-transition-name: vt-esq-bl; }
+  .hoja > .esq-br { view-transition-name: vt-esq-br; }
+  ::view-transition-group(vt-cab), ::view-transition-group(vt-orla-t), ::view-transition-group(vt-orla-b), ::view-transition-group(vt-orla-l),
+  ::view-transition-group(vt-orla-r), ::view-transition-group(vt-esq-tl), ::view-transition-group(vt-esq-tr), ::view-transition-group(vt-esq-bl),
+  ::view-transition-group(vt-esq-br) { animation: none; }
+  ::view-transition-image-pair(*) { isolation: isolate; }
+  ::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: plus-lighter; }
+  ::view-transition-old(root) { animation: vt-sale 350ms var(--ease) both; }
+  ::view-transition-new(root) { animation: vt-entra 350ms var(--ease) both; }
+  .vt-in main { animation: vt-asienta 350ms var(--ease) backwards; }
+  /* el marco: la vieja y la nueva se funden en el sitio (identicas: no se nota; solo cambia lo que cambia, p. ej. la seccion actual) */
+  ::view-transition-old(vt-cab), ::view-transition-new(vt-cab), ::view-transition-old(vt-orla-t), ::view-transition-new(vt-orla-t),
+  ::view-transition-old(vt-orla-b), ::view-transition-new(vt-orla-b), ::view-transition-old(vt-orla-l), ::view-transition-new(vt-orla-l),
+  ::view-transition-old(vt-orla-r), ::view-transition-new(vt-orla-r) { animation-duration: 350ms; animation-timing-function: var(--ease); }
+  /* la cabecera es transparente: sobre la pagina que se va (que sigue visible un instante, a veces desplazada) se leeria encima.
+     El grupo (no el par vieja/nueva: el fondo bajo un plus-lighter aclara los bordes del texto) lleva el color de fondo de la hoja, igual que lo que hay detras: no se nota en reposo. */
+  ::view-transition-group(vt-cab) { background: var(--vt-bg, #110d09); }
+  :root:has(body.night-vision) { --vt-bg: #050000; }
+  /* la miniatura que crece hasta la imagen principal (y al volver, al reves): la caja anima, la imagen se recorta, no se estira */
+  ::view-transition-group(obs-hero) { animation-duration: 450ms; animation-timing-function: var(--ease); overflow: clip; }
+  ::view-transition-old(obs-hero), ::view-transition-new(obs-hero) { height: 100%; object-fit: cover; }
+}
+@keyframes vt-sale { to { opacity: 0; } }
+@keyframes vt-entra { from { opacity: 0; } }
+@keyframes vt-asienta { from { transform: translateY(4px); } }

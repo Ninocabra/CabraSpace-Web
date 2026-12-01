@@ -11,6 +11,8 @@
         UN solo manejador por boton: no cargar tambien atlas/atlas.js (se anularian los clics).
      4. Cajon movil: .cab-burger abre y cierra #atlas-drawer (atributo hidden, clase .cab.is-open,
         aria-expanded). Se cierra con Escape y al pasar a escritorio (> 980 px).
+     5. Cartelas: el rotulo solo se oculta si no cabe en su columna.
+     6. Paso de folio (A, 2-XII-2026): nombra la imagen que crece de la miniatura de una lamina a su imagen principal.
    La seccion actual (aria-current) la escribe tools/sync_nav.py en el marcado: aqui no se calcula.
    Sin dependencias. Se carga al final del <body>.
    ========================================================================== */
@@ -151,4 +153,53 @@
     window.addEventListener('load', fit);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   }
+  // ---- 6. paso de folio (A, 2-XII-2026)
+  // La transicion entre paginas es CSS puro (atlas2-marco.css §9, @view-transition). Aqui solo se nombra, de las dos paginas, la
+  // imagen que hace de elemento compartido: en la que se va (pageswap) la de la lamina pulsada, en la que llega (pagereveal)
+  // su pareja. Un solo nombre («obs-hero») y en un solo elemento por pagina: dos con el mismo nombre anularian la transicion
+  // entera, y una lista de laminas tiene decenas. build_atlas.py marca con data-vt="<slug>" cada enlace a una lamina y su figura.
+  // Entre las dos paginas viaja una nota en sessionStorage; sin ella (o sin soporte) queda el fundido de siempre.
+  var HERO = 'obs-hero', KEY = 'cabra-vt-hero', lastLink = null;
+  function path(u) { return u.pathname.replace(/\/index\.html$/, '/'); }
+  function pic(root) { return root && root.querySelector('.lam-marco img, .lam-img img, video, img'); }
+  function visible(el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }
+  function link(to) {                       // the card of this page that leads to `to`: the one just pressed, else the first in view
+    var all = [].slice.call(document.querySelectorAll('a[data-vt]')).filter(function (a) { return path(new URL(a.href, location.href)) === path(to); });
+    return all.indexOf(lastLink) >= 0 ? lastLink : all.filter(function (a) { return visible(a); })[0] || null;
+  }
+  function name(el, vt) {
+    if (!el || !visible(el)) return false;
+    el.style.viewTransitionName = HERO;
+    var off = function () { el.style.viewTransitionName = ''; };
+    if (vt) vt.finished.then(off, off);
+    return true;
+  }
+  document.addEventListener('click', function (e) { lastLink = e.target.closest ? e.target.closest('a[data-vt]') : null; }, true);
+  window.addEventListener('pageswap', function (e) {
+    var vt = e.viewTransition, act = e.activation;
+    if (!vt || !act || !act.entry) return;
+    var to; try { to = new URL(act.entry.url); } catch (x) { return; }
+    if (to.origin !== location.origin || path(to) === path(location)) return;
+    var a = link(to), fig = document.querySelector('figure[data-vt]'), el = a ? pic(a.querySelector('.lam-marco')) : null;
+    if (!el && fig) {                       // from a plate back to its list (the breadcrumb leads there, and so does going back)
+      var up = [].some.call(document.querySelectorAll('.ruta a'), function (m) { return path(new URL(m.href, location.href)) === path(to); });
+      if (up || act.navigationType === 'traverse') el = pic(fig);
+    }
+    if (name(el, vt)) { try { sessionStorage.setItem(KEY, JSON.stringify({ from: path(location), to: path(to), t: Date.now() })); } catch (x) {} }
+  });
+  window.addEventListener('pagereveal', function (e) {
+    var vt = e.viewTransition;
+    if (!vt) return;
+    var root = document.documentElement, done = function () { root.classList.remove('vt-in'); };
+    root.classList.add('vt-in');             // main settles 4 px (atlas2-marco.css §9)
+    vt.finished.then(done, done);
+    var note = null;
+    try { note = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (x) {}
+    if (!note || note.to !== path(location) || Date.now() - note.t > 8000) return;
+    var fig = document.querySelector('figure[data-vt]'), a = fig ? null : link({ pathname: note.from });
+    name(fig ? pic(fig) : a && pic(a.querySelector('.lam-marco')), vt);
+  });
+  window.addEventListener('pageshow', function (e) {   // back from the bfcache: no name may survive on a page that is shown again
+    if (e.persisted) document.querySelectorAll('[style*="view-transition-name"]').forEach(function (el) { el.style.viewTransitionName = ''; });
+  });
 })();
