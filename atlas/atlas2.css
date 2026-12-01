@@ -65,6 +65,7 @@
     15. Pie ............... -> atlas2-marco.css
     16. Modo noche ........ tokens y fotos -> atlas2-marco.css; aqui, fondos de piezas del interior
     17. Responsive ........ 1399 / 1080 / 980 / 860 / 700 px ; prefers-reduced-motion
+    18. Lupa de placa ..... .lupa (dialog modal de atlas/lupa.js, solo en las fichas) .lupa-st .lupa-im .lupa-fr .lupa-sw .lupa-ar .lupa-ley
 
    REGLAS
      - Los grabados son SVG de mascara pintados con una variable: asi se vuelven
@@ -584,6 +585,11 @@ a.herr:focus-visible .herr-lam { transform: translateX(-3px); }
 .cita { position: relative; top: -.5em; margin-left: .1em; font-family: var(--f-sans); font-size: .68em; line-height: 0; vertical-align: baseline; white-space: nowrap; color: var(--t3); }
 .prosa .cita a:not(.btn):not(.btn-linea):not(.lnk) { padding: 0 .06em; color: var(--gold2); text-decoration: none; }
 @media (hover: hover) { .prosa .cita a:not(.btn):not(.btn-linea):not(.lnk):hover { color: var(--tx); text-decoration: underline; } }
+/* J-eclipse (2-XII-2026): las llamadas [1] [2]... median 6-8 x 13 px. Zona tactil de 24 x 24 sin mover una sola letra: el relleno
+   (10 px a los lados, 5,5 arriba y abajo) la agranda y el margen negativo lo devuelve al ancho de antes. El relleno de un enlace en linea
+   no cambia la altura de la linea. */
+.prosa .cita a:not(.btn):not(.btn-linea):not(.lnk) { padding: 5.5px calc(10px + .06em); margin: 0 -10px; }
+.prosa .cita a.cita-inf { padding-inline: calc(6px + .06em); margin-inline: -6px; }
 .prosa .cita a.cita-inf { font-style: italic; color: var(--t3); }
 /* referencias de una lamina: lista numerada sobria, cada una con su enlace y su estado dicho en claro.
    <section class="refs" aria-labelledby="t-refs"><h2 class="caps rotulo" id="t-refs">Referencias</h2><ol>
@@ -823,4 +829,49 @@ body.night-vision .cap-dot { box-shadow: none; }
   :not(:where(main.container, .aw-section, .cm-maps) *),
   :not(:where(main.container, .aw-section, .cm-maps) *)::before,
   :not(:where(main.container, .aw-section, .cm-maps) *)::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------------------------------------------------------------- 18. lupa de placa (G4 + G5, 2-XII-2026)
+   atlas/lupa.js: <dialog class="lupa"> a pantalla completa sobre carbon profundo. La placa, con un hilo de oro de 1 px (.lupa-fr:
+   una caja aparte, en pantalla y no escalada: un borde dentro de la imagen engordaria con el zoom). Alrededor, solo la leyenda (abajo
+   a la izquierda), «Abrir original» y el cierre (arriba a la derecha) y, si hay recorte y campo, «Detalle | Campo completo» (arriba a
+   la izquierda). El modo noche sigue aplicandose: el <dialog> cuelga de <body>, asi que hereda los tokens de body.night-vision y el
+   filtro #cb-noche de atlas2-marco.css §6 (img) lo alcanza aunque este en la capa superior. Aparicion: fundido de 250 ms (sin
+   movimiento; con «reducir movimiento» el bloque de transition: none de arriba lo deja instantaneo). */
+a.lam-marco[data-lupa], .fases-l a[data-lupa] { cursor: zoom-in; }
+.lupa {
+  --lupa-bg: #0a0705; --lupa-vel: color-mix(in srgb, var(--lupa-bg) 78%, transparent);
+  position: fixed; inset: 0; width: auto; height: auto; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden;
+  background: var(--lupa-bg); color: var(--t2); opacity: 0; touch-action: none;
+  transition: opacity .25s var(--ease), overlay .25s allow-discrete, display .25s allow-discrete;
+}
+.lupa[open] { opacity: 1; }
+@starting-style { .lupa[open] { opacity: 0; } }
+.lupa::backdrop { background: var(--lupa-bg, #0a0705); }
+body.night-vision .lupa { --lupa-bg: var(--bg); }
+.lupa-st { position: absolute; inset: 0; touch-action: none; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+.lupa-st.is-zoom { cursor: grab; }
+.lupa-st.is-zoom:active { cursor: grabbing; }
+.lupa-im { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; will-change: transform; -webkit-user-drag: none; }
+.lupa-fr { position: absolute; left: 0; top: 0; border: 1px solid var(--gold); pointer-events: none; will-change: transform; }
+.lupa-im.suave, .lupa-fr.suave { transition: transform .3s var(--ease), width .3s var(--ease), height .3s var(--ease); }
+.lupa-ar, .lupa-sw, .lupa-ley { position: absolute; z-index: 2; background: var(--lupa-vel); }
+.lupa-ar { top: 10px; right: 10px; display: flex; align-items: center; }
+.lupa-sw { top: 10px; left: 10px; display: flex; }
+.lupa-sw[hidden] { display: none; }
+.lupa-or, .lupa-sw button, .lupa-x { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border: 0; background: none; font: 400 11.5px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--t2); cursor: pointer; transition: color .25s; }
+.lupa-sw button + button { border-left: 1px solid var(--line); }
+.lupa-sw button[aria-pressed="true"] { color: var(--gold2); cursor: default; }
+.lupa-x { width: 44px; padding: 0; }
+.lupa-x svg { width: 22px; height: 22px; }
+.lupa-or:focus-visible, .lupa-x:focus-visible, .lupa-sw button:focus-visible { color: var(--gold2); outline: 2px solid var(--gold2); outline-offset: -4px; }
+@media (hover: hover) { .lupa-or:hover, .lupa-x:hover, .lupa-sw button:hover { color: var(--gold2); } }
+.lupa-ley { left: 10px; bottom: 10px; max-width: min(64ch, calc(100% - 20px)); display: grid; gap: 4px; padding: 8px 14px 9px; }
+.lupa-ley .fell { font-size: 16px; line-height: 1.4; color: var(--t2); }
+.lupa-ley small { font-size: 10.5px; letter-spacing: .16em; }
+@media (max-width: 599px) {
+  .lupa-ar { top: 4px; right: 4px; } .lupa-sw { top: 4px; left: 4px; }
+  .lupa-or, .lupa-sw button { padding: 0 10px; font-size: 10.5px; letter-spacing: .12em; }
+  .lupa-ley { left: 4px; bottom: 4px; max-width: calc(100% - 8px); padding: 7px 10px 8px; }
+  .lupa-ley .fell { font-size: 15px; }
 }

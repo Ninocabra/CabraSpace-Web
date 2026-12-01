@@ -90,6 +90,7 @@ import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the 
 
 # Atlas II pieces (F3)
 A2_ASSET_V = "20261113a"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
+LUPA_V = "20261202b"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
 A2_FONTS = ('\n  <link rel="preconnect" href="https://fonts.googleapis.com">'
             '\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;'
@@ -1010,6 +1011,18 @@ def lower_first(s):
     return s[:1].lower() + s[1:] if s else s
 
 
+def lupa_attrs(href, detail=None):
+    """Attributes that hand an original image to atlas/lupa.js (G4): data-w/h = px of the file the link opens and, when the
+    figure shows the crop of a plate that also has its whole field (crop.jpg + full.jpg), data-det/dw/dh = the crop (the lupa
+    opens on it and offers «Detalle | Campo completo»). Without JS the link is still a plain link to `href`."""
+    sz = img_size(href)
+    a = " data-lupa" + (f' data-w="{sz[0]}" data-h="{sz[1]}"' if sz else "")
+    dsz = img_size(detail) if detail else None
+    if dsz and os.path.basename(detail) == "crop.jpg" and os.path.basename(href) == "full.jpg":
+        a += f' data-det="{detail}" data-dw="{dsz[0]}" data-dh="{dsz[1]}"'
+    return a
+
+
 def plate_figures(o, lang):
     """(main figure, secondary figures) of a plate. A video whose poster is the same file as an image of the plate (the
     transit field) absorbs that image: one figure, as in the prototype («Al reproducirlo, …»)."""
@@ -1047,7 +1060,7 @@ def plate_figures(o, lang):
             cls = "lam-natural" if (plot or n > 1) else "lam-natural lam-natural--foto"
             if n > 1:
                 cls = "fig " + cls
-            fig = (f'<figure class="{cls}">\n      <a class="lam-marco" href="{m.get("full", m["src"])}" target="_blank" rel="noopener">'
+            fig = (f'<figure class="{cls}">\n      <a class="lam-marco" href="{m.get("full", m["src"])}" target="_blank" rel="noopener"{lupa_attrs(m.get("full", m["src"]), m["src"])}>'
                    f'<img{enc} src="{m["src"]}" alt="{alt}"{wh(img_size(m["src"]))}{lazy}></a>\n      {fig_pie(n, cap)}\n    </figure>')
         if n == 1:
             main = fig.replace("<figure ", f'<figure data-vt="{o["slug"]}" ', 1)   # the plate's hero: atlas2.js pairs it with the thumbnail that opened it
@@ -1061,7 +1074,7 @@ def phases_block(o, lang):
     if not ph:
         return ""
     items = "\n        ".join(
-        f'<li><a href="{p["src"]}" target="_blank" rel="noopener"><span class="fase"><img src="{p["src"]}" alt="{T("El Sol a las", "The Sun at")(lang)} {p["time"]} UTC"'
+        f'<li><a href="{p["src"]}" target="_blank" rel="noopener"{lupa_attrs(p["src"])}><span class="fase"><img src="{p["src"]}" alt="{T("El Sol a las", "The Sun at")(lang)} {p["time"]} UTC"'
         f'{wh(img_size(p["src"]))} loading="lazy">{RET}</span><span class="fell">{esc((p.get("label") or {}).get(lang, p["time"]))}</span></a></li>' for p in ph)
     return (f'<div class="panel fases">\n      <span class="caps rotulo">{T("Las fases · hora UTC", "The phases · UTC time")(lang)}</span>\n'
             f'      <ol class="fases-l">\n        {items}\n      </ol>\n    </div>')
@@ -1163,7 +1176,8 @@ def build_obs_page(o, obs, lang):
 """
     body = re.sub(r"\n[ \t]*(?=\n)", "", body)        # blocks a plate does not have leave no blank lines
     og = o.get("og") or obs_thumb(o)
-    return page(lang, obs_page(o), f"{title} · CabraSpace", desc, body, og_image=og, interior="a2")
+    lupa = f'  <script src="atlas/lupa.js?v={LUPA_V}" defer></script>'      # plate lupa (G4): only on the plate pages
+    return page(lang, obs_page(o), f"{title} · CabraSpace", desc, body, og_image=og, extra_js=lupa, interior="a2")
 
 
 # ---------------------------------------------------------------- main
