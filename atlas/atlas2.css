@@ -345,6 +345,21 @@ a.herr:focus-visible .herr-lam { transform: translateX(-3px); }
 }
 /* reducir movimiento: sin transiciones (regla de §17); la reticula aparece sin desplazarse y la imagen no se acerca */
 @media (prefers-reduced-motion: reduce) { .lam-img img { transform: none !important; clip-path: inset(0) !important; } }
+/* coordenadas en la reticula (C2-coord, 2-XII-2026): una linea mono diminuta en oro claro, abajo a la izquierda, que se funde
+   en 0,4 s con el mismo gesto que la cierra (hover o foco). Decorativa (aria-hidden): la ficha de la lamina las dice una vez.
+   En tactil no hay hover: no aparece (el foco de teclado si). Sin movimiento: solo opacidad. */
+.coord { position: absolute; left: 10px; bottom: 8px; z-index: 1; max-width: calc(100% - 20px); overflow: hidden; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .4s var(--ease); font: 400 10.5px/1 var(--f-mono); letter-spacing: .05em; color: var(--gold2); text-shadow: 0 0 6px #000, 0 0 2px #000; }
+:is(.lam, .serie):focus-visible .coord { opacity: 1; }
+@media (hover: hover) { :is(.lam, .serie):hover .coord { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .coord { transition: none; } }
+/* C7, «siguiente en el cielo» (2-XII-2026): bajo el titulo de la lamina vecina, la distancia angular entre las dos (y su constelacion) */
+.lam-cielo { margin-top: 5px; font: 400 11.5px/1.3 var(--f-mono); letter-spacing: .04em; color: var(--t3); }
+.lam--fila .lam-cielo { align-self: start; }
+.lam--fila:has(.lam-cielo) { grid-template-rows: 1fr auto auto auto 1fr; row-gap: 0; }     /* the three lines of text stay together, centred beside the picture */
+.lam--fila:has(.lam-cielo) .lam-marco { grid-row: 1 / -1; }
+.lam--fila:has(.lam-cielo) .lam-meta { grid-row: 2; padding-bottom: 6px; }
+.lam--fila:has(.lam-cielo) .lam-t { grid-row: 3; margin-top: 0; }
+.lam--fila:has(.lam-cielo) .lam-cielo { grid-row: 4; }
 .lam-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; }
 .lam-meta .caps { color: var(--gold); }
 .lam-meta .fell { font-size: 16.5px; line-height: 1.2; color: var(--t2); }

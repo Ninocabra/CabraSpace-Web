@@ -3,6 +3,12 @@
   "slug": "m82",
   "kind": "deep-sky",
   "object": "M82 (Galaxia del Cigarro)",
+  "coords": {
+   "ra": "09h55m52.4s",
+   "dec": "+69°40′47″",
+   "const": "UMa",
+   "src": "SIMBAD · M 82 · J2000"
+  },
   "date_iso": "2026-01-29",
   "nights": null,
   "files": [
@@ -204,6 +210,12 @@
   "slug": "pk164",
   "kind": "deep-sky",
   "object": "PK 164+31.1 (nebulosa planetaria)",
+  "coords": {
+   "ra": "07h57m51.6s",
+   "dec": "+53°25′17″",
+   "const": "Lyn",
+   "src": "SIMBAD · PN ARO 121 (= PK 164+31.1 = PN G164.8+31.1) · J2000"
+  },
   "date_iso": "2026-04-24",
   "nights": null,
   "files": [
@@ -401,6 +413,12 @@
   "slug": "tres3b-2026",
   "kind": "transit",
   "object": "TrES-3 b",
+  "coords": {
+   "ra": "17h52m07.0s",
+   "dec": "+37°32′46″",
+   "const": "Her",
+   "src": "SIMBAD · TrES-3, estrella anfitriona · J2000"
+  },
   "date_iso": "2026-09-15",
   "nights": [
    "2026-08-29",
@@ -743,6 +761,12 @@
   "slug": "wasp52b-2026",
   "kind": "transit",
   "object": "WASP-52 b",
+  "coords": {
+   "ra": "23h13m58.8s",
+   "dec": "+08°45′41″",
+   "const": "Peg",
+   "src": "SIMBAD · WASP-52, estrella anfitriona · J2000"
+  },
   "date_iso": "2026-09-21",
   "nights": [
    "2026-09-07",
@@ -1067,6 +1091,12 @@
   "slug": "qatar1b-2026-09-22",
   "kind": "transit",
   "object": "Qatar-1 b",
+  "coords": {
+   "ra": "20h13m31.6s",
+   "dec": "+65°09′43″",
+   "const": "Dra",
+   "src": "SIMBAD · Qatar-1, estrella anfitriona · J2000"
+  },
   "date_iso": "2026-09-22",
   "nights": [
    "2026-09-22"
@@ -1397,6 +1427,12 @@
   "slug": "tres2b-2026-09-06",
   "kind": "transit",
   "object": "TrES-2 b",
+  "coords": {
+   "ra": "19h07m14.0s",
+   "dec": "+49°18′59″",
+   "const": "Dra",
+   "src": "SIMBAD · Kepler-1 (= TrES-2), estrella anfitriona · J2000"
+  },
   "date_iso": "2026-09-06",
   "nights": [
    "2026-09-06"
@@ -1736,6 +1772,12 @@
   "slug": "qatar3b-2026-09-13",
   "kind": "transit",
   "object": "Qatar-3 b",
+  "coords": {
+   "ra": "23h56m36.5s",
+   "dec": "+36°12′47″",
+   "const": "And",
+   "src": "SIMBAD · Qatar-3, estrella anfitriona · J2000"
+  },
   "date_iso": "2026-09-13",
   "nights": [
    "2026-09-13"
@@ -2028,6 +2070,12 @@
   "slug": "wasp59b-2026-09-03",
   "kind": "transit",
   "object": "WASP-59 b",
+  "coords": {
+   "ra": "23h18m29.5s",
+   "dec": "+24°53′21″",
+   "const": "Peg",
+   "src": "SIMBAD · WASP-59, estrella anfitriona · J2000"
+  },
   "date_iso": "2026-09-03",
   "nights": [
    "2026-09-03"
@@ -2707,6 +2755,12 @@
   "slug": "wasp52b-2026-09-07",
   "kind": "transit",
   "object": "WASP-52 b",
+  "coords": {
+   "ra": "23h13m58.8s",
+   "dec": "+08°45′41″",
+   "const": "Peg",
+   "src": "SIMBAD · WASP-52, estrella anfitriona · J2000"
+  },
   "date_iso": "2026-09-07",
   "nights": [
    "2026-09-07"

@@ -13,6 +13,7 @@
         aria-expanded). Se cierra con Escape y al pasar a escritorio (> 980 px).
      5. Cartelas: el rotulo solo se oculta si no cabe en su columna.
      6. Paso de folio (A, 2-XII-2026): nombra la imagen que crece de la miniatura de una lamina a su imagen principal.
+     7. Orla viva (C, 2-XII-2026): el meridiano de AstroCamp en la portada y la AR/Dec del objeto en cada ficha, sobre la orla.
    La seccion actual (aria-current) la escribe tools/sync_nav.py en el marcado: aqui no se calcula.
    Sin dependencias. Se carga al final del <body>.
    ========================================================================== */
@@ -202,4 +203,73 @@
   window.addEventListener('pageshow', function (e) {   // back from the bfcache: no name may survive on a page that is shown again
     if (e.persisted) document.querySelectorAll('[style*="view-transition-name"]').forEach(function (el) { el.style.viewTransitionName = ''; });
   });
+
+  // ---- 7. orla viva (C, 2-XII-2026)
+  // Las dos escalas de la orla son lineales (§1): arriba la ascension recta, de 24 h a la izquierda a 0 h a la derecha (por eso las horas
+  // van XXIII ... I); en los lados la declinacion, de +90 a -90 grados de arriba abajo. Un punto (AR, Dec) cae entonces en
+  //   left = 1 - AR/24   y   top = (90 - Dec) / 180      (fracciones de la escala; los contenedores .orla-m-t / .orla-m-l tienen su geometria)
+  // y se dibuja con CSS en % (atlas2-marco.css), asi que no hay que recolocarlo cuando la pagina crece. Dos usos:
+  //  - portada (<main data-meridiano>): una muesca bermellon en la AR que esta ahora en el meridiano de AstroCamp (hora sideral local),
+  //    a saltos de un minuto sideral, sin animacion;
+  //  - ficha con coordenadas (<main data-obj data-ra data-dec>, grados decimales J2000; las escribe build_atlas.py): un indice de oro en cada escala.
+  // Los textos van en aria-label y en un tooltip al pasar el puntero (no hay texto fijo en pantalla). Con menos de 700 px el CSS lo oculta.
+  var AC_LON = -2.3267;   // AstroCamp, Nerpio: MPC observatory code I79, longitude 357.6733 deg E (minorplanetcenter.net/iau/lists/ObsCodes.html). Hora sideral solo necesita longitud.
+  function lstHours(ms) {   // local mean sidereal time in hours (GMST by the linear expression of the Astronomical Almanac, + east longitude)
+    var d = ms / 864e5 + 2440587.5 - 2451545.0;
+    var h = (18.697374558 + 24.06570982441908 * d + AC_LON / 15) % 24;
+    return h < 0 ? h + 24 : h;
+  }
+  var skyHoja = document.querySelector('.hoja'), skyMain = document.querySelector('main');
+  if (skyHoja && skyMain && skyHoja.querySelector(':scope > .orla-t')) {
+    var skyEn = /^en/i.test(document.documentElement.lang || ''), boxes = {};
+    var box = function (axis) {
+      if (!boxes[axis]) {
+        boxes[axis] = document.createElement('div');
+        boxes[axis].className = 'orla-m orla-m-' + axis;
+        skyHoja.appendChild(boxes[axis]);
+      }
+      return boxes[axis];
+    };
+    var mark = function (axis, frac, text, extra) {
+      var m = document.createElement('span'), tip = document.createElement('span');
+      m.className = 'mar' + (extra ? ' ' + extra : '');
+      m.setAttribute('role', 'img');
+      m.setAttribute('aria-label', text);
+      tip.className = 'tip';
+      tip.textContent = text;
+      m.appendChild(tip);
+      m.style[axis === 't' ? 'left' : 'top'] = (frac * 100).toFixed(4) + '%';
+      if (axis === 't') m.addEventListener('mouseenter', function () {     // keep the tooltip on screen near the corners
+        tip.className = 'tip';
+        var r = m.getBoundingClientRect(), half = tip.offsetWidth / 2, c = r.left + r.width / 2;
+        if (c - half < 8) tip.className = 'tip izq'; else if (c + half > document.documentElement.clientWidth - 8) tip.className = 'tip der';
+      });
+      box(axis).appendChild(m);
+      return { el: m, tip: tip };
+    };
+    if (skyMain.hasAttribute('data-meridiano')) {
+      var mer = mark('t', 0, '', 'mar--mer');
+      var place = function () {
+        var h = lstHours(Date.now()), min = Math.floor(h * 60);              // the sidereal minute we are in
+        var frac = 1 - (min / 60) / 24;
+        var txt = (skyEn ? 'Meridian at AstroCamp · LST ' : 'Meridiano en AstroCamp · TSL ') + Math.floor(min / 60) + ' h ' + (min % 60) + ' m';
+        mer.el.style.left = (frac * 100).toFixed(4) + '%';
+        mer.el.setAttribute('aria-label', txt);
+        mer.tip.textContent = txt;
+        clearTimeout(place.t);                                                // next jump: when the sidereal minute changes
+        place.t = setTimeout(place, Math.max(1000, (1 - (h * 60 - min)) * 60000 / 1.00273790935) + 50);
+      };
+      place();
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) place(); });
+      window.addEventListener('pageshow', function (e) { if (e.persisted) place(); });
+    }
+    var ra = parseFloat(skyMain.getAttribute('data-ra')), dec = parseFloat(skyMain.getAttribute('data-dec'));
+    if (isFinite(ra) && isFinite(dec)) {
+      var hm = Math.round(ra / 15 * 60) % 1440, dm = Math.round(Math.abs(dec) * 60);
+      var label = (skyMain.getAttribute('data-obj') || '') + ' · α ' + Math.floor(hm / 60) + ' h ' + (hm % 60) + ' m · δ ' +
+                  (dec < 0 ? '−' : '+') + Math.floor(dm / 60) + '° ' + (dm % 60) + '′';
+      mark('t', 1 - ra / 15 / 24, label);
+      mark('l', (90 - dec) / 180, label);
+    }
+  }
 })();

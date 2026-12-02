@@ -73,3 +73,16 @@ Nada se movio ni se borro alli. Los ficheros de salida estan bajo
   - `fase-1..7.jpg`: 6 instantes repartidos entre 17:37 y 18:26 (progresion continua) mas un septimo (`fase-7`) tomado tras el ultimo hueco (18:48 UTC) para mostrar el creciente ya muy bajo, rojizo, cerca del horizonte, antes de perderse definitivamente.
   - Los 7 recortes se centraron con un script propio: mascara de pixeles brillantes (umbral>40), centro = centro de la caja delimitadora (mas robusto que el centroide de brillo para un creciente fino, que tira el centroide hacia el limbo iluminado).
 - Los ficheros `AAA_2026-08-09_09-21-47_1264.jpeg` y `AAA_2026-08-09_09-24-17_1337.jpeg` (sueltos en la carpeta `Eclipse Agosto 2026/`) son del 9 de agosto, NO del eclipse del 12 de agosto: se descartaron y no se usaron para nada, tal como pedia el encargo.
+
+## Coordenadas (campo `coords` de `observaciones.json`; 2-XII-2026)
+
+- AR/Dec **J2000 (ICRS)** leidas de SIMBAD (espejo oficial `simbad.cfa.harvard.edu`, TAP `sim-tap/sync`, tabla `basic`, 2-XII-2026; las del
+  tránsito son las de la ESTRELLA anfitriona, que SIMBAD da con astrometria Gaia EDR3, `2020yCat.1350`). AR a 0,1 s, Dec al segundo de arco.
+  M82 → `M  82` · PK 164+31.1 → `PN ARO  121` (SIMBAD lo lista con los identificadores `PK 164+31 1` y `PN G164.8+31.1`) · TrES-3 → `TrES-3` ·
+  WASP-52 → `WASP-52` · Qatar-1 → `Qatar 1` · TrES-2 → `Kepler-1` (= TrES-2) · Qatar-3 → `Qatar 3` · WASP-59 → `WASP-59`.
+- `const`: abreviatura IAU de la constelacion, calculada con `astropy.coordinates.get_constellation` (limites IAU, Roman 1987) sobre esas coordenadas.
+  Contraste: coincide con lo que la web ya decia de M82 (Osa Mayor) y PK 164+31.1 (Lince). La web solo la usa para «a N° en el cielo · <constelacion>».
+- El eclipse (Mirador del Cabrero) no lleva `coords`: todo lo que depende de ellas se omite.
+- Sitio AstroCamp (para la hora sideral de la portada, `atlas/atlas2.js` §7): MPC, codigo de observatorio I79 «AstroCamp, Nerpio»,
+  longitud 357,6733° E (= −2,3267°); la latitud sale de sus constantes de paralaje (38,166°) y no interviene en la hora sideral.
+  Fuente: https://minorplanetcenter.net/iau/lists/ObsCodes.html (consultada el 2-XII-2026).

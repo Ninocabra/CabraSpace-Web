@@ -152,6 +152,32 @@ body.night-vision {
 .esq-tr { top: 0; right: 0; border-left: 1px solid var(--c); border-bottom: 1px solid var(--c); }
 .esq-bl { bottom: 0; left: 0; border-right: 1px solid var(--c); border-top: 1px solid var(--c); }
 .esq-br { bottom: 0; right: 0; border-left: 1px solid var(--c); border-top: 1px solid var(--c); }
+/* orla viva (C, 2-XII-2026, atlas2.js §7): la graduacion deja de ser decoracion y mide. Las escalas son lineales: la de arriba va de
+   24 h (izquierda) a 0 h (derecha), la de los lados de +90 a -90 grados, asi que una muesca cae en left = 1 - AR/24 y top = (90 - Dec)/180.
+   .orla-m-t / .orla-m-l tienen la geometria de .orla-t / .orla-l pero NO su opacidad (.orla va al 25 %): llevan las marcas finas
+   (.mar), una por objeto. En la portada, una muesca bermellon: el meridiano de AstroCamp ahora (hora sideral); en cada ficha con
+   coordenadas, dos indices de oro (uno por escala). Solo el contenedor recibe eventos de las marcas; el nombre de transicion
+   (§9) evita que parpadeen al pasar de pagina. Por debajo de 700 px la orla se simplifica y todo esto se va. */
+.orla-m { position: absolute; z-index: 6; pointer-events: none; }
+.orla-m-t { left: var(--b); right: var(--b); top: 0; height: var(--b); }
+.orla-m-l { left: 0; top: var(--b); bottom: var(--b); width: var(--b); }
+.mar { position: absolute; display: block; pointer-events: auto; color: var(--gold2); }
+.mar--mer { color: var(--ver); }
+.orla-m-t .mar { top: 0; width: 17px; height: 24px; margin-left: -8px; }
+.orla-m-l .mar { left: 0; width: 24px; height: 17px; margin-top: -8px; }
+.mar::before, .mar::after { content: ""; position: absolute; background: currentColor; }
+.orla-m-t .mar::before { left: 8px; top: 7px; width: 1px; height: 7px; }                      /* la muesca: 1 x 7 px, cruzando el filete de la orla */
+.orla-m-t .mar::after { left: 6px; top: 1px; width: 5px; height: 5px; transform: rotate(45deg) scale(.72); }   /* el rombo diminuto, encima */
+.orla-m-l .mar::before { top: 8px; left: 7px; height: 1px; width: 7px; }
+.orla-m-l .mar::after { top: 6px; left: 1px; width: 5px; height: 5px; transform: rotate(45deg) scale(.72); }
+.mar .tip { position: absolute; z-index: 1; white-space: nowrap; padding: 6px 9px; border: 1px solid var(--c); background: rgba(var(--bg-rgb), .96); color: var(--tx); font: 400 11px/1 var(--f-mono); letter-spacing: .04em; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s var(--ease), visibility 0s .25s; }
+.orla-m-t .tip { top: 26px; left: 50%; transform: translateX(-50%); }
+.orla-m-t .tip.izq { left: -2px; transform: none; }
+.orla-m-t .tip.der { left: auto; right: -2px; transform: none; }
+.orla-m-l .tip { left: 26px; top: 50%; transform: translateY(-50%); }
+@media (hover: hover) { .mar:hover .tip { opacity: 1; visibility: visible; transition-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .mar .tip { transition: none; } }
+@media (max-width: 700px) { .orla-m { display: none; } }
 /* doble filete: separa cabecera, heroe, pie */
 .filete { height: 4px; border-top: 1px solid var(--c); border-bottom: 1px solid var(--c2); }
 
@@ -318,12 +344,14 @@ body.night-vision .hoja .esq svg { opacity: var(--orla-op) !important; }
   .hoja > .orla-b { view-transition-name: vt-orla-b; }
   .hoja > .orla-l { view-transition-name: vt-orla-l; }
   .hoja > .orla-r { view-transition-name: vt-orla-r; }
+  .hoja > .orla-m-t { view-transition-name: vt-orla-mt; }
+  .hoja > .orla-m-l { view-transition-name: vt-orla-ml; }
   .hoja > .esq-tl { view-transition-name: vt-esq-tl; }
   .hoja > .esq-tr { view-transition-name: vt-esq-tr; }
   .hoja > .esq-bl { view-transition-name: vt-esq-bl; }
   .hoja > .esq-br { view-transition-name: vt-esq-br; }
   ::view-transition-group(vt-cab), ::view-transition-group(vt-orla-t), ::view-transition-group(vt-orla-b), ::view-transition-group(vt-orla-l),
-  ::view-transition-group(vt-orla-r), ::view-transition-group(vt-esq-tl), ::view-transition-group(vt-esq-tr), ::view-transition-group(vt-esq-bl),
+  ::view-transition-group(vt-orla-r), ::view-transition-group(vt-orla-mt), ::view-transition-group(vt-orla-ml), ::view-transition-group(vt-esq-tl), ::view-transition-group(vt-esq-tr), ::view-transition-group(vt-esq-bl),
   ::view-transition-group(vt-esq-br) { animation: none; }
   ::view-transition-image-pair(*) { isolation: isolate; }
   ::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: plus-lighter; }
@@ -333,7 +361,8 @@ body.night-vision .hoja .esq svg { opacity: var(--orla-op) !important; }
   /* el marco: la vieja y la nueva se funden en el sitio (identicas: no se nota; solo cambia lo que cambia, p. ej. la seccion actual) */
   ::view-transition-old(vt-cab), ::view-transition-new(vt-cab), ::view-transition-old(vt-orla-t), ::view-transition-new(vt-orla-t),
   ::view-transition-old(vt-orla-b), ::view-transition-new(vt-orla-b), ::view-transition-old(vt-orla-l), ::view-transition-new(vt-orla-l),
-  ::view-transition-old(vt-orla-r), ::view-transition-new(vt-orla-r) { animation-duration: 350ms; animation-timing-function: var(--ease); }
+  ::view-transition-old(vt-orla-r), ::view-transition-new(vt-orla-r), ::view-transition-old(vt-orla-mt), ::view-transition-new(vt-orla-mt),
+  ::view-transition-old(vt-orla-ml), ::view-transition-new(vt-orla-ml) { animation-duration: 350ms; animation-timing-function: var(--ease); }
   /* la cabecera es transparente: sobre la pagina que se va (que sigue visible un instante, a veces desplazada) se leeria encima.
      El grupo (no el par vieja/nueva: el fondo bajo un plus-lighter aclara los bordes del texto) lleva el color de fondo de la hoja, igual que lo que hay detras: no se nota en reposo. */
   ::view-transition-group(vt-cab) { background: var(--vt-bg, #110d09); }

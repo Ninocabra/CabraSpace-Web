@@ -29,6 +29,7 @@ atlas/capricornus2.js; la lámina del techo corredizo, de tools/atlas2/d3/ (letr
 """
 import html
 import json
+import math
 import os
 import re
 import struct
@@ -190,7 +191,7 @@ def roman(n):
 
 
 # ---------------------------------------------------------------- page shell
-def page(lang, base, title, desc, body, og_image=None, extra_head="", extra_js="", interior="a2"):
+def page(lang, base, title, desc, body, og_image=None, extra_head="", extra_js="", interior="a2", main_extra=""):
     """Page shell, Atlas II interior: web fonts + atlas/atlas2.css (sync_nav.py puts atlas2-marco.css before it and
     adds no atlas.css), plain <main>. The marco (sheet, header, footer) is sync_nav.py's. Since F4 every generated page
     is "a2"; the Atlas I branch (index.css + atlas.css, <main class="a3 page">) was removed with its last user."""
@@ -198,7 +199,7 @@ def page(lang, base, title, desc, body, og_image=None, extra_head="", extra_js="
         raise ValueError("build_atlas.py only writes Atlas II pages since F4")
     og = f'\n  <meta name="cabra:og-image" content="{SITE}/{og_image}">' if og_image else ""
     sheets = A2_FONTS + '\n  <link rel="stylesheet" href="atlas/atlas2.css">'
-    main_open = "  <main>"
+    main_open = f"  <main{main_extra}>"
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -364,20 +365,82 @@ def lam_meta(o, lang, year=False):
 RET = '<span class="ret" aria-hidden="true"><i></i></span>'
 
 
-def lam_img(img, extra=""):
+# ---- coordinates (C, 2-XII-2026). obs/observaciones.json: "coords": {"ra": "09h55m52.4s", "dec": "+69°40′47″", "const": "UMa",
+# "src": "SIMBAD …"} (J2000/ICRS; SIMBAD, see obs/FUENTES.md). A plate without it (the eclipse) simply has none of what depends on it.
+CONST = {"UMa": T("Osa Mayor", "Ursa Major"), "Lyn": T("Lince", "Lynx"), "Her": T("Hércules", "Hercules"),
+         "Peg": T("Pegaso", "Pegasus"), "Dra": T("Dragón", "Draco"), "And": T("Andrómeda", "Andromeda")}
+
+
+def sky_pos(o):
+    """(ra_deg, dec_deg) of an observation from its coords strings, or None."""
+    c = o.get("coords")
+    if not c:
+        return None
+    h, m, sec = (float(x) for x in re.match(r"(\d+)h(\d+)m([\d.]+)s", c["ra"]).groups())
+    sign, d, mm, ss = re.match(r"([+−-])(\d+)°(\d+)′(\d+)″", c["dec"]).groups()
+    dec = int(d) + int(mm) / 60 + int(ss) / 3600
+    return (h + m / 60 + sec / 3600) * 15, -dec if sign in "−-" else dec
+
+
+def coord_line(o):
+    """«α 09h 55m 52s · δ +69° 40′ 47″»: seconds of time rounded to the whole second, the same in both languages."""
+    c = o.get("coords")
+    if not c:
+        return ""
+    h, m, sec = (float(x) for x in re.match(r"(\d+)h(\d+)m([\d.]+)s", c["ra"]).groups())
+    t = int(round(h * 3600 + m * 60 + sec)) % 86400
+    dec = c["dec"].replace("°", "° ").replace("′", "′ ").replace("″", "″")
+    return f"α {t // 3600:02d}h {t % 3600 // 60:02d}m {t % 60:02d}s · δ {dec.strip()}"
+
+
+def sky_sep(a, b):
+    """Angular separation in degrees between two observations (haversine on the J2000 positions), or None."""
+    pa, pb = sky_pos(a), sky_pos(b)
+    if not pa or not pb:
+        return None
+    r1, d1, r2, d2 = (math.radians(x) for x in (*pa, *pb))
+    h = math.sin((d2 - d1) / 2) ** 2 + math.cos(d1) * math.cos(d2) * math.sin((r2 - r1) / 2) ** 2
+    return math.degrees(2 * math.asin(min(1.0, math.sqrt(h))))
+
+
+def sky_note(o, other, lang):
+    """C7: «a 21° en el cielo · Lince», the line under a neighbouring plate's title (empty if either plate has no coords).
+    The constellation is the neighbour's, and only if it is in CONST."""
+    sep = sky_sep(o, other)
+    if sep is None:
+        return ""
+    con = CONST.get((other.get("coords") or {}).get("const"))
+    txt = T(f"a {sep:.0f}° en el cielo", f"{sep:.0f}° away in the sky")(lang) + (f" · {con(lang)}" if con else "")
+    return f'<span class="lam-cielo">{txt}</span>'
+
+
+def main_attrs(o):
+    """data-obj / data-ra / data-dec of <main> (decimal degrees): atlas2.js §7 puts the object's two indices on the orla."""
+    p = sky_pos(o)
+    if not p:
+        return ""
+    name = esc((o.get("object") or o["slug"]).split(" (")[0])
+    return f' data-obj="{name}" data-ra="{p[0]:.5f}" data-dec="{p[1]:.5f}"'
+
+
+def lam_img(img, extra="", o=None):
     """Image of a plate card inside its fixed frame: .lam-img is the box of the picture (the hover zoom stays inside it) and
-    .ret, in it, the viewfinder reticle (atlas2.css §10, «ajustar con precisión»). `extra` (the video badge) follows."""
-    return f'<span class="lam-img">{img}{RET}</span>{extra}'
+    .ret, in it, the viewfinder reticle (atlas2.css §10, «ajustar con precisión»). With coords (C2-coord) the same hover
+    writes them in the corner of the reticle (.coord; decorative: the plate says them again, once, in its ficha).
+    `extra` (the video badge) follows."""
+    line = coord_line(o) if o else ""
+    coord = f'<span class="coord" aria-hidden="true">{line}</span>' if line else ""
+    return f'<span class="lam-img">{img}{RET}{coord}</span>{extra}'
 
 
-def lam_card(o, lang, cls="lam", kind_attr=True):
-    """<a class="lam"> plate card (atlas2.css §10). data-kind lets the Observations filters hide it."""
+def lam_card(o, lang, cls="lam", kind_attr=True, note=""):
+    """<a class="lam"> plate card (atlas2.css §10). data-kind lets the Observations filters hide it. `note` goes under the title."""
     thumb = thumb_src(o)
     enc = ' class="encaja"' if o["kind"] == "transit" else ""
     img = f'<img{enc} src="{thumb}" alt="{esc(thumb_alt(o, lang))}" loading="lazy">' if thumb else ""
     da = f' data-kind="{o["kind"]}"' if kind_attr else ""
-    return (f'<a class="{cls}" href="{fname(obs_page(o), lang)}"{da} data-vt="{o["slug"]}"><span class="lam-marco">{lam_img(img)}</span>'
-            f'{lam_meta(o, lang)}<span class="lam-t">{nb_title(o, lang)}</span></a>')
+    return (f'<a class="{cls}" href="{fname(obs_page(o), lang)}"{da} data-vt="{o["slug"]}"><span class="lam-marco">{lam_img(img, o=o)}</span>'
+            f'{lam_meta(o, lang)}<span class="lam-t">{nb_title(o, lang)}</span>{note}</a>')
 
 
 def friso(kind, aria, num, caption):
@@ -543,7 +606,7 @@ def build_home(lang, obs):
     title = T("CabraSpace · Fotografía y medidas del cielo", "CabraSpace · Photographing and measuring the sky")(lang)
     desc = T("Astrofotografía de cielo profundo, tránsitos de exoplanetas y el eclipse de 2026 desde AstroCamp, y herramientas web gratuitas para procesar y planificar.",
              "Deep-sky astrophotography, exoplanet transits and the 2026 eclipse from AstroCamp, plus free web tools to process and plan.")(lang)
-    return page(lang, "index.html", title, desc, body, extra_js=js, interior="a2")
+    return page(lang, "index.html", title, desc, body, extra_js=js, interior="a2", main_extra=" data-meridiano")
 
 
 SERIE_TEXT = {  # paragraph of the featured series on Observations, by slug (from the page before F3)
@@ -561,7 +624,7 @@ def serie_card(o, lang):
     title = (o.get("title_html") or {}).get(lang) or esc(obs_title(o, lang))
     pic = f'<img src="{img}" alt="{esc(thumb_alt(o, lang))}" loading="lazy">'
     return (f'<a class="serie" href="{fname(obs_page(o), lang)}" id="serie" data-kind="{o["kind"]}" data-vt="{o["slug"]}">'
-            f'<span class="lam-marco">{lam_img(pic, badge)}</span>'
+            f'<span class="lam-marco">{lam_img(pic, badge, o)}</span>'
             f'<span class="serie-tx"><span class="etq">{T("Serie", "Series")(lang)}</span>{lam_meta(o, lang, year=True)}'
             f'<span class="tit-2">{title}</span><p>{text}</p>'
             f'<span class="lnk">{T("Ver la serie", "Watch the series")(lang)}{ARROW}</span></span></a>')
@@ -1087,7 +1150,7 @@ def pasa_block(o, obs, lang):
     prev = order[i - 1] if i > 0 else None
     nxt = order[i + 1] if i + 1 < len(order) else None
     lam = o["_lam"]
-    card = lambda x: lam_card(x, lang, "lam lam--fila", kind_attr=False)
+    card = lambda x: lam_card(x, lang, "lam lam--fila", kind_attr=False, note=sky_note(o, x, lang))
     left = (f'<div>\n        <span class="caps rotulo">{T("Lámina anterior", "Previous plate")(lang)}</span>\n        '
             + (card(prev) if prev else f'<span class="fell">{T(f"La lámina {lam} es la primera del cuaderno.", f"Plate {lam} is the first in the notebook.")(lang)}</span>')
             + '\n      </div>')
@@ -1132,7 +1195,11 @@ def build_obs_page(o, obs, lang):
                    f'{(tool.get("desc") or {}).get(lang, "")}</span></p>')
     col += more_figs
     col_html = ('<div class="col">\n        ' + "\n        ".join(col) + "\n      </div>\n      ") if col else ""
-    facts = (o.get("facts_display") or {}).get(lang) or (o.get("facts_display") or {}).get("es") or []
+    facts = list((o.get("facts_display") or {}).get(lang) or (o.get("facts_display") or {}).get("es") or [])
+    if o.get("coords") and facts:       # the coordinates, said once, right under the object (the orla and the cards only point at them)
+        star = o["kind"] == "transit"           # a transit's coordinates are its host star's
+        facts.insert(1, (T("Coordenadas J2000 de la estrella", "Host star coordinates J2000")(lang) if star
+                         else T("Coordenadas J2000", "Coordinates J2000")(lang), coord_line(o)))
     ficha = "\n          ".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in facts if v)
     downloads = "\n          ".join(
         f'<li><a href="{d["src"]}" download>{esc(d["label"][lang])}<span>{esc(d["fmt"])} ↓</span></a></li>' for d in o.get("downloads", []))
@@ -1177,7 +1244,7 @@ def build_obs_page(o, obs, lang):
     body = re.sub(r"\n[ \t]*(?=\n)", "", body)        # blocks a plate does not have leave no blank lines
     og = o.get("og") or obs_thumb(o)
     lupa = f'  <script src="atlas/lupa.js?v={LUPA_V}" defer></script>'      # plate lupa (G4): only on the plate pages
-    return page(lang, obs_page(o), f"{title} · CabraSpace", desc, body, og_image=og, extra_js=lupa, interior="a2")
+    return page(lang, obs_page(o), f"{title} · CabraSpace", desc, body, og_image=og, extra_js=lupa, interior="a2", main_extra=main_attrs(o))
 
 
 # ---------------------------------------------------------------- main
