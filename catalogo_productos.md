@@ -321,6 +321,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: SV503**
   - [Descuento en Telescopio Svbony SV503](https://www.youtube.com/shorts/kKtTs1HjgeM) (2026-11-19)
 - **Modelo: SV530**
+  - [Revisión del Telescopio Refractor ED SVBONY SV530 80mm F/6](https://www.youtube.com/watch?v=OU3vzv_FSY4) (2026-12-02)
   - [Revisión del Telescopio Refractor SV530 ED: Ideal para Principiantes en Astrofotografía](https://www.youtube.com/watch?v=cMs26tWSIto) (2026-11-28)
   - [Nuevo Telescopio Refractor SVBONY SV530 80mm ED: Desempaquetado, Montaje y Configuración para Observación Visual](https://www.youtube.com/watch?v=46mQmVGOW9s) (2026-09-02)
 - **Modelo: SV550**
@@ -417,6 +418,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Equipo ZWO: De la fábrica al observatorio remoto](https://www.youtube.com/shorts/gxnVU4VNd08) (2026-10-22)
 - **Modelo: Equipamiento**
   - [Stellafane 2026 — What an Experience! 🔭✨ #zwo #starparty #astronomy  #Stellafane (ZWO (YouTube))](https://www.youtube.com/shorts/xtxH2WVT_pU) (2026-08-21)
+- **Modelo: Oferta**
+  - [ZWO Lanza Oferta Especial de Vacaciones: 10% de Descuento](https://www.youtube.com/shorts/hoWbEsZ0UGg) (2026-12-02)
 - **Modelo: S50 Pro**
   - [Noticias Astro Septiembre 2026: Seestar S50 Pro, RB Focus eXcalibur 4.0, Askar N210](https://www.youtube.com/watch?v=qmu5k4BSjGo) (2026-08-28)
 - **Modelo: Seestar S50 Pro**
