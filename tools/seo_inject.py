@@ -16,7 +16,7 @@ DEFAULT_OG_IMAGE = f"{SITE}/logo.png"
 # Social card of the section pages (1200 x 630, img/og/<section>-<lang>.jpg, made by tools/og_cards.py). A page that sets its
 # own <meta name="cabra:og-image"> (the plates: their photograph) keeps it; the rest still use the logo.
 OG_CARDS = {"index.html": "portada", "herramientas.html": "herramientas", "observaciones.html": "observaciones",
-            "bitacora.html": "bitacora", "programas.html": "programas"}      # by the ES name; the EN twin follows
+            "bitacora.html": "bitacora"}      # by the ES name; the EN twin follows
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Pares ES <-> EN. index.html es el único cuyo gemelo no sigue el patrón "-en".
@@ -114,6 +114,7 @@ def pages():
         f = os.path.basename(path)
         if f.startswith("borrador-") or f in ("pi-workflow.html", "pi-workflow-en.html",
                                                "cabrascripts.html", "cabrascripts-en.html",
+                                               "programas.html", "programas-en.html",    # redirecciones a herramientas#proximamente (R2·3)
                                                "404.html"):             # 404: no canonical, no hreflang, not in the sitemap
             continue
         out.append(path)

@@ -4,7 +4,7 @@ Genera las páginas Atlas de la web (ES y EN) a partir de:
   - obs/observaciones.json (tu trabajo: cielo profundo, tránsitos, eclipse).
 
 Páginas que genera (y su gemela -en / en.html):
-  index.html · observaciones.html · herramientas.html · programas.html · bitacora.html
+  index.html · observaciones.html · herramientas.html · bitacora.html (+ programas*.html: redirección)
   eclipse-2026.html · una ficha por observación (cielo-*.html, transito-*.html)
 
 Después ejecuta SIEMPRE, en este orden y desde la raíz del repo:
@@ -688,7 +688,7 @@ def build_home(lang, obs):
         <h2 id="t-prog">{T('Programas, <em class="gi">en el taller</em>', 'Software, <em class="gi">in the workshop</em>')(lang)}</h2>
         <p>{T("Para instalar en PixInsight no hay ninguno publicado ahora. En el taller: ", "There is nothing to install in PixInsight published right now. In the workshop: ")(lang)}{workshop}.</p>
       </div>
-      <a class="lnk" href="{fname("programas.html", lang)}">{T("Programas", "Software")(lang)}{ARROW}</a>
+      <a class="lnk" href="{fname("herramientas.html", lang)}#{T("proximamente", "coming-soon")(lang)}">{T("Próximamente", "Coming soon")(lang)}{ARROW}</a>
     </div>
   </div>
 </section>
@@ -868,6 +868,13 @@ def build_herramientas(lang):
         f'<span class="herr-usos">{tr(mo, lang)}</span>'
         f'<span class="grab grab-{gr} herr-lam" aria-hidden="true"></span><span class="herr-ir">{open_}{ARROW}</span></a>'
         for k, (th, gr, nm, _, lg, tg, mo) in enumerate(TOOLS[1:]))
+    # R2·3: «Próximamente» reúne los programas (antes la página Programas) y CabraPlanes; un solo aviso, al final
+    pronto = "\n      ".join(
+        f'<li class="herr herr--pronto"><span class="herr-n">{tr(lab, lang)}</span><h3 class="herr-t">{nm}</h3>'
+        f'<p class="herr-d">{tr(ds, lang)}</p></li>' for nm, ds, lab in
+        [(n_, d_, l_) for n_, d_, _, l_ in WORKSHOP] +
+        [("CabraPlanes", T("Qué aviones cruzarán el Sol o la Luna desde donde estás.", "Which aircraft will transit the Sun or the Moon from your location."),
+          T("Aviones en tránsito", "Aircraft transits"))])
     body = f"""
 <div class="wrap">
   <div class="pag-cab pag-cab--par">
@@ -899,18 +906,19 @@ def build_herramientas(lang):
 
     <div class="herr-lista">
       {rest}
-      <div class="herr herr--pronto">
-        <span class="etq etq--pt">{T("Próximamente", "Coming soon")(lang)}</span>
-        <div>
-          <h2 class="herr-t">CabraPlanes</h2>
-          <p class="herr-d">{T("Qué aviones cruzarán el Sol o la Luna desde donde estás.", "Which aircraft will transit the Sun or the Moon from your location.")(lang)}</p>
-        </div>
-      </div>
     </div>
 
-    <p class="cierre"><span class="fell">{T("¿Necesitas algo que corra dentro de PixInsight?", "Need something that runs inside PixInsight?")(lang)}</span><a class="lnk" href="{fname("programas.html", lang)}">{T("Programas para instalar", "Software to install")(lang)}{ARROW}</a></p>
-    <p class="cierre cierre--2"><span class="fell">{T("Guías y vídeos sobre contaminación lumínica", "Guides and videos on light pollution")(lang)}</span><a class="lnk" href="{fname("contaminacion.html", lang)}">{T("Guías", "Guides")(lang)}{ARROW}</a></p>
+    <p class="cierre"><span class="fell">{T("Guías y vídeos sobre contaminación lumínica", "Guides and videos on light pollution")(lang)}</span><a class="lnk" href="{fname("contaminacion.html", lang)}">{T("Guías", "Guides")(lang)}{ARROW}</a></p>
 
+<section class="sec sec--pronto" id="{T("proximamente", "coming-soon")(lang)}" aria-labelledby="t-proximamente">
+  <div class="wrap">
+    <header class="sec-cab sec-cab--izq">
+      <h2 class="tit-2" id="t-proximamente">{T('<em class="gi">Próximamente</em>', '<em class="gi">Coming soon</em>')(lang)}</h2>
+    </header>
+    <ul class="rejilla rejilla-4 prog">
+      {pronto}
+    </ul>
+    <p class="prog-aviso">{T("Ahora mismo no hay ningún programa para PixInsight publicado. El script que estaba aquí se ha retirado temporalmente mientras se revisa su compatibilidad; volverá cuando esté listo.", "There is no PixInsight software published right now. The script that used to be here has been temporarily withdrawn while its compatibility is reviewed; it will return when it is ready.")(lang)}</p>
   </div>
 </section>
 """
@@ -930,37 +938,31 @@ WORKSHOP = [  # name, description, short subject (home line), subject (card labe
 ]
 
 
-def build_programas(lang):
-    ws = "\n      ".join(f'<li class="herr herr--pronto"><span class="herr-n">{tr(lab, lang)}</span><h3 class="herr-t">{n}</h3>'
-                         f'<p class="herr-d">{d(lang)}</p></li>' for n, d, _, lab in WORKSHOP)
-    body = f"""
-<div class="wrap">
-  <div class="pag-cab prog-cab">
-    <div class="pag-tx">
-      {cartela("Tabula IV", T("Para instalar", "To install")(lang))}
-      <h1 class="tit-1">{T('Programas para <em class="gi">PixInsight</em>', 'Software for <em class="gi">PixInsight</em>')(lang)}</h1>
-    </div>
-    <div class="pag-grab"><span class="grab grab-astrolabio" aria-hidden="true"></span></div>
-  </div>
-</div>
-{FILETE}
-
-<section class="sec sec--1" aria-labelledby="t-taller">
-  <div class="wrap">
-    <header class="sec-cab sec-cab--izq">
-      <h2 class="tit-2" id="t-taller">{T('Aún <em class="gi">sin publicar</em>', 'Not <em class="gi">released yet</em>')(lang)}</h2>
-    </header>
-    <ul class="rejilla rejilla-3 prog">
-      {ws}
-    </ul>
-    <p class="prog-aviso">{T("Ahora mismo no hay ninguno publicado. El script que estaba aquí se ha retirado temporalmente mientras se revisa su compatibilidad; volverá cuando esté listo.", "None is published right now. The script that used to be here has been temporarily withdrawn while its compatibility is reviewed; it will return when it is ready.")(lang)}</p>
-  </div>
-</section>
+def build_programas_redirect(lang):
+    """programas*.html ya no es una página (R2·3): redirección a «Próximamente» en Herramientas, para no romper enlaces externos."""
+    dest = fname("herramientas.html", lang) + "#" + T("proximamente", "coming-soon")(lang)
+    url = "https://cabraspace.com/" + dest
+    es = lang == "es"
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{T("Programas · CabraSpace", "Software · CabraSpace")(lang)}</title>
+  <link rel="canonical" href="{url}">
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="refresh" content="0; url={dest}">
+  <style>
+    body {{ font-family: system-ui, sans-serif; background:#110d09; color:#fbf2e0;
+           display:flex; min-height:100vh; align-items:center; justify-content:center; margin:0; padding:0 16px; }}
+    a {{ color:#e5b53f; }}
+  </style>
+</head>
+<body>
+  <p>{T("Esta página ahora es la sección <strong>Próximamente</strong> de Herramientas. Si no te lleva sola, ", "This page is now the <strong>Coming soon</strong> section of Tools. If it does not redirect, ")(lang)}<a href="{dest}">{T("haz clic aquí", "click here")(lang)}</a>.</p>
+</body>
+</html>
 """
-    return page(lang, "programas.html", T("Programas · CabraSpace", "Software · CabraSpace")(lang),
-                T("Programas de CabraSpace para PixInsight, en preparación.",
-                  "CabraSpace software for PixInsight, in preparation.")(lang),
-                body, interior="a2")
 
 
 def build_bitacora(lang):
@@ -1283,10 +1285,14 @@ def phases_block(o, lang):
         """«18:31 · totalidad» -> the time, and the note in its own span (V13: on a phone the note goes under the time, out of the row)."""
         t, sep, note = ((p.get("label") or {}).get(lang, p["time"])).partition(" · ")
         return esc(t) + (f'<span class="fase-nota"><span class="fase-sep">{esc(sep)}</span>{esc(note)}</span>' if sep else "")
+    def vs(p):
+        """R2·1 (G5): second of the timelapse where this phase's UTC time is reached; atlas/fases-video.js adds the button."""
+        return f' data-video-s="{p["video_s"]}"' if p.get("video_s") is not None else ""
     items = "\n        ".join(
-        f'<li><a href="{p["src"]}" target="_blank" rel="noopener"{lupa_attrs(p["src"])}><span class="fase"><img src="{p["src"]}" alt="{T("El Sol a las", "The Sun at")(lang)} {p["time"]} UTC"'
+        f'<li{vs(p)}><a href="{p["src"]}" target="_blank" rel="noopener"{lupa_attrs(p["src"])}><span class="fase"><img src="{p["src"]}" alt="{T("El Sol a las", "The Sun at")(lang)} {p["time"]} UTC"'
         f'{wh(img_size(p["src"]))} loading="lazy">{RET}</span><span class="fell">{label(p)}</span></a></li>' for p in ph)
-    return (f'<div class="panel fases">\n      <span class="caps rotulo">{T("Las fases · hora UTC", "The phases · UTC time")(lang)}</span>\n'
+    aria = T("Ver en el vídeo desde las {t}", "Watch in the video from {t}")(lang)
+    return (f'<div class="panel fases" data-ver="{esc(aria)}">\n      <span class="caps rotulo">{T("Las fases · hora UTC", "The phases · UTC time")(lang)}</span>\n'
             f'      <ol class="fases-l">\n        {items}\n      </ol>\n    </div>')
 
 
@@ -1392,6 +1398,8 @@ def build_obs_page(o, obs, lang):
     og = o.get("og") or obs_thumb(o)
     lupa = f'  <script src="atlas/lupa.js?v={LUPA_V}" defer></script>'      # plate lupa (G4): only on the plate pages
     lupa += f'\n  <script src="atlas/notas.js?v={NOTAS_V}" defer></script>'      # notes on the fly (G9): the story's [n] calls open their reference
+    if any(p.get("video_s") is not None for p in o.get("phases") or []):      # R2·1 (G5): each phase jumps to its second of the video
+        lupa += f'\n  <script src="atlas/fases-video.js?v={A2_ASSET_V}" defer></script>'
     meta = (o.get("meta_description") or {}).get(lang) or desc          # <meta description> <= 160; `description` is also the visible entradilla
     return page(lang, obs_page(o), f"{title} · CabraSpace", meta, body, og_image=og, extra_js=lupa, interior="a2", main_extra=main_attrs(o))
 
@@ -1433,7 +1441,7 @@ def main():
         write(fname("index.html", lang), build_home(lang, obs))
         write(fname("observaciones.html", lang), build_observaciones(lang, obs))
         write(fname("herramientas.html", lang), build_herramientas(lang))
-        write(fname("programas.html", lang), build_programas(lang))
+        write(fname("programas.html", lang), build_programas_redirect(lang))
         write(fname("bitacora.html", lang), build_bitacora(lang))
         n += 5
         for o in obs:

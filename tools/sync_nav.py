@@ -30,7 +30,7 @@ apunta a las dos portadas (no tiene gemela).
 La sección actual (aria-current) se escribe aquí, por el nombre del fichero (SECTIONS), no en JavaScript.
 El conmutador ES/EN apunta a la gemela de cada página (twin_of); si la gemela no existe, se avisa.
 Menú simple (decisión D7 de Nino): la cabecera ya no lleva «Lo último», así que una observación nueva
-ya no reescribe todas las páginas. Numeración D2: I Herramientas · II Observaciones · III Bitácora · IV Programas.
+ya no reescribe todas las páginas. Numeración D2: I Herramientas · II Observaciones · III Bitácora (Programas se retiró: «Próximamente» vive en Herramientas, R2·3).
 
 Para cambiar el menú o el pie: edita las plantillas de aquí y ejecuta, desde la raíz del repo:
     python tools/sync_nav.py
@@ -43,7 +43,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "20261203c"
 TWIN_OVERRIDES = {"index.html": "en.html", "en.html": "index.html"}
-SKIP = {"pi-workflow.html", "pi-workflow-en.html"}          # redirecciones sin cabecera
+SKIP = {"pi-workflow.html", "pi-workflow-en.html", "programas.html", "programas-en.html"}   # redirecciones sin cabecera
 SKIP_PREFIX = ("borrador-",)                                 # borradores de diseño
 ERROR_PAGES = {"404.html"}                                   # served by GitHub Pages at ANY missing path: root-absolute links
 # Capas de estilo propias de las 5 herramientas y de los 5 catálogos, en este orden. Desde F5 (cabecera Atlas II) van
@@ -68,10 +68,9 @@ SECTIONS = [
     ("herr", ("herramientas", "cabraspace-imaging-workflow", "pi-workflow", "astroforecast", "autoghs",
               "contaminacion-mapa", "contaminacion.html", "pixelmath")),   # F5 (D): las guías cuelgan del mapa, en Herramientas
     ("obs", ("observaciones", "eclipse-", "transito-", "cielo-")),
-    ("prog", ("programas", "cabrascripts")),
     ("bit", ("bitacora", "novedades", "equipamiento", "cursos-youtube", "divulgacion-")),
 ]
-SECTION_INDEX = {"herr": "herramientas.html", "obs": "observaciones.html", "prog": "programas.html", "bit": "bitacora.html"}
+SECTION_INDEX = {"herr": "herramientas.html", "obs": "observaciones.html", "bit": "bitacora.html"}
 
 ICON = {
     "grid": '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg>',
@@ -87,26 +86,24 @@ NIGHT_FILTER = ('<svg class="cab-filtros" width="0" height="0" aria-hidden="true
 # Everything that differs between languages. Links are ES file names; EN twins are derived.
 TEXT = {
     "es": {
-        "home": "index.html", "obs": "Observaciones", "prog": "Programas", "bit": "Bitácora",
+        "home": "index.html", "obs": "Observaciones", "bit": "Bitácora",
         "herr": "Herramientas web", "night": "Modo noche", "open": "Abrir menú", "close": "Cerrar menú",
         "home_label": "CabraSpace, inicio", "main_nav": "Principal", "drawer_nav": "Secciones", "foot_nav": "Pie de página",
         "lang_nav": "Idioma", "skip": "Saltar al contenido",
-        # cajón: I Herramientas · II Observaciones · III Bitácora · IV Programas (D2)
-        "drawer_sub": {"herr": "Úsalas ahora · sin instalar", "obs": "Fotografía · Medidas", "bit": "Novedades",
-                       "prog": "Para instalar"},
+        # cajón: I Herramientas · II Observaciones · III Bitácora (D2; Programas pasó a «Próximamente» en Herramientas, R2·3)
+        "drawer_sub": {"herr": "Úsalas ahora · sin instalar", "obs": "Fotografía · Medidas", "bit": "Novedades"},
         "youtube": "YouTube · @CabraSpace", "contact": "Contacto",
     },
     "en": {
-        "home": "en.html", "obs": "Observations", "prog": "Software", "bit": "Logbook",
+        "home": "en.html", "obs": "Observations", "bit": "Logbook",
         "herr": "Web tools", "night": "Night mode", "open": "Open menu", "close": "Close menu",
         "home_label": "CabraSpace, home", "main_nav": "Main", "drawer_nav": "Sections", "foot_nav": "Footer",
         "lang_nav": "Language", "skip": "Skip to content",
-        "drawer_sub": {"herr": "Use them now · nothing to install", "obs": "Photography · Measurements", "bit": "News",
-                       "prog": "Desktop software"},
+        "drawer_sub": {"herr": "Use them now · nothing to install", "obs": "Photography · Measurements", "bit": "News"},
         "youtube": "YouTube · @CabraSpace", "contact": "Contact",
     },
 }
-NUMBERED = [("I.", "herr"), ("II.", "obs"), ("III.", "bit"), ("IV.", "prog")]          # D2
+NUMBERED = [("I.", "herr"), ("II.", "obs"), ("III.", "bit")]          # D2 (sin Programas desde R2·3)
 
 
 def lang_of(f):
@@ -171,7 +168,7 @@ def header(fname):
     t = TEXT[lang]
     ln = lang_links(fname)
     nav = "".join(f'<a href="{L(SECTION_INDEX[k], lang)}" class="cab-l"{current(fname, k)}>{t[k]}</a>'
-                  for k in ("obs", "prog", "bit"))                                       # D7: menú simple
+                  for k in ("obs", "bit"))                                       # D7: menú simple
     drawer = "".join(f'<a href="{L(SECTION_INDEX[k], lang)}" class="cab-cl"{current(fname, k)}><i>{n}</i>'
                      f'<b>{t[k]}</b><small>{t["drawer_sub"][k]}</small></a>' for n, k in NUMBERED)
     return (
@@ -206,13 +203,6 @@ SIGNS = {
                "Evangelio de Juan 1, 5 · Reina-Valera, 1909"),
         "en": ("And the light shineth in darkness; and the darkness comprehended it not.",
                "Gospel of John 1:5 · King James Version, 1611")}),
-    "programas.html": ("Os homini sublime dedit caelumque videre iussit et erectos ad sidera tollere vultus.", {
-        "es": ("Un rostro sublime al hombre dio y el cielo ver le ordenó y erguido hacia las estrellas "
-               "levantar su semblante.",
-               "Ovidio · Metamorfosis I, 85-86 · trad. Ana Pérez Vega"),
-        "en": ("Man was given a lofty countenance and was commanded to behold the skies; "
-               "and with an upright face may view the stars.",
-               "Ovid · Metamorphoses I, 85–86 · tr. Brookes More, 1922")}),
     "bitacora.html": ("Sic itur ad astra.", {
         "es": ("¡Sigue! ¡ése es de los astros el camino!",
                "Virgilio · Eneida IX, 641 · trad. Miguel Antonio Caro"),

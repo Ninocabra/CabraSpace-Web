@@ -464,6 +464,12 @@ a.herr:focus-visible .herr-lam { transform: translateX(-3px); }
 .fase { position: relative; display: block; width: 100%; max-width: 120px; aspect-ratio: 1; }
 .fases-l img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; outline: 1px solid var(--line); }
 .fases-l .fell { font-size: 15px; line-height: 1.25; text-align: center; }
+/* R2·1 (G5): «▸ 0:29», el segundo del video de esa fase. Lo anade atlas/fases-video.js (sin JS no existe); la miniatura sigue abriendo la lupa. */
+.fases-l li { display: flex; flex-direction: column; align-items: center; }
+.fases-l li > a { width: 100%; }
+.fase-ir { margin-top: 4px; padding: 4px 6px; border: 0; background: none; color: var(--t3); font: 400 11.5px/1.2 var(--f-mono); letter-spacing: .02em; white-space: nowrap; cursor: pointer; transition: color .35s var(--ease); }
+@media (hover: hover) { .fase-ir:hover { color: var(--gold2); } }
+.fase-ir:focus-visible { color: var(--gold2); outline: 1px solid var(--gold); outline-offset: 1px; }
 
 /* ---------------------------------------------------------------- 11. filas de bitacora
    <ol class="bit"><li><a class="bit-f" href><span class="bit-d">5 · XI</span>
@@ -873,6 +879,12 @@ body.night-vision .cap-dot { box-shadow: none; }
   .fase-sep { display: none; }
   .fases-l li:nth-child(7n) .fase-nota { left: auto; right: 0; transform: none; }
   .fases-l li:nth-child(7n+1) .fase-nota { left: 0; transform: none; }
+  /* con los botones «▸ m:ss» (R2·1) la nota cuelga del <li>, bajo el boton, y la fila gana su alto */
+  .fases--saltos .fases-l { gap: 52px 8px; }
+  .fases--saltos .fases-l li { position: relative; }
+  .fases--saltos .fases-l li > a { position: static; }
+  .fase-ir { margin-top: 2px; padding: 4px 0; font-size: 11px; letter-spacing: 0; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .fase-ico { display: none; }
   .relato { font-size: 16.5px; }
   .refs li { font-size: 14px; padding-left: 0; }
   /* registro */
