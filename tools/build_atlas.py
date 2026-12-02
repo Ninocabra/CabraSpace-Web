@@ -90,7 +90,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "atl
 import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the animated figure, stdlib only here)
 
 # Atlas II pieces (F3)
-A2_ASSET_V = "20261113a"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
+A2_ASSET_V = "20261203a"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
+NOTAS_V = "20261203a"            # ?v= of atlas/notas.js (G9; its styles are atlas2.css §20: sync_nav VERSION)
 LUPA_V = "20261202c"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
 A2_FONTS = ('\n  <link rel="preconnect" href="https://fonts.googleapis.com">'
             '\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -588,6 +589,7 @@ def build_home(lang, obs):
              f'<span class="aviso-t">{T("Eclipse solar del 12 · VIII: el paso de la Luna, en vídeo.", "Solar eclipse of 12 August: the Moon crossing the Sun, on video.")(lang)}</span>'
              f'<span class="aviso-b">{T("Ver el vídeo", "Watch the video")(lang)}{PLAY}</span></a>') if eclipse else ""
     pause, play = T("Pausar la animación", "Pause the animation")(lang), T("Reanudar la animación", "Resume the animation")(lang)
+    epoca, hoy = T("Época de la figura", "Epoch of the figure")(lang), T("hoy", "today")(lang)      # G3: nombre y valor inicial del deslizador de la regla de tiempo
     workshop = ", ".join(f"<b>{w}</b> ({tr(sub, lang)})" for w, _, sub, _ in WORKSHOP[:-1])
     workshop += T(" y ", " and ")(lang) + f"<b>{WORKSHOP[-1][0]}</b> ({tr(WORKSHOP[-1][2], lang)})"
     body = f"""
@@ -610,7 +612,7 @@ def build_home(lang, obs):
   </div>
   <figure class="heroe-pie">
     <figcaption><span class="caps">{T("Carta I", "Chart I")(lang)}</span><span class="fell">{T("Capricornus, la cabra del cielo", "Capricornus, the sky goat")(lang)}</span></figcaption>
-    <div class="cap-time" id="cap-time" hidden><button type="button" class="ic cap-play" id="cap-play" aria-label="{pause}" data-pause="{pause}" data-play="{play}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"></path></svg></button><div class="cap-track" aria-hidden="true"><span class="cap-bar"></span><span class="cap-tick" data-age="7000000"></span><span class="cap-tick" data-age="2800000"></span><span class="cap-tick" data-age="300000"></span><span class="cap-tick" data-age="0"></span><span class="cap-dot" id="cap-dot"></span></div><span class="cap-txt"><span class="cap-age" id="cap-age" aria-live="off"></span><span class="cap-era" id="cap-era"></span></span></div>
+    <div class="cap-time" id="cap-time" hidden><button type="button" class="ic cap-play" id="cap-play" aria-label="{pause}" data-pause="{pause}" data-play="{play}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"></path></svg></button><div class="cap-track" id="cap-track" role="slider" tabindex="0" aria-label="{epoca}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="{hoy}"><span class="cap-bar"></span><span class="cap-tick" data-age="7000000"></span><span class="cap-tick" data-age="2800000"></span><span class="cap-tick" data-age="300000"></span><span class="cap-tick" data-age="0"></span><span class="cap-dot" id="cap-dot"></span></div><span class="cap-txt"><span class="cap-age" id="cap-age" aria-live="off"></span><span class="cap-era" id="cap-era"></span></span></div>
   </figure>
 </section>
 {FILETE}
@@ -749,7 +751,7 @@ def build_observaciones(lang, obs):
         ks = [k for k in kinds if FAMILY[k] == fam]
         if not ks:
             continue
-        chips.append(f'<span class="chips-g fell">{label(lang)}</span>')
+        chips.append(f'<span class="chips-g"><span class="sr">{label(lang)}</span></span>')     # R1: only a rule between the groups; the name is the heading below (and, for a reader, here)
         for k in ks:
             chips.append(f'<button class="chip" type="button" aria-pressed="false" data-f="{k}" data-anchor="{ANCHOR[k]}">{tr(KIND[k], lang)}</button>')
     chips_html = "\n        ".join(chips)
@@ -1349,6 +1351,7 @@ def build_obs_page(o, obs, lang):
     body = re.sub(r"\n[ \t]*(?=\n)", "", body)        # blocks a plate does not have leave no blank lines
     og = o.get("og") or obs_thumb(o)
     lupa = f'  <script src="atlas/lupa.js?v={LUPA_V}" defer></script>'      # plate lupa (G4): only on the plate pages
+    lupa += f'\n  <script src="atlas/notas.js?v={NOTAS_V}" defer></script>'      # notes on the fly (G9): the story's [n] calls open their reference
     meta = (o.get("meta_description") or {}).get(lang) or desc          # <meta description> <= 160; `description` is also the visible entradilla
     return page(lang, obs_page(o), f"{title} · CabraSpace", meta, body, og_image=og, extra_js=lupa, interior="a2", main_extra=main_attrs(o))
 

@@ -66,6 +66,7 @@
     16. Modo noche ........ tokens y fotos -> atlas2-marco.css; aqui, fondos de piezas del interior
     17. Responsive ........ 1399 / 1080 / 980 / 860 / 700 px ; prefers-reduced-motion
     18. Lupa de placa ..... .lupa (dialog modal de atlas/lupa.js, solo en las fichas) .lupa-st .lupa-im .lupa-fr .lupa-sw .lupa-ar .lupa-ley
+    20. Notas al vuelo .... .cita-nota (popover de atlas/notas.js, solo en las fichas) .cita-nota-x ; G3: .cap-track como deslizador (§7)
 
    REGLAS
      - Los grabados son SVG de mascara pintados con una variable: asi se vuelven
@@ -226,6 +227,14 @@ a.lnk:focus-visible svg, a.herr:focus-visible .herr-ir svg { transform: translat
 .cap-bar { position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--t3); opacity: .6; }
 .cap-tick { position: absolute; top: 3px; width: 1px; height: 9px; background: var(--t3); transform: translateX(-.5px); }
 .cap-dot { position: absolute; top: 4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--c); }
+/* G3 (3-XII-2026): la regla es un deslizador (role="slider", la maneja capricornus2.js): arrastrar con raton o dedo, flechas, Inicio/Fin,
+   Re Pag/Av Pag entre epocas, y pulsar una marca salta a ella. NO cambia nada a la vista (mismo filete, mismo punto): solo la zona
+   que responde crece, invisible, hasta 44 px de alto y 8 px por cada lado. touch-action: pan-y deja que el dedo siga desplazando la
+   pagina en vertical y arrastre en horizontal. El anillo de foco solo aparece con teclado. */
+.cap-track { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.cap-track::before { content: ""; position: absolute; inset: -15px -8px; }
+.cap-track:focus-visible { outline: 1px solid var(--gold2); outline-offset: 7px; }
+@media (pointer: fine) { .cap-track { cursor: ew-resize; } }
 .cap-txt { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 196px; }
 .cap-age { font-family: var(--f-fell); font-style: italic; font-size: 16px; line-height: 1.15; color: var(--tx); white-space: nowrap; }
 .cap-era { font-family: var(--f-mono); font-size: 10.5px; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; color: var(--t3); white-space: nowrap; }
@@ -661,8 +670,10 @@ a.herr:focus-visible .herr-lam { transform: translateX(-3px); }
 .chip.is-on, .chip[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--ink); }
 .chip.is-on::before, .chip[aria-pressed="true"]::before { background: var(--gold2); }
 .chip small { font-family: var(--f-fell); font-style: italic; font-size: 15px; opacity: .8; }
-/* rotulo de grupo entre filtros: <span class="chips-g fell">Fotografia</span> */
-.chips-g { display: inline-flex; align-items: center; min-height: 44px; margin-left: 8px; padding-left: 18px; border-left: 1px solid var(--line); font-size: 17px; color: var(--t3); }
+/* separador de grupo entre filtros: <span class="chips-g"><span class="sr">Fotografia</span></span>. R1 (3-XII-2026): ya no escribe el nombre del
+   grupo (el titulo de la seccion de debajo, «Fotografia» / «Medidas», lo dice: salia dos veces seguidas, en escritorio y en movil);
+   queda el filete que separa los filtros de un grupo de los del otro, y el nombre solo para quien lee con lector de pantalla. */
+.chips-g { flex: none; align-self: stretch; width: 0; min-height: 44px; margin-left: 8px; border-left: 1px solid var(--line); }
 /* paso a la lamina anterior / siguiente, al pie de una pagina de detalle */
 .pasa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(36px, 4.4vw, 60px); align-items: center; padding-top: 30px; border-top: 1px dotted var(--pt); }
 .pasa-fin { justify-self: end; text-align: right; }
@@ -833,7 +844,6 @@ body.night-vision .cap-dot { box-shadow: none; }
   .laminas--4 .lam { padding-bottom: 30px; }
   .laminas--3 .lam-marco img, .laminas--4 .lam-marco img { height: 112px; }
   .lam-natural .lam-marco { padding: 5px; }
-  .chips-g { flex: 1 0 100%; margin: 4px 0 -4px; padding-left: 0; border-left: 0; min-height: 28px; }
   .pasa { grid-template-columns: minmax(0, 1fr); }
   .pasa-fin { justify-self: start; text-align: left; }
   .pasa-fin .lam--fila { grid-template-columns: minmax(0, 118px) minmax(0, 1fr); }
@@ -923,7 +933,7 @@ body.night-vision .lupa { --lupa-bg: var(--bg); }
    A 375 x 812 px el grabado del refractor (145 px), la entradilla de cuatro lineas y los filtros apilados (seis filas) empujaban la
    primera lamina casi dos pantallas abajo. Solo en Observaciones (.pag-cab--obs): el grabado se reduce y pasa a la esquina de la
    cartela, la entradilla se compacta y los filtros van en UNA fila que se desliza en horizontal, sin barra y con un desvanecido en
-   el borde derecho (el rotulo de cada grupo, «Fotografia» / «Medidas», va en la misma fila). */
+   el borde derecho (R1: los grupos «Fotografia» / «Medidas» ya no llevan rotulo en la fila, solo un filete; el titulo de seccion de debajo los nombra). */
 @media (max-width: 700px) {
   .pag-cab--obs { position: relative; padding: 20px 0 14px; }
   .pag-cab.pag-cab--obs .pag-grab { position: absolute; top: 14px; right: 0; width: 72px; }
@@ -932,7 +942,28 @@ body.night-vision .lupa { --lupa-bg: var(--bg); }
   .pag-cab--obs .chips { flex-wrap: nowrap; align-self: stretch; min-width: 0; gap: 8px; padding-right: 44px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
   .pag-cab--obs .chips::-webkit-scrollbar { display: none; }
   .pag-cab--obs .chip, .pag-cab--obs .chips-g { flex: none; white-space: nowrap; }
-  .pag-cab--obs .chips-g { margin: 0 0 0 4px; padding-left: 14px; border-left: 1px solid var(--line); min-height: 44px; font-size: 16px; }
+  .pag-cab--obs .chips-g { margin: 0 0 0 4px; }
   .sec--obs { padding-top: 24px; }
   .sec--obs .grupo-t { margin-bottom: 16px; font-size: 22px; }
 }
+
+/* ---------------------------------------------------------------- 20. notas al vuelo (G9, 3-XII-2026)
+   atlas/notas.js: al pulsar una llamada [n] del relato (o dejar el puntero fino 200 ms sobre ella) se abre, junto al texto, una ficha con
+   el CLON de la referencia del pie (#ref-n): <div class="cita-nota" popover="manual" role="dialog">. Superficie, filete de oro de 1 px,
+   aristas rectas. Escritorio: bajo la llamada (o encima si no cabe), sin salirse de la ventana. Movil (<= 700 px): anclada abajo, a todo
+   el ancho. El aspa de cierre solo se ve con puntero tactil o grueso (con raton, Esc, clic fuera y quitar el puntero). Aparicion: 250 ms,
+   opacidad y 4 px; con «reducir movimiento» el bloque de transition/animation: none de §17 la deja instantanea. El modo noche llega
+   por los tokens de body.night-vision (la ficha cuelga de <body>). El relleno de las llamadas (J-eclipse, §14) no se toca. */
+.prosa .cita a[aria-expanded="true"] { color: var(--tx); text-decoration: underline; }
+.cita-nota { position: fixed; inset: auto; margin: 0; display: none; width: min(360px, calc(100vw - 24px)); max-height: min(56vh, 420px); overflow: auto; overscroll-behavior: contain; padding: 12px 16px 13px 12px; border: 1px solid var(--gold); background: var(--s1); color: var(--t2); font-size: 14.5px; line-height: 1.6; box-shadow: 0 14px 34px rgba(0, 0, 0, .5); overflow-wrap: anywhere; }
+.cita-nota:popover-open { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 0 8px; animation: cita-nota-in .25s var(--ease) both; }
+.cita-nota:focus { outline: none; }
+@keyframes cita-nota-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.cita-nota--abajo { left: 12px; right: 12px; top: auto; bottom: max(12px, env(safe-area-inset-bottom)); width: auto; max-height: 52vh; padding-right: 48px; }
+.cita-nota-x { position: absolute; top: 0; right: 0; display: none; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; background: none; color: var(--t3); cursor: pointer; }
+.cita-nota-x svg { width: 16px; height: 16px; }
+@media (hover: none), (pointer: coarse) { .cita-nota-x { display: inline-flex; } }
+.cita-nota--abajo .cita-nota-x { display: inline-flex; }
+.cita-nota-x:focus-visible { outline: 1px solid var(--gold2); outline-offset: -6px; color: var(--tx); }
+@media (hover: hover) { .cita-nota-x:hover { color: var(--tx); } }
+

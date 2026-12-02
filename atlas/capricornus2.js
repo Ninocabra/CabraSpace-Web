@@ -17,9 +17,12 @@
 
    Marcado que espera (lo escribe tools/atlas2/carta_capricornio.py en atlas/atlas2-muestra.html; en F3, tambien en la portada):
      svg#cap-chart  path#cap-s0..9 (lineas)  path#cap-<estrella>  text#cap-t-<estrella>
-     #cap-time  #cap-play  #cap-dot  #cap-age  #cap-era  .cap-tick[data-age]
+     #cap-time  #cap-play  #cap-track  #cap-dot  #cap-age  #cap-era  .cap-tick[data-age]
    Sin JS, o con prefers-reduced-motion, queda el cielo de hoy; el boton permite
    arrancarla a mano.
+   G3 (3-XII-2026): la regla es un deslizador (#cap-track, role="slider"): se arrastra con raton o dedo, se
+   mueve con flechas / Inicio / Fin / Re Pag / Av Pag (salto entre epocas), y pulsar una marca salta a ella.
+   Tocar la regla pausa la animacion automatica y la figura queda en la epoca elegida; el boton la reanuda desde ahi.
 
    El bloque de datos lo reescribe tools/atlas2/carta_capricornio.py: no editar a mano.
    ========================================================================== */
@@ -112,15 +115,22 @@
     if (a > 3.0e5) return en ? 'genus Homo' : 'género Homo';
     return 'Homo sapiens';
   }
+  var trackEl = document.getElementById('cap-track'), lastNow = '', lastText = '';
   function show(s) {
     var a = ageAt(s);
     place(a);
-    ageEl.textContent = fmt(a); eraEl.textContent = era(a); dotEl.style.left = (s * 100).toFixed(2) + '%';
+    var txt = fmt(a);
+    ageEl.textContent = txt; eraEl.textContent = era(a); dotEl.style.left = (s * 100).toFixed(2) + '%';
+    if (trackEl) {                                  // the slider's value, written only when it changes (not 60 times a second)
+      var now = String(Math.round(s * 100));
+      if (now !== lastNow) { trackEl.setAttribute('aria-valuenow', now); lastNow = now; }
+      if (txt !== lastText) { trackEl.setAttribute('aria-valuetext', txt); lastText = txt; }
+    }
   }
 
-  var RUN = 24000, HOLD = 7000, FADE = 1200, t0 = null, paused = false, pauseAt = 0, visible = true;
+  var RUN = 24000, HOLD = 7000, FADE = 1200, t0 = null, paused = false, pauseAt = 0, visible = true, looping = false;
   function frame(ts) {
-    if (paused || !visible) { t0 = null; return; }
+    if (paused || !visible) { t0 = null; looping = false; return; }
     if (t0 === null) t0 = ts - pauseAt;
     var t = (ts - t0) % (RUN + HOLD);
     pauseAt = t;
@@ -133,23 +143,73 @@
     paused = p; btn.classList.toggle('paused', p);
     btn.setAttribute('aria-label', btn.getAttribute(p ? 'data-play' : 'data-pause'));
   }
+  function kick() { if (!looping) { looping = true; requestAnimationFrame(frame); } }   // one loop at a time, however often it is asked
   btn.addEventListener('click', function () {
     setPaused(!paused);
-    if (!paused) requestAnimationFrame(frame);
+    if (!paused) {
+      if (pauseAt >= RUN) pauseAt = 0;              // parked on «today»: there is nothing further on, so it starts again from the beginning
+      kick();
+    }
   });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       var was = visible; visible = es[0].isIntersecting;
-      if (visible && !was && !paused) requestAnimationFrame(frame);
+      if (visible && !was && !paused) kick();
     }).observe(ui);
   }
+
+  // G3 · the ruler in the hand: drag (mouse or finger), arrows, Home/End, PageUp/PageDown between epochs, tap a tick to jump to it.
+  // Touching it takes the figure out of the loop: it stays at the chosen epoch and the button resumes from there.
+  function setS(s) {
+    s = clamp(s, 0, 1);
+    setPaused(true); pauseAt = s * RUN;             // where ▶ will continue from
+    svg.style.opacity = '1';                        // the loop's fade must not leave the figure dim
+    show(s);
+  }
+  var ticks = [].slice.call(ui.querySelectorAll('.cap-tick')).map(function (t) { return sAt(+t.getAttribute('data-age')); }).sort(function (a, b) { return a - b; });
+  function cur() { return clamp(parseFloat(dotEl.style.left) / 100, 0, 1); }
+  function trackS(e, snap) {
+    var r = trackEl.getBoundingClientRect(), x = e.clientX - r.left, s = clamp(x / r.width, 0, 1);
+    if (snap) for (var i = 0; i < ticks.length; i++) if (Math.abs(ticks[i] * r.width - x) <= 7) return ticks[i];   // a tap near a tick lands on it
+    return s;
+  }
+  if (trackEl) {
+    var drag = null;
+    trackEl.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      drag = e.pointerId;
+      try { trackEl.setPointerCapture(e.pointerId); } catch (_) {}
+      setS(trackS(e, true));
+    });
+    trackEl.addEventListener('pointermove', function (e) { if (drag === e.pointerId) setS(trackS(e, false)); });
+    function end(e) { if (drag === e.pointerId) drag = null; }
+    trackEl.addEventListener('pointerup', end);
+    trackEl.addEventListener('pointercancel', end);
+    trackEl.addEventListener('lostpointercapture', end);
+    trackEl.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      var s = cur(), k = e.key, n = null, i;
+      if (k === 'ArrowRight' || k === 'ArrowUp') n = s + 0.02;
+      else if (k === 'ArrowLeft' || k === 'ArrowDown') n = s - 0.02;
+      else if (k === 'Home') n = 0;
+      else if (k === 'End') n = 1;
+      else if (k === 'PageUp' || k === 'PageDown') {
+        if (k === 'PageUp') { for (i = 0; i < ticks.length; i++) if (ticks[i] > s + 0.005) { n = ticks[i]; break; } if (n === null) n = 1; }
+        else { for (i = ticks.length - 1; i >= 0; i--) if (ticks[i] < s - 0.005) { n = ticks[i]; break; } if (n === null) n = 0; }
+      }
+      if (n === null) return;
+      e.preventDefault();
+      setS(n);
+    });
+  }
+
   if (reduced) {
-    // no autoplay: today's sky, and the button starts it by hand (from the beginning)
+    // no autoplay: today's sky (still movable by hand), and the button starts it by hand (from the beginning)
     setPaused(true); show(1);
   } else {
-    requestAnimationFrame(frame);
+    kick();
   }
 
   // for checks from the console or a test: where the animation puts things at a given age
-  window.capricornus = { place: place, show: show, data: D };
+  window.capricornus = { place: place, show: show, setS: setS, data: D };
 })();
