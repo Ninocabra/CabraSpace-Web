@@ -28,6 +28,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sanear import sanitize_db
 import curacion as cu  # noqa: E402
 
 ROOT = cu.ROOT
@@ -220,6 +221,7 @@ def main(imap_factory=None, derived=True):
 
 
 def _save_equipo(db):
+    sanitize_db(db)   # same second layer as scraper_equipment.save_database
     # mismo formato que scraper_equipment.save_database (indent=2): diffs mínimos en git
     with open(EQUIPO_FILE, "w", encoding="utf-8") as f:
         json.dump(db, f, ensure_ascii=False, indent=2)

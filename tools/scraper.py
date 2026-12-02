@@ -7,6 +7,7 @@ from datetime import datetime
 import re
 import sys
 import ssl
+from sanear import sanitize_db
 
 ssl_context = ssl._create_unverified_context()
 
@@ -172,6 +173,7 @@ def load_database():
 
 def save_database(data):
     """Saves the database to the JSON file."""
+    sanitize_db(data)   # in place: the caller's list (catalog .md, etc.) is clean too
     try:
         with open(DB_FILE, 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=2)
