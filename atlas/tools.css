@@ -180,3 +180,21 @@ aside.simulator-card { top: 24px; }
 }   /* hover:hover: en táctil «Borrar todo» no se queda relleno tras el toque */
 .piw-credits { line-height: 2.05; }
 .piw-credits a { padding: 7px 0; }   /* 7 px: 24 px también a 1024 px, donde la letra baja a 8,4 px */
+
+/* ---------- Ronda 5 (jury r4, arreglo 4, 2-XII-2026): CabraSpace Web en móvil y estados ----------
+   - La cabecera de la consola chocaba con «Limpiar» a 390 px (m-04): ahora se parte con hueco. «Limpiar» pasa de <span> a <button>
+     (se alcanza con el teclado) con el mismo aspecto de enlace en oro.
+   - Dianas de 24 px como mínimo: la miga «← Herramientas web» de la franja (17 px) y «Borrar todo» (19 px).
+   - Un botón desactivado («Cargar Imagen Color» antes de elegir archivo) era el mismo botón al 35 % de opacidad, ilegible: ahora se lee
+     (texto --t3) y dice que no está disponible con un filete discontinuo.
+   - El visor vacío era un bloque negro: lleva la mira del Atlas (escuadras y cruz, SVG en línea), tenue, sobre el texto de ayuda. */
+.piw-console-header { flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+.piw-console-clear { background: none; border: 0; padding: 4px 0; min-height: 24px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--gold2); cursor: pointer; margin-left: auto; }
+.piw-console-clear:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+@media (hover: hover) { .piw-console-clear:hover { color: var(--tx); text-decoration: underline; text-underline-offset: 3px; } }
+@media (min-width: 768px) { .pag-cab--cockpit .miga { min-height: 24px; } }   /* en el movil se queda en sus 44 px (revision r5 F4) */
+#btnClearSlots { min-height: 24px; }
+.piw-btn:disabled, .piw-btn.mock-disabled { opacity: 1 !important; color: var(--t3) !important; border-style: dashed !important; border-color: var(--line) !important; background: transparent !important; }
+.piw-hint-fig { display: block; margin: 0 auto 14px; width: 64px; height: 64px; color: var(--gold); opacity: .6; }   /* la mira del Atlas: escuadras y cruz */
+@media (max-width: 767px) { .piw-hint-fig { display: none; } }   /* el visor del movil (16:10, ~175 px de alto) ya va justo con el texto (revision r5 F1) */
+html body.night-vision svg.piw-hint-fig.piw-hint-fig { filter: none !important; opacity: .6 !important; }   /* index.css filtra todo svg en modo noche: la mira ya es roja por --gold (revision r5 F6) */

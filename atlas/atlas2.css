@@ -332,6 +332,11 @@ a.herr:focus-visible .herr-lam { transform: translateX(-3px); }
 .herr--mayor::before, .herr--mayor::after { opacity: 0; }   /* la principal (con captura) no lleva escuadras en reposo: aparecen y se ciñen con el gesto */
 .herr-captura { display: block; border-bottom: 1px solid var(--line); background: #0d0a07; }
 .herr-captura img { width: 100%; aspect-ratio: 1200 / 680; object-fit: cover; object-position: left top; }
+/* Ronda 5 (revision r5 F2): la captura es ahora un detalle del visor (barra de herramientas arriba a la derecha, M82 en el centro):
+   anclada arriba y centrada, la caja estrecha de Herramientas (1081-1440 px) recorta por igual los dos lados y no se come la barra. */
+.herr-captura img { object-position: center top; }
+/* Ronda 5 (jury r4 · 2, revision F3): <picture> con la copia de 800 px para moviles; display: contents deja la img en su sitio */
+picture { display: contents; }
 .herr-cuerpo { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; padding: 20px 24px 24px; }
 .herr-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
 .herr--mayor .herr-t { margin-top: 14px; font-size: 30px; font-weight: 400; letter-spacing: -.01em; }
@@ -513,7 +518,7 @@ a.bit-f:focus-visible .bit-a { transform: translateX(4px); }
 /* compacta: para una columna (portada). Las filas se reparten el alto de la columna. */
 .bit--compacta { flex: 1 1 auto; display: grid; grid-auto-rows: 1fr; }
 .bit--compacta li { display: flex; }
-.bit--compacta .bit-f { flex: 1 1 auto; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 16px; min-height: 96px; padding: 14px 8px; }
+.bit--compacta .bit-f { flex: 1 1 auto; grid-template-columns: 78px minmax(0, 1fr) auto 16px; gap: 16px;   /* 16px: la flecha (jury r4 · 5) */ min-height: 96px; padding: 14px 8px; }
 .bit--compacta .bit-d { font-size: 20px; }
 .bit--compacta .bit-t { font-size: 19px; }
 /* registro: variante densa para listas largas (pagina de Bitacora) */
@@ -941,6 +946,10 @@ body.night-vision .cap-dot { box-shadow: none; }
 @media (max-width: 520px) { @supports selector(:has(*)) {   /* without :has the card stays in half a column: then no 5:2 crop either (R5, round-2 review) */
   .lam:not(.lam--fila):has(img.encaja) { grid-column: 1 / -1; }
   .lam:not(.lam--fila) .lam-marco img.encaja { height: auto; aspect-ratio: 5 / 2; object-position: 50% 23%; object-fit: cover; }
+  /* Ronda 5 (jury r4 · 7): en la portada la curva ocupa una fila y quedan tres fotos a dos columnas: la ultima se quedaba sola
+     con media fila vacia. Si el numero de tarjetas es par (una curva + un numero impar de fotos), la ultima ocupa tambien la fila entera. */
+  .laminas:not(.laminas--3):not(.laminas--4):has(> .lam img.encaja) > .lam:last-child:nth-child(even):not(:has(img.encaja)) { grid-column: 1 / -1; }
+  .laminas:not(.laminas--3):not(.laminas--4):has(> .lam img.encaja) > .lam:last-child:nth-child(even):not(:has(img.encaja)) .lam-marco img { height: 200px; }
 } }
 /* F4: cartelas de lamina mas largas (el subtitulo): > 40 caracteres, sin rotulo por debajo de 760 px; > 52, por
    debajo de 960 px (medido: la del eclipse se salia de su columna entre 540 y 860 px) */

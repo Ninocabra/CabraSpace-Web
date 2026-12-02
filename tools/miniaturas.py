@@ -8,6 +8,11 @@ observaciones.json.
 Ronda 2 (etiqueta 4, 2-12-2026): además escribe <nombre>.webp, la misma curva a su tamaño completo (1600 px, WebP con pérdida
 calidad 85, 140-185 KB frente a 600-860 KB del PNG; lossless no baja de 330 KB, no cumple). build_atlas.py lo sirve como src de la
 lámina de detalle (plate_figures); el enlace de la lupa («Abrir original») sigue apuntando al PNG, que solo se descarga al pedirlo.
+Jury r4 (arreglo 2, 2-12-2026): las fotos JPG que abren una página (el póster o la miniatura de la serie en Observaciones y la
+primera imagen de cada lámina) llevan además <nombre>-800.jpg, 800 px, JPEG q94 4:4:4, para los móviles (build_atlas.py
+mobile_srcset): la corona del eclipse, 2000 px y 99 KB, era el LCP de Observaciones y de su lámina en el móvil lento (3,1-3,5 s).
+Medido en la corona a 800 px (energía de detalle fino frente a la reducción sin comprimir, 0,677): WebP q82 3 KB 0,209; WebP q97
+15 KB 0,276; JPEG q90 23 KB 0,336; JPEG q94 40 KB 0,431. WebP alisa el grano y las serpentinas de la corona: no vale para fotos.
 Medido con la curva de WASP-59 b ampliada x3: texto, símbolos y leyenda se leen igual en q85 y q90.
 Por qué WebP y no JPG (medido el 12-11-2026 con la curva de WASP-59 b, 800 px): JPG q90 4:4:4 141 KB, JPG q82 4:4:4
 106 KB, JPG q85 4:2:0 99 KB, WebP q80 61 KB, WebP q88 79 KB; ampliados al doble, el texto fino se lee igual en los cinco.
@@ -37,7 +42,22 @@ def full_name(rel):
     return os.path.splitext(rel)[0] + ".webp"             # build_atlas.py plate_figures() looks for this same name
 
 
-def make(src, dst, width=None, quality=QUALITY):
+HERO_WIDTH = 800
+HERO_QUALITY = 94
+
+
+def hero_name(rel):
+    return os.path.splitext(rel)[0] + "-800.jpg"         # build_atlas.py mobile_srcset() looks for this same name
+
+
+def hero_photos(o):
+    """JPG photos that open a page: the series card image (poster or thumb) and the plate's first image."""
+    first = next((m for m in o.get("media", []) if m.get("type") == "image" and not m.get("fit")), None)
+    out = [o.get("poster") or o.get("thumb"), first and first.get("src")]
+    return [r for r in dict.fromkeys(out) if r and r.lower().endswith((".jpg", ".jpeg"))]
+
+
+def make(src, dst, width=None, quality=QUALITY, fmt="WEBP"):
     from PIL import Image          # imported here: the rest of the site build does not need Pillow
     with Image.open(src) as im:
         im.load()
@@ -51,7 +71,10 @@ def make(src, dst, width=None, quality=QUALITY):
         if width and width != im.width:
             h = round(im.height * width / im.width)
             im = im.resize((width, h), Image.LANCZOS)
-        im.save(dst, "WEBP", quality=quality, method=6)
+        if fmt == "JPEG":
+            im.save(dst, "JPEG", quality=quality, subsampling=0, optimize=True, progressive=True)
+        else:
+            im.save(dst, "WEBP", quality=quality, method=6)
     return im.width, im.height
 
 
@@ -81,6 +104,26 @@ def main():
             w, h = make(src, dst, width, q)
             made += 1
             print(f"  {name}  {w}x{h}  {os.path.getsize(dst) / 1024:.0f} KB  (original {os.path.getsize(src) / 1024:.0f} KB)")
+    for o in data:
+        for t in hero_photos(o):
+            src, dst = os.path.join(ROOT, t), os.path.join(ROOT, hero_name(t))
+            if not os.path.isfile(src):
+                continue
+            from PIL import Image
+            with Image.open(src) as im:
+                if im.width <= HERO_WIDTH * 1.25:
+                    if os.path.isfile(dst):          # the photo was replaced by a small one: drop the stale copy
+                        os.remove(dst)
+                    continue
+            if not a.todas and os.path.isfile(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
+                kept += 1
+                continue
+            w, h = make(src, dst, HERO_WIDTH, HERO_QUALITY, "JPEG")
+            if os.path.getsize(dst) > 0.6 * os.path.getsize(src):      # saves too little to be worth a second file (M82, PK164)
+                os.remove(dst)
+                continue
+            made += 1
+            print(f"  {hero_name(t)}  {w}x{h}  {os.path.getsize(dst) / 1024:.0f} KB  (original {os.path.getsize(src) / 1024:.0f} KB)")
     print(f"miniaturas: {made} escritas, {kept} ya al día.")
 
 

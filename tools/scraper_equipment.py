@@ -481,7 +481,7 @@ def process_with_gemini(item, api_key):
                     },
                     "title_es": {
                         "type": "STRING",
-                        "description": "Título en español limpio y natural (traducido y adaptado, sin emojis excesivos ni clickbait de YouTube)."
+                        "description": "Título en español limpio y natural (traducido y adaptado, sin emojis excesivos ni clickbait de YouTube). Mayúscula solo en la primera palabra y en los nombres propios y marcas, como se escribe en español: «ZWO lanza una oferta de vacaciones», no «ZWO Lanza Oferta de Vacaciones»."
                     },
                     "title_en": {
                         "type": "STRING",
@@ -599,7 +599,7 @@ CRITICAL FILTERING AND VALIDATION RULES:
 You MUST respond ONLY with a JSON object matching this schema:
 {
   "relevant": boolean,
-  "title_es": "A clean, natural Spanish title (translated and adapted, no excessive emojis or YouTube clickbait)",
+  "title_es": "A clean, natural Spanish title (translated and adapted, no excessive emojis or YouTube clickbait), in Spanish sentence case: capital letter only on the first word and on proper names and brands",
   "title_en": "A refined, clean title in English",
   "summary_es": "A technical summary in Spanish of 2-3 sentences detailing what this equipment, review, or update is about",
   "summary_en": "A concise technical summary in English of 2-3 sentences",
@@ -719,7 +719,7 @@ CRITICAL FILTERING AND VALIDATION RULES:
 You MUST respond ONLY with a JSON object matching this schema:
 {
   "relevant": boolean,
-  "title_es": "A clean, natural Spanish title (translated and adapted, no excessive emojis or YouTube clickbait)",
+  "title_es": "A clean, natural Spanish title (translated and adapted, no excessive emojis or YouTube clickbait), in Spanish sentence case: capital letter only on the first word and on proper names and brands",
   "title_en": "A refined, clean title in English",
   "summary_es": "A technical summary in Spanish of 2-3 sentences detailing what this equipment, review, or update is about",
   "summary_en": "A concise technical summary in English of 2-3 sentences",

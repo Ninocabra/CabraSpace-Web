@@ -90,7 +90,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "atl
 import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the animated figure, stdlib only here)
 
 # Atlas II pieces (F3)
-A2_ASSET_V = "20261204c"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
+A2_ASSET_V = "20261204d"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
 NOTAS_V = "20261203c"            # ?v= of atlas/notas.js (G9; its styles are atlas2.css §20: sync_nav VERSION)
 LUPA_V = "20261203c"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
 A2_FONTS = ('\n  <link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -352,6 +352,20 @@ def page_src(rel):
     return rel
 
 
+def mobile_picture(img, rel):
+    """Wrap a photo that opens a page in <picture> with a phone <source>, if tools/miniaturas.py wrote its 800 px copy
+    <name>-800.jpg (jury r4, fix 2: the eclipse corona, 2000 px, was the phone LCP of Observaciones and of its plate).
+    <source media> and not srcset/sizes (Gemini review r5 F3): with srcset a 3x phone multiplies 100vw by its DPR and still
+    took the 2000 px file; the media query sends every screen up to 600 px to the copy whatever its DPR, and wider ones keep
+    the original. <picture> is display: contents (atlas2.css), so the img keeps its place in the layout."""
+    if not rel:
+        return img
+    small = os.path.splitext(rel)[0] + "-800.jpg"
+    if not os.path.isfile(os.path.join(ROOT, small)):
+        return img
+    return f'<picture><source media="(max-width: 600px)" srcset="{small}"{wh(img_size(small))}>{img}</picture>'
+
+
 # ---------------------------------------------------------------- Atlas II index pages (F3, 12-11-2026)
 # Marcado del prototipo aprobado (propuestas-estetica/v2/index.html, observaciones.html, herramientas.html,
 # bitacora.html, programas.html) con las piezas de atlas/atlas2.css. Datos: obs/observaciones.json y, en el
@@ -557,7 +571,8 @@ def log_items(rows, lang, home=False):
         if home:
             op, cl = wrap("bit-f")
             out.append(f'<li>{op}<span class="bit-d">{dl}</span>'
-                       f'<span class="bit-t">{esc(r["t"])}</span><span class="bit-g">{tag}</span>{cl}</li>')
+                       f'<span class="bit-t">{esc(r["t"])}</span><span class="bit-g">{tag}</span>'
+                       f'<span class="bit-a">{ARR_SVG}</span>{cl}</li>')   # jury r4 fix 5: the same arrow that slides as in the Bitacora
             continue
         op, cl = wrap("bit-f" + (" is-mismo" if same else ""))
         src = f'<span class="bit-s">{esc(r["src"])}</span>' if r["src"] and r["src"].lower() != tag.lower() else ""
@@ -599,15 +614,18 @@ def tool_name(n, lang):
     return '<span class="nb">PixelMath-teca</span>' if n == "PixelMath-teca" else esc(n)
 
 
-CSW_ALT = T("CabraSpace Web con una imagen de M82 abierta: panel de pasos a la izquierda y visor a la derecha",
-            "CabraSpace Web with an image of M82 open: the steps panel on the left and the viewer on the right")
+# Jury r4 (fix 3, 2-XII-2026): a detail of the viewer at about its real size (M82 and the viewer toolbar), captured from the
+# real page at 2x with obs/m82/full.jpg loaded and AutoSTF off, cropped to 1460 x 828; the whole 1200 px screenshot
+# (atlas/img/cabraspace-web.jpg) shrunk to a 420-730 px card could not be read.
+CSW_ALT = T("Detalle de CabraSpace Web: el visor con una imagen de M82 y su barra de herramientas",
+            "Detail of CabraSpace Web: the viewer with an image of M82 and its toolbar")
 
 
 def build_home(lang, obs):
     open_ = T("Abrir", "Open")(lang)
     h, g, n, short, lng, tag, more = TOOLS[0]
     mayor = (f'<a class="herr herr--mayor" href="{fname(h, lang)}">'
-             f'<span class="herr-captura"><img src="atlas/img/cabraspace-web.jpg" alt="{CSW_ALT(lang)}" width="1200" height="680"></span>'
+             f'<span class="herr-captura"><img src="atlas/img/cabraspace-web-detalle.jpg" alt="{CSW_ALT(lang)}" width="1460" height="828"></span>'
              f'<span class="herr-cuerpo"><span class="herr-top"><span class="herr-n">Nº I</span><span class="etq">{tr(tag, lang)}</span></span>'
              f'<h3 class="herr-t">{TOOL_NAME_HTML[n]}</h3><span class="herr-d">{tr(lng, lang)}</span>'
              f'<span class="grab grab-{g} herr-lam" aria-hidden="true"></span>'
@@ -726,6 +744,7 @@ def build_home(lang, obs):
     var en = box.getAttribute('data-lang') === 'en';
     var M = en ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
     var TAG = en ? {{ sw: 'Software', hw: 'Equipment' }} : {{ sw: 'Software', hw: 'Equipo' }};
+    var ARR = {json.dumps(ARR_SVG)};   // jury r4 fix 5: the same arrow as the first paint (log_items, home=True)
     function d(s) {{ var p = (s || '').split('-'); return p.length < 3 ? '' : (en ? (+p[2]) + ' ' + M[+p[1] - 1] : (+p[2]) + ' · ' + M[+p[1] - 1]); }}
     function esc(s) {{ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }}
     function link(u) {{ u = String(u || '').trim(); return /^https?:\\/\\/[^\\s"<>]+$/i.test(u) ? u : ''; }}   // only http(s) reaches an href
@@ -739,7 +758,7 @@ def build_home(lang, obs):
       box.innerHTML = all.slice(0, 4).map(function (x) {{
         var u = link(x.url);
         return '<li>' + (u ? '<' + 'a class="bit-f" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' : '<span class="bit-f">') + '<span class="bit-d">' + d(x.date) + '</span>'
-          + '<span class="bit-t">' + esc(en ? x.title_en : x.title_es) + '</span><span class="bit-g">' + TAG[x.k] + '</span>' + (u ? '</a>' : '</span>') + '</li>';
+          + '<span class="bit-t">' + esc(en ? x.title_en : x.title_es) + '</span><span class="bit-g">' + TAG[x.k] + '</span><span class="bit-a">' + ARR + '</span>' + (u ? '</a>' : '</span>') + '</li>';
       }}).join('');
     }}).catch(function () {{}});
   }})();
@@ -764,7 +783,7 @@ def serie_card(o, lang):
     text = tr(text, lang) if text else esc((o.get("description") or {}).get(lang, ""))
     title = (o.get("title_html") or {}).get(lang) or esc(obs_title(o, lang))
     # The series card opens Observaciones and is the LCP on phones since the compact hero (C10): load it first.
-    pic = f'<img src="{img}" alt="{esc(thumb_alt(o, lang))}"{wh(img_size(img))} fetchpriority="high">'
+    pic = mobile_picture(f'<img src="{img}" alt="{esc(thumb_alt(o, lang))}"{wh(img_size(img))} fetchpriority="high">', img)
     return (f'<a class="serie" href="{fname(obs_page(o), lang)}" id="serie" data-kind="{o["kind"]}" data-vt="{o["slug"]}">'
             f'<span class="lam-marco">{lam_img(pic, badge, o)}</span>'
             f'<span class="serie-tx"><span class="etq">{T("Serie", "Series")(lang)}</span>{lam_meta(o, lang, year=True)}'
@@ -917,7 +936,7 @@ def build_herramientas(lang):
   <div class="wrap">
 
     <a class="herr herr--mayor herr--ancha" href="{fname(h, lang)}">
-      <span class="herr-captura"><img src="atlas/img/cabraspace-web.jpg" alt="{CSW_ALT(lang)}" width="1200" height="680"></span>
+      <span class="herr-captura"><img src="atlas/img/cabraspace-web-detalle.jpg" alt="{CSW_ALT(lang)}" width="1460" height="828"></span>
       <span class="herr-cuerpo">
         <span class="herr-top"><span class="herr-n">{T("Nº I · la principal", "Nº I · Flagship")(lang)}</span><span class="etq">{tr(tag, lang)}</span></span>
         <h2 class="herr-t">{TOOL_NAME_HTML[n]}</h2>
@@ -1290,12 +1309,13 @@ def plate_figures(o, lang):
         else:
             plot = m["type"] == "plot" or m.get("fit")
             enc = ' class="encaja"' if plot else ""
-            lazy = "" if n == 1 else ' loading="lazy"'
+            lazy = ' fetchpriority="high"' if n == 1 else ' loading="lazy"'   # the plate's first image is its LCP
             cls = "lam-natural" if (plot or n > 1) else "lam-natural lam-natural--foto"
             if n > 1:
                 cls = "fig " + cls
             fig = (f'<figure class="{cls}">\n      <a class="lam-marco" href="{m.get("full", m["src"])}" target="_blank" rel="noopener"{lupa_attrs(m.get("full", m["src"]), m["src"], m.get("orig"))}>'
-                   f'<img{enc} src="{page_src(m["src"])}" alt="{alt}"{wh(img_size(page_src(m["src"])))}{lazy}></a>\n      {fig_pie(n, cap)}\n    </figure>')
+                   + (mobile_picture if n == 1 else (lambda i, r: i))(f'<img{enc} src="{page_src(m["src"])}" alt="{alt}"{wh(img_size(page_src(m["src"])))}{lazy}>', m["src"])
+                   + f'</a>\n      {fig_pie(n, cap)}\n    </figure>')
         if n == 1:
             main = fig.replace("<figure ", f'<figure data-vt="{o["slug"]}" ', 1)   # the plate's hero: atlas2.js pairs it with the thumbnail that opened it
         else:

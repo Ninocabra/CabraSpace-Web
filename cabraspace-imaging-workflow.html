@@ -18,10 +18,10 @@
     }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CabraSpace Web (beta) - CabraSpace</title>
+  <title>CabraSpace Web (beta) · CabraSpace</title>
   <meta name="description" content="Sistema web de procesamiento y análisis de imágenes astronómicas basado en el cockpit de PixInsight. Estirado, calibración y mezcla en tiempo real.">
   
-  <link rel="stylesheet" href="index.css?v=20261204c">
+  <link rel="stylesheet" href="index.css?v=20261204d">
 
   <!-- REDISEÑO-FASE1B: fuentes del cockpit (Space Grotesk UI + JetBrains Mono datos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1283,20 +1283,20 @@
   <meta property="og:site_name" content="CabraSpace">
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://cabraspace.com/cabraspace-imaging-workflow.html">
-  <meta property="og:title" content="CabraSpace Web (beta) - CabraSpace">
+  <meta property="og:title" content="CabraSpace Web (beta) · CabraSpace">
   <meta property="og:description" content="Sistema web de procesamiento y análisis de imágenes astronómicas basado en el cockpit de PixInsight. Estirado, calibración y mezcla en tiempo real.">
   <meta property="og:image" content="https://cabraspace.com/logo.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CabraSpace Web (beta) - CabraSpace">
+  <meta name="twitter:title" content="CabraSpace Web (beta) · CabraSpace">
   <meta name="twitter:description" content="Sistema web de procesamiento y análisis de imágenes astronómicas basado en el cockpit de PixInsight. Estirado, calibración y mezcla en tiempo real.">
   <meta name="twitter:image" content="https://cabraspace.com/logo.png">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/cabraspace-imaging-workflow.html", "name": "CabraSpace Web (beta) - CabraSpace", "description": "Sistema web de procesamiento y análisis de imágenes astronómicas basado en el cockpit de PixInsight. Estirado, calibración y mezcla en tiempo real.", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomía"}, {"@type": "Thing", "name": "Astrofotografía"}, {"@type": "Thing", "name": "Tránsitos de exoplanetas"}, {"@type": "Thing", "name": "Procesado de imagen"}]}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/cabraspace-imaging-workflow.html", "name": "CabraSpace Web (beta) · CabraSpace", "description": "Sistema web de procesamiento y análisis de imágenes astronómicas basado en el cockpit de PixInsight. Estirado, calibración y mezcla en tiempo real.", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomía"}, {"@type": "Thing", "name": "Astrofotografía"}, {"@type": "Thing", "name": "Tránsitos de exoplanetas"}, {"@type": "Thing", "name": "Procesado de imagen"}]}}</script>
   <!-- SEO-AUTO-END -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261204c">
-  <link rel="stylesheet" href="atlas/atlas2.css?v=20261204c">
-  <link rel="stylesheet" href="atlas/tools-base.css?v=20261204c">
-  <link rel="stylesheet" href="atlas/tools.css?v=20261204c">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261204d">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261204d">
+  <link rel="stylesheet" href="atlas/tools-base.css?v=20261204d">
+  <link rel="stylesheet" href="atlas/tools.css?v=20261204d">
 </head>
 <body>
   <!-- FOUC Preventer for Night Mode -->
@@ -2810,6 +2810,7 @@
             </div>
 
             <div class="piw-hint" id="piwHint">
+              <svg class="piw-hint-fig" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M4 16V4h12M48 4h12v12M60 48v12H48M16 60H4V48"/><circle cx="32" cy="32" r="11"/><path d="M32 13v9M32 42v9M13 32h9M42 32h9"/></svg>
               Arrastra y suelta o haz clic en los canales de la barra lateral izquierda para cargar archivos astronómicos <strong>FITS, XISF o TIFF</strong> lineales de 16/32 bits, o imágenes PNG/JPG.
             </div>
 
@@ -2826,7 +2827,7 @@
           <div class="piw-console">
             <div class="piw-console-header">
               <span>Consola de procesado de CabraSpace Web <strong style="color:var(--gold-primary); font-size:0.75rem; margin-left:6px; background:rgba(207,171,74,0.12); padding:1px 5px; border-radius:3px; border:1px solid var(--gold-border);">BETA</strong></span>
-              <span id="btnConsoleClear" style="cursor:pointer; color:var(--gold-primary);">Limpiar</span>
+              <button type="button" id="btnConsoleClear" class="piw-console-clear">Limpiar</button>
             </div>
             <div id="piwConsoleOutput">
               <div class="piw-console-line"><span class="time">[09:21:35]</span><span class="info">Listo para el procesado. Esperando entrada...</span></div>
@@ -2888,6 +2889,6 @@
   <script src="pi-workflow.min.js?v=20261204c"></script>
   
   
-  <script src="atlas/atlas2.js?v=20261204c"></script>
+  <script src="atlas/atlas2.js?v=20261204d"></script>
 </body>
 </html>
