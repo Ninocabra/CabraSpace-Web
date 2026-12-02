@@ -22,6 +22,7 @@ import os
 import sys
 import json
 import imaplib
+import ssl
 import re
 import subprocess
 from collections import Counter
@@ -43,7 +44,7 @@ def imap_date(dt):
 
 def connect(user, password):
     """Gmail muestra la contraseña de aplicación en grupos de 4 con espacios: se quitan todos."""
-    m = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=30)
+    m = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=30, ssl_context=ssl.create_default_context())
     m.login(user, "".join(password.split()))
     return m
 

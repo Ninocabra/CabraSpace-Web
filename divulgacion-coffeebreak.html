@@ -873,6 +873,14 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
 
+      // Untrusted data (fragments_data.json, RSS, search box) is escaped before it reaches innerHTML.
+      function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+      function link(u) { u = String(u || '').trim(); return /^https?:\/\/[^\s"<>]+$/i.test(u) ? u : ''; }   // only http(s) reaches an href
+      // Labels carry <em> on purpose: escape everything, then restore only these four exact tags.
+      function safeLabel(s) { return esc(s).replace(/&lt;(\/?)(em|strong)&gt;/g, '<$1$2>'); }
+      // hyperlink_* must be a site-relative path: starts with '/', never '//'.
+      function cbLink(rel) { rel = String(rel || ''); return (rel.charAt(0) === '/' && rel.charAt(1) !== '/') ? link('https://cb.awebaos.org' + rel) : ''; }
+
       // Cargar último episodio dinámicamente desde el RSS de Acast
       const playerContainer = document.getElementById('podcast-player-container');
       const playerLoading = document.getElementById('player-loading');
@@ -892,11 +900,12 @@
                 // El link tiene formato: https://shows.acast.com/coffee-break-senal-y-ruido/episodes/SLUG
                 const parts = firstLink.textContent.trim().split('/episodes/');
                 if (parts.length > 1) {
-                  episodeSlug = parts[1].split('?')[0];
+                  const slug = parts[1].split(/[?#]/)[0].replace(/\/+$/, '');
+                  if (/^[A-Za-z0-9_-]+$/.test(slug)) episodeSlug = slug;
                 }
               }
               if (episodeSlug) {
-                const embedUrl = `https://embed.acast.com/$/coffee-break-senal-y-ruido/${episodeSlug}`;
+                const embedUrl = `https://embed.acast.com/$/coffee-break-senal-y-ruido/${encodeURIComponent(episodeSlug)}`;
                 playerContainer.innerHTML = `<iframe src="${embedUrl}" width="100%" height="200" frameBorder="0" style="border:none; display:block;" title="Coffee Break - Último Episodio"></iframe>`;
               } else {
                 // Fallback: mostrar el player general del show
@@ -1047,7 +1056,7 @@
           const tab = document.createElement('button');
           tab.className = `category-tab ${catName === explorerState.activeCategory ? 'active' : ''}`;
           tab.innerHTML = `
-            ${catName}
+            ${esc(catName)}
             <span class="category-count">${count}</span>
           `;
           tab.addEventListener('click', () => {
@@ -1137,7 +1146,7 @@
         const searchInfoBanner = document.getElementById('search-info-banner');
         if (searchInfoBanner) {
           if (explorerState.searchQuery.trim()) {
-            searchInfoBanner.innerHTML = `Se han encontrado <strong>${total}</strong> fragmentos para la búsqueda "<em>${explorerState.searchQuery}</em>"`;
+            searchInfoBanner.innerHTML = `Se han encontrado <strong>${total}</strong> fragmentos para la búsqueda "<em>${esc(explorerState.searchQuery)}</em>"`;
             searchInfoBanner.style.display = 'block';
           } else {
             searchInfoBanner.style.display = 'none';
@@ -1151,7 +1160,7 @@
           if (explorerEmpty) {
             explorerEmpty.style.display = 'block';
             if (explorerState.searchQuery.trim()) {
-              explorerEmpty.innerHTML = `<p>No se encontraron fragmentos que coincidan con la búsqueda "<em>${explorerState.searchQuery}</em>".</p>`;
+              explorerEmpty.innerHTML = `<p>No se encontraron fragmentos que coincidan con la búsqueda "<em>${esc(explorerState.searchQuery)}</em>".</p>`;
             } else {
               explorerEmpty.innerHTML = `<p>No se encontraron fragmentos en esta categoría.</p>`;
             }
@@ -1166,7 +1175,7 @@
         paginated.forEach(frag => {
           const initials = getInitials(frag.speaker);
           const formattedEp = formatEpisode(frag.file);
-          const cleanLink = 'https://cb.awebaos.org' + frag.hyperlink_es;
+          const cleanLink = cbLink(frag.hyperlink_es);
 
           const card = document.createElement('div');
           card.className = 'fragment-card';
@@ -1174,19 +1183,19 @@
             <div>
               <div class="fragment-meta">
                 <div class="fragment-speaker-info">
-                  <div class="fragment-avatar">${initials}</div>
-                  <span class="fragment-speaker">${frag.speaker}</span>
+                  <div class="fragment-avatar">${esc(initials)}</div>
+                  <span class="fragment-speaker">${esc(frag.speaker)}</span>
                 </div>
-                <span class="fragment-episode">${formattedEp}</span>
+                <span class="fragment-episode">${esc(formattedEp)}</span>
               </div>
-              ${frag.category && explorerState.activeCategory === 'Todos los temas' ? `<div class="fragment-category-badge" title="Disciplina original">${frag.category}</div>` : ''}
-              <p class="fragment-label">${frag.label_es}</p>
+              ${frag.category && explorerState.activeCategory === 'Todos los temas' ? `<div class="fragment-category-badge" title="Disciplina original">${esc(frag.category)}</div>` : ''}
+              <p class="fragment-label">${safeLabel(frag.label_es)}</p>
             </div>
             <div class="fragment-footer">
-              <span class="fragment-keyword-badge" title="${frag.source_query}">Buscado como: <span>${frag.source_query}</span></span>
-              <a href="${cleanLink}" target="_blank" rel="noopener noreferrer" class="fragment-listen-btn">
+              <span class="fragment-keyword-badge" title="${esc(frag.source_query)}">Buscado como: <span>${esc(frag.source_query)}</span></span>
+              ${cleanLink ? `<a href="${esc(cleanLink)}" target="_blank" rel="noopener noreferrer" class="fragment-listen-btn">
                 Escuchar fragmento ↗
-              </a>
+              </a>` : ''}
             </div>
           `;
           fragmentsGrid.appendChild(card);

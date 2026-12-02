@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Las acciones de los workflows están fijadas a un SHA (con la versión en el comentario).
+  # Dependabot propone el cambio semanal; se revisa y se acepta, en vez de arrastrar etiquetas móviles.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+  # Dependencias pip del workflow coffeebreak (tools/requirements-coffeebreak.txt).
+  - package-ecosystem: "pip"
+    directory: "/tools"
+    schedule:
+      interval: "weekly"

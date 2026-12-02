@@ -2,7 +2,7 @@
 
 Todas las rutas de origen son de solo lectura, bajo `E:\ASTRO Sin Procesar\...`.
 Nada se movio ni se borro alli. Los ficheros de salida estan bajo
-`C:\Users\ninoc\Documents\PixInsight\CabraSpace\web-atlas\obs\`.
+la carpeta `obs/` de este repositorio.
 
 ## M82 (obs/m82/)
 

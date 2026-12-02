@@ -435,6 +435,9 @@
     if (_aladinReady) return _aladinReady;
     _aladinReady = new Promise((resolve, reject) => {
       const s = document.createElement("script");
+      // SRI NOT possible here (checked 2026-12-02): the CDS server sends no Access-Control-Allow-Origin, so
+      // integrity+crossorigin would block the load, and there is no versioned URL (/v3/3.9.3/ is 404).
+      // "latest" served 3.9.3. Revisit if CDS adds CORS or a versioned path.
       s.src = "https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js";
       s.onload = () => {
         if (window.A && window.A.init) window.A.init.then(resolve, reject);

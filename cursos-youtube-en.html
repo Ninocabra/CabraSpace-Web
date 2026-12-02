@@ -558,6 +558,11 @@
         'AVANZADO': 'Advanced'
       };
 
+      // Untrusted data (youtube_courses.json, search box) is escaped before it reaches innerHTML.
+      function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+      function link(u) { u = String(u || '').trim(); return /^https?:\/\/[^\s"<>]+$/i.test(u) ? u : ''; }   // only http(s) reaches an href
+      function ytId(s) { s = String(s || ''); return /^[A-Za-z0-9_-]{6,20}$/.test(s) ? s : ''; }   // validated before building thumbnail URLs
+
       // Load YouTube courses database
       fetch('youtube_courses.json')
         .then(response => response.json())
@@ -695,7 +700,7 @@
         // Update search banner
         if (searchInfoBanner) {
           if (explorerState.searchQuery.trim()) {
-            searchInfoBanner.innerHTML = `Found <strong>${total}</strong> lessons in this level for search "<em>${explorerState.searchQuery}</em>"`;
+            searchInfoBanner.innerHTML = `Found <strong>${total}</strong> lessons in this level for search "<em>${esc(explorerState.searchQuery)}</em>"`;
             searchInfoBanner.style.display = 'block';
           } else {
             searchInfoBanner.style.display = 'none';
@@ -709,7 +714,7 @@
           if (explorerEmpty) {
             explorerEmpty.style.display = 'block';
             if (explorerState.searchQuery.trim()) {
-              explorerEmpty.innerHTML = `<p>No lessons found matching "<em>${explorerState.searchQuery}</em>" in this level.</p>`;
+              explorerEmpty.innerHTML = `<p>No lessons found matching "<em>${esc(explorerState.searchQuery)}</em>" in this level.</p>`;
             } else {
               explorerEmpty.innerHTML = `<p>No lessons found in this difficulty level.</p>`;
             }
@@ -722,7 +727,9 @@
         if (explorerEmpty) explorerEmpty.style.display = 'none';
 
         paginated.forEach(video => {
-          const hqThumb = `https://img.youtube.com/vi/${video.youtube_id}/hqdefault.jpg`;
+          const safeId = ytId(video.youtube_id);
+          const hqThumb = safeId ? `https://img.youtube.com/vi/${safeId}/hqdefault.jpg` : '';
+          const safeUrl = link(video.url);
           const formattedViewsStr = formatViews(video.views);
           const lvlClass = video.level.toLowerCase();
           const lvlLabel = levelsConfig[video.level];
@@ -731,22 +738,22 @@
           card.className = 'video-card';
           card.innerHTML = `
             <div class="video-thumbnail-container">
-              <img src="${hqThumb}" class="video-thumbnail" width="480" height="360" alt="${video.title_en}" loading="lazy">
-              <span class="video-length">${video.length || 'N/A'}</span>
+              ${hqThumb ? `<img src="${esc(hqThumb)}" class="video-thumbnail" width="480" height="360" alt="${esc(video.title_en)}" loading="lazy">` : ''}
+              <span class="video-length">${esc(video.length || 'N/A')}</span>
             </div>
             <div class="video-content">
-              <h2 class="video-title" title="${video.title_en}">${video.title_en}</h2>
-              <p class="video-summary" title="${video.summary_en}">${video.summary_en}</p>
+              <h2 class="video-title" title="${esc(video.title_en)}">${esc(video.title_en)}</h2>
+              <p class="video-summary" title="${esc(video.summary_en)}">${esc(video.summary_en)}</p>
               <div class="video-meta-row">
-                <span class="video-author">${video.author}</span>
-                <span class="video-date">${relativeEn(video.published_relative)}</span>
+                <span class="video-author">${esc(video.author)}</span>
+                <span class="video-date">${esc(relativeEn(video.published_relative))}</span>
               </div>
               <div class="video-footer">
-                <span class="video-views">${formattedViewsStr}</span>
-                <span class="video-level-badge ${lvlClass}">${lvlLabel}</span>
-                <a href="${video.url}" target="_blank" rel="noopener noreferrer" class="video-play-btn">
+                <span class="video-views">${esc(formattedViewsStr)}</span>
+                <span class="video-level-badge ${esc(lvlClass)}">${esc(lvlLabel)}</span>
+                ${safeUrl ? `<a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" class="video-play-btn">
                   Watch lesson ↗
-                </a>
+                </a>` : ''}
               </div>
             </div>
           `;

@@ -303,7 +303,7 @@ referencias (no tocados, no son de Atlas II): `atlas/img/ring.svg`, `tools/optim
 del repo:
 
 ```powershell
-cd "C:\Users\ninoc\Documents\PixInsight\CabraSpace\Pagina Web"
+cd "<carpeta-del-repo>"
 git status                                  # revisar los cambios de F6 y, si valen, confirmarlos en atlas2
 git add -A
 git commit -m "Atlas II, F6: version de cache, cabeceras a la par, limpieza"

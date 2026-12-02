@@ -14,8 +14,10 @@ import email.utils
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import curacion
 
-# Bypass SSL certificate validation globally for safety with astronomy vendor servers
-ssl_context = ssl._create_unverified_context()
+# TLS con verificación de certificado y de nombre de host (A6, 02-12-2026). Antes se desactivaba «por seguridad con
+# los servidores de los fabricantes»; el 02-12-2026 22 de los 24 hosts de las fuentes validaron con el contexto por defecto
+# (los otros 2 no respondieron al apretón TLS desde el PC de Nino). Si una fuente concreta falla por certificado, se verá en el log.
+ssl_context = ssl.create_default_context()
 
 # Redefine print to handle Windows encoding issues with emojis
 _original_print = print
@@ -211,7 +213,7 @@ def _strip_html(text):
     return text.strip()
 
 def fetch_feed_items(source_info):
-    """Fetches and parses items from a single RSS or Atom feed with SSL bypass."""
+    """Fetches and parses items from a single RSS or Atom feed (TLS certificate and host are verified)."""
     url = source_info["url"]
     is_youtube = source_info["is_youtube"]
 

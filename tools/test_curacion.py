@@ -5,9 +5,11 @@ Ejecutar:  python -m unittest discover -s tools -p "test_curacion.py" -v
 No usan red ni el buzón real: el IMAP es un doble (FakeIMAP) y las direcciones son de mentira.
 """
 import copy
+import importlib
 import io
 import json
 import os
+import ssl
 import sys
 import tempfile
 import unittest
@@ -359,7 +361,7 @@ class SendTests(unittest.TestCase):
             def __init__(self, *a, **k): pass
             def __enter__(self): return self
             def __exit__(self, *a): return False
-            def starttls(self): pass
+            def starttls(self, context=None): sent["ctx"] = context
             def login(self, u, p): sent["pw"] = p
             def sendmail(self, frm, to, msg): sent["msg"] = msg
 
@@ -367,6 +369,7 @@ class SendTests(unittest.TestCase):
             rd.send(f"Asunto [{DIGEST}]", body, OWNER, OWNER, "abcd efgh ijkl mnop", text, DIGEST)
         parsed = cu.parse_message(sent["msg"].encode())
         self.assertEqual(sent["pw"], "abcdefghijklmnop")                         # sin espacios
+        self.assertEqual((sent["ctx"].verify_mode, sent["ctx"].check_hostname), (ssl.CERT_REQUIRED, True))   # A6: TLS verificado
         self.assertEqual(parsed[cu.DIGEST_HEADER], DIGEST)
         self.assertIn(DIGEST, parsed["Message-ID"])
         self.assertEqual(cu.find_digest_id(parsed), DIGEST)
@@ -379,6 +382,18 @@ class SendTests(unittest.TestCase):
         self.assertEqual(parsed.get_all("From")[0].addresses[0].addr_spec, OWNER)
         # y el propio resumen, recibido en la bandeja (mismo remitente), NO se interpreta como respuesta del dueño
         self.assertEqual(cu.check_message(parsed, OWNER), (False, "es_resumen"))
+
+    def test_imap_se_conecta_con_tls_verificado(self):
+        seen = {}
+
+        class FakeIMAP:
+            def __init__(self, host, port, **kw): seen.update(kw)
+            def login(self, u, p): pass
+
+        with mock.patch("imaplib.IMAP4_SSL", FakeIMAP):
+            pr.connect(OWNER, "abcd efgh")
+        ctx = seen["ssl_context"]                                              # A6: antes no se pasaba contexto
+        self.assertEqual((ctx.verify_mode, ctx.check_hostname), (ssl.CERT_REQUIRED, True))
 
     def test_sin_candidatas_el_correo_es_el_de_siempre(self):
         import resumen_diario as rd
@@ -665,8 +680,16 @@ class ScraperRelaxedCriteriaTests(unittest.TestCase):
             import scraper_equipment as se
         cls.se = se
 
+    # Estas pruebas ejecutan scraper_equipment.main()/finish_curation(), que miran el reloj REAL
+    # (ventana de antigüedad datetime.now() de 3/7 días; curacion.expire() de 14 días). Con las fechas
+    # fijadas en NOW (15-11-2026) dejaron de pasar solas el 19-11 (y el workflow curacion_respuestas.yml
+    # falla desde entonces); por eso aquí las fechas son «hoy» real y no NOW.
+    @staticmethod
+    def today():
+        return cu.utcnow().strftime("%Y-%m-%d")
+
     def item(self, title, source="Fuente", **kw):
-        d = {"title": title, "source": source, "url": "https://ex.com/" + str(abs(hash(title))), "date": NOW.strftime("%Y-%m-%d"),
+        d = {"title": title, "source": source, "url": "https://ex.com/" + str(abs(hash(title))), "date": self.today(),
              "is_youtube": False, "is_mfg": False, "is_press": False, "body_content": ""}
         d.update(kw)
         return d
@@ -711,8 +734,8 @@ class ScraperRelaxedCriteriaTests(unittest.TestCase):
 
     def test_gemini_candidata_recibe_ejemplos_y_marca_la_baja_puntuacion(self):
         se = self.se
-        decisions = {"decisions": [decision("ZWO (YouTube)", "aceptada", title="EJEMPLO-ACEPTADO-1"),
-                                   decision("Tienda", "rechazada", title="EJEMPLO-RECHAZADO-1")]}
+        decisions = {"decisions": [decision("ZWO (YouTube)", "aceptada", date=self.today(), title="EJEMPLO-ACEPTADO-1"),
+                                   decision("Tienda", "rechazada", date=self.today(), title="EJEMPLO-RECHAZADO-1")]}
         sent = []
 
         class Resp:
@@ -735,7 +758,7 @@ class ScraperRelaxedCriteriaTests(unittest.TestCase):
 
         mk = lambda i: {"id": f"https://ex.com/g{i}", "title": f"Cand {i}", "source": "Fuente", "url": f"https://ex.com/g{i}",
                         "date": "2026-11-14", "reason": "motivo", "status": "pending", "score": None, "digest": None,
-                        "first_seen": NOW.strftime("%Y-%m-%d"), "publish": {"title_es": "orig", "tags": []}}
+                        "first_seen": self.today(), "publish": {"title_es": "orig", "tags": []}}
         doc = {"candidates": [mk(1), mk(2)]}
         out = os.path.join(tempfile.mkdtemp(), "c.json")
         with mock.patch.object(se.urllib.request, "urlopen", fake_urlopen), mock.patch("time.sleep"), \
@@ -754,7 +777,6 @@ class ScraperRelaxedCriteriaTests(unittest.TestCase):
 
     def test_main_en_seco_genera_candidatas_y_no_toca_la_bitacora(self):
         se = self.se
-        today = NOW.strftime("%Y-%m-%d")
         items = [
             self.item("ZWO announces new educational partnership with schools", "Space.com", is_press=True),
             self.item("Celestron EdgeHD 8 review for beginners", "Un Youtuber", is_youtube=True),
@@ -840,6 +862,151 @@ class ScraperRelaxedCriteriaTests(unittest.TestCase):
             se.main()
         self.assertIn("Candidatas desactivadas", out.getvalue())
         self.assertIn("DRY-RUN", out.getvalue())                          # el camino estricto llegó hasta el final
+
+
+# =============================================================================================
+class YoutubeCreatorTests(unittest.TestCase):
+    """A4: la regla de «creador de confianza» de scraper_youtube_courses (id de canal / nombre exacto) y el saneado."""
+
+    @classmethod
+    def setUpClass(cls):
+        with redirect_stdout(io.StringIO()):
+            import scraper_youtube_courses as sy
+        cls.sy = sy
+        cls.root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+    @staticmethod
+    def old_rule(video, creators):
+        """La regla anterior (subcadena), solo como control: debe aceptar a los impostores que la nueva rechaza."""
+        a = video["author"].lower()
+        return next((c for c in creators if any(o.lower() in a or a in o.lower() for o in c["owners"])), None)
+
+    def vid(self, author, channel_id=""):
+        return {"author": author, "channel_id": channel_id}
+
+    def test_nombre_parecido_ya_no_cuela(self):
+        for fake in ("SetiAstro Official Giveaway", "Adam Block Fans", "xAstro Academy", "View", "Cuiv Lazy Clone"):
+            v = self.vid(fake)
+            self.assertIsNotNone(self.old_rule(v, self.sy.CREATORS), fake)    # control en rojo: la regla vieja los aceptaba
+            self.assertIsNone(self.sy.match_creator(v, self.sy.CREATORS), fake)
+
+    def test_nombre_exacto_normalizado_si_cuando_no_hay_id_guardado(self):
+        # creadores SIN channel_id en creadores.json: decide el nombre exacto normalizado
+        sin_id = [{"name": "Adam Block", "owners": ["Adam Block"]},
+                  {"name": "TAIC", "owners": ["The Astro Imaging Channel", "TAIC"]}]
+        self.assertEqual(self.sy.match_creator(self.vid("  adam   BLOCK "), sin_id)["name"], "Adam Block")
+        self.assertEqual(self.sy.match_creator(self.vid("The Astro Imaging Channel"), sin_id)["name"], "TAIC")
+        self.assertIsNone(self.sy.match_creator(self.vid("Adam Block Fans"), sin_id))
+
+    def test_impostor_con_nombre_exacto_e_id_falso_se_rechaza(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertIsNone(self.sy.match_creator(self.vid("Adam Block", "UCimpostor0000000000000x"), self.sy.CREATORS))
+        self.assertIn("channel_id no coincide", out.getvalue())
+
+    def test_sin_id_de_youtube_y_creador_con_id_se_rechaza_y_se_cuenta(self):
+        # fail-closed (2b): si YouTube no trae channel_id, un nombre exacto NO basta cuando creadores.json tiene el id
+        before = self.sy.NO_ID_REJECTED
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertIsNone(self.sy.match_creator(self.vid("Adam Block"), self.sy.CREATORS))
+        self.assertIn("no devolvió channel_id", out.getvalue())
+        self.assertEqual(self.sy.NO_ID_REJECTED, before + 1)
+
+    def test_dos_pasadas_gana_el_id_sobre_el_nombre_y_sin_avisos_falsos(self):
+        a = {"name": "A", "channel_id": "UCaaaaaaaaaaaaaaaaaaaaaa", "owners": ["Adam Block"]}   # mismo nombre, otro id
+        b = {"name": "B", "channel_id": "UCbbbbbbbbbbbbbbbbbbbbbb", "owners": ["Otro Nombre"]}  # id exacto
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(self.sy.match_creator(self.vid("Adam Block", b["channel_id"]), [a, b])["name"], "B")
+        self.assertEqual(out.getvalue(), "")                  # la coincidencia final es por id: ni suplantación ni fail-closed
+
+    def test_fallback_creators_lleva_los_channel_id_de_creadores_json(self):
+        sy = self.sy
+        real = os.path.join(sy.TOOLS_DIR, "creadores.json")
+        orig_exists = os.path.exists
+        try:
+            with mock.patch("os.path.exists", lambda p: False if str(p) == real else orig_exists(p)), \
+                    redirect_stdout(io.StringIO()):
+                importlib.reload(sy)
+            fallback = copy.deepcopy(sy.CREATORS)
+        finally:
+            with redirect_stdout(io.StringIO()):
+                importlib.reload(sy)
+        with open(real, encoding="utf-8") as fh:
+            expected = {c["name"]: c["channel_id"] for c in json.load(fh)}
+        self.assertEqual({c["name"]: c.get("channel_id") for c in fallback}, expected)
+
+    def test_con_id_decide_el_id(self):
+        adam = next(c for c in self.sy.CREATORS if c["name"] == "Adam Block")
+        self.assertTrue(adam["channel_id"])
+        # mismo canal con otro nombre visible: vale por el id
+        self.assertEqual(self.sy.match_creator(self.vid("Adam Block Astrophotography", adam["channel_id"]),
+                                               self.sy.CREATORS)["name"], "Adam Block")
+        # mismo nombre exacto, otro id: suplantación -> fuera (y avisa)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertIsNone(self.sy.match_creator(self.vid("Adam Block", "UCimpostor0000000000000x"), self.sy.CREATORS))
+        self.assertIn("channel_id no coincide", out.getvalue())
+
+    def test_todos_los_creadores_actuales_se_aceptan(self):
+        for c in self.sy.CREATORS:
+            self.assertTrue(c["channel_id"], c["name"])
+            for owner in c["owners"]:
+                self.assertEqual(self.sy.match_creator(self.vid(owner, c["channel_id"]), self.sy.CREATORS)["name"], c["name"], owner)
+
+    def test_cada_creador_de_creadores_json_se_acepta_por_su_channel_id_aunque_el_nombre_difiera(self):
+        with open(os.path.join(self.root, "tools", "creadores.json"), encoding="utf-8") as fh:
+            creators_json = json.load(fh)
+        self.assertGreater(len(creators_json), 10)
+        for c in creators_json:
+            got = self.sy.match_creator(self.vid("Nombre Visible Distinto 123", c["channel_id"]), self.sy.CREATORS)
+            self.assertIsNotNone(got, c["name"])
+            self.assertEqual(got["name"], c["name"])
+
+    def test_los_autores_ya_publicados_siguen_aceptandose(self):
+        with open(os.path.join(self.root, "youtube_courses.json"), encoding="utf-8") as f:
+            data = json.load(f)
+        self.assertGreater(len(data), 100)
+        # sin id de YouTube (fail-closed) un nombre no basta: cada autor publicado se pasa con el id de su creador
+        ids = {self.sy._norm_name(o): c["channel_id"] for c in self.sy.CREATORS for o in c["owners"]}
+        ok = [v for v in data if self.sy.match_creator(self.vid(v["author"], ids.get(self.sy._norm_name(v["author"]), "")),
+                                                       self.sy.CREATORS)]
+        self.assertEqual(len(ok), len(data))                  # 0 creadores legítimos perdidos
+        from sanear import sanitize_db
+        self.assertEqual(sanitize_db(copy.deepcopy(data)), data)   # y el saneado no altera lo ya publicado
+
+    def test_main_rechaza_al_impostor_y_sanea_lo_que_guarda(self):
+        sy = self.sy
+        adam = next(c for c in sy.CREATORS if c["name"] == "Adam Block")
+        base = {"length": "10:00", "published_relative": "1 month ago", "views_str": "5,000 views"}
+        videos = [dict(base, video_id="good0000001", raw_title="<img src=x onerror=alert(1)>PixInsight WBPP guide",
+                       author="Adam Block", channel_id=adam["channel_id"]),
+                  dict(base, video_id="fake0000001", raw_title="PixInsight free tool download", author="Adam Block Fans",
+                       channel_id="UCimpostor0000000000000x"),
+                  dict(base, video_id="fake0000002", raw_title="PixInsight exact-name impostor", author="Adam Block",
+                       channel_id="UCimpostor0000000000000x"),
+                  dict(base, video_id="noid0000001", raw_title="PixInsight no channel id from YouTube", author="Adam Block",
+                       channel_id="")]
+        env = {"GEMINI_API_KEY": "", "GROQ_API_KEY": "", "DEEPSEEK_API_KEY": ""}
+        old_cwd = os.getcwd()
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            os.chdir(tmp)
+            try:
+                with mock.patch.dict(os.environ, env), mock.patch.object(sy, "CREATORS", [adam]), \
+                        mock.patch.object(sy, "scrape_youtube_videos", lambda q: copy.deepcopy(videos)), \
+                        mock.patch("time.sleep"), redirect_stdout(out):
+                    sy.main()
+                with open(os.path.join(tmp, "youtube_courses.json"), encoding="utf-8") as f:
+                    saved = json.load(f)
+            finally:
+                os.chdir(old_cwd)
+        self.assertEqual([v["youtube_id"] for v in saved], ["good0000001"])      # impostor exacto y vídeo sin id: fuera
+        self.assertIn("channel_id no coincide", out.getvalue())
+        self.assertIn("1 vídeos rechazados por falta de channel_id", out.getvalue())   # el run lo deja visible en el log
+        self.assertNotIn("<", saved[0]["title_es"] + saved[0]["title_en"])          # la etiqueta no llega al JSON
+        self.assertIn("PixInsight WBPP guide", saved[0]["title_es"])
 
 
 if __name__ == "__main__":

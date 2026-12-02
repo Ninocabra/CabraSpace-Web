@@ -89,7 +89,15 @@
     const time = new Date().toTimeString().split(" ")[0];
     const line = document.createElement("div");
     line.className = "piw-console-line";
-    line.innerHTML = `<span class="time">[${time}]</span><span class="${type}">${msg}</span>`;
+    // msg is plain text (may carry file names / error messages): never innerHTML.
+    const tSpan = document.createElement("span");
+    tSpan.className = "time";
+    tSpan.textContent = `[${time}]`;
+    const mSpan = document.createElement("span");
+    mSpan.className = /^[a-z]+$/i.test(String(type)) ? String(type) : "info";
+    mSpan.textContent = String(msg);
+    line.appendChild(tSpan);
+    line.appendChild(mSpan);
     consoleOutput.appendChild(line);
     consoleOutput.scrollTop = consoleOutput.scrollHeight;
     // TOAST: los ok/err también se muestran como aviso efímero sobre el visor
@@ -901,7 +909,7 @@
           const sw = (typeof navigator !== "undefined" && navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW-activo" : "sin-SW";
           throw new Error(`${label} → no-JSON (HTTP ${res.status}, server=${server}, ${sw}). Servidor devolvió: "${snip}…"`);
         }
-        if (!res.ok) throw new Error(`${label} → HTTP ${res.status}: ${data.errmessage || data.error || "error del servidor"}`);
+        if (!res.ok) throw new Error(`${label} → HTTP ${res.status}: ${data.errmessage || data.error || data.proxy_error || "error del servidor"}`);
         return data;
       } catch (e) {
         lastErr = e;
@@ -8118,6 +8126,9 @@
     if (_aladinReady) return _aladinReady;
     _aladinReady = new Promise((resolve, reject) => {
       const s = document.createElement("script");
+      // SRI NOT possible here (checked 2026-12-02): the CDS server sends no Access-Control-Allow-Origin, so
+      // integrity+crossorigin would block the load, and there is no versioned URL (/v3/3.9.3/ is 404).
+      // "latest" served 3.9.3. Revisit if CDS adds CORS or a versioned path.
       s.src = "https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js";
       s.onload = () => {
         if (window.A && window.A.init) window.A.init.then(resolve, reject);

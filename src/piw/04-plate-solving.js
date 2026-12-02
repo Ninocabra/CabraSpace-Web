@@ -42,7 +42,7 @@
           const sw = (typeof navigator !== "undefined" && navigator.serviceWorker && navigator.serviceWorker.controller) ? "SW-activo" : "sin-SW";
           throw new Error(`${label} → no-JSON (HTTP ${res.status}, server=${server}, ${sw}). Servidor devolvió: "${snip}…"`);
         }
-        if (!res.ok) throw new Error(`${label} → HTTP ${res.status}: ${data.errmessage || data.error || "error del servidor"}`);
+        if (!res.ok) throw new Error(`${label} → HTTP ${res.status}: ${data.errmessage || data.error || data.proxy_error || "error del servidor"}`);
         return data;
       } catch (e) {
         lastErr = e;
