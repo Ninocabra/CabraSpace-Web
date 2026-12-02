@@ -166,6 +166,12 @@ body.night-vision {
 .orla-m-l { left: 0; top: var(--b); bottom: var(--b); width: var(--b); }
 .mar { position: absolute; display: block; pointer-events: auto; color: var(--gold2); }
 .mar--mer { color: var(--ver); }
+/* Ronda 2 · 7: la muesca del meridiano avanza sola (atlas2.js §7, a su ritmo real) y ademas «late»: su opacidad baja a .45 y vuelve cada 6,4 s, de modo que
+   el ojo la reconoce como el «ahora» sin que nada se desplace. Solo opacity. La clase .viva la pone el JS mientras la muesca esta en marcha:
+   la quita con la pestana oculta, con la orla fuera de pantalla y con «reducir movimiento» (que ademas la anula aqui). */
+.mar--mer.viva { animation: mer-late 3.2s ease-in-out infinite alternate; }   /* un latido que sube y baja simetrico: la --ease (de arranque brusco) lo haria parpadear */
+@keyframes mer-late { to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .mar--mer.viva { animation: none; } }
 .orla-m-t .mar { top: 0; width: 17px; height: 24px; margin-left: -8px; }
 .orla-m-l .mar { left: 0; width: 24px; height: 17px; margin-top: -8px; }
 .mar::before, .mar::after { content: ""; position: absolute; background: currentColor; }
@@ -390,7 +396,13 @@ body.night-vision .hoja .esq svg { opacity: var(--orla-op) !important; }
   ::view-transition-old(vt-cab), ::view-transition-new(vt-cab), ::view-transition-old(vt-orla-t), ::view-transition-new(vt-orla-t),
   ::view-transition-old(vt-orla-b), ::view-transition-new(vt-orla-b), ::view-transition-old(vt-orla-l), ::view-transition-new(vt-orla-l),
   ::view-transition-old(vt-orla-r), ::view-transition-new(vt-orla-r), ::view-transition-old(vt-orla-mt), ::view-transition-new(vt-orla-mt),
-  ::view-transition-old(vt-orla-ml), ::view-transition-new(vt-orla-ml) { animation-duration: 350ms; animation-timing-function: var(--ease); }
+  ::view-transition-old(vt-orla-ml), ::view-transition-new(vt-orla-ml) { animation-duration: 350ms; animation-timing-function: var(--ease); animation-fill-mode: both; }
+  /* El «animation: none» de los grupos (arriba) tambien pone fill-mode: none, que heredan la vieja y la nueva: pasados sus 350 ms
+     se quedaban las dos a opacidad 1 y, con plus-lighter, el marco se veia el doble de claro hasta que acababa la transicion (ya con
+     el hero de 450 ms; con la marca de seccion, siempre). «both» deja la vieja en 0 y la nueva en 1. Las estrellas de esquina no
+     tienen duracion propia (0 s): quedan directamente en la nueva. */
+  ::view-transition-old(vt-esq-tl), ::view-transition-new(vt-esq-tl), ::view-transition-old(vt-esq-tr), ::view-transition-new(vt-esq-tr),
+  ::view-transition-old(vt-esq-bl), ::view-transition-new(vt-esq-bl), ::view-transition-old(vt-esq-br), ::view-transition-new(vt-esq-br) { animation-fill-mode: both; }
   /* la cabecera es transparente: sobre la pagina que se va (que sigue visible un instante, a veces desplazada) se leeria encima.
      El grupo (no el par vieja/nueva: el fondo bajo un plus-lighter aclara los bordes del texto) lleva el color de fondo de la hoja, igual que lo que hay detras: no se nota en reposo. */
   ::view-transition-group(vt-cab) { background: var(--vt-bg, #110d09); }
@@ -398,7 +410,24 @@ body.night-vision .hoja .esq svg { opacity: var(--orla-op) !important; }
   /* la miniatura que crece hasta la imagen principal (y al volver, al reves): la caja anima, la imagen se recorta, no se estira */
   ::view-transition-group(obs-hero) { animation-duration: 450ms; animation-timing-function: var(--ease); overflow: clip; }
   ::view-transition-old(obs-hero), ::view-transition-new(obs-hero) { height: 100%; object-fit: cover; }
+  /* La marca de seccion (Ronda 2 · 2): el filete de oro del elemento actual del menu viaja de la seccion vieja a la nueva. Es el MISMO
+     filete que ya hay en reposo (.cab-l[aria-current]::after, §4): solo recibe nombre, asi que sale del fundido de la cabecera y se desliza
+     (y se ensancha o estrecha, es una linea de 1 px) hasta el sitio de la nueva. Un solo elemento con ese nombre por pagina: la
+     seccion actual es una (sync_nav.py escribe un unico aria-current por seccion; el cajon movil y el pie no llevan el nombre).
+     «Herramientas» no es un enlace del menu sino el boton de la derecha, relleno de oro: su marca es un filete de 1 px en el borde
+     inferior del boton (oro sobre oro: no se ve en reposo) que es la meta o la salida del viaje. Sin seccion (portada, 404) la marca se
+     traza desde la izquierda al llegar y se recoge a la derecha al salir (:only-child). Con menos de 981 px el menu esta oculto: no hay
+     elemento que nombrar y queda el fundido. */
+  .cab-l[aria-current]::after, .cab-hw[aria-current]::after { view-transition-name: vt-marca; }
+  .vt-sin-marca .cab-l[aria-current]::after, .vt-sin-marca .cab-hw[aria-current]::after { view-transition-name: none; }   /* atlas2.js §6: pagina desplazada */
+  .cab-hw[aria-current]::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -1px; height: 1px; background: var(--gold); }
+  ::view-transition-group(vt-marca) { animation-duration: 450ms; animation-timing-function: var(--ease); }
+  ::view-transition-old(vt-marca), ::view-transition-new(vt-marca) { height: 100%; animation-duration: 450ms; animation-timing-function: var(--ease); }
+  ::view-transition-new(vt-marca):only-child { animation-name: vt-traza; animation-fill-mode: both; }
+  ::view-transition-old(vt-marca):only-child { animation-name: vt-recoge; animation-fill-mode: both; }
 }
+@keyframes vt-traza { from { clip-path: inset(0 100% 0 0); } }
+@keyframes vt-recoge { to { clip-path: inset(0 0 0 100%); } }
 @keyframes vt-sale { to { opacity: 0; } }
 @keyframes vt-entra { from { opacity: 0; } }
 @keyframes vt-asienta { from { transform: translateY(4px); } }
