@@ -418,6 +418,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Equipo ZWO: De la fábrica al observatorio remoto](https://www.youtube.com/shorts/gxnVU4VNd08) (2026-10-22)
 - **Modelo: Equipamiento**
   - [Stellafane 2026 — What an Experience! 🔭✨ #zwo #starparty #astronomy  #Stellafane (ZWO (YouTube))](https://www.youtube.com/shorts/xtxH2WVT_pU) (2026-08-21)
+- **Modelo: Holiday Sale**
+  - [ZWO lanza su venta de vacaciones: 10 productos de astrofotografía que vale la pena considerar](https://news.google.com/rss/articles/CBMipwFBVV95cUxOSlNPXzNUTnBxLWJXUEhUeUtDdDFvakpBRnFjSzBLNWxoUXJEc3pyRHk0dTkyNTNRWXFxMXdMbUZaaWxyVVg3aFlydmhNS2RiZF9RYWVGaTJSV1p1WUtuMHA4eFhCeF9JaGJBbUwyU2lDRW94VG1PZzlDWUFIZ2JDaHFRbEdEdkJUWmR3X2JQMmRKM25hUEVRdmVUb3JIek5ET0J5QUVaUQ?oc=5) (2026-12-02)
 - **Modelo: Oferta**
   - [ZWO Lanza Oferta Especial de Vacaciones: 10% de Descuento](https://www.youtube.com/shorts/hoWbEsZ0UGg) (2026-12-02)
 - **Modelo: S50 Pro**
@@ -487,6 +489,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: S50PRO**
   - [Review a 60 días del Telescopio SEESTAR S50PRO](https://www.youtube.com/watch?v=HyE0VaF8ZWs) (2026-10-10)
 - **Modelo: Seestar S30 Plus**
+  - [Presentación del Nuevo Telescopio All-in-One ZWO Seestar S30 Plus](https://www.youtube.com/watch?v=J69FBNX4kL4) (2026-12-02)
   - [ZWO presenta el Seestar S30 Plus, un telescopio inteligente todo en uno](https://www.youtube.com/watch?v=91k7O-5l40k) (2026-11-10)
 - **Modelo: Seestar S50 Pro**
   - [Seestar S50 Pro, Draco y Atlas: la batalla de los telescopios inteligentes](https://www.youtube.com/watch?v=uHKKxh2gV-A) (2026-10-25)
