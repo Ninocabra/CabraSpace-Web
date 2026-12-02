@@ -740,7 +740,8 @@ def serie_card(o, lang):
     text = SERIE_TEXT.get(o["slug"])
     text = tr(text, lang) if text else esc((o.get("description") or {}).get(lang, ""))
     title = (o.get("title_html") or {}).get(lang) or esc(obs_title(o, lang))
-    pic = f'<img src="{img}" alt="{esc(thumb_alt(o, lang))}"{wh(img_size(img))} loading="lazy">'
+    # The series card opens Observaciones and is the LCP on phones since the compact hero (C10): load it first.
+    pic = f'<img src="{img}" alt="{esc(thumb_alt(o, lang))}"{wh(img_size(img))} fetchpriority="high">'
     return (f'<a class="serie" href="{fname(obs_page(o), lang)}" id="serie" data-kind="{o["kind"]}" data-vt="{o["slug"]}">'
             f'<span class="lam-marco">{lam_img(pic, badge, o)}</span>'
             f'<span class="serie-tx"><span class="etq">{T("Serie", "Series")(lang)}</span>{lam_meta(o, lang, year=True)}'
