@@ -887,6 +887,14 @@ body.night-vision .cap-dot { box-shadow: none; }
 @media (max-width: 520px) {
   html:not(.fit-js) .cartela--larga .cartela-l { display: none; }
 }
+/* R2 · 6 (2-XII-2026): en un movil (375-390 px) la miniatura de una curva de luz cabia en media columna (~150 x 100 px) y no se leia.
+   Las laminas de tipo grafica (img.encaja: las curvas de transito) ocupan la fila entera, y su miniatura se encuadra en la parte util,
+   el panel principal con la curva y su leyenda (sin el titulo, que ya esta debajo, ni los residuos y la masa de aire): 5:2 en lugar de la
+   grafica entera en una caja de 112 px. Las fotografias siguen a dos columnas. La fila «anterior / siguiente» (.lam--fila) no se toca. */
+@media (max-width: 520px) {
+  .lam:not(.lam--fila):has(img.encaja) { grid-column: 1 / -1; }
+  .lam:not(.lam--fila) .lam-marco img.encaja { height: auto; aspect-ratio: 5 / 2; object-position: 50% 23%; object-fit: cover; }
+}
 /* F4: cartelas de lamina mas largas (el subtitulo): > 40 caracteres, sin rotulo por debajo de 760 px; > 52, por
    debajo de 960 px (medido: la del eclipse se salia de su columna entre 540 y 860 px) */
 @media (max-width: 760px) { html:not(.fit-js) .cartela--l40 .cartela-l { display: none; } }
