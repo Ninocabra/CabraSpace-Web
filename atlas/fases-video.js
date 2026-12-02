@@ -63,8 +63,9 @@
     var ico = document.createElement('span');           // «▸»: at 375 px it is the whole label (atlas2.css hides the number)
     ico.className = 'fase-ico';
     ico.setAttribute('aria-hidden', 'true');
-    ico.textContent = '▸ ';
+    ico.textContent = '▸';
     b.appendChild(ico);
+    b.appendChild(document.createTextNode(' '));       // outside the inline-block icon, or the space collapses (F3, round-3 review)
     var num = document.createElement('span');           // on a phone only the «▸» shows (a second number under the hour read as noise, V3)
     num.className = 'fase-num';
     num.textContent = clock(s);

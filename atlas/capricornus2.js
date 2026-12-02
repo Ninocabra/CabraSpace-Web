@@ -164,6 +164,7 @@
   function setS(s) {
     s = clamp(s, 0, 1);
     setPaused(true); pauseAt = s * RUN;             // where ▶ will continue from
+    ui.classList.add('tocada');                     // R3·2: the «drag the ruler» hint has done its job (atlas2.css fades it)
     svg.style.opacity = '1';                        // the loop's fade must not leave the figure dim
     show(s);
   }

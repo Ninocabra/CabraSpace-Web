@@ -207,6 +207,10 @@ a.lnk:focus-visible svg, a.serie:focus-visible .lnk svg, a.herr:focus-visible .h
 .aviso-b::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--gold2); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
 .aviso:focus-visible .aviso-b::before { transform: scaleX(1); }
 @media (hover: hover) { .aviso:hover .aviso-b::before { transform: scaleX(1); } }
+/* R3·1 (jury round 2: CTAs that only change colour): the ▶ steps forward with the wipe */
+.aviso-b svg { transition: transform .45s var(--ease); }
+.aviso:focus-visible .aviso-b svg { transform: translateX(4px) scale(1.12); }
+@media (hover: hover) { .aviso:hover .aviso-b svg { transform: translateX(4px) scale(1.12); } }
 /* pie de la carta: rotulo y control de tiempo, centrados bajo la figura */
 .heroe-pie { position: absolute; z-index: 1; left: var(--cap-x); bottom: 18px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: max-content; max-width: 470px; }
 .heroe-pie figcaption { display: flex; align-items: baseline; gap: 12px; padding: 0 12px; background: radial-gradient(closest-side, rgba(var(--bg-rgb), .92), rgba(var(--bg-rgb), 0)); }
@@ -241,6 +245,17 @@ a.lnk:focus-visible svg, a.serie:focus-visible .lnk svg, a.herr:focus-visible .h
 .cap-txt { display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 196px; }
 .cap-age { font-family: var(--f-fell); font-style: italic; font-size: 16px; line-height: 1.15; color: var(--tx); white-space: nowrap; }
 .cap-era { font-family: var(--f-mono); font-size: 10.5px; line-height: 1.2; letter-spacing: .14em; text-transform: uppercase; color: var(--t3); white-space: nowrap; }
+/* R3·2: «‹ drag the ruler… ›» under the bar until the first touch; then it fades and keeps its space (no layout shift).
+   Without JS the bar is hidden, and so is the hint. On hover the dot grows: the ruler shows it can be taken. */
+.cap-pista { margin: 0; padding: 0 14px; background: radial-gradient(closest-side, rgba(var(--bg-rgb), .92), rgba(var(--bg-rgb), 0)); font-family: var(--f-mono); font-size: 10.5px; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); text-align: center; text-wrap: balance; transition: opacity .6s var(--ease); }
+@media (max-width: 520px) { .cap-pista { letter-spacing: .04em; } }
+@media (max-width: 1080px) { .heroe-pie { max-width: 100%; box-sizing: border-box; } }   /* F4: never wider than the hero */
+.cap-time.tocada + .cap-pista { pointer-events: none; user-select: none; -webkit-user-select: none; }   /* at 390 px the line fits whole, chevrons included */
+.cap-time[hidden] + .cap-pista { display: none; }
+.cap-time.tocada + .cap-pista { opacity: 0; }
+.cap-dot { transition: transform .3s var(--ease); }
+.cap-track:focus-visible .cap-dot { transform: scale(1.45); }
+@media (hover: hover) { .cap-track:hover .cap-dot { transform: scale(1.45); } }
 
 /* ---------------------------------------------------------------- 8. grabados (mascaras)
    <span class="grab grab-refractor" aria-hidden="true"></span>  + ancho (o alto) puesto por el contexto.
@@ -470,6 +485,15 @@ a.herr:focus-visible .herr-lam { transform: translateX(-3px); }
 .fase-ir { margin-top: 4px; min-height: 28px; padding: 4px 6px; border: 0; background: none; color: var(--t3); font: 400 11.5px/1.2 var(--f-mono); letter-spacing: .02em; white-space: nowrap; cursor: pointer; transition: color .35s var(--ease); }
 @media (hover: hover) { .fase-ir:hover { color: var(--gold2); } }
 .fase-ir:focus-visible { color: var(--gold2); outline: 1px solid var(--gold); outline-offset: 1px; }
+.fase-ico { display: inline-block; transition: transform .35s var(--ease); }             /* R3·1: the ▸ steps forward */
+.fase-ir:focus-visible .fase-ico { transform: translateX(3px); }
+@media (hover: hover) { .fase-ir:hover .fase-ico { transform: translateX(3px); } }
+/* R3·1: the big plate of a detail page (a.lam-marco straight in the page, not inside a .lam card): the frame turns gold and a
+   second hair-line opens out of it, like a plate being lifted. The picture itself is not touched (a clip-path on it would cut
+   its 1 px outline, F2 of the round-3 review). With reduced motion the second line just appears (no transition, §17). */
+a.lam-marco[data-lupa] { outline: 1px solid transparent; outline-offset: 0; transition: border-color .4s var(--ease), outline-color .4s var(--ease), outline-offset .5s var(--ease); }
+a.lam-marco[data-lupa]:focus-visible { border-color: var(--gold); outline-color: var(--c); outline-offset: 6px; }
+@media (hover: hover) { a.lam-marco[data-lupa]:hover { border-color: var(--gold); outline-color: var(--c); outline-offset: 6px; } }
 
 /* ---------------------------------------------------------------- 11. filas de bitacora
    <ol class="bit"><li><a class="bit-f" href><span class="bit-d">5 · XI</span>
@@ -562,7 +586,9 @@ a.bit-f:focus-visible .bit-a { transform: translateX(4px); }
 .cats li:first-child a { border-top: 1px solid var(--line); }
 .cats a:focus-visible { color: var(--gold2); }
 @media (hover: hover) { .cats a:hover { color: var(--gold2); } }
-.cats svg { flex: none; color: var(--gold); }
+.cats svg { flex: none; color: var(--gold); transition: transform .35s var(--ease); }    /* R3·1: the → steps forward */
+.cats a:focus-visible svg { transform: translateX(4px); }
+@media (hover: hover) { .cats a:hover svg { transform: translateX(4px); } }
 /* grupos de una pagina, cada uno con su rotulo sobrio y un filete hasta el margen:
    <div class="grupo"><h2 class="grupo-t">Fotografia</h2> ... </div>  (los filtros los ocultan con hidden) */
 .grupo[hidden] { display: none; }
@@ -601,6 +627,9 @@ a.bit-f:focus-visible .bit-a { transform: translateX(4px); }
 .miga { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-bottom: -10px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--t3); transition: color .2s; }
 .miga:focus-visible { color: var(--gold2); }
 @media (hover: hover) { .miga:hover { color: var(--gold2); } }
+.miga svg { transition: transform .35s var(--ease); }                                   /* R3·1: the ‹ steps back */
+.miga:focus-visible svg { transform: translateX(-4px); }
+@media (hover: hover) { .miga:hover svg { transform: translateX(-4px); } }
 /* cabecera a la par: titulo a la izquierda y entradilla a la derecha, cuando el grabado de la pagina
    es el friso que va debajo (Herramientas, Bitacora): <div class="pag-cab pag-cab--par"><div class="pag-tx">
    ...h1</div><p class="entradilla">...</p></div> */
@@ -667,6 +696,11 @@ a.bit-f:focus-visible .bit-a { transform: translateX(4px); }
 .ref-n { padding-top: .2em; font-family: var(--f-mono); font-size: 12px; text-align: right; color: var(--gold); }
 .ref-tx i { color: var(--tx); }
 .ref-tx a { color: var(--gold2); text-decoration: underline; text-decoration-color: var(--c2); text-underline-offset: 3px; overflow-wrap: anywhere; }
+/* R3·3 (jury round 2: reference links 17 px tall): ~25 px targets (WCAG 2.5.8) without moving the text. Vertical padding on an
+   INLINE box grows its hit area, not the line; it stays inline so a long link still wraps with the text (F5/F6, round-3 review:
+   inline-block + negative margins overlapped two links on consecutive lines by 8 px) */
+.ref-tx a { padding: 3px 0; }
+@media (max-width: 700px) { .ref-tx a { padding: 4px 0; } }   /* 14 px text there: 4 px each side reaches 24 */
 .ref-tx a:focus-visible { text-decoration-color: var(--gold2); }
 @media (hover: hover) { .ref-tx a:hover { text-decoration-color: var(--gold2); } }
 .ref-est { display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid var(--line); font-family: var(--f-mono); font-size: 10px; line-height: 1.7; letter-spacing: .14em; text-transform: uppercase; color: var(--t3); white-space: nowrap; }
@@ -930,12 +964,14 @@ body.night-vision .cap-dot { box-shadow: none; }
    para igualar la especificidad; esta hoja va despues. */
 @media (prefers-reduced-motion: reduce) {
   a.lnk:focus-visible svg, a.serie:focus-visible .lnk svg, a.herr:focus-visible .herr-ir svg, a.bit-f:focus-visible .bit-a,
+  .aviso:focus-visible .aviso-b svg, .miga:focus-visible svg, .cats a:focus-visible svg, .fase-ir:focus-visible .fase-ico, .cap-track:focus-visible .cap-dot,
   a.herr:focus-visible::before, a.herr:focus-visible::after, a.herr:focus-visible .herr-lam,
   :is(.lam, .serie, .fases-l a):focus-visible .ret::before, :is(.lam, .serie, .fases-l a):focus-visible .ret::after,
   :is(.lam, .serie, .fases-l a):focus-visible .ret i::before, :is(.lam, .serie, .fases-l a):focus-visible .ret i::after { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) and (hover: hover) {
   a.lnk:hover svg, a.serie:hover .lnk svg, a.herr:hover .herr-ir svg, a.bit-f:hover .bit-a,
+  .aviso:hover .aviso-b svg, .miga:hover svg, .cats a:hover svg, .fase-ir:hover .fase-ico, .cap-track:hover .cap-dot,
   a.herr:hover::before, a.herr:hover::after, a.herr:hover .herr-lam,
   :is(.lam, .serie, .fases-l a):hover .ret::before, :is(.lam, .serie, .fases-l a):hover .ret::after,
   :is(.lam, .serie, .fases-l a):hover .ret i::before, :is(.lam, .serie, .fases-l a):hover .ret i::after { transform: none; }
