@@ -884,7 +884,7 @@ body.night-vision .cap-dot { box-shadow: none; }
   .fases--saltos .fases-l li { position: relative; }
   .fases--saltos .fases-l li > a { position: static; }
   .fase-ir { display: block; width: 100%; min-height: 32px; margin-top: 2px; padding: 4px 0; font-size: 15px; line-height: 1; letter-spacing: 0; color: var(--gold); }   /* V3: a whole-cell target, just the «▸» */
-  .fase-num { display: none; }
+  .fase-num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* hidden to the eye, still read (.sr) */
   .relato { font-size: 16.5px; }
   .refs li { font-size: 14px; padding-left: 0; }
   /* registro */

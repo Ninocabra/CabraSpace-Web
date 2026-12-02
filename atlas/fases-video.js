@@ -58,7 +58,8 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'fase-ir';
-    b.setAttribute('aria-label', panel.getAttribute('data-ver').replace('{t}', hora) + ' (' + clock(s) + ')');   // visible text in the name (WCAG 2.5.3)
+    // No aria-label: the name is the button's own text, «0:29» + a hidden «Ver en el vídeo desde las 18:31», so the visible text is always
+    // part of it (axe label-content-name-mismatch, WCAG 2.5.3; with an aria-label the phone's lone «▸» did not match).
     var ico = document.createElement('span');           // «▸»: at 375 px it is the whole label (atlas2.css hides the number)
     ico.className = 'fase-ico';
     ico.setAttribute('aria-hidden', 'true');
@@ -68,6 +69,10 @@
     num.className = 'fase-num';
     num.textContent = clock(s);
     b.appendChild(num);
+    var sr = document.createElement('span');
+    sr.className = 'sr';
+    sr.textContent = ' · ' + panel.getAttribute('data-ver').replace('{t}', hora);
+    b.appendChild(sr);
     b.addEventListener('click', function () { go(s); });
     li.appendChild(b);
   });
