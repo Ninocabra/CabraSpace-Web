@@ -13,6 +13,10 @@ import json
 
 SITE = "https://cabraspace.com"
 DEFAULT_OG_IMAGE = f"{SITE}/logo.png"
+# Social card of the section pages (1200 x 630, img/og/<section>-<lang>.jpg, made by tools/og_cards.py). A page that sets its
+# own <meta name="cabra:og-image"> (the plates: their photograph) keeps it; the rest still use the logo.
+OG_CARDS = {"index.html": "portada", "herramientas.html": "herramientas", "observaciones.html": "observaciones",
+            "bitacora.html": "bitacora", "programas.html": "programas"}      # by the ES name; the EN twin follows
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Pares ES <-> EN. index.html es el único cuyo gemelo no sigue el patrón "-en".
@@ -49,12 +53,18 @@ def build_block(fname):
     txt = open(path, encoding="utf-8", errors="replace").read()
     title = extract(txt, r"<title>(.*?)</title>")
     desc = extract(txt, r'<meta name="description" content="([^"]*)"')
-    og_image = extract(txt, r'<meta name="cabra:og-image" content="([^"]*)"') or DEFAULT_OG_IMAGE
+    og_image = extract(txt, r'<meta name="cabra:og-image" content="([^"]*)"')
 
     lang = lang_of(fname)
     twin = twin_of(fname)
     es_file = fname if lang == "es" else twin
     en_file = fname if lang == "en" else twin
+    card = OG_CARDS.get(es_file) if not og_image else None
+    if card:
+        og_image = f"{SITE}/img/og/{card}-{lang}.jpg"
+    og_image = og_image or DEFAULT_OG_IMAGE
+    og_size = ('  <meta property="og:image:width" content="1200">\n'
+               '  <meta property="og:image:height" content="630">\n') if card else ""
 
     self_url = url_for(fname)
     es_url = url_for(es_file)
@@ -88,7 +98,7 @@ def build_block(fname):
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
   <meta property="og:image" content="{og_image}">
-  <meta name="twitter:card" content="summary_large_image">
+{og_size}  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{title}">
   <meta name="twitter:description" content="{desc}">
   <meta name="twitter:image" content="{og_image}">
@@ -103,7 +113,8 @@ def pages():
     for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
         f = os.path.basename(path)
         if f.startswith("borrador-") or f in ("pi-workflow.html", "pi-workflow-en.html",
-                                               "cabrascripts.html", "cabrascripts-en.html"):
+                                               "cabrascripts.html", "cabrascripts-en.html",
+                                               "404.html"):             # 404: no canonical, no hreflang, not in the sitemap
             continue
         out.append(path)
     return out

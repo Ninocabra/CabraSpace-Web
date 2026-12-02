@@ -230,9 +230,19 @@ def img_size(rel):
     """(width, height) of a local PNG or JPEG read from its header, or None. Stdlib only (no Pillow here)."""
     try:
         with open(os.path.join(ROOT, rel), "rb") as f:
-            head = f.read(24)
+            head = f.read(32)
             if head[:8] == b"\x89PNG\r\n\x1a\n":
                 return struct.unpack(">II", head[16:24])
+            if head[:4] == b"RIFF" and head[8:12] == b"WEBP":          # WebP (the -m.webp thumbnails): lossy, lossless, extended
+                kind = head[12:16]
+                if kind == b"VP8 ":
+                    return struct.unpack("<HH", head[26:30])[0] & 0x3FFF, struct.unpack("<HH", head[26:30])[1] & 0x3FFF
+                if kind == b"VP8L":
+                    bits = struct.unpack("<I", head[21:25])[0]
+                    return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+                if kind == b"VP8X":
+                    return int.from_bytes(head[24:27], "little") + 1, int.from_bytes(head[27:30], "little") + 1
+                return None
             if head[:2] != b"\xff\xd8":
                 return None
             f.seek(2)
@@ -437,7 +447,7 @@ def lam_card(o, lang, cls="lam", kind_attr=True, note=""):
     """<a class="lam"> plate card (atlas2.css §10). data-kind lets the Observations filters hide it. `note` goes under the title."""
     thumb = thumb_src(o)
     enc = ' class="encaja"' if o["kind"] == "transit" else ""
-    img = f'<img{enc} src="{thumb}" alt="{esc(thumb_alt(o, lang))}" loading="lazy">' if thumb else ""
+    img = f'<img{enc} src="{thumb}" alt="{esc(thumb_alt(o, lang))}"{wh(img_size(thumb))} loading="lazy">' if thumb else ""
     da = f' data-kind="{o["kind"]}"' if kind_attr else ""
     return (f'<a class="{cls}" href="{fname(obs_page(o), lang)}"{da} data-vt="{o["slug"]}"><span class="lam-marco">{lam_img(img, o=o)}</span>'
             f'{lam_meta(o, lang)}<span class="lam-t">{nb_title(o, lang)}</span>{note}</a>')
@@ -450,6 +460,90 @@ def friso(kind, aria, num, caption):
 
 FILETE = '<div class="filete" aria-hidden="true"></div>'
 LAM_WORD = T("láminas", "plates")
+
+
+# ---------------------------------------------------------------- log rows, pre-rendered (D1 / J-wpo, 2-XII-2026)
+# The robots update latest.json, equipamiento.json, novedades.json and youtube_courses.json WITHOUT regenerating the HTML, so
+# the browser still reads them and repaints the list (the inline scripts of the Bitácora and the home). What this file adds is
+# the first paint: the same rows as of the last build, so the lists, the filter counters and the closing line are already in
+# the HTML. Before, they were empty and filled in after fetch(), and the page jumped (CLS 0,132 measured on the Bitácora).
+# The functions below port, line by line, the JavaScript of build_bitacora() and build_home(): same order, same dates, same
+# label (their output and the script's must stay equal while the data does not change).
+ARR_SVG = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
+           'stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>')
+LOG_TAG = {"hw": T("Equipo", "Equipment"), "sw": T("Software", "Software"), "yt": T("Curso", "Course")}
+YT_UNIT = {"a": "y", "m": "mo", "d": "d", "sem.": "wk", "h": "h"}
+LOG_PAGE = 25                                            # rows of the first paint (= `shown` of the script)
+
+
+def load_json_list(name):
+    try:
+        with open(os.path.join(ROOT, name), encoding="utf-8") as f:
+            data = json.load(f)
+        return data
+    except (OSError, ValueError):
+        return []
+
+
+def log_cap(s):
+    s = s or ""
+    return s[:1] + s[1:].lower() if s == s.upper() else s
+
+
+def log_rel(s, lang):
+    """«Emitido hace 3 a» / «hace 3 a» -> «hace 3 a» (ES) · «3 y ago» (EN)."""
+    s = re.sub(r"^Emitido\s+", "", s or "")
+    m = lang == "en" and re.match(r"^hace (\d+) (a|m|d|sem\.|h)$", s)
+    return f"{m.group(1)} {YT_UNIT[m.group(2)]} ago" if m else s
+
+
+def log_rows(lang):
+    """Rows of the whole record (hardware, software, courses), newest first, like the script of the Bitácora."""
+    sfx = "en" if lang == "en" else "es"
+    rows = []
+    for x in load_json_list("equipamiento.json"):
+        rows.append({"k": "hw", "date": x.get("date") or "", "t": x.get("title_" + sfx) or "",
+                     "src": x.get("source") or log_cap(x.get("category_" + sfx)), "url": x.get("url") or ""})
+    for x in load_json_list("novedades.json"):
+        rows.append({"k": "sw", "date": x.get("date") or "", "t": x.get("title_" + sfx) or "",
+                     "src": log_cap(x.get("category_" + sfx)), "url": x.get("url") or ""})
+    for x in load_json_list("youtube_courses.json"):
+        rows.append({"k": "yt", "date": "", "rel": x.get("published_relative") or "", "t": x.get("title_" + sfx) or "",
+                     "src": x.get("author") or "", "url": x.get("url") or ""})
+    rows.sort(key=lambda r: r["date"], reverse=True)            # stable, like Array.prototype.sort
+    return rows
+
+
+def log_items(rows, lang, home=False):
+    out, prev = [], None
+    for r in rows:
+        dl = short_date(r["date"], lang) if r["date"] else log_rel(r.get("rel"), lang)
+        same = dl == prev
+        prev = dl
+        tag = LOG_TAG[r["k"]](lang)
+        if home:
+            out.append(f'<li><a class="bit-f" href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer"><span class="bit-d">{dl}</span>'
+                       f'<span class="bit-t">{esc(r["t"])}</span><span class="bit-g">{tag}</span></a></li>')
+            continue
+        src = f'<span class="bit-s">{esc(r["src"])}</span>' if r["src"] and r["src"].lower() != tag.lower() else ""
+        out.append(f'<li><a class="bit-f{" is-mismo" if same else ""}" href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer">'
+                   f'<span class="bit-d">{esc(dl or "—")}</span><span class="bit-t">{esc(r["t"])}{src}</span>'
+                   f'<span class="bit-g">{tag}</span><span class="bit-a">{ARR_SVG}</span></a></li>')
+    return "".join(out)
+
+
+def log_home_rows(lang):
+    """The 4 most recent entries of latest.json (software and hardware), like the script of the home."""
+    sfx = "en" if lang == "en" else "es"
+    try:
+        with open(os.path.join(ROOT, "latest.json"), encoding="utf-8") as f:
+            j = json.load(f)
+    except (OSError, ValueError):
+        return []
+    rows = [{"k": k, "date": x.get("date") or "", "t": x.get("title_" + sfx) or "", "src": "", "url": x.get("url") or ""}
+            for k, key in (("sw", "software"), ("hw", "hardware")) for x in (j.get(key) or [])]
+    rows.sort(key=lambda r: r["date"], reverse=True)
+    return rows[:4]
 
 
 def home_picks(obs, n=4):
@@ -562,7 +656,7 @@ def build_home(lang, obs):
         <h2 class="tit-2">{T("Bitácora", "Logbook")(lang)}</h2>
         <p class="sub">{T("Equipo, software y cursos, cada día.", "Equipment, software and courses, every day.")(lang)}</p>
       </header>
-      <ol class="bit bit--compacta" id="home-log" data-lang="{lang}"></ol>
+      <ol class="bit bit--compacta" id="home-log" data-lang="{lang}">{log_items(log_home_rows(lang), lang, home=True)}</ol>
       <a class="lnk" href="{fname("bitacora.html", lang)}">{T("Toda la bitácora", "The whole logbook")(lang)}{ARROW}</a>
     </div>
   </div>
@@ -593,11 +687,13 @@ def build_home(lang, obs):
     var TAG = en ? {{ sw: 'Software', hw: 'Equipment' }} : {{ sw: 'Software', hw: 'Equipo' }};
     function d(s) {{ var p = (s || '').split('-'); return p.length < 3 ? '' : (en ? (+p[2]) + ' ' + M[+p[1] - 1] : (+p[2]) + ' · ' + M[+p[1] - 1]); }}
     function esc(s) {{ var e = document.createElement('span'); e.textContent = s || ''; return e.innerHTML; }}
+    /* The first paint is already in the HTML (build_atlas.py, log_items); this repaints it with the data of the day.
+       '<' + 'a' is split on purpose: a static crawler takes a string holding a whole link tag for a real link (404). */
     fetch('latest.json').then(function (r) {{ return r.json(); }}).then(function (j) {{
       var all = (j.software || []).map(function (x) {{ x.k = 'sw'; return x; }}).concat((j.hardware || []).map(function (x) {{ x.k = 'hw'; return x; }}));
       all.sort(function (a, b) {{ return (b.date || '').localeCompare(a.date || ''); }});
       box.innerHTML = all.slice(0, 4).map(function (x) {{
-        return '<li><a class="bit-f" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="bit-d">' + d(x.date) + '</span>'
+        return '<li><' + 'a class="bit-f" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="bit-d">' + d(x.date) + '</span>'
           + '<span class="bit-t">' + esc(en ? x.title_en : x.title_es) + '</span><span class="bit-g">' + TAG[x.k] + '</span></a></li>';
       }}).join('');
     }}).catch(function () {{ box.innerHTML = ''; }});
@@ -622,7 +718,7 @@ def serie_card(o, lang):
     text = SERIE_TEXT.get(o["slug"])
     text = tr(text, lang) if text else esc((o.get("description") or {}).get(lang, ""))
     title = (o.get("title_html") or {}).get(lang) or esc(obs_title(o, lang))
-    pic = f'<img src="{img}" alt="{esc(thumb_alt(o, lang))}" loading="lazy">'
+    pic = f'<img src="{img}" alt="{esc(thumb_alt(o, lang))}"{wh(img_size(img))} loading="lazy">'
     return (f'<a class="serie" href="{fname(obs_page(o), lang)}" id="serie" data-kind="{o["kind"]}" data-vt="{o["slug"]}">'
             f'<span class="lam-marco">{lam_img(pic, badge, o)}</span>'
             f'<span class="serie-tx"><span class="etq">{T("Serie", "Series")(lang)}</span>{lam_meta(o, lang, year=True)}'
@@ -846,10 +942,17 @@ def build_programas(lang):
 
 
 def build_bitacora(lang):
+    rows = log_rows(lang)
+    counts = {"all": len(rows), **{k: sum(1 for r in rows if r["k"] == k) for k in ("hw", "sw", "yt")}}
+    n_all = counts["all"]
+    fin = ("—" if not n_all else
+           (f"The {LOG_PAGE} most recent entries of {n_all}. The rest, in the full catalogues." if lang == "en"
+            else f"Las {LOG_PAGE} entradas más recientes de {n_all}. El resto, en los catálogos completos.") if n_all > LOG_PAGE else
+           (f"All {n_all} entries." if lang == "en" else f"Las {n_all} entradas."))
     kinds = [("all", T("Todo", "All")), ("hw", T("Equipo", "Equipment")), ("sw", T("Software", "Software")), ("yt", T("Cursos", "Courses"))]
     chips = "\n          ".join(
         f'<button class="chip{" is-on" if k == "all" else ""}" type="button" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}">'
-        f'{l(lang)} <small data-n="{k}"></small></button>' for k, l in kinds)
+        f'{l(lang)} <small data-n="{k}">{counts[k]}</small></button>' for k, l in kinds)
     more = [("equipamiento.html", T("Catálogo de equipo", "Equipment catalogue")), ("novedades.html", T("Novedades de software", "Software news")),
             ("cursos-youtube.html", T("Cursos de YouTube", "YouTube courses")),
             ("divulgacion-coffeebreak.html", T("Archivo: Coffee Break, señal y ruido", "Archive: Coffee Break podcast"))]
@@ -888,16 +991,18 @@ def build_bitacora(lang):
       <header class="reg-cab">
         <h2 id="t-reg">{T("Todo, lo más reciente primero", "Everything, newest first")(lang)}</h2>
       </header>
-      <ol class="bit bit--reg" id="reg" data-lang="{lang}"></ol>
-      <p class="reg-fin" id="reg-fin">{T("Cargando…", "Loading…")(lang)}</p>
-      <div class="reg-mas" id="reg-mas" hidden><button type="button" class="btn-linea" id="more">{T("Cargar más", "Load more")(lang)}</button></div>
+      <ol class="bit bit--reg" id="reg" data-lang="{lang}">{log_items(rows[:LOG_PAGE], lang)}</ol>
+      <p class="reg-fin" id="reg-fin">{fin}</p>
+      <div class="reg-mas" id="reg-mas"{"" if n_all > LOG_PAGE else " hidden"}><button type="button" class="btn-linea" id="more">{T("Cargar más", "Load more")(lang)}</button></div>
     </div>
   </div>
 </section>
 """
     js = """  <script>
   /* Registro: lee los tres JSON que actualizan los robots (equipamiento, novedades, cursos), cuenta cada filtro,
-     pinta las 25 entradas más recientes y oculta la fecha repetida de un mismo día. */
+     pinta las 25 entradas más recientes y oculta la fecha repetida de un mismo día. La primera pintura (lista, cifras y
+     línea de cierre) ya viene en el HTML (build_atlas.py, log_items): esto la repinta con los datos del día.
+     '<' + 'a' va partido a propósito: un rastreador estático toma una cadena con la etiqueta de enlace entera por un enlace real (404). */
   (function () {
     var list = document.getElementById('reg'); if (!list) return;
     var en = list.getAttribute('data-lang') === 'en';
@@ -934,7 +1039,7 @@ def build_bitacora(lang):
         var dl = r.date ? d(r.date) : rel(r.rel), same = dl === prev;
         prev = dl;
         var src = r.src && r.src.toLowerCase() !== TAG[r.k].toLowerCase() ? '<span class="bit-s">' + esc(r.src) + '</span>' : '';
-        return '<li><a class="bit-f' + (same ? ' is-mismo' : '') + '" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">'
+        return '<li><' + 'a class="bit-f' + (same ? ' is-mismo' : '') + '" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">'
           + '<span class="bit-d">' + esc(dl || '—') + '</span><span class="bit-t">' + esc(r.t) + src + '</span>'
           + '<span class="bit-g">' + TAG[r.k] + '</span><span class="bit-a">' + ARR + '</span></a></li>';
       }).join('');
@@ -1244,7 +1349,32 @@ def build_obs_page(o, obs, lang):
     body = re.sub(r"\n[ \t]*(?=\n)", "", body)        # blocks a plate does not have leave no blank lines
     og = o.get("og") or obs_thumb(o)
     lupa = f'  <script src="atlas/lupa.js?v={LUPA_V}" defer></script>'      # plate lupa (G4): only on the plate pages
-    return page(lang, obs_page(o), f"{title} · CabraSpace", desc, body, og_image=og, extra_js=lupa, interior="a2", main_extra=main_attrs(o))
+    meta = (o.get("meta_description") or {}).get(lang) or desc          # <meta description> <= 160; `description` is also the visible entradilla
+    return page(lang, obs_page(o), f"{title} · CabraSpace", meta, body, og_image=og, extra_js=lupa, interior="a2", main_extra=main_attrs(o))
+
+
+# ---------------------------------------------------------------- 404 (D1 / C4, 2-XII-2026)
+def build_404():
+    """404.html, which GitHub Pages serves for any missing path (also nested ones: sync_nav.py makes its links root-absolute).
+    There is only one 404 per site, so it is ES with the same sentence in EN, discreetly. The header already carries the menu:
+    the body has a single way out, to the home page."""
+    body = f"""
+<div class="wrap">
+  <div class="pag-cab">
+    <div class="pag-tx">
+      {cartela("Tabula Ø", "Folio extraviado")}
+      <h1 class="tit-1">Esta lámina no está <em class="gi">en el cuaderno</em>.</h1>
+      <p class="entradilla" lang="en"><span class="fell">This plate is not in the notebook.</span></p>
+      <a class="btn-linea" href="index.html">Volver a la portada<span class="caps btn-en" lang="en">Back to the home page</span>{ARROW}</a>
+    </div>
+    <div class="pag-grab"><span class="grab grab-octante" aria-hidden="true"></span></div>
+  </div>
+</div>
+{FILETE}
+"""
+    return page("es", "404.html", "Folio extraviado · CabraSpace",
+                "Esta lámina no está en el cuaderno: la página que buscas no existe o ha cambiado de sitio. This plate is not in the notebook.",
+                body, extra_head='\n  <meta name="robots" content="noindex">', interior="a2")
 
 
 # ---------------------------------------------------------------- main
@@ -1266,6 +1396,8 @@ def main():
         for o in obs:
             write(fname(obs_page(o), lang), build_obs_page(o, obs, lang))
             n += 1
+    write("404.html", build_404())
+    n += 1
     print(f"build_atlas: {n} páginas escritas ({len(obs)} observaciones).")
 
 

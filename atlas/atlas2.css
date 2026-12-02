@@ -627,6 +627,10 @@ a.herr:focus-visible .herr-lam { transform: translateX(-3px); }
 .ficha > div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 11px 2px; border-bottom: 1px dotted var(--pt); }
 .ficha dt { font-size: 15px; color: var(--t3); }
 .ficha dd { font-family: var(--f-mono); font-size: 13.5px; color: var(--tx); text-align: right; }
+/* la 404 (D1): el botón lleva la salida en ES y, en inglés, una segunda etiqueta; en un móvil no cabe y la frase inglesa ya está encima */
+@media (max-width: 560px) { .btn-linea .btn-en { display: none; } }
+/* cifras que se alinean en columna (D1): fechas de la bitacora y del registro, y valores de las fichas tecnicas */
+.ficha dd, .bit-d, .lam-meta, .coord { font-variant-numeric: tabular-nums; }
 /* filtros: <div class="chips"><button class="chip is-on">Todo</button>...</div> */
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
 .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); background: none; color: var(--t2); font-family: var(--f-sans); font-size: 15px; cursor: pointer; transition: border-color .2s, color .2s, background-color .2s; }

@@ -21,7 +21,7 @@
   <title>CabraSpace Web (beta) - CabraSpace</title>
   <meta name="description" content="Sistema web de procesamiento y análisis de imágenes astronómicas basado en el cockpit de PixInsight. Estirado, calibración y mezcla en tiempo real.">
   
-  <link rel="stylesheet" href="index.css?v=20261202c">
+  <link rel="stylesheet" href="index.css?v=20261202d">
 
   <!-- REDISEÑO-FASE1B: fuentes del cockpit (Space Grotesk UI + JetBrains Mono datos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1293,10 +1293,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/cabraspace-imaging-workflow.html", "name": "CabraSpace Web (beta) - CabraSpace", "description": "Sistema web de procesamiento y análisis de imágenes astronómicas basado en el cockpit de PixInsight. Estirado, calibración y mezcla en tiempo real.", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomía"}, {"@type": "Thing", "name": "Astrofotografía"}, {"@type": "Thing", "name": "Tránsitos de exoplanetas"}, {"@type": "Thing", "name": "Procesado de imagen"}]}}</script>
   <!-- SEO-AUTO-END -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261202c">
-  <link rel="stylesheet" href="atlas/atlas2.css?v=20261202c">
-  <link rel="stylesheet" href="atlas/tools-base.css?v=20261202c">
-  <link rel="stylesheet" href="atlas/tools.css?v=20261202c">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261202d">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261202d">
+  <link rel="stylesheet" href="atlas/tools-base.css?v=20261202d">
+  <link rel="stylesheet" href="atlas/tools.css?v=20261202d">
 </head>
 <body>
   <!-- FOUC Preventer for Night Mode -->
@@ -1314,6 +1314,7 @@
   <div class="hoja" data-marco><div class="hoja-in">
   <header id="navbar" class="cab">
     <!-- NAV-AUTO: cabecera, cajón y pie generados por tools/sync_nav.py; editar ahí y re-ejecutar -->
+    <a class="cab-salto" href="#contenido">Saltar al contenido</a>
     <svg class="cab-filtros" width="0" height="0" aria-hidden="true" focusable="false"><filter id="cb-noche" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.17 0.57 0.06 0 0  0.008 0.028 0.003 0 0  0 0 0 0 0  0 0 0 1 0"></feColorMatrix></filter></svg>
     <div class="cab-bar">
       <a href="index.html" class="cab-logo" aria-label="CabraSpace, inicio"><img src="atlas/img/logo-gold.png" alt="" width="30" height="36"><span>CabraSpace</span></a>
@@ -1346,7 +1347,7 @@
   <div class="filete" aria-hidden="true"></div>
 
   <!-- Main Content -->
-  <main class="container piw-container">
+  <main id="contenido" tabindex="-1" class="container piw-container">
     <!-- REDISEÑO: grano vintage del cockpit (no cubre la imagen, ver z-index) -->
     <div class="piw-grain" aria-hidden="true"></div>
     <!-- AI-CREDITS-BEGIN -->
@@ -1377,7 +1378,7 @@
         <div class="piw-tab-content active" id="tab-pre">
           <!-- SECCIÓN 1: Selección y Carga -->
           <div class="piw-section">
-            <h3 class="piw-section-title">Selección y Carga</h3>
+            <h2 class="piw-section-title">Selección y Carga</h2>
             
             <div class="piw-segmented-control">
               <button class="piw-segment-btn" data-mode="rgb-split">R+G+B</button>
@@ -1463,7 +1464,7 @@
                   <option value="hoo">HOO (Bicolor: R=Ha, G=OIII, B=OIII)</option>
                   <option value="hso">HSO (R=Ha, G=SII, B=OIII)</option>
                 </select>
-                <a href="pixelmath.html" class="piw-link" target="_blank" style="display:block; font-size:0.65rem; margin-top:4px; text-align:right; color:var(--gold-secondary); text-decoration:none;">Ver fórmulas en PixelMath-teca ↗</a>
+                <a href="pixelmath.html" class="piw-link" target="_blank" rel="noopener" style="display:block; font-size:0.65rem; margin-top:4px; text-align:right; color:var(--gold-secondary); text-decoration:none;">Ver fórmulas en PixelMath-teca ↗</a>
                 <div id="nb-formula-sliders-container" style="margin-top: 6px;"></div>
               </div>
               <div style="display: flex; gap: 8px;">
@@ -1492,7 +1493,7 @@
 
           <!-- SECCIÓN 2: Crop (Recorte) -->
           <div class="piw-section collapsed" id="sectionCrop" data-apply="crop">
-            <h3 class="piw-section-title">Crop (Recorte)</h3>
+            <h2 class="piw-section-title">Crop (Recorte)</h2>
             <div class="piw-readout-lbl" id="lblCropStatus">● Sin selección</div>
             <div class="piw-crop-hint">Mantén <strong>SHIFT</strong> + arrastra en la imagen para dibujar un rectángulo de recorte. Arrastra los bordes/esquinas para redimensionar.</div>
             <div style="display: flex; gap: 8px;">
@@ -1503,7 +1504,7 @@
 
           <!-- SECCIÓN 3: Plate Solving -->
           <div class="piw-section collapsed" id="sectionSolve">
-            <h3 class="piw-section-title">Plate Solving</h3>
+            <h2 class="piw-section-title">Plate Solving</h2>
             <div class="piw-readout-lbl" id="lblSolveStatus">● No resuelto</div>
             <div style="display: flex; gap: 8px;">
               <button class="piw-btn primary" id="btnSolveImage" style="flex:1;">Resolver Imagen</button>
@@ -1512,7 +1513,7 @@
 
           <!-- SECCIÓN 4: Gradient Correction -->
           <div class="piw-section collapsed" id="sectionGradient" data-apply="gradient">
-            <h3 class="piw-section-title">Gradient Correction</h3>
+            <h2 class="piw-section-title">Gradient Correction</h2>
             <select class="piw-select" id="selGradientAlgo">
               <option value="graxpert_ia" selected>GraXpert - GraXpert Team (Extracción de fondo IA)</option>
               <option value="abe">ABE (Automatic Background Extractor)</option>
@@ -1604,8 +1605,8 @@
 
           <!-- SECCIÓN 5: Calibración de Color (Activa / Parcial) -->
           <div class="piw-section collapsed" data-apply="calibration">
-            <h3 class="piw-section-title">Color Calibration</h3>
-            <span class="piw-eyebrow">ELIGE UN MÉTODO</span>
+            <h2 class="piw-section-title">Color Calibration</h2>
+            <span class="piw-eyebrow">Elige un método</span>
             
             <!-- SPCC (Fotométrica) -->
             <div class="piw-action-card" id="cardSPCC">
@@ -1662,7 +1663,7 @@
 
           <!-- SECCIÓN 6: Deconvolución (Activa / Parcial) -->
           <div class="piw-section collapsed" data-apply="deconv">
-            <h3 class="piw-section-title">Deconvolución</h3>
+            <h2 class="piw-section-title">Deconvolución</h2>
             <select class="piw-select" id="selDeconAlgo">
               <option value="rl_auto" selected>Richardson-Lucy (auto-PSF, rápida)</option>
               <option value="cosmic_ia">Cosmic Clarity IA - Seti Astro</option>
@@ -1759,7 +1760,7 @@
         <!-- Contenido Tab 1: Estirado (Stretching) -->
         <div class="piw-tab-content" id="tab-stretch">
           <div class="piw-section collapsed">
-            <h3 class="piw-section-title">Star Split (Separación)</h3>
+            <h2 class="piw-section-title">Star Split (Separación)</h2>
             <label class="piw-checkbox-row" style="display:none;">
               <input type="checkbox" id="chkStarlessView"> Trabajar capa sin estrellas (Starless)
             </label>
@@ -1781,7 +1782,7 @@
           </div>
 
           <div class="piw-section collapsed" data-apply="stretch">
-            <h3 class="piw-section-title">Algoritmo de Estirado</h3>
+            <h2 class="piw-section-title">Algoritmo de Estirado</h2>
             <select class="piw-select" id="selStretchAlgo">
               <option value="stf">Auto STF (PixInsight Screen Transfer)</option>
               <option value="ghs">AutoGHS (Generalised Hyperbolic)</option>
@@ -1900,7 +1901,7 @@
           <!-- SASPRO-TO-STRETCH-BEGIN -->
           <!-- SECCIÓN 14: SAS Pro (100% JS: autoghs.js + stretches JS) -->
           <div class="piw-section collapsed" id="sectionSaspro" style="display:none;" data-apply="saspro">
-            <h3 class="piw-section-title">Statistical / Star Stretch (SAS Pro)</h3>
+            <h2 class="piw-section-title">Statistical / Star Stretch (SAS Pro)</h2>
             <div style="margin-bottom: 8px;">
               <button class="piw-btn primary" id="btnInitSaspro" style="width:100%;">Inicializar Entorno Python</button>
               <div class="piw-readout-lbl" id="lblSasproStatus" style="font-size:0.65rem; margin-top:4px; text-align:center;">● No Inicializado</div>
@@ -1950,7 +1951,7 @@
         <div class="piw-tab-content" id="tab-post">
           <!-- SECCIÓN 1: Reducción de Ruido (Noise Reduction) - Desactivado -->
           <div class="piw-section collapsed" data-apply="noise">
-            <h3 class="piw-section-title">Reducción de Ruido</h3>
+            <h2 class="piw-section-title">Reducción de Ruido</h2>
             <select class="piw-select" id="selPostNoiseAlgo">
               <option value="deepsnr" selected>DeepSNR - Nikita Misiura</option>
               <option value="cosmic">Cosmic Clarity - Seti Astro</option>
@@ -2183,7 +2184,7 @@
 
           <!-- SECCIÓN 2: Enfoque (Sharpening) - Desactivado -->
           <div class="piw-section collapsed" data-apply="sharpen">
-            <h3 class="piw-section-title">Enfoque / Detalles</h3>
+            <h2 class="piw-section-title">Enfoque / Detalles</h2>
             <select class="piw-select" id="selPostSharpAlgo">
               <option value="usm">Unsharp Mask</option>
               <option value="hdr">HDR Multiscale Transform</option>
@@ -2338,7 +2339,7 @@
 
           <!-- SECCIÓN 3: Balance de Color - Desactivado -->
           <div class="piw-section collapsed" data-apply="balance">
-            <h3 class="piw-section-title">Color Balance</h3>
+            <h2 class="piw-section-title">Color Balance</h2>
             <label class="piw-live-toggle piw-disabled-control"><input type="checkbox" id="chkPostColorBalanceLive" disabled> Live — preview en tiempo real</label>
             <div class="piw-readout-lbl" id="lblPostColorBalanceReadout"><b>Mean:</b> -- | <b>Target:</b> -- | <b>Shift:</b> --</div>
             <div class="piw-colorbalance-wheel-container">
@@ -2433,7 +2434,7 @@
 
           <!-- SECCIÓN 4: Curvas (Curves) - Desactivado -->
           <div class="piw-section collapsed" data-apply="curves">
-            <h3 class="piw-section-title">Curves (Curvas)</h3>
+            <h2 class="piw-section-title">Curves (Curvas)</h2>
             <label class="piw-live-toggle piw-disabled-control"><input type="checkbox" id="chkPostCurvesLive" disabled> Live — preview en tiempo real</label>
             <select class="piw-select" id="selPostCurvesChan">
               <option value="K">RGB/K</option>
@@ -2496,7 +2497,7 @@
 
           <!-- SECCIÓN 6: Generador de Máscaras (Activa / Parcial) -->
           <div class="piw-section collapsed" data-apply="mask">
-            <h3 class="piw-section-title">Generador de Máscaras</h3>
+            <h2 class="piw-section-title">Generador de Máscaras</h2>
             <label class="piw-live-toggle"><input type="checkbox" id="chkMaskLive"> Live — preview en tiempo real</label>
             <select class="piw-select" id="selMaskType">
               <option value="range">Range Selection (Luminancia)</option>
@@ -2615,7 +2616,7 @@
         <!-- Contenido Tab 3: Mezcla de Canales (estilo Photoshop, drag & drop) -->
         <div class="piw-tab-content" id="tab-combine">
           <div class="piw-section">
-            <h3 class="piw-section-title">Mezcla de Capas</h3>
+            <h2 class="piw-section-title">Mezcla de Capas</h2>
             <div class="piw-mix-help">Arrastra las etiquetas a la <b>pila de capas</b>. La de <b>arriba se funde sobre</b> las de abajo (como Photoshop). Reordena arrastrando. <b>Clic derecho</b> en una capa: opacidad.</div>
 
             <div class="piw-mix-sublabel">Imágenes disponibles</div>
@@ -2637,7 +2638,7 @@
         <div class="piw-tab-content" id="tab-enhance">
           <!-- COLOR MIXER -->
           <div class="piw-section" data-apply="colormixer">
-            <h3 class="piw-section-title">Color Mixer</h3>
+            <h2 class="piw-section-title">Color Mixer</h2>
             <span class="piw-eyebrow">COLOR SELECTIVO POR BANDAS DE TONO</span>
             <label class="piw-live-toggle"><input type="checkbox" id="chkCmLive"> Live — preview en tiempo real</label>
             <select class="piw-select" id="selCmBand"></select>
@@ -2667,7 +2668,7 @@
 
           <!-- DETAIL & CONTRAST -->
           <div class="piw-section collapsed" data-apply="detail">
-            <h3 class="piw-section-title">Detail &amp; Contrast</h3>
+            <h2 class="piw-section-title">Detail &amp; Contrast</h2>
             <label class="piw-live-toggle"><input type="checkbox" id="chkDetailLive"> Live — preview en tiempo real</label>
             <select class="piw-select" id="selDetailAlgo">
               <option value="localContrast">Local Contrast (Clarity)</option>
@@ -2710,7 +2711,7 @@
         <!-- Contenido Tab 6: Anotación (catálogo local + WCS del Plate Solving; motor en src/piw/22-anotacion.js) -->
         <div class="piw-tab-content" id="tab-annotate">
           <div class="piw-section">
-            <h3 class="piw-section-title">Anotación de Objetos</h3>
+            <h2 class="piw-section-title">Anotación de Objetos</h2>
             <span class="piw-eyebrow">NGC · IC · MESSIER · SHARPLESS · BARNARD</span>
             <div class="piw-annot-status" id="lblAnnotWcs">Sin solución astrométrica.</div>
             <button class="piw-btn" id="btnAnnotGoSolve" style="width:100%; display:none;">Ir a Plate Solving (pestaña Pre)</button>
@@ -2889,6 +2890,6 @@
   <script src="pi-workflow.min.js?v=20260703m"></script>
   
   
-  <script src="atlas/atlas2.js?v=20261202c"></script>
+  <script src="atlas/atlas2.js?v=20261202d"></script>
 </body>
 </html>

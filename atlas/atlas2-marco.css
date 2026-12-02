@@ -63,6 +63,9 @@
   --ah: 0px;                              /* cabecera fija de Atlas I (81px): ya no hay; ver CONVIVENCIA */
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
+/* Seleccion de texto (D1, 2-XII-2026): oro sobre carbon; de noche, rojo sobre negro (las variables ya cambian en body.night-vision). */
+::selection { background: var(--gold); color: var(--bg); }
+
 /* Modo noche en PENUMBRA (D5, Nino 12-11-2026: para usar junto al telescopio). Antes (F1) el texto se habia
    subido a 4,5:1+ (tx 6,3 · t2 5,9 · t3 4,9). Ahora se baja el brillo y se fija un minimo legible.
    Contraste WCAG medido sobre --bg #050000 (y sobre --s2 #170404, la caja mas clara):
@@ -191,6 +194,11 @@ body.night-vision {
 .cab img { display: block; max-width: 100%; }
 .cab button { font: inherit; color: inherit; margin: 0; }
 .cab a:focus-visible, .cab button:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+/* Saltar al contenido (D1): primer elemento enfocable de cada pagina (sync_nav.py). Oculto sin foco (recorte, no display:none: tiene
+   que poder recibirlo); con foco se dibuja justo debajo de la cabecera (no tapa el logo), con el mismo anillo de foco que el resto. Apunta a <main id="contenido">. */
+.cab .cab-salto { position: absolute; z-index: 10; left: clamp(16px, 3vw, 40px); top: calc(100% + 10px); width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 1px solid var(--gold); background: var(--bg); color: var(--gold2); font-size: 14.5px; font-weight: 500; line-height: 1; }
+.cab .cab-salto:focus-visible { width: auto; height: auto; overflow: visible; clip-path: none; padding: 13px 18px; }
+main:focus { outline: none; }
 .cab-filtros { position: absolute; width: 0; height: 0; overflow: hidden; }
 .cab-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0 24px; height: 64px; padding: 10px clamp(16px, 3vw, 40px); }
 .cab-logo { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }

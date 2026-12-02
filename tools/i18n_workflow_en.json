@@ -128,8 +128,8 @@
     "en": "          <!-- SECTION 1: Selection & Load -->"
   },
   {
-    "es": "            <h3 class=\"piw-section-title\">Selección y Carga</h3>",
-    "en": "            <h3 class=\"piw-section-title\">Selection & Load</h3>"
+    "es": "            <h2 class=\"piw-section-title\">Selección y Carga</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Selection & Load</h2>"
   },
   {
     "es": "                <span class=\"piw-label\">Resolución de trabajo</span>\n                <select class=\"piw-res-inline\" id=\"selWorkRes\" title=\"Lado largo máximo de la imagen de trabajo. Más alto = más detalle pero más lento y más memoria. Se aplica al cargar la imagen.\">",
@@ -180,8 +180,8 @@
     "en": "                <label class=\"piw-label-row\" style=\"font-size: 0.72rem; margin-bottom: 4px;\">NB Palette:</label>"
   },
   {
-    "es": "                <a href=\"pixelmath.html\" class=\"piw-link\" target=\"_blank\" style=\"display:block; font-size:0.65rem; margin-top:4px; text-align:right; color:var(--gold-secondary); text-decoration:none;\">Ver fórmulas en PixelMath-teca ↗</a>",
-    "en": "                <a href=\"pixelmath-en.html\" class=\"piw-link\" target=\"_blank\" style=\"display:block; font-size:0.65rem; margin-top:4px; text-align:right; color:var(--gold-secondary); text-decoration:none;\">View formulas in PixelMath-teca ↗</a>"
+    "es": "                <a href=\"pixelmath.html\" class=\"piw-link\" target=\"_blank\" rel=\"noopener\" style=\"display:block; font-size:0.65rem; margin-top:4px; text-align:right; color:var(--gold-secondary); text-decoration:none;\">Ver fórmulas en PixelMath-teca ↗</a>",
+    "en": "                <a href=\"pixelmath-en.html\" class=\"piw-link\" target=\"_blank\" rel=\"noopener\" style=\"display:block; font-size:0.65rem; margin-top:4px; text-align:right; color:var(--gold-secondary); text-decoration:none;\">View formulas in PixelMath-teca ↗</a>"
   },
   {
     "es": "                <button class=\"piw-btn primary\" id=\"btnCombineNB\" style=\"flex:1;\" disabled>Combinar Canales NB</button>\n                <button class=\"piw-btn\" id=\"btnSeparateNB\" style=\"flex:1;\" disabled>Por Separado</button>",
@@ -204,8 +204,8 @@
     "en": "          <!-- SECTION 2: Crop -->"
   },
   {
-    "es": "            <h3 class=\"piw-section-title\">Crop (Recorte)</h3>\n            <div class=\"piw-readout-lbl\" id=\"lblCropStatus\">● Sin selección</div>\n            <div class=\"piw-crop-hint\">Mantén <strong>SHIFT</strong> + arrastra en la imagen para dibujar un rectángulo de recorte. Arrastra los bordes/esquinas para redimensionar.</div>",
-    "en": "            <h3 class=\"piw-section-title\">Crop</h3>\n            <div class=\"piw-readout-lbl\" id=\"lblCropStatus\">● No selection</div>\n            <div class=\"piw-crop-hint\">Hold <strong>SHIFT</strong> + drag on image to draw a crop rectangle. Drag edges/corners to resize.</div>"
+    "es": "            <h2 class=\"piw-section-title\">Crop (Recorte)</h2>\n            <div class=\"piw-readout-lbl\" id=\"lblCropStatus\">● Sin selección</div>\n            <div class=\"piw-crop-hint\">Mantén <strong>SHIFT</strong> + arrastra en la imagen para dibujar un rectángulo de recorte. Arrastra los bordes/esquinas para redimensionar.</div>",
+    "en": "            <h2 class=\"piw-section-title\">Crop</h2>\n            <div class=\"piw-readout-lbl\" id=\"lblCropStatus\">● No selection</div>\n            <div class=\"piw-crop-hint\">Hold <strong>SHIFT</strong> + drag on image to draw a crop rectangle. Drag edges/corners to resize.</div>"
   },
   {
     "es": "              <button class=\"piw-btn primary\" id=\"btnCropApplyCurrent\" disabled style=\"flex:1;\">Aplicar Actual</button>\n              <button class=\"piw-btn primary\" id=\"btnCropApplyAll\" disabled style=\"flex:1;\">Aplicar a Todo</button>",
@@ -268,7 +268,7 @@
     "en": "          <!-- SECTION 5: Color Calibration (Active / Partial) -->"
   },
   {
-    "es": "            <span class=\"piw-eyebrow\">ELIGE UN MÉTODO</span>",
+    "es": "            <span class=\"piw-eyebrow\">Elige un método</span>",
     "en": "            <span class=\"piw-eyebrow\">CHOOSE A METHOD</span>"
   },
   {
@@ -320,8 +320,8 @@
     "en": "          <!-- SECTION 6: Deconvolution (Active / Partial) -->"
   },
   {
-    "es": "            <h3 class=\"piw-section-title\">Deconvolución</h3>",
-    "en": "            <h3 class=\"piw-section-title\">Deconvolution</h3>"
+    "es": "            <h2 class=\"piw-section-title\">Deconvolución</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Deconvolution</h2>"
   },
   {
     "es": "              <option value=\"rl_auto\" selected>Richardson-Lucy (auto-PSF, rápida)</option>",
@@ -380,8 +380,8 @@
     "en": "        <!-- Tab 1: Stretching -->"
   },
   {
-    "es": "            <h3 class=\"piw-section-title\">Star Split (Separación)</h3>",
-    "en": "            <h3 class=\"piw-section-title\">Star Split (Separation)</h3>"
+    "es": "            <h2 class=\"piw-section-title\">Star Split (Separación)</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Star Split (Separation)</h2>"
   },
   {
     "es": "              <input type=\"checkbox\" id=\"chkStarlessView\"> Trabajar capa sin estrellas (Starless)",
@@ -400,8 +400,8 @@
     "en": "                <span class=\"piw-label\" title=\"Keeps nebula texture the model smooths. 0 = raw starless (max star removal).\">Recover nebula</span>"
   },
   {
-    "es": "            <h3 class=\"piw-section-title\">Algoritmo de Estirado</h3>",
-    "en": "            <h3 class=\"piw-section-title\">Stretch Algorithm</h3>"
+    "es": "            <h2 class=\"piw-section-title\">Algoritmo de Estirado</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Stretch Algorithm</h2>"
   },
   {
     "es": "              <option value=\"curves\">Curva Manual / Sigmoide</option>",
@@ -496,8 +496,8 @@
     "en": "          <!-- SECTION 1: Noise Reduction - Disabled -->"
   },
   {
-    "es": "            <h3 class=\"piw-section-title\">Reducción de Ruido</h3>",
-    "en": "            <h3 class=\"piw-section-title\">Noise Reduction</h3>"
+    "es": "            <h2 class=\"piw-section-title\">Reducción de Ruido</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Noise Reduction</h2>"
   },
   {
     "es": "              <option value=\"graxpert\">GraXpert Denoise - GraXpert Team (lento)</option>",
@@ -524,8 +524,8 @@
     "en": "          <!-- SECTION 2: Sharpening - Disabled -->"
   },
   {
-    "es": "            <h3 class=\"piw-section-title\">Enfoque / Detalles</h3>",
-    "en": "            <h3 class=\"piw-section-title\">Sharpening & Detail</h3>"
+    "es": "            <h2 class=\"piw-section-title\">Enfoque / Detalles</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Sharpening & Detail</h2>"
   },
   {
     "es": "              <input type=\"checkbox\" id=\"chkPostSharpUseMask\"> Usar máscara activa",
@@ -588,8 +588,8 @@
     "en": "          <!-- SECTION 4: Curves - Disabled -->"
   },
   {
-    "es": "            <h3 class=\"piw-section-title\">Curves (Curvas)</h3>",
-    "en": "            <h3 class=\"piw-section-title\">Curves</h3>"
+    "es": "            <h2 class=\"piw-section-title\">Curves (Curvas)</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Curves</h2>"
   },
   {
     "es": "                  <span class=\"piw-label\">Contraste</span>",
@@ -620,8 +620,8 @@
     "en": "          <!-- SECTION 6: Mask Generator (Active / Partial) -->"
   },
   {
-    "es": "            <h3 class=\"piw-section-title\">Generador de Máscaras</h3>",
-    "en": "            <h3 class=\"piw-section-title\">Mask Generator</h3>"
+    "es": "            <h2 class=\"piw-section-title\">Generador de Máscaras</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Mask Generator</h2>"
   },
   {
     "es": "              <option value=\"range\">Range Selection (Luminancia)</option>\n              <option value=\"color\">Color Mask (Tono de Color)</option>",
@@ -660,8 +660,8 @@
     "en": "        <!-- Tab 3: Channel Blending (Photoshop-style drag & drop) -->"
   },
   {
-    "es": "            <h3 class=\"piw-section-title\">Mezcla de Capas</h3>\n            <div class=\"piw-mix-help\">Arrastra las etiquetas a la <b>pila de capas</b>. La de <b>arriba se funde sobre</b> las de abajo (como Photoshop). Reordena arrastrando. <b>Clic derecho</b> en una capa: opacidad.</div>",
-    "en": "            <h3 class=\"piw-section-title\">Blending Layers</h3>\n            <div class=\"piw-mix-help\">Drag the tags into the <b>layer stack</b>. The <b>top layer blends over</b> the ones below (like Photoshop). Reorder by dragging. <b>Right-click</b> a layer: opacity.</div>"
+    "es": "            <h2 class=\"piw-section-title\">Mezcla de Capas</h2>\n            <div class=\"piw-mix-help\">Arrastra las etiquetas a la <b>pila de capas</b>. La de <b>arriba se funde sobre</b> las de abajo (como Photoshop). Reordena arrastrando. <b>Clic derecho</b> en una capa: opacidad.</div>",
+    "en": "            <h2 class=\"piw-section-title\">Blending Layers</h2>\n            <div class=\"piw-mix-help\">Drag the tags into the <b>layer stack</b>. The <b>top layer blends over</b> the ones below (like Photoshop). Reorder by dragging. <b>Right-click</b> a layer: opacity.</div>"
   },
   {
     "es": "            <div class=\"piw-mix-sublabel\">Imágenes disponibles</div>",
@@ -844,8 +844,8 @@
     "en": "        <!-- Tab 6 content: Annotation (local catalog + Plate Solving WCS; engine in src/piw/22-anotacion.js) -->"
   },
   {
-    "es": "            <h3 class=\"piw-section-title\">Anotación de Objetos</h3>",
-    "en": "            <h3 class=\"piw-section-title\">Object Annotation</h3>"
+    "es": "            <h2 class=\"piw-section-title\">Anotación de Objetos</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Object Annotation</h2>"
   },
   {
     "es": "            <div class=\"piw-annot-status\" id=\"lblAnnotWcs\">Sin solución astrométrica.</div>",

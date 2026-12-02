@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cursos de PixInsight en YouTube - CabraSpace</title>
   <meta name="description" content="Aprende a procesar astrofotografías en PixInsight de forma gratuita con nuestra base de datos de lecciones ordenadas por nivel de dificultad.">
-  <link rel="stylesheet" href="index.css?v=20261202c">
+  <link rel="stylesheet" href="index.css?v=20261202d">
   <style>
     /* Specific styles for YouTube Courses Page */
     /* Video Grid */
@@ -418,9 +418,9 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/cursos-youtube.html", "name": "Cursos de PixInsight en YouTube - CabraSpace", "description": "Aprende a procesar astrofotografías en PixInsight de forma gratuita con nuestra base de datos de lecciones ordenadas por nivel de dificultad.", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomía"}, {"@type": "Thing", "name": "Astrofotografía"}, {"@type": "Thing", "name": "Tránsitos de exoplanetas"}, {"@type": "Thing", "name": "Procesado de imagen"}]}}</script>
   <!-- SEO-AUTO-END -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261202c">
-  <link rel="stylesheet" href="atlas/atlas2.css?v=20261202c">
-  <link rel="stylesheet" href="atlas/tools-base.css?v=20261202c">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261202d">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261202d">
+  <link rel="stylesheet" href="atlas/tools-base.css?v=20261202d">
 </head>
 <body>
   <!-- FOUC Preventer for Night Mode -->
@@ -438,6 +438,7 @@
   <div class="hoja" data-marco><div class="hoja-in">
   <header id="navbar" class="cab">
     <!-- NAV-AUTO: cabecera, cajón y pie generados por tools/sync_nav.py; editar ahí y re-ejecutar -->
+    <a class="cab-salto" href="#contenido">Saltar al contenido</a>
     <svg class="cab-filtros" width="0" height="0" aria-hidden="true" focusable="false"><filter id="cb-noche" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.17 0.57 0.06 0 0  0.008 0.028 0.003 0 0  0 0 0 0 0  0 0 0 1 0"></feColorMatrix></filter></svg>
     <div class="cab-bar">
       <a href="index.html" class="cab-logo" aria-label="CabraSpace, inicio"><img src="atlas/img/logo-gold.png" alt="" width="30" height="36"><span>CabraSpace</span></a>
@@ -469,7 +470,7 @@
   </div>
   <div class="filete" aria-hidden="true"></div>
 
-  <main class="container cat-main">
+  <main id="contenido" tabindex="-1" class="container cat-main">
 
     <!-- Contenedor Principal del Explorador -->
     <section class="explorer-container">
@@ -736,11 +737,11 @@
           card.className = 'video-card';
           card.innerHTML = `
             <div class="video-thumbnail-container">
-              <img src="${hqThumb}" class="video-thumbnail" alt="${video.title_es}" loading="lazy">
+              <img src="${hqThumb}" class="video-thumbnail" width="480" height="360" alt="${video.title_es}" loading="lazy">
               <span class="video-length">${video.length || 'N/A'}</span>
             </div>
             <div class="video-content">
-              <h3 class="video-title" title="${video.title_es}">${video.title_es}</h3>
+              <h2 class="video-title" title="${video.title_es}">${video.title_es}</h2>
               <p class="video-summary" title="${video.summary_es}">${video.summary_es}</p>
               <div class="video-meta-row">
                 <span class="video-author">${video.author}</span>
@@ -802,6 +803,6 @@
   <script src="index.js"></script>
   
   
-  <script src="atlas/atlas2.js?v=20261202c"></script>
+  <script src="atlas/atlas2.js?v=20261202d"></script>
 </body>
 </html>

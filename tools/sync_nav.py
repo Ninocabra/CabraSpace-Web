@@ -20,6 +20,13 @@ Qué hace en cada *.html de la raíz (idempotente: re-ejecutar no cambia nada):
     (de justo antes de <header id="navbar"> a justo después del pie). El interior no se toca.
   - Cambia <script src="mobile-menu.js"> / atlas/atlas.js / atlas/atlas2.js por UN <script src="atlas/atlas2.js?v=...">.
 
+Salto al contenido (D1, 2-XII-2026): el primer elemento enfocable de cada página es «Saltar al contenido», dentro de la
+cabecera; apunta al <main id="contenido"> (a un <main> sin id se lo pone este fichero; con tabindex="-1" para que el foco
+pase de verdad). Visible solo con foco (atlas2-marco.css §4).
+404.html (D1): la genera build_atlas.py y GitHub Pages la sirve en cualquier ruta que no exista, también anidada
+(/a/b/c), así que aquí sus enlaces relativos se pasan a absolutos desde la raíz (rootify) y el conmutador ES/EN
+apunta a las dos portadas (no tiene gemela).
+
 La sección actual (aria-current) se escribe aquí, por el nombre del fichero (SECTIONS), no en JavaScript.
 El conmutador ES/EN apunta a la gemela de cada página (twin_of); si la gemela no existe, se avisa.
 Menú simple (decisión D7 de Nino): la cabecera ya no lleva «Lo último», así que una observación nueva
@@ -34,10 +41,11 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = "20261202c"
+VERSION = "20261202d"
 TWIN_OVERRIDES = {"index.html": "en.html", "en.html": "index.html"}
 SKIP = {"pi-workflow.html", "pi-workflow-en.html"}          # redirecciones sin cabecera
 SKIP_PREFIX = ("borrador-",)                                 # borradores de diseño
+ERROR_PAGES = {"404.html"}                                   # served by GitHub Pages at ANY missing path: root-absolute links
 # Capas de estilo propias de las 5 herramientas y de los 5 catálogos, en este orden. Desde F5 (cabecera Atlas II) van
 # DESPUÉS de atlas2.css: tools-base.css (convivencia: devuelve al interior lo que la base de atlas2.css le cambia) y, en las
 # herramientas, su capa propia. Los catálogos (F5b) solo llevan tools-base.css.
@@ -82,7 +90,7 @@ TEXT = {
         "home": "index.html", "obs": "Observaciones", "prog": "Programas", "bit": "Bitácora",
         "herr": "Herramientas web", "night": "Modo noche", "open": "Abrir menú", "close": "Cerrar menú",
         "home_label": "CabraSpace, inicio", "main_nav": "Principal", "drawer_nav": "Secciones", "foot_nav": "Pie de página",
-        "lang_nav": "Idioma",
+        "lang_nav": "Idioma", "skip": "Saltar al contenido",
         # cajón: I Herramientas · II Observaciones · III Bitácora · IV Programas (D2)
         "drawer_sub": {"herr": "Úsalas ahora · sin instalar", "obs": "Fotografía · Medidas", "bit": "Novedades",
                        "prog": "Para instalar"},
@@ -92,7 +100,7 @@ TEXT = {
         "home": "en.html", "obs": "Observations", "prog": "Software", "bit": "Logbook",
         "herr": "Web tools", "night": "Night mode", "open": "Open menu", "close": "Close menu",
         "home_label": "CabraSpace, home", "main_nav": "Main", "drawer_nav": "Sections", "foot_nav": "Footer",
-        "lang_nav": "Language",
+        "lang_nav": "Language", "skip": "Skip to content",
         "drawer_sub": {"herr": "Use them now · nothing to install", "obs": "Photography · Measurements", "bit": "News",
                        "prog": "Desktop software"},
         "youtube": "YouTube · @CabraSpace", "contact": "Contact",
@@ -147,6 +155,8 @@ def lang_links(fname):
     lang = lang_of(fname)
     es_file = fname if lang == "es" else twin_of(fname)
     en_file = fname if lang == "en" else twin_of(fname)
+    if fname in ERROR_PAGES:                       # a 404 has no twin: ES and EN lead to the two home pages
+        es_file, en_file = "index.html", "en.html"
     for f in (es_file, en_file):
         if not os.path.exists(os.path.join(ROOT, f)):
             print(f"  AVISO: {fname}: su gemela {f} no existe; el conmutador ES/EN apuntará a un 404")
@@ -166,6 +176,7 @@ def header(fname):
                      f'<b>{t[k]}</b><small>{t["drawer_sub"][k]}</small></a>' for n, k in NUMBERED)
     return (
         f'<header id="navbar" class="cab">\n    {MARKER}\n'
+        f'    <a class="cab-salto" href="#contenido">{t["skip"]}</a>\n'
         f'    {NIGHT_FILTER}\n'
         f'    <div class="cab-bar">\n'
         f'      <a href="{t["home"]}" class="cab-logo" aria-label="{t["home_label"]}"><img src="atlas/img/logo-gold.png" alt="" width="30" height="36"><span>CabraSpace</span></a>\n'
@@ -254,9 +265,24 @@ hoja_open_re = re.compile(re.escape(HOJA_OPEN) + r'\s*')
 hoja_close_re = re.compile(r'\s*' + re.escape(HOJA_CLOSE))
 
 
+main_re = re.compile(r'<main\b([^>]*)>')
+root_re = re.compile(r'(\s(?:href|src))="(?![a-zA-Z][a-zA-Z0-9+.-]*:|//|/|#)([^"]*)"')      # relative URL -> /URL
+unroot_re = re.compile(r'(\s(?:href|src))="/(?!/)([^"]*)"')                                 # /URL -> relative (to re-run)
+
+
+def main_id(m):
+    """<main> gets id="contenido" (target of the skip link) and tabindex="-1" (so focus really moves there)."""
+    attrs = m.group(1)
+    if re.search(r'\sid=', attrs):
+        return m.group(0)
+    return f'<main id="contenido" tabindex="-1"{attrs}>'
+
+
 def process(fname, txt):
     if not header_re.search(txt):
         return None
+    if fname in ERROR_PAGES:
+        txt = unroot_re.sub(r'\1="\2"', txt)
     # previous frame wrapper (re-run)
     txt = hoja_open_re.sub("", txt)
     txt = hoja_close_re.sub("", txt)
@@ -309,6 +335,9 @@ def process(fname, txt):
     # script
     txt = re.sub(r'[ \t]*' + js_re.pattern + r'[ \t]*\r?\n?', "", txt)
     txt = txt.replace("</body>", f"  {JS_TAG}\n</body>", 1)
+    txt = main_re.sub(main_id, txt, count=1)
+    if fname in ERROR_PAGES:
+        txt = root_re.sub(r'\1="/\2"', txt)
     return txt
 
 
