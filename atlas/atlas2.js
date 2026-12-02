@@ -247,6 +247,11 @@
       }
       return boxes[axis];
     };
+    // R6 review (Gemini F1, F2): every top tooltip is refitted when the window changes size and once the web fonts have arrived
+    // (IBM Plex Mono is wider than its fallback, enough to push a centred tip past the edge)
+    var fits = [], refitAll = function () { for (var i = 0; i < fits.length; i++) fits[i](); };
+    window.addEventListener('resize', refitAll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refitAll);
     var mark = function (axis, frac, text, extra, quiet) {
       var m = document.createElement('span'), tip = document.createElement('span'), sr = quiet ? null : document.createElement('p');
       m.className = 'mar' + (extra ? ' ' + extra : '');
@@ -259,13 +264,20 @@
       tip.textContent = text;
       m.appendChild(tip);
       m.style[axis === 't' ? 'left' : 'top'] = (frac * 100).toFixed(4) + '%';
-      if (axis === 't') m.addEventListener('mouseenter', function () {     // keep the tooltip on screen near the corners
+      box(axis).appendChild(m);
+      // keep the tooltip on screen near the corners. Also when it is placed, not only on hover: hidden (visibility) it still takes room,
+      // and a centred tip by the right edge widened the page by 11 px on desktop (jury r5, meridian at LST 0-2 h)
+      var fit = function () {
+        if (axis !== 't') return;
         tip.className = 'tip';
         var r = m.getBoundingClientRect(), half = tip.offsetWidth / 2, c = r.left + r.width / 2;
         if (c - half < 8) tip.className = 'tip izq'; else if (c + half > document.documentElement.clientWidth - 8) tip.className = 'tip der';
-      });
-      box(axis).appendChild(m);
-      return { el: m, tip: tip, sr: sr };
+      };
+      if (axis === 't') {                                                 // the plate's own index (fixed) and the meridian (moving; place() refits it)
+        m.addEventListener('mouseenter', fit);
+        fits.push(fit); fit();
+      }
+      return { el: m, tip: tip, sr: sr, fit: fit };
     };
     var merMode = skyMain.getAttribute('data-meridiano');    // "" = portada (with its line for screen readers) · "ambiente" = the quiet copy on the other page types
     if (merMode !== null) {
@@ -280,6 +292,7 @@
         mer.el.style.left = ((1 - h / 24) * 100).toFixed(4) + '%';
         if (mer.sr) mer.sr.textContent = txt;
         mer.tip.textContent = txt;
+        mer.fit();                                                          // the new text and place may now reach an edge
         // Ronda 2 · 7: between two placements the notch advances at the true sidereal rate (STEP ms of clock = STEP * 1.0027 of sidereal time), a
         // linear transform animation (compositor only: no layout); when it ends it is placed again at the exact instant, so it never drifts.
         // About 0.9 px a minute on a 1440 px page: the sky's own pace, not a spectacle. Nothing runs with reduced motion (the notch is only

@@ -90,7 +90,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "atl
 import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the animated figure, stdlib only here)
 
 # Atlas II pieces (F3)
-A2_ASSET_V = "20261204d"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
+A2_ASSET_V = "20261204e"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
 NOTAS_V = "20261203c"            # ?v= of atlas/notas.js (G9; its styles are atlas2.css §20: sync_nav VERSION)
 LUPA_V = "20261203c"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
 A2_FONTS = ('\n  <link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -637,7 +637,7 @@ def build_home(lang, obs):
         for k, (h, g, n, s, _, _, _) in enumerate(TOOLS[1:]))
     lams = "\n        ".join(lam_card(o, lang, kind_attr=False) for o in home_picks(obs))
     eclipse = next((o for o in obs if o["kind"] == "eclipse"), None)
-    aviso = (f'<a class="aviso" href="{fname(obs_page(eclipse), lang)}"><span class="aviso-k">{T("Nuevo", "New")(lang)}</span>'
+    aviso = (f'<a class="aviso" href="{fname(obs_page(eclipse), lang)}">{RET}<span class="aviso-k">{T("Nuevo", "New")(lang)}</span>'
              f'<span class="aviso-t">{T("Eclipse solar del 12 · VIII: el paso de la Luna, en vídeo.", "Solar eclipse of 12 August: the Moon crossing the Sun, on video.")(lang)}</span>'
              f'<span class="aviso-b">{T("Ver el vídeo", "Watch the video")(lang)}{PLAY}</span></a>') if eclipse else ""
     pause, play = T("Pausar la animación", "Pause the animation")(lang), T("Reanudar la animación", "Resume the animation")(lang)

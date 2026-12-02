@@ -20,6 +20,7 @@
      #cap-time  #cap-play  #cap-track  #cap-dot  #cap-age  #cap-era  .cap-tick[data-age]
    Sin JS, o con prefers-reduced-motion, queda el cielo de hoy; el boton permite
    arrancarla a mano.
+   Ronda 6 (3-XII-2026): con animacion, tambien arranca en el cielo de hoy (unos 3 s) y despues hace el viaje.
    G3 (3-XII-2026): la regla es un deslizador (#cap-track, role="slider"): se arrastra con raton o dedo, se
    mueve con flechas / Inicio / Fin / Re Pag / Av Pag (salto entre epocas), y pulsar una marca salta a ella.
    Tocar la regla pausa la animacion automatica y la figura queda en la epoca elegida; el boton la reanuda desde ahi.
@@ -161,6 +162,7 @@
   function kick() { if (!looping) { looping = true; requestAnimationFrame(frame); } }   // one loop at a time, however often it is asked
   btn.addEventListener('click', function () {
     setPaused(!paused);
+    if (paused) { svg.style.opacity = '1'; unghost(); }   // R6 review (Gemini F5a): paused in a fade, the figure must not stay dim
     if (!paused) {
       if (pauseAt >= RUN) pauseAt = 0;              // parked on «today»: there is nothing further on, so it starts again from the beginning
       kick();
@@ -248,7 +250,13 @@
     // no autoplay: today's sky (still movable by hand), and the button starts it by hand (from the beginning)
     setPaused(true); show(1);
   } else {
-    kick();
+    // Ronda 6 · 1 (jury r5): the first thing a visitor sees is today's Capricornus, solid and labelled, not a faint scatter millions of
+    // years back. The loop starts near the end of its «today» hold: OPEN ms on today's sky (the last FADE of them fading), then the
+    // journey from the first hominins as before.
+    var OPEN = 4000;
+    pauseAt = RUN + HOLD - OPEN;
+    show(1);                                        // R6 review (Gemini F5b): ruler and labels filled now, not on the first frame (it may never come
+    kick();                                         // if the ruler loads off screen and the keyboard reaches it first)
   }
 
   // for checks from the console or a test: where the animation puts things at a given age

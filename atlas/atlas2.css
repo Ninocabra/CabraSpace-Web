@@ -200,7 +200,7 @@ a.lnk:focus-visible svg, a.serie:focus-visible .lnk svg, a.herr:focus-visible .h
 .heroe-tx { display: flex; flex-direction: column; align-items: flex-start; max-width: min(540px, 44%); }
 .heroe-tx p { margin-top: 20px; font-size: 17.5px; line-height: 1.65; color: var(--t2); }
 /* la unica accion del heroe */
-.aviso { display: inline-flex; align-items: stretch; min-height: 58px; margin-top: 28px; background: var(--bg); border: 1px solid var(--c); outline: 1px solid var(--c2); outline-offset: 4px; text-align: left; }
+.aviso { position: relative; display: inline-flex; align-items: stretch; min-height: 58px; margin-top: 28px; background: var(--bg); border: 1px solid var(--c); outline: 1px solid var(--c2); outline-offset: 4px; text-align: left; }
 .aviso-k { display: flex; align-items: center; padding: 0 16px; font-family: var(--f-fell); font-style: italic; font-size: 20px; color: var(--gold2); border-right: 1px solid var(--line); }
 .aviso-t { display: flex; align-items: center; padding: 8px 18px; font-size: 15px; line-height: 1.45; color: var(--t2); }
 .aviso-b { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; background: var(--gold); color: var(--ink); font-size: 15.5px; font-weight: 600; white-space: nowrap; }
@@ -212,6 +212,11 @@ a.lnk:focus-visible svg, a.serie:focus-visible .lnk svg, a.herr:focus-visible .h
 .aviso-b svg { transition: transform .45s var(--ease); }
 .aviso:focus-visible .aviso-b svg { transform: translateX(4px) scale(1.12); }
 @media (hover: hover) { .aviso:hover .aviso-b svg { transform: translateX(4px) scale(1.12); } }
+/* Ronda 6 · 4 (jury r5: the CTA hover was only a lighter fill): the finder reticle of the plates closes on the notice, from 8 px
+   outside onto its outer rule (border 1 + outline-offset 4 + 1 px). Same .ret corners, shorter travel. */
+.aviso > .ret { inset: -6px; --d: 8px; }   /* -6: the corners' 1 px stroke lands on the outline (padding box -1 border -4 offset -1 width) */
+/* R6 review (Gemini F4): with reduced motion the corners do not travel, so they start where they would end (on the outline) */
+@media (prefers-reduced-motion: reduce) { .aviso > .ret { inset: 2px; } }
 /* pie de la carta: rotulo y control de tiempo, centrados bajo la figura */
 .heroe-pie { position: absolute; z-index: 1; left: var(--cap-x); bottom: 18px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: max-content; max-width: 470px; }
 .heroe-pie figcaption { display: flex; align-items: baseline; gap: 12px; padding: 0 12px; background: radial-gradient(closest-side, rgba(var(--bg-rgb), .92), rgba(var(--bg-rgb), 0)); }
@@ -388,14 +393,14 @@ picture { display: contents; }
 .ret, .ret i { position: absolute; inset: 0; display: block; pointer-events: none; }
 .ret { --k: 0; }
 .ret::before, .ret::after, .ret i::before, .ret i::after { content: ""; position: absolute; width: 16px; height: 16px; border: 1px solid var(--gold2); opacity: var(--k); transition: transform .5s var(--ease), opacity .4s; }
-.ret::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; transform: translate(calc(var(--k) * 14px), calc(var(--k) * 14px)); }
-.ret::after { top: -8px; right: -8px; border-left: 0; border-bottom: 0; transform: translate(calc(var(--k) * -14px), calc(var(--k) * 14px)); }
-.ret i::before { bottom: -8px; left: -8px; border-right: 0; border-top: 0; transform: translate(calc(var(--k) * 14px), calc(var(--k) * -14px)); }
-.ret i::after { bottom: -8px; right: -8px; border-left: 0; border-top: 0; transform: translate(calc(var(--k) * -14px), calc(var(--k) * -14px)); }
-:is(.lam, .serie, .fases-l a):focus-visible .ret { --k: 1; }
+.ret::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; transform: translate(calc(var(--k) * var(--d, 14px)), calc(var(--k) * var(--d, 14px))); }
+.ret::after { top: -8px; right: -8px; border-left: 0; border-bottom: 0; transform: translate(calc(var(--k) * var(--d, 14px) * -1), calc(var(--k) * var(--d, 14px))); }
+.ret i::before { bottom: -8px; left: -8px; border-right: 0; border-top: 0; transform: translate(calc(var(--k) * var(--d, 14px)), calc(var(--k) * var(--d, 14px) * -1)); }
+.ret i::after { bottom: -8px; right: -8px; border-left: 0; border-top: 0; transform: translate(calc(var(--k) * var(--d, 14px) * -1), calc(var(--k) * var(--d, 14px) * -1)); }
+:is(.lam, .serie, .fases-l a, .aviso):focus-visible .ret { --k: 1; }
 :is(.lam, .serie):focus-visible .lam-img img { transform: scale(1.025); clip-path: inset(1.22%); }
 @media (hover: hover) {
-  :is(.lam, .serie, .fases-l a):hover .ret { --k: 1; }
+  :is(.lam, .serie, .fases-l a, .aviso):hover .ret { --k: 1; }
   :is(.lam, .serie):hover .lam-img img { transform: scale(1.025); clip-path: inset(1.22%); }
 }
 /* reducir movimiento: sin transiciones (regla de §17); la reticula aparece sin desplazarse y la imagen no se acerca */
@@ -976,15 +981,15 @@ body.night-vision .cap-dot { box-shadow: none; }
   a.lnk:focus-visible svg, a.serie:focus-visible .lnk svg, a.herr:focus-visible .herr-ir svg, a.bit-f:focus-visible .bit-a,
   .aviso:focus-visible .aviso-b svg, .miga:focus-visible svg, .cats a:focus-visible svg, .fase-ir:focus-visible .fase-ico, .cap-track:focus-visible .cap-dot,
   a.herr:focus-visible::before, a.herr:focus-visible::after, a.herr:focus-visible .herr-lam,
-  :is(.lam, .serie, .fases-l a):focus-visible .ret::before, :is(.lam, .serie, .fases-l a):focus-visible .ret::after,
-  :is(.lam, .serie, .fases-l a):focus-visible .ret i::before, :is(.lam, .serie, .fases-l a):focus-visible .ret i::after { transform: none; }
+  :is(.lam, .serie, .fases-l a, .aviso):focus-visible .ret::before, :is(.lam, .serie, .fases-l a, .aviso):focus-visible .ret::after,
+  :is(.lam, .serie, .fases-l a, .aviso):focus-visible .ret i::before, :is(.lam, .serie, .fases-l a, .aviso):focus-visible .ret i::after { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) and (hover: hover) {
   a.lnk:hover svg, a.serie:hover .lnk svg, a.herr:hover .herr-ir svg, a.bit-f:hover .bit-a,
   .aviso:hover .aviso-b svg, .miga:hover svg, .cats a:hover svg, .fase-ir:hover .fase-ico, .cap-track:hover .cap-dot,
   a.herr:hover::before, a.herr:hover::after, a.herr:hover .herr-lam,
-  :is(.lam, .serie, .fases-l a):hover .ret::before, :is(.lam, .serie, .fases-l a):hover .ret::after,
-  :is(.lam, .serie, .fases-l a):hover .ret i::before, :is(.lam, .serie, .fases-l a):hover .ret i::after { transform: none; }
+  :is(.lam, .serie, .fases-l a, .aviso):hover .ret::before, :is(.lam, .serie, .fases-l a, .aviso):hover .ret::after,
+  :is(.lam, .serie, .fases-l a, .aviso):hover .ret i::before, :is(.lam, .serie, .fases-l a, .aviso):hover .ret i::after { transform: none; }
 }
 
 /* ---------------------------------------------------------------- 18. lupa de placa (G4 + G5, 2-XII-2026)
