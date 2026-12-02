@@ -510,21 +510,22 @@
       };
     }
 
+    // Scraped text (Reddit, forums, YouTube, LLM output) is untrusted: escape before it reaches innerHTML.
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+    function link(u) { u = String(u || '').trim(); return /^https?:\/\/[^\s"<>]+$/i.test(u) ? u : ''; }   // only http(s) reaches an href
+
     function highlightText(text, query) {
-      if (!query) return text;
-      const tokens = query.split(/\s+/).filter(Boolean);
-      if (tokens.length === 0) return text;
-      
-      let highlighted = text;
-      const sortedTokens = [...tokens].sort((a, b) => b.length - a.length);
-      
-      sortedTokens.forEach(token => {
-        const escapedToken = token.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
-        const regex = new RegExp(`(${escapedToken})`, 'gi');
-        highlighted = highlighted.replace(regex, '<mark class="search-highlight">$1</mark>');
-      });
-      
-      return highlighted;
+      const safe = esc(text);
+      if (!query) return safe;
+      // Deduped and capped: a crafted ?search= with thousands of tokens must not freeze the page.
+      const tokens = [...new Set(String(query).slice(0, 200).split(/\s+/).filter(Boolean))].slice(0, 20)
+        .map(t => esc(t).replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'))
+        .sort((a, b) => b.length - a.length);
+      if (tokens.length === 0) return safe;
+      // Tokens are tried first, so searching '&' or '"' still highlights; otherwise a whole entity made by
+      // esc() is consumed intact, so searching 'amp' can never split '&amp;'.
+      const regex = new RegExp(`(${tokens.join('|')})|(&#?[a-z0-9]+;)`, 'gi');
+      return safe.replace(regex, (m, tok, ent) => tok ? '<mark class="search-highlight">' + tok + '</mark>' : ent);
     }
 
     let newsData = [];
@@ -755,15 +756,15 @@
           <div class="feature-card news-card">
             <div class="feature-card-content news-card-content">
               <div class="news-card-meta">
-                <span class="card-date">${dateStr}</span>
-                <span class="card-category">${item.category_en}</span>
+                <span class="card-date">${esc(dateStr)}</span>
+                <span class="card-category">${esc(item.category_en)}</span>
               </div>
               <div class="news-card-body">
                 <h2 style="font-family: var(--font-display); font-weight: 600; font-size:0.95rem; margin:0 0 6px 0; text-transform: none; letter-spacing: normal;">${titleHtml}</h2>
                 <p style="margin:0; font-size:0.8rem; line-height:1.4; color:var(--text-secondary);">${summaryHtml}</p>
               </div>
               <div class="news-card-action">
-                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="card-link">View Resource ↗</a>
+                ${link(item.url) ? `<a href="${esc(link(item.url))}" target="_blank" rel="noopener noreferrer" class="card-link">View Resource ↗</a>` : ''}
               </div>
             </div>
           </div>
