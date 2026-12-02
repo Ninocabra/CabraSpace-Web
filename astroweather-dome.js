@@ -40,7 +40,7 @@
   var C_GALAXY = [0.88, 0.86, 0.80];   // lo unico que se ve en la noche perfecta
   var C_MOON = [0.32, 0.55, 1.00];     // azul
   var C_DUST = [1.00, 0.30, 0.18];     // rojo
-  var C_DAY = [1.00, 0.80, 0.22];      // amarillo
+  var C_DAY = [0.90, 0.71, 0.25];      // oro de la identidad (#e5b53f), no amarillo puro (V14)
   var C_CLOUD = [0.86, 0.88, 0.92];    // gris, casi neutro: lo que habla es cuanto
 
   // Cuanto exceso sobre el suelo satura una tinta. 1.400 veces el suelo es una

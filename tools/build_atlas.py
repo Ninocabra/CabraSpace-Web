@@ -1304,13 +1304,15 @@ def pasa_block(o, obs, lang):
     nxt = order[i + 1] if i + 1 < len(order) else None
     lam = o["_lam"]
     card = lambda x: lam_card(x, lang, "lam lam--fila", kind_attr=False, note=sky_note(o, x, lang), coords=False)
+    # V6: the first / the latest plate have no neighbour on that side: nothing is printed there (no filler sentence)
     left = (f'<div>\n        <span class="caps rotulo">{T("Lámina anterior", "Previous plate")(lang)}</span>\n        '
-            + (card(prev) if prev else f'<span class="fell">{T(f"La lámina {lam} es la primera del cuaderno.", f"Plate {lam} is the first in the notebook.")(lang)}</span>')
-            + '\n      </div>')
+            + card(prev) + '\n      </div>') if prev else ""
     right = (f'<div class="pasa-fin">\n        <span class="caps rotulo">{T("Lámina siguiente", "Next plate")(lang)}</span>\n        '
-             + (card(nxt) if nxt else f'<span class="fell">{T(f"La lámina {lam} es la más reciente del cuaderno.", f"Plate {lam} is the most recent in the notebook.")(lang)}</span>')
-             + '\n      </div>')
-    return f'<nav class="pasa" aria-label="{T("Láminas vecinas", "Neighbouring plates")(lang)}">\n      {left}\n      {right}\n    </nav>'
+             + card(nxt) + '\n      </div>') if nxt else ""
+    if not (left or right):
+        return ""
+    inner = "\n      ".join(x for x in (left, right) if x)
+    return f'<nav class="pasa" aria-label="{T("Láminas vecinas", "Neighbouring plates")(lang)}">\n      {inner}\n    </nav>'
 
 
 def title_h1(o, lang):
@@ -1407,16 +1409,62 @@ def build_obs_page(o, obs, lang):
 # ---------------------------------------------------------------- 404 (D1 / C4, 2-XII-2026)
 def build_404():
     """404.html, which GitHub Pages serves for any missing path (also nested ones: sync_nav.py makes its links root-absolute).
-    There is only one 404 per site, so it is ES with the same sentence in EN, discreetly. The header already carries the menu:
-    the body has a single way out, to the home page."""
+    There is only one 404 per site, so it picks ONE language (V11, 2-XII-2026): Spanish by default and with no JS; English when the
+    requested URL is on the English side (/en…, …en.html, …-en.html) or, if the URL says nothing, when navigator.language is not «es».
+    The EN copy sits in the page hidden (class en404); the script flips <html data-l>, and also swaps the header / footer labels
+    (the same strings sync_nav.py uses) and points their links at the EN twins. The body has a single way out: the home page."""
+    import sync_nav
+    pares = {}
+    for k, v in sync_nav.TEXT["es"].items():
+        w = sync_nav.TEXT["en"][k]
+        if isinstance(v, dict):
+            pares.update({v[x]: w[x] for x in v})
+        elif k != "home":
+            pares[v] = w
+    pares["Contemplar el cielo."], pares[sync_nav.SIGN_DEFAULT[1]["es"][1]] = sync_nav.SIGN_DEFAULT[1]["en"][0], sync_nav.SIGN_DEFAULT[1]["en"][1]
+    pares["Pie de página"] = sync_nav.TEXT["en"]["foot_nav"]
+    es_en = json.dumps(pares, ensure_ascii=False, separators=(",", ":"))
+    head = r"""
+  <meta name="robots" content="noindex">
+  <style>html:not([data-l="en"]) .en404{display:none}html[data-l="en"] .es404{display:none}</style>
+  <script>
+  (function () {
+    var p = location.pathname, en;
+    if (/^\/en(\/|$)/.test(p) || /(^|\/)en\.html$/.test(p) || /-en\.html$/.test(p)) en = true;
+    else en = !/^es\b/i.test(navigator.language || 'es');
+    if (!en) return;
+    var d = document.documentElement, M = %s;
+    d.lang = 'en'; d.setAttribute('data-l', 'en');
+    document.addEventListener('DOMContentLoaded', function () {
+      document.title = 'Misplaced folio \u00b7 CabraSpace';
+      var raiz = document.querySelectorAll('header.cab, footer.pie');
+      Array.prototype.forEach.call(raiz, function (r) {
+        var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), n, t;
+        while ((n = w.nextNode())) { t = n.nodeValue.trim(); if (M[t]) n.nodeValue = n.nodeValue.replace(t, M[t]); }
+        Array.prototype.forEach.call(r.querySelectorAll('[aria-label],[data-open],[data-close]'), function (e) {
+          ['aria-label', 'data-open', 'data-close'].forEach(function (a) { var v = e.getAttribute(a); if (v && M[v]) e.setAttribute(a, M[v]); });
+        });
+        Array.prototype.forEach.call(r.querySelectorAll('a[href^="/"]:not([hreflang])'), function (a) {
+          var h = a.getAttribute('href');
+          a.setAttribute('href', h === '/index.html' ? '/en.html' : h.replace(/\.html$/, '-en.html'));
+        });
+        Array.prototype.forEach.call(r.querySelectorAll('.cab-lang a'), function (a) {
+          if (a.getAttribute('hreflang') === 'en') a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      });
+    });
+  })();
+  </script>""" % es_en
     body = f"""
 <div class="wrap">
   <div class="pag-cab">
     <div class="pag-tx">
-      {cartela("Tabula Ø", "Folio extraviado")}
-      <h1 class="tit-1">Esta lámina no está <em class="gi">en el cuaderno</em>.</h1>
-      <p class="entradilla" lang="en"><span class="fell">This plate is not in the notebook.</span></p>
-      <a class="btn-linea" href="index.html">Volver a la portada{ARROW}</a>
+      <p class="cartela cartela--l26 es404">Tabula Ø<span class="cartela-l"> <i>·</i> Folio extraviado</span></p>
+      <p class="cartela cartela--l26 en404" lang="en">Tabula Ø<span class="cartela-l"> <i>·</i> Misplaced folio</span></p>
+      <h1 class="tit-1 es404">Esta lámina no está <em class="gi">en el cuaderno</em>.</h1>
+      <h1 class="tit-1 en404" lang="en">This plate is not <em class="gi">in the notebook</em>.</h1>
+      <a class="btn-linea es404" href="index.html">Volver a la portada{ARROW}</a>
+      <a class="btn-linea en404" lang="en" href="en.html">Back to the home page{ARROW}</a>
     </div>
     <div class="pag-grab"><span class="grab grab-octante" aria-hidden="true"></span></div>
   </div>
@@ -1424,8 +1472,8 @@ def build_404():
 {FILETE}
 """
     return page("es", "404.html", "Folio extraviado · CabraSpace",
-                "Esta lámina no está en el cuaderno: la página que buscas no existe o ha cambiado de sitio. This plate is not in the notebook.",
-                body, extra_head='\n  <meta name="robots" content="noindex">', interior="a2")
+                "Esta lámina no está en el cuaderno: la página que buscas no existe o ha cambiado de sitio.",
+                body, extra_head=head, interior="a2")
 
 
 # ---------------------------------------------------------------- main
