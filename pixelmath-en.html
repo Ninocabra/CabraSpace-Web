@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PixelMath-teca - CabraSpace</title>
   <meta name="description" content="Interactive library of over 100 PixelMath formulas for PixInsight and real-time simulator with entry channels.">
-  <link rel="stylesheet" href="index.css?v=20261202d">
+  <link rel="stylesheet" href="index.css?v=20261202e">
   <style>
     /* Specific styles for the PixelMath-teca */
     .pixelmath-header {
@@ -648,10 +648,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/pixelmath-en.html", "name": "PixelMath-teca - CabraSpace", "description": "Interactive library of over 100 PixelMath formulas for PixInsight and real-time simulator with entry channels.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomy"}, {"@type": "Thing", "name": "Astrophotography"}, {"@type": "Thing", "name": "Exoplanet transits"}, {"@type": "Thing", "name": "Image processing"}]}}</script>
   <!-- SEO-AUTO-END -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261202d">
-  <link rel="stylesheet" href="atlas/atlas2.css?v=20261202d">
-  <link rel="stylesheet" href="atlas/tools-base.css?v=20261202d">
-  <link rel="stylesheet" href="atlas/tools.css?v=20261202d">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261202e">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261202e">
+  <link rel="stylesheet" href="atlas/tools-base.css?v=20261202e">
+  <link rel="stylesheet" href="atlas/tools.css?v=20261202e">
 </head>
 <body>
   <!-- FOUC Preventer for Night Mode -->
@@ -662,8 +662,6 @@
   </script>
 
   <!-- Background Overlays for Resend Aesthetic -->
-  <div class="grid-overlay"></div>
-  <div class="radial-glow"></div>
 
   <!-- Header / Navigation -->
   <div class="hoja" data-marco><div class="hoja-in">
@@ -2455,20 +2453,9 @@
       ctx.putImageData(outputData, 0, 0);
     }
 
-    // Set page interactive events
-    document.addEventListener('DOMContentLoaded', () => {
-      // Toggle Night Vision
-      const nightmodeToggle = document.getElementById('nightmode-toggle');
-      if (!nightmodeToggle) return; // the Atlas header handles night mode (atlas/atlas.js)
-      nightmodeToggle.addEventListener('click', () => {
-        document.body.classList.toggle('night-vision');
-        const isNight = document.body.classList.contains('night-vision');
-        localStorage.setItem('night-vision', isNight ? 'enabled' : 'disabled');
-      });
-    });
   </script>
   
   
-  <script src="atlas/atlas2.js?v=20261202d"></script>
+  <script src="atlas/atlas2.js?v=20261202e"></script>
 </body>
 </html>

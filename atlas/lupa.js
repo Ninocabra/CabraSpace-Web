@@ -53,6 +53,9 @@
       var ex = fell.textContent.split('·')[1];
       o.cap = (pic ? pic.alt : '') + (ex ? ' · ' + ex.trim() : '');
     } else o.cap = cap ? cap.textContent.trim() : (pic ? pic.alt : '');
+    // the figure's caption ends with the instruction for the page («Pulsa para ver el campo completo.»); inside the loupe
+    // it is already open, so only the description stays
+    o.cap = o.cap.replace(/\s*(Pulsa para ver el campo completo|Click (to see|for) the full field)\.?\s*$/i, '').trim();
     o.alt = pic ? pic.alt : '';
     return o;
   }

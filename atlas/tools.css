@@ -6,8 +6,8 @@
 
 /* ---------- tarjetas (el filete dorado interior del Atlas) ---------- */
 .simulator-card, .library-card, .piw-card {
-  background: var(--s1) !important; border: 1px solid var(--line) !important; border-radius: 22px !important;
-  box-shadow: 0 30px 70px -40px rgba(0,0,0,.9) !important;
+  background: var(--s1) !important; border: 1px solid var(--line) !important; border-radius: 0 !important;
+  box-shadow: none !important;
 }
 /* la del simulador es sticky (se queda a la vista al bajar por la biblioteca): no pisarla con relative,
    que dejaba su top:100px como desplazamiento fijo */
@@ -15,23 +15,22 @@
 section.simulator-card { position: relative; }   /* la de AutoGHS no es sticky: sin esto su filete se iba al contenedor */
 @media (max-width: 1199px) { .simulator-card { position: relative !important; top: 0 !important; } }
 .simulator-card::after, .library-card::after, .piw-card::after {
-  content: ''; position: absolute; inset: 7px; border: 1px solid rgba(229,181,63,.14); border-radius: 16px; pointer-events: none;
+  content: ''; position: absolute; inset: 7px; border: 1px solid rgba(229,181,63,.14); border-radius: 0; pointer-events: none;
 }
-.piw-container { --piw-panel: var(--s1); --piw-panel-border: var(--line); --piw-radius: 22px; }
+.piw-container { --piw-panel: var(--s1); --piw-panel-border: var(--line); --piw-radius: 0; }
 
 /* ---------- cajas interiores oscuras ---------- */
 .canvas-wrapper, .pm-console, .detail-code-box, .file-upload-zone, .detail-empty-state,
 .piw-console, .piw-subcard, .piw-action-card, .piw-channel-row {
-  background: #0d0a07 !important; border-color: var(--line) !important; border-radius: 14px !important;
+  background: #0d0a07 !important; border-color: var(--line) !important; border-radius: 0 !important;
 }
 .file-upload-zone { border-style: dashed !important; }
 .file-upload-zone:hover, .piw-action-card:hover { border-color: rgba(229,181,63,.45) !important; }
 .library-search-wrapper input, .piw-select {
-  background: #0d0a07 !important; border: 1px solid var(--line) !important; border-radius: 999px !important;
+  background: #0d0a07 !important; border: 1px solid var(--line) !important; border-radius: 0 !important;
   font-family: var(--a-sans) !important; color: var(--tx) !important;
 }
 .library-search-wrapper input:focus, .piw-select:focus { border-color: rgba(229,181,63,.55) !important; }
-.piw-select { border-radius: 12px !important; }
 
 /* ---------- rótulos: versalitas Bodoni, no mayúsculas de máquina ---------- */
 .console-header, .inputs-title, .detail-code-title, .category-group-header, .piw-subcard-header, .piw-eyebrow,
@@ -40,7 +39,7 @@ section.simulator-card { position: relative; }   /* la de AutoGHS no es sticky: 
   font-size: 11px !important; color: var(--t3) !important;
 }
 .console-header, .detail-code-title, .piw-subcard-header { border-color: var(--line) !important; }
-.detail-category-badge { border-radius: 999px !important; border-color: rgba(229,181,63,.4) !important; color: var(--gold2) !important; }
+.detail-category-badge { border-radius: 0 !important; border-color: rgba(229,181,63,.4) !important; color: var(--gold2) !important; }
 
 /* títulos de sección de CabraSpace Web: Bodoni, sin mayúsculas */
 .piw-section-title {
@@ -51,9 +50,9 @@ section.simulator-card { position: relative; }   /* la de AutoGHS no es sticky: 
 .control-title, .piw-label { color: var(--tx); }
 .control-val, .piw-value { font-family: var(--a-mono) !important; color: var(--gold2) !important; font-weight: 500 !important; }
 
-/* ---------- botones: píldoras, sin mayúsculas forzadas ---------- */
+/* ---------- botones: aristas rectas, sin mayúsculas forzadas ---------- */
 .btn-action, .btn-primary-action, .piw-btn, .btn-reset-inputs {
-  border-radius: 999px !important; text-transform: none !important; letter-spacing: .01em !important;
+  border-radius: 0 !important; text-transform: none !important; letter-spacing: .01em !important;
   font-family: var(--a-sans) !important; border-color: var(--line) !important;
   transition: background-color .6s var(--ease), border-color .6s var(--ease), color .6s var(--ease) !important;
 }
@@ -67,10 +66,8 @@ section.simulator-card { position: relative; }   /* la de AutoGHS no es sticky: 
   background: var(--gold) !important; color: var(--ink) !important; border-color: var(--gold) !important;
 }
 .btn-reset-inputs { border-color: rgba(229,181,63,.35) !important; color: var(--gold2) !important; background: transparent !important; cursor: pointer; }
-.piw-tool-btn, .piw-slot-btn, .piw-segment-btn { border-radius: 999px !important; }
-/* los botones de acción pueden partir el texto en dos líneas: redondeo moderado, no píldora */
-.btn-action, .btn-primary-action { border-radius: 16px !important; }
-.piw-tabs-nav { border-radius: 14px !important; border-color: var(--line) !important; background: #0d0a07 !important; }
+.piw-tool-btn, .piw-slot-btn, .piw-segment-btn { border-radius: 0 !important; }
+.piw-tabs-nav { border-radius: 0 !important; border-color: var(--line) !important; background: #0d0a07 !important; }
 .piw-tab-btn { font-family: var(--a-sans) !important; }  /* su forma de flecha (clip-path) se respeta */
 
 /* estados que marca el JavaScript: se respetan encima de las cajas oscuras */
@@ -80,7 +77,7 @@ section.simulator-card { position: relative; }   /* la de AutoGHS no es sticky: 
 .piw-action-card.disabled:hover { border-color: var(--line) !important; }
 
 /* ---------- listas de la biblioteca de fórmulas ---------- */
-.formula-list-item { border-radius: 12px !important; background: #0d0a07 !important; border-color: var(--line) !important; }
+.formula-list-item { border-radius: 0 !important; background: #0d0a07 !important; border-color: var(--line) !important; }
 .formula-list-item:hover { border-color: rgba(229,181,63,.4) !important; }
 .formula-list-item.active { background: rgba(229,181,63,.07) !important; border-color: var(--gold) !important; }
 .pm-console, .piw-console, .detail-code-box { font-family: var(--a-mono) !important; }
@@ -148,3 +145,23 @@ aside.simulator-card { top: 24px; }
 /* F5 (D): enlace del mapa a las guias de contaminacion (cuelgan de Herramientas, junto al mapa) */
 .cm-guias { grid-column: 1 / -1; margin-top: -10px; text-align: center; }
 @media (max-width: 820px) { .cm-maps { grid-template-columns: 1fr; } .cm-maps .card { padding: 28px 24px 26px; } }
+
+/* ---------- D2 (J13-herr, 2-XII-2026): aristas rectas en todo el interior de las herramientas ----------
+   El Atlas dibuja con aristas rectas, filetes de 1 px y escuadras; las herramientas conservaban radios de 8 a 28 px, píldoras de 999 px
+   y sombras de 40-70 px de la estética anterior. Se llevan a radio 0 (los redondos de verdad, 50 %, se quedan: asas de deslizador,
+   puntos de estado y cursor del visor) y sin sombra. Lo que vive en el <style> de cada página (radios en línea, clases de PixelMath-teca,
+   AutoGHS y CabraSpace Web) se pisa aquí, sin tocar el marcado ni lo que lee el JavaScript. */
+.input-box, .input-box::after, .input-canvas, .inputs-area, select#selColor, .library-search-wrapper input,
+.piw-path-bar, .piw-path-btn, .piw-channel-row, .piw-channel-row.piw-drop-target.drag-over, .piw-apply-btn-big, .piw-canvas-container,
+.piw-toolbar, .piw-tool-btn, .piw-toast, .piw-live-tog, .piw-busy-badge, .piw-stages-bar, .piw-slots-container, .piw-slot-btn,
+.piw-console, .piw-select, .piw-mix-layer, .piw-mix-palette, .piw-mix-chip, .piw-mix-stack, .piw-mix-layer-row,
+.piw-mix-layer-row select.mix-blend, .piw-histogram-svg, .piw-subcard, .piw-action-card, .piw-curves-widget-container,
+.piw-segmented-control, .piw-annot-chip span, .piw-annot-card, .piw-annot-card a, .piw-aladin-panel, .piw-annot-list,
+.piw-btn, .piw-tabs-nav, .piw-tab-btn { border-radius: 0 !important; }
+.piw-toast, .piw-busy-badge, .piw-toolbar, .piw-annot-card { box-shadow: none !important; }
+.input-box::after { box-shadow: none; }
+/* Contaminación, mapa: las tarjetas, botones y medallas vienen de index.css (.a3 .card/.btn/.ghost/.med, radios de 22 / 999 px);
+   su gesto de pasar el ratón era elevarse con sombra de 50 px, que el Atlas no hace: el filete se aviva, sin desplazar. */
+.cm-maps .card, .cm-maps .card::after, .cm-maps .btn, .cm-maps .ghost, .cm-maps .med, .cm-maps .tile, .cm-maps .tile::after { border-radius: 0 !important; }
+@media (hover: hover) { .cm-maps a.card:hover { transform: none; box-shadow: none; border-color: var(--gold); } }
+.cm-maps a.card:focus-visible { border-color: var(--gold); }

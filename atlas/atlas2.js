@@ -226,15 +226,17 @@
       if (!boxes[axis]) {
         boxes[axis] = document.createElement('div');
         boxes[axis].className = 'orla-m orla-m-' + axis;
+        boxes[axis].setAttribute('aria-hidden', 'true');      // the border sits outside every landmark (axe «region»): its text goes in <main> (below)
         skyHoja.appendChild(boxes[axis]);
       }
       return boxes[axis];
     };
     var mark = function (axis, frac, text, extra) {
-      var m = document.createElement('span'), tip = document.createElement('span');
+      var m = document.createElement('span'), tip = document.createElement('span'), sr = document.createElement('p');
       m.className = 'mar' + (extra ? ' ' + extra : '');
-      m.setAttribute('role', 'img');
-      m.setAttribute('aria-label', text);
+      sr.className = 'sr';                                  // the same text, for assistive technology, inside <main>
+      sr.textContent = text;
+      skyMain.appendChild(sr);
       tip.className = 'tip';
       tip.textContent = text;
       m.appendChild(tip);
@@ -245,7 +247,7 @@
         if (c - half < 8) tip.className = 'tip izq'; else if (c + half > document.documentElement.clientWidth - 8) tip.className = 'tip der';
       });
       box(axis).appendChild(m);
-      return { el: m, tip: tip };
+      return { el: m, tip: tip, sr: sr };
     };
     if (skyMain.hasAttribute('data-meridiano')) {
       var mer = mark('t', 0, '', 'mar--mer');
@@ -254,7 +256,7 @@
         var frac = 1 - (min / 60) / 24;
         var txt = (skyEn ? 'Meridian at AstroCamp · LST ' : 'Meridiano en AstroCamp · TSL ') + Math.floor(min / 60) + ' h ' + (min % 60) + ' m';
         mer.el.style.left = (frac * 100).toFixed(4) + '%';
-        mer.el.setAttribute('aria-label', txt);
+        mer.sr.textContent = txt;
         mer.tip.textContent = txt;
         clearTimeout(place.t);                                                // next jump: when the sidereal minute changes
         place.t = setTimeout(place, Math.max(1000, (1 - (h * 60 - min)) * 60000 / 1.00273790935) + 50);
@@ -268,7 +270,7 @@
       var hm = Math.round(ra / 15 * 60) % 1440, dm = Math.round(Math.abs(dec) * 60);
       var label = (skyMain.getAttribute('data-obj') || '') + ' · α ' + Math.floor(hm / 60) + ' h ' + (hm % 60) + ' m · δ ' +
                   (dec < 0 ? '−' : '+') + Math.floor(dm / 60) + '° ' + (dm % 60) + '′';
-      mark('t', 1 - ra / 15 / 24, label);
+      mark('t', 1 - ra / 15 / 24, label).sr.hidden = true;     // one screen-reader line is enough for the pair of indices
       mark('l', (90 - dec) / 180, label);
     }
   }

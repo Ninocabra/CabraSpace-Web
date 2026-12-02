@@ -2044,7 +2044,7 @@
         '<div class="aw-search">' +
         '<input type="search" id="aw-q" autocomplete="off" placeholder="' + esc(t.buscar) + '">' +
         '<div class="aw-results" id="aw-res" hidden></div></div>' +
-        '<select id="aw-reco" class="aw-reco"></select>' +
+        '<select id="aw-reco" class="aw-reco" aria-label="' + esc(t.recoTitulo) + '"></select>' +
       '</div>' +
       '<div id="aw-chosen"><div class="aw-hint">' + esc(t.pista) + '</div></div></div>';
   }

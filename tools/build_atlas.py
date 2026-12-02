@@ -91,7 +91,7 @@ import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the 
 
 # Atlas II pieces (F3)
 A2_ASSET_V = "20261113a"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
-LUPA_V = "20261202b"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
+LUPA_V = "20261202c"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
 A2_FONTS = ('\n  <link rel="preconnect" href="https://fonts.googleapis.com">'
             '\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;'
@@ -767,7 +767,7 @@ def build_observaciones(lang, obs):
            + "\n      ".join(lam_card(o, lang) for o in meds) + '\n    </div>\n   </div>') if meds else ""
     body = f"""
 <div class="wrap">
-  <div class="pag-cab">
+  <div class="pag-cab pag-cab--obs">
     <div class="pag-tx">
       {cartela("Tabula II", T("Fotografía y medidas", "Photography and measurements")(lang))}
       <h1 class="tit-1">{T('El <em class="gi">cuaderno</em> de observación', 'The observing <em class="gi">notebook</em>')(lang)}</h1>
@@ -781,7 +781,7 @@ def build_observaciones(lang, obs):
 </div>
 {FILETE}
 
-<section class="sec">
+<section class="sec sec--obs">
   <div class="wrap">
    {foto}
    {med}
@@ -915,23 +915,23 @@ def build_programas(lang):
     <div class="pag-tx">
       {cartela("Tabula IV", T("Para instalar", "To install")(lang))}
       <h1 class="tit-1">{T('Programas para <em class="gi">PixInsight</em>', 'Software for <em class="gi">PixInsight</em>')(lang)}</h1>
-      <p class="entradilla">{T("Ahora mismo no hay ninguno publicado. El script que estaba aquí se ha retirado temporalmente mientras se revisa su compatibilidad; volverá cuando esté listo.", "None is published right now. The script that used to be here has been temporarily withdrawn while its compatibility is reviewed; it will return when it is ready.")(lang)}</p>
+      <p class="entradilla">{T("Programas en los que trabajo; saldrán cuando estén listos.", "Programs I am working on; they will be released when ready.")(lang)}</p>
     </div>
     <div class="pag-grab"><span class="grab grab-astrolabio" aria-hidden="true"></span></div>
   </div>
 </div>
 {FILETE}
 
-<section class="sec" aria-labelledby="t-taller">
+<section class="sec sec--1" aria-labelledby="t-taller">
   <div class="wrap">
     <header class="sec-cab sec-cab--izq">
       {cartela("Tabula IV", T("En el taller", "In the workshop")(lang))}
       <h2 class="tit-2" id="t-taller">{T('Aún <em class="gi">sin publicar</em>', 'Not <em class="gi">released yet</em>')(lang)}</h2>
-      <p class="sub">{T("Programas en los que trabajo; saldrán cuando estén listos.", "Programs I am working on; they will be released when ready.")(lang)}</p>
     </header>
     <ul class="rejilla rejilla-3 prog">
       {ws}
     </ul>
+    <p class="prog-aviso">{T("Ahora mismo no hay ninguno publicado. El script que estaba aquí se ha retirado temporalmente mientras se revisa su compatibilidad; volverá cuando esté listo.", "None is published right now. The script that used to be here has been temporarily withdrawn while its compatibility is reviewed; it will return when it is ready.")(lang)}</p>
   </div>
 </section>
 """
@@ -1365,7 +1365,7 @@ def build_404():
       {cartela("Tabula Ø", "Folio extraviado")}
       <h1 class="tit-1">Esta lámina no está <em class="gi">en el cuaderno</em>.</h1>
       <p class="entradilla" lang="en"><span class="fell">This plate is not in the notebook.</span></p>
-      <a class="btn-linea" href="index.html">Volver a la portada<span class="caps btn-en" lang="en">Back to the home page</span>{ARROW}</a>
+      <a class="btn-linea" href="index.html">Volver a la portada{ARROW}</a>
     </div>
     <div class="pag-grab"><span class="grab grab-octante" aria-hidden="true"></span></div>
   </div>

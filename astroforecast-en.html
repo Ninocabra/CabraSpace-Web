@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Astro Forecast AstroCamp - CabraSpace</title>
   <meta name="description" content="Observing-condition forecast for AstroCamp (Nerpio, Spain): probability of opening, acquisition advice for the night, live sensors and the dome path of any target.">
-  <link rel="stylesheet" href="index.css?v=20261202d">
+  <link rel="stylesheet" href="index.css?v=20261202e">
   <link rel="stylesheet" href="astroweather.css?v=66">
   <style>
 
@@ -39,10 +39,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/astroforecast-en.html", "name": "Astro Forecast AstroCamp - CabraSpace", "description": "Observing-condition forecast for AstroCamp (Nerpio, Spain): probability of opening, acquisition advice for the night, live sensors and the dome path of any target.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomy"}, {"@type": "Thing", "name": "Astrophotography"}, {"@type": "Thing", "name": "Exoplanet transits"}, {"@type": "Thing", "name": "Image processing"}]}}</script>
   <!-- SEO-AUTO-END -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261202d">
-  <link rel="stylesheet" href="atlas/atlas2.css?v=20261202d">
-  <link rel="stylesheet" href="atlas/tools-base.css?v=20261202d">
-  <link rel="stylesheet" href="atlas/astroforecast.css?v=20261202d">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261202e">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261202e">
+  <link rel="stylesheet" href="atlas/tools-base.css?v=20261202e">
+  <link rel="stylesheet" href="atlas/astroforecast.css?v=20261202e">
 </head>
 <body>
   <script>
@@ -51,8 +51,6 @@
     }
   </script>
 
-  <div class="grid-overlay"></div>
-  <div class="radial-glow"></div>
 
   <div class="hoja" data-marco><div class="hoja-in">
   <header id="navbar" class="cab">
@@ -96,26 +94,11 @@
   </main>
 
 
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const nightToggle = document.getElementById('nightmode-toggle');
-      if (nightToggle) {
-        nightToggle.addEventListener('click', () => {
-          document.body.classList.toggle('night-vision');
-          if (document.body.classList.contains('night-vision')) {
-            localStorage.setItem('night-vision', 'enabled');
-          } else {
-            localStorage.setItem('night-vision', 'disabled');
-          }
-        });
-      }
-    });
-  </script>
   <script src="astroweather-dome.js?v=47"></script>
   <!-- El pintor del campo de nubes. Modulo puro: descodifica y pinta,
        no sabe de donde salen los datos ni que hay debajo. -->
   <script src="astroweather-nubes.js?v=3"></script>
-  <script src="astroweather.js?v=82"></script>
+  <script src="astroweather.js?v=83"></script>
   
   <footer class="pie">
     <div class="filete" aria-hidden="true"></div>
@@ -129,6 +112,6 @@
   </footer>
   </div></div><!-- /hoja -->
   
-  <script src="atlas/atlas2.js?v=20261202d"></script>
+  <script src="atlas/atlas2.js?v=20261202e"></script>
 </body>
 </html>

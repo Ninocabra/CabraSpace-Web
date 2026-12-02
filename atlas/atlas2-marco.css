@@ -202,7 +202,10 @@ main:focus { outline: none; }
 .cab-filtros { position: absolute; width: 0; height: 0; overflow: hidden; }
 .cab-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0 24px; height: 64px; padding: 10px clamp(16px, 3vw, 40px); }
 .cab-logo { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; }
-.cab-logo img { width: 30px; height: 36px; object-fit: contain; }
+.cab-logo img { width: 30px; height: 36px; object-fit: contain; transition: transform .5s var(--ease); }
+/* J-hover (D2): la golondrina del logo gira 6 grados (la punta del ala se mueve menos de 3 px) */
+.cab-logo:focus-visible img { transform: rotate(-6deg); }
+@media (hover: hover) { .cab-logo:hover img { transform: rotate(-6deg); } }
 .cab-logo span { font-family: var(--f-disp); font-size: 23px; font-weight: 500; letter-spacing: .01em; color: var(--tx); }
 .cab-nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 38px); }
 /* «ajustar con precision» (A, 2-XII-2026), enlaces del menu y del pie: un filete de oro de 1 px que se traza desde la izquierda
@@ -224,14 +227,19 @@ main:focus { outline: none; }
   .cab-hw:hover { color: var(--ink); }
   .cab-hw:hover::before { transform: scaleX(1); }
 }
-.cab .ic { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--t2); cursor: pointer; transition: color .2s; }
-@media (hover: hover) { .cab .ic:hover { color: var(--gold2); } }
+.cab .ic { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--t2); cursor: pointer; }
+/* el relleno desde la izquierda de .ic (atlas2.css §2) en la cabecera; el modo noche activo ya lleva color con !important, asi que el icono pasa a tinta tambien con !important */
+.cab-noche[aria-pressed="true"]:focus-visible { color: var(--ink) !important; }
+@media (hover: hover) { .cab-noche[aria-pressed="true"]:hover { color: var(--ink) !important; } }
 .cab .ic svg { width: 20px; height: 20px; }
 .cab-noche[aria-pressed="true"] { color: var(--gold2) !important; }
 .cab-lang { display: inline-flex; align-items: center; font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; color: var(--t3); }
-.cab-lang a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+.cab-lang a { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .cab-lang a[aria-current] { color: var(--gold2); }
-@media (hover: hover) { .cab-lang a:hover { color: var(--gold2); } }
+/* J-hover (D2): ES / EN, enlaces de texto: el filete de oro de 1 px que se traza desde la izquierda (el mismo del menu) */
+.cab-lang a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 11px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.cab-lang a:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) { .cab-lang a:hover { color: var(--gold2); } .cab-lang a:hover::after { transform: scaleX(1); } }
 .cab-burger { display: none !important; }
 /* cajon movil (#atlas-drawer): en el flujo, bajo la barra (como el menu del prototipo); solo <= 980 px.
    Indice numerado de las cuatro secciones (D2: I Herramientas · II Observaciones · III Bitacora · IV Programas). */

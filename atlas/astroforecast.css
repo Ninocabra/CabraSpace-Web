@@ -4,15 +4,23 @@
 
 /* Cabecera: la de atlas2.css (.pag-cab, F5); aquí solo el paso de la cabecera al panel. */
 .filete + .aw-section { padding-top: 12px !important; }
-.aw-panel { position: relative; border-radius: 28px !important; border-color: var(--line) !important; background: var(--s1) !important; box-shadow: 0 30px 70px -40px rgba(0,0,0,.9); }
-.aw-panel::after { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(229,181,63,.14); border-radius: 21px; pointer-events: none; }
+.aw-panel { position: relative; border-radius: 0 !important; border-color: var(--line) !important; background: var(--s1) !important; box-shadow: none !important; }
+.aw-panel::after { content: ''; position: absolute; inset: 7px; border: 1px solid rgba(229,181,63,.14); border-radius: 0; pointer-events: none; }
 .aw-head h2 { font-family: var(--a-disp) !important; font-weight: 400 !important; letter-spacing: -0.01em !important; }
 .aw-head h2 span, .aw-head h2 em { font-style: italic; color: var(--gold2); }
 .aw-site { font-family: var(--a-disp); font-style: italic; color: var(--t3); }
 .aw-panel h3 { font-family: var(--a-disp) !important; font-weight: 500 !important; letter-spacing: .2em !important; text-transform: uppercase; color: var(--t2) !important; }
 .aw-sem-col .rotulo, .aw-franjas > .rotulo { font-family: var(--a-disp) !important; letter-spacing: .18em !important; }
 .aw-headline { border-bottom: 3px double var(--line); }
-.aw-tab { border-radius: 999px !important; font-family: var(--a-sans); }
+.aw-tab { border-radius: 0 !important; font-family: var(--a-sans); }
 .aw-tab.on, .aw-tab[aria-selected="true"], .aw-tab.active { background: var(--s2) !important; color: var(--gold2) !important; border-color: rgba(229,181,63,.45) !important; }
-.aw-sensor, .aw-cell, .aw-obj, .aw-target, .aw-pane { border-radius: 18px; }
+.aw-sensor, .aw-cell, .aw-obj, .aw-target, .aw-pane { border-radius: 0; }
 .aw-foot, .aw-fuente, .aw-refs { font-family: var(--a-disp); font-style: italic; }
+
+/* D2 (J13-herr, 2-XII-2026): aristas rectas y sin sombras grandes. astroweather.css (la herramienta, anterior al Atlas) daba 8-16 px de radio a
+   paneles y celdas, píldoras de 999 px a etiquetas, pestañas y botones, y sombras de 40-60 px a los desplegables. Se pisan aquí. Los redondos
+   de verdad (puntos del semáforo, «?», quitar, cursor de la línea de tiempo) se quedan: son glifos de dato, no cajas. */
+.aw-sem-col, .aw-sem-col.hoy, .aw-grid, .aw-tag, .aw-frame, .aw-fuente, .aw-sello, .aw-bandas, .aw-noche, .aw-search input, .aw-results,
+.aw-obj-facts .f, .aw-vista button, .aw-franja .barra, .paleta-cupula .aw-franja .pct, .aw-plan, .aw-light, .aw-pop, .aw-timeline .track,
+.aw-eje span, .aw-reco, .aw-play, .aw-tiempo #aw-play, .aw-pct, b.pct { border-radius: 0 !important; }
+.aw-results, .aw-pop { box-shadow: none !important; border: 1px solid rgba(229,181,63,.45); }

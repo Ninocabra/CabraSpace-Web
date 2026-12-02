@@ -95,3 +95,9 @@ body.night-vision .aw-tag.low, body.night-vision .aw-results button .h i.low { c
 body.night-vision .aw-light.verde .dot, body.night-vision .aw-lane-row.fold > summary .cuenta i.verde { background: #ff6a5a; box-shadow: 0 0 8px rgba(255, 106, 90, .45); }
 body.night-vision .aw-light.ambar .dot, body.night-vision .aw-lane-row.fold > summary .cuenta i.ambar { background: linear-gradient(90deg, #d8402f 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px #d8402f; }
 body.night-vision .aw-light.rojo .dot, body.night-vision .aw-lane-row.fold > summary .cuenta i.rojo { background: transparent; box-shadow: inset 0 0 0 1.5px #8f2118; }
+
+/* D2 (J13-herr, 2-XII-2026): Contaminación (guías), aristas rectas y sin sombra grande. La tarjeta del mapa y el botón tenían 4 px de radio
+   y sombras de 40 px / 15 px de brillo en su <style>; las tarjetas de vídeo, las etiquetas y la insignia de play también. */
+main.cat-main .map-highlight-card, main.cat-main .map-highlight-card::before, main.cat-main .feature-card.clean-video-card,
+main.cat-main .card-badge, main.cat-main .btn.btn-primary, main.cat-main .play-icon-overlay { border-radius: 0 !important; }
+main.cat-main .map-highlight-card, main.cat-main .btn.btn-primary { box-shadow: none !important; }

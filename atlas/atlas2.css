@@ -109,8 +109,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* ---------------------------------------------------------------- 3. hoja y orla · 4. cabecera -> atlas2-marco.css
    Boton de icono (lo usan tambien piezas del interior, p. ej. .cap-play): */
-.ic { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--t2); cursor: pointer; transition: color .2s; }
-@media (hover: hover) { .ic:hover { color: var(--gold2); } }
+.ic { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--t2); cursor: pointer; transition: color .35s var(--ease); }
+/* J-hover (D2, 2-XII-2026): boton de icono (modo noche, pausa, menu), como el boton de linea: el oro entra desde la izquierda y el icono pasa a tinta */
+.ic::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.ic:focus-visible { color: var(--ink); }
+.ic:focus-visible::before { transform: scaleX(1); }
+@media (hover: hover) { .ic:hover { color: var(--ink); } .ic:hover::before { transform: scaleX(1); } }
 .ic svg { width: 20px; height: 20px; }
 
 /* ---------------------------------------------------------------- 5. botones y enlaces */
@@ -129,9 +133,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* deshabilitados: se ven, pero apagados y sin reaccionar al raton */
 .btn:disabled, .btn-linea:disabled { opacity: .42; cursor: not-allowed; }
 @media (hover: hover) { .btn:disabled:hover { background: var(--gold); } }
-.lnk { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15.5px; font-weight: 500; color: var(--gold2); transition: gap .2s, color .2s; }
-@media (hover: hover) { .lnk:hover { gap: 15px; } }
+.lnk { position: relative; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15.5px; font-weight: 500; color: var(--gold2); }
 .lnk svg, .btn svg, .herr-ir svg { flex: none; }
+/* J-hover (D2, 2-XII-2026): enlaces de texto («Las 10 laminas del cuaderno», «Toda la bitacora»...) y el «Abrir →» de las tarjetas: el mismo
+   filete de oro de 1 px que se traza desde la izquierda que el menu y el pie (atlas2-marco.css §4); la flecha se desplaza 4 px (antes
+   animaba el hueco, que no es de composicion). En :focus-visible lo mismo; el movimiento solo con raton (hover: hover). */
+.lnk::after, .herr-ir::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.herr-ir::after { bottom: 8px; }
+.lnk svg, .herr-ir svg { transition: transform .45s var(--ease); }
+a.lnk:focus-visible::after, a.herr:focus-visible .herr-ir::after { transform: scaleX(1); }
+a.lnk:focus-visible svg, a.herr:focus-visible .herr-ir svg { transform: translateX(4px); }
+@media (hover: hover) {
+  a.lnk:hover::after, a.herr:hover .herr-ir::after { transform: scaleX(1); }
+  a.lnk:hover svg, a.herr:hover .herr-ir svg { transform: translateX(4px); }
+}
 .etq { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border: 1px solid var(--gold); font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold2); white-space: nowrap; }
 .etq--pt { border-style: dashed; border-color: var(--t3); color: var(--t2); }
 
@@ -184,8 +199,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .aviso { display: inline-flex; align-items: stretch; min-height: 58px; margin-top: 28px; background: var(--bg); border: 1px solid var(--c); outline: 1px solid var(--c2); outline-offset: 4px; text-align: left; }
 .aviso-k { display: flex; align-items: center; padding: 0 16px; font-family: var(--f-fell); font-style: italic; font-size: 20px; color: var(--gold2); border-right: 1px solid var(--line); }
 .aviso-t { display: flex; align-items: center; padding: 8px 18px; font-size: 15px; line-height: 1.45; color: var(--t2); }
-.aviso-b { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; background: var(--gold); color: var(--ink); font-size: 15.5px; font-weight: 600; white-space: nowrap; transition: background-color .2s; }
-@media (hover: hover) { .aviso:hover .aviso-b { background: var(--gold2); } }
+.aviso-b { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; background: var(--gold); color: var(--ink); font-size: 15.5px; font-weight: 600; white-space: nowrap; }
+/* J-hover (D2): el boton del aviso, de solo color a «relleno desde la izquierda»: el oro claro entra por la izquierda (::before, solo transform) */
+.aviso-b::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--gold2); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.aviso:focus-visible .aviso-b::before { transform: scaleX(1); }
+@media (hover: hover) { .aviso:hover .aviso-b::before { transform: scaleX(1); } }
 /* pie de la carta: rotulo y control de tiempo, centrados bajo la figura */
 .heroe-pie { position: absolute; z-index: 1; left: var(--cap-x); bottom: 18px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; width: max-content; max-width: 470px; }
 .heroe-pie figcaption { display: flex; align-items: baseline; gap: 12px; padding: 0 12px; background: radial-gradient(closest-side, rgba(var(--bg-rgb), .92), rgba(var(--bg-rgb), 0)); }
@@ -194,6 +212,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .cap-time { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px 0 0; background: rgba(var(--bg-rgb), .9); border: 1px solid var(--line); }
 .cap-time[hidden] { display: none; }
 .cap-play { border-right: 1px solid var(--line); color: var(--gold); }
+.cap-play:focus-visible { color: var(--ink); }
 .cap-play svg { width: 14px; height: 14px; }
 .cap-play .i-play { display: none; }
 .cap-play.paused .i-play { display: inline; }
@@ -201,7 +220,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* D1 (Nino, 12-11-2026): con «reducir movimiento» la figura arranca quieta; el ▶ tiene que verse bien: en pausa,
    el boton se rellena de oro (el mismo trato que la accion principal) y el icono crece. */
 .cap-play.paused, .cap-play.paused:hover { background: var(--gold); color: var(--ink); border-right-color: var(--gold); }
-@media (hover: hover) { .cap-play.paused:hover { background: var(--gold2); } }
+.cap-play.paused::before { background: var(--gold2); }
 .cap-play.paused svg { width: 17px; height: 17px; }
 .cap-track { position: relative; flex: 0 0 120px; height: 14px; }
 .cap-bar { position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--t3); opacity: .6; }
@@ -574,6 +593,8 @@ a.herr:focus-visible .herr-lam { transform: translateX(-3px); }
 .prog .herr { min-height: 0; padding: 26px 26px 28px; }
 .prog .herr-t { margin-top: 10px; font-size: 26px; font-weight: 400; letter-spacing: -.01em; }
 .prog .herr-d { margin-top: 10px; font-size: 15.5px; line-height: 1.6; }
+/* J-prog (D2): el aviso «ahora mismo no hay ninguno publicado» pasa de abrir la pagina a nota al pie de la lista del taller */
+.prog-aviso { max-width: 640px; margin-top: 28px; padding-top: 16px; border-top: 1px dotted var(--pt); font-size: 15px; line-height: 1.6; color: var(--t3); }
 /* miga de dos pasos: <nav class="ruta"><a class="miga">Uno</a><span aria-hidden="true">›</span><a class="miga">Dos</a></nav> */
 .ruta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-bottom: -10px; color: var(--t3); }
 .ruta .miga { margin-bottom: 0; }
@@ -627,15 +648,18 @@ a.herr:focus-visible .herr-lam { transform: translateX(-3px); }
 .ficha > div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 11px 2px; border-bottom: 1px dotted var(--pt); }
 .ficha dt { font-size: 15px; color: var(--t3); }
 .ficha dd { font-family: var(--f-mono); font-size: 13.5px; color: var(--tx); text-align: right; }
-/* la 404 (D1): el botón lleva la salida en ES y, en inglés, una segunda etiqueta; en un móvil no cabe y la frase inglesa ya está encima */
-@media (max-width: 560px) { .btn-linea .btn-en { display: none; } }
 /* cifras que se alinean en columna (D1): fechas de la bitacora y del registro, y valores de las fichas tecnicas */
 .ficha dd, .bit-d, .lam-meta, .coord { font-variant-numeric: tabular-nums; }
 /* filtros: <div class="chips"><button class="chip is-on">Todo</button>...</div> */
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); background: none; color: var(--t2); font-family: var(--f-sans); font-size: 15px; cursor: pointer; transition: border-color .2s, color .2s, background-color .2s; }
-@media (hover: hover) { .chip:hover { border-color: var(--gold); color: var(--gold2); } }
+.chip { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); background: none; color: var(--t2); font-family: var(--f-sans); font-size: 15px; cursor: pointer; transition: border-color .35s var(--ease), color .35s var(--ease); }
+/* J-hover (D2): el filtro, como el boton de linea: el oro entra desde la izquierda. El activo (ya de oro) se aviva con el oro claro por el mismo camino. */
+.chip::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.chip:focus-visible { border-color: var(--gold); color: var(--ink); }
+.chip:focus-visible::before { transform: scaleX(1); }
+@media (hover: hover) { .chip:hover { border-color: var(--gold); color: var(--ink); } .chip:hover::before { transform: scaleX(1); } }
 .chip.is-on, .chip[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+.chip.is-on::before, .chip[aria-pressed="true"]::before { background: var(--gold2); }
 .chip small { font-family: var(--f-fell); font-style: italic; font-size: 15px; opacity: .8; }
 /* rotulo de grupo entre filtros: <span class="chips-g fell">Fotografia</span> */
 .chips-g { display: inline-flex; align-items: center; min-height: 44px; margin-left: 8px; padding-left: 18px; border-left: 1px solid var(--line); font-size: 17px; color: var(--t3); }
@@ -893,4 +917,22 @@ body.night-vision .lupa { --lupa-bg: var(--bg); }
   .lupa-or, .lupa-sw button { padding: 0 10px; font-size: 10.5px; letter-spacing: .12em; }
   .lupa-ley { left: 4px; bottom: 4px; max-width: calc(100% - 8px); padding: 7px 10px 8px; }
   .lupa-ley .fell { font-size: 15px; }
+}
+
+/* ---------------------------------------------------------------- 19. Observaciones en movil (C10, D2, 2-XII-2026)
+   A 375 x 812 px el grabado del refractor (145 px), la entradilla de cuatro lineas y los filtros apilados (seis filas) empujaban la
+   primera lamina casi dos pantallas abajo. Solo en Observaciones (.pag-cab--obs): el grabado se reduce y pasa a la esquina de la
+   cartela, la entradilla se compacta y los filtros van en UNA fila que se desliza en horizontal, sin barra y con un desvanecido en
+   el borde derecho (el rotulo de cada grupo, «Fotografia» / «Medidas», va en la misma fila). */
+@media (max-width: 700px) {
+  .pag-cab--obs { position: relative; padding: 20px 0 14px; }
+  .pag-cab.pag-cab--obs .pag-grab { position: absolute; top: 14px; right: 0; width: 72px; }
+  .pag-cab--obs .pag-tx { gap: 14px; }
+  .pag-cab--obs .entradilla { font-size: 16px; line-height: 1.5; }
+  .pag-cab--obs .chips { flex-wrap: nowrap; align-self: stretch; min-width: 0; gap: 8px; padding-right: 44px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .pag-cab--obs .chips::-webkit-scrollbar { display: none; }
+  .pag-cab--obs .chip, .pag-cab--obs .chips-g { flex: none; white-space: nowrap; }
+  .pag-cab--obs .chips-g { margin: 0 0 0 4px; padding-left: 14px; border-left: 1px solid var(--line); min-height: 44px; font-size: 16px; }
+  .sec--obs { padding-top: 24px; }
+  .sec--obs .grupo-t { margin-bottom: 16px; font-size: 22px; }
 }

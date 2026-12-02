@@ -86,19 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Night Vision Toggle Event
-  const nightToggle = document.getElementById('nightmode-toggle');
-  if (nightToggle) {
-    nightToggle.addEventListener('click', () => {
-      document.body.classList.toggle('night-vision');
-      
-      if (document.body.classList.contains('night-vision')) {
-        localStorage.setItem('night-vision', 'enabled');
-      } else {
-        localStorage.setItem('night-vision', 'disabled');
-      }
-    });
-  }
 
   // =======================================================================
   // 7. Mobile Menu System (Hamburger + Accordion Dropdowns)

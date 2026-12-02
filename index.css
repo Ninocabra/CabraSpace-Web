@@ -50,29 +50,6 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-/* Celestial Background: Grid & Star Fields */
-.grid-overlay {
-  position: fixed;
-  inset: 0;
-  background-image: 
-    linear-gradient(rgba(207, 171, 74, 0.012) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(207, 171, 74, 0.012) 1px, transparent 1px);
-  background-size: 60px 60px;
-  background-position: center top;
-  pointer-events: none;
-  z-index: 1;
-}
-.radial-glow {
-  position: fixed;
-  top: -25%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 1200px;
-  height: 900px;
-  background: radial-gradient(circle, rgba(207, 171, 74, 0.04) 0%, transparent 65%);
-  pointer-events: none;
-  z-index: 2;
-}
 /* Layout Container */
 .container {
   max-width: 1050px;
@@ -497,7 +474,6 @@ body.night-vision {
   --gold: #ff2a1a; --gold2: #ff5a4a; --ink: #0a0000; --ver: #b3140a;
 }
 body { background-color: var(--bg); color: var(--tx); }
-.grid-overlay, .radial-glow { display: none !important; }
 /* ---------- tipografía y utilidades (limitado a .a3/.ah/.ad/.af) ---------- */
 :is(.a3,.ah,.ad,.af) .bd { font-family: var(--a-disp); font-optical-sizing: auto; }
 :is(.a3,.ah,.ad,.af) .caps { font-family: var(--a-disp); font-size: 12.5px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; }
