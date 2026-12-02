@@ -437,13 +437,19 @@ def sky_note(o, other, lang):
     return f'<span class="lam-cielo">{txt}</span>'
 
 
+# Ronda 2 · 7: on every plate and on the lists the notch of the meridian of AstroCamp advances in real time, quietly (atlas2.js §7):
+# "ambiente" = no line for screen readers (only the portada, <main data-meridiano>, has it).
+MERIDIANO_AMBIENTE = ' data-meridiano="ambiente"'
+
+
 def main_attrs(o):
-    """data-obj / data-ra / data-dec of <main> (decimal degrees): atlas2.js §7 puts the object's two indices on the orla."""
+    """data-obj / data-ra / data-dec of <main> (decimal degrees): atlas2.js §7 puts the object's two indices on the orla.
+    data-meridiano="ambiente": and, on every plate, the quiet notch of the meridian (Ronda 2 · 7)."""
     p = sky_pos(o)
     if not p:
-        return ""
+        return MERIDIANO_AMBIENTE
     name = esc((o.get("object") or o["slug"]).split(" (")[0])
-    return f' data-obj="{name}" data-ra="{p[0]:.5f}" data-dec="{p[1]:.5f}"'
+    return f' data-obj="{name}" data-ra="{p[0]:.5f}" data-dec="{p[1]:.5f}"' + MERIDIANO_AMBIENTE
 
 
 def lam_img(img, extra="", o=None):
@@ -867,7 +873,7 @@ def build_observaciones(lang, obs):
     return page(lang, "observaciones.html", T("Observaciones · CabraSpace", "Observations · CabraSpace")(lang),
                 T("Imágenes de cielo profundo, tránsitos de exoplanetas y el eclipse de 2026 desde el observatorio AstroCamp.",
                   "Deep-sky images, exoplanet transits and the 2026 eclipse from the AstroCamp observatory.")(lang),
-                body, extra_js=js, interior="a2")
+                body, extra_js=js, interior="a2", main_extra=MERIDIANO_AMBIENTE)
 
 
 def build_herramientas(lang):
@@ -937,7 +943,7 @@ def build_herramientas(lang):
     return page(lang, "herramientas.html", T("Herramientas web · CabraSpace", "Web tools · CabraSpace")(lang),
                 T("Herramientas gratuitas en el navegador para astrofotografía: CabraSpace Web, Astro Forecast, AutoGHS, mapa de contaminación lumínica y PixelMath-teca.",
                   "Free in-browser astrophotography tools: CabraSpace Web, Astro Forecast, AutoGHS, light pollution map and PixelMath-teca.")(lang),
-                body, interior="a2")
+                body, interior="a2", main_extra=MERIDIANO_AMBIENTE)
 
 
 WORKSHOP = [  # name, description, short subject (home line), subject (card label)
@@ -1107,7 +1113,7 @@ def build_bitacora(lang):
     return page(lang, "bitacora.html", T("Bitácora · CabraSpace", "Logbook · CabraSpace")(lang),
                 T("Novedades de equipo y software de astrofotografía y cursos de PixInsight, recopilados cada día.",
                   "Astrophotography equipment and software news and PixInsight courses, collected every day.")(lang),
-                body, extra_js=js, interior="a2")
+                body, extra_js=js, interior="a2", main_extra=MERIDIANO_AMBIENTE)
 
 
 # ---------------------------------------------------------------- per-observation pages (F4, 12-11-2026)

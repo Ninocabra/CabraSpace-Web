@@ -12,8 +12,8 @@
      4. Cajon movil: .cab-burger abre y cierra #atlas-drawer (atributo hidden, clase .cab.is-open,
         aria-expanded). Se cierra con Escape y al pasar a escritorio (> 980 px).
      5. Cartelas: el rotulo solo se oculta si no cabe en su columna.
-     6. Paso de folio (A, 2-XII-2026): nombra la imagen que crece de la miniatura de una lamina a su imagen principal.
-     7. Orla viva (C, 2-XII-2026): el meridiano de AstroCamp en la portada y la AR/Dec del objeto en cada ficha, sobre la orla.
+     6. Paso de folio (A, 2-XII-2026): nombra la imagen que crece de la miniatura de una lamina a su imagen principal (y, Ronda 2 · 2, aparta la marca de seccion si el menu no esta a la vista).
+     7. Orla viva (C, 2-XII-2026): el meridiano de AstroCamp (en tiempo real) y la AR/Dec del objeto en cada ficha, sobre la orla.
    La seccion actual (aria-current) la escribe tools/sync_nav.py en el marcado: aqui no se calcula.
    Sin dependencias. Se carga al final del <body>.
    ========================================================================== */
@@ -180,8 +180,13 @@
     return true;
   }
   document.addEventListener('click', function (e) { lastLink = e.target.closest ? e.target.closest('a[data-vt]') : null; }, true);
+  // Ronda 2 · 2: the mark of the section (the filete of the menu, atlas2-marco.css §9) travels only if the menu is in its place: from a page
+  // scrolled down, or restored scrolled by going back, its old (or new) box would be far above the window and the mark would sweep down
+  // from out of view. Then it takes no name (class .vt-sin-marca) and is just drawn on arrival.
+  var SCROLLED = 8;
   window.addEventListener('pageswap', function (e) {
     var vt = e.viewTransition, act = e.activation;
+    if (vt && window.pageYOffset > SCROLLED) document.documentElement.classList.add('vt-sin-marca');
     if (!vt || !act || !act.entry) return;
     var to; try { to = new URL(act.entry.url); } catch (x) { return; }
     if (to.origin !== location.origin || path(to) === path(location)) return;
@@ -200,8 +205,9 @@
     try { note = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (x) {}
     var vt = e.viewTransition;
     if (!vt) return;
-    var root = document.documentElement, done = function () { root.classList.remove('vt-in'); };
+    var root = document.documentElement, done = function () { root.classList.remove('vt-in', 'vt-sin-marca'); };
     root.classList.add('vt-in');             // main settles 4 px (atlas2-marco.css §9)
+    if (window.pageYOffset > SCROLLED) root.classList.add('vt-sin-marca');
     vt.finished.then(done, done);
     if (!note || !note.slug || note.to !== path(location) || Date.now() - note.t > 8000) return;
     var fig = document.querySelector('figure[data-vt]'), el = null;
@@ -210,7 +216,7 @@
     name(el, vt);
   });
   window.addEventListener('pageshow', function (e) {   // back from the bfcache: no name may survive on a page that is shown again
-    if (e.persisted) document.querySelectorAll('[style*="view-transition-name"]').forEach(function (el) { el.style.viewTransitionName = ''; });
+    if (e.persisted) { document.documentElement.classList.remove('vt-sin-marca'); document.querySelectorAll('[style*="view-transition-name"]').forEach(function (el) { el.style.viewTransitionName = ''; }); }
   });
 
   // ---- 7. orla viva (C, 2-XII-2026)
@@ -218,8 +224,9 @@
   // van XXIII ... I); en los lados la declinacion, de +90 a -90 grados de arriba abajo. Un punto (AR, Dec) cae entonces en
   //   left = 1 - AR/24   y   top = (90 - Dec) / 180      (fracciones de la escala; los contenedores .orla-m-t / .orla-m-l tienen su geometria)
   // y se dibuja con CSS en % (atlas2-marco.css), asi que no hay que recolocarlo cuando la pagina crece. Dos usos:
-  //  - portada (<main data-meridiano>): una muesca bermellon en la AR que esta ahora en el meridiano de AstroCamp (hora sideral local),
-  //    a saltos de un minuto sideral, sin animacion;
+  //  - portada (<main data-meridiano>) y, en voz baja, las otras cuatro familias (<main data-meridiano="ambiente">: Observaciones, Bitacora,
+  //    Herramientas y fichas, sin linea para lectores de pantalla): una muesca bermellon en la AR que esta ahora en el meridiano de AstroCamp
+  //    (hora sideral local), que avanza al ritmo real del cielo (Ronda 2 · 7; antes, a saltos de un minuto);
   //  - ficha con coordenadas (<main data-obj data-ra data-dec>, grados decimales J2000; las escribe build_atlas.py): un indice de oro en cada escala.
   // Los textos van en aria-label y en un tooltip al pasar el puntero (no hay texto fijo en pantalla). Con menos de 700 px el CSS lo oculta.
   var AC_LON = -2.3267;   // AstroCamp, Nerpio: MPC observatory code I79, longitude 357.6733 deg E (minorplanetcenter.net/iau/lists/ObsCodes.html). Hora sideral solo necesita longitud.
@@ -240,12 +247,14 @@
       }
       return boxes[axis];
     };
-    var mark = function (axis, frac, text, extra) {
-      var m = document.createElement('span'), tip = document.createElement('span'), sr = document.createElement('p');
+    var mark = function (axis, frac, text, extra, quiet) {
+      var m = document.createElement('span'), tip = document.createElement('span'), sr = quiet ? null : document.createElement('p');
       m.className = 'mar' + (extra ? ' ' + extra : '');
-      sr.className = 'sr';                                  // the same text, for assistive technology, inside <main>
-      sr.textContent = text;
-      skyMain.appendChild(sr);
+      if (sr) {                                             // the same text, for assistive technology, inside <main> (not for the quiet ambient copy)
+        sr.className = 'sr';
+        sr.textContent = text;
+        skyMain.appendChild(sr);
+      }
       tip.className = 'tip';
       tip.textContent = text;
       m.appendChild(tip);
@@ -258,21 +267,39 @@
       box(axis).appendChild(m);
       return { el: m, tip: tip, sr: sr };
     };
-    if (skyMain.hasAttribute('data-meridiano')) {
-      var mer = mark('t', 0, '', 'mar--mer');
+    var merMode = skyMain.getAttribute('data-meridiano');    // "" = portada (with its line for screen readers) · "ambiente" = the quiet copy on the other page types
+    if (merMode !== null) {
+      var mer = mark('t', 0, '', 'mar--mer', merMode === 'ambiente');
+      var STEP = 60000, SID = 1.00273790935, still = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+      var drift = null, onScreen = true;
+      var stopDrift = function () { if (drift) { drift.cancel(); drift = null; } mer.el.classList.remove('viva'); };
       var place = function () {
-        var h = lstHours(Date.now()), min = Math.floor(h * 60);              // the sidereal minute we are in
-        var frac = 1 - (min / 60) / 24;
+        stopDrift();
+        var h = lstHours(Date.now()), min = Math.floor(h * 60);              // the sidereal minute we are in (the text); the notch goes at the exact instant
         var txt = (skyEn ? 'Meridian at AstroCamp · LST ' : 'Meridiano en AstroCamp · TSL ') + Math.floor(min / 60) + ' h ' + (min % 60) + ' m';
-        mer.el.style.left = (frac * 100).toFixed(4) + '%';
-        mer.sr.textContent = txt;
+        mer.el.style.left = ((1 - h / 24) * 100).toFixed(4) + '%';
+        if (mer.sr) mer.sr.textContent = txt;
         mer.tip.textContent = txt;
-        clearTimeout(place.t);                                                // next jump: when the sidereal minute changes
-        place.t = setTimeout(place, Math.max(1000, (1 - (h * 60 - min)) * 60000 / 1.00273790935) + 50);
+        // Ronda 2 · 7: between two placements the notch advances at the true sidereal rate (STEP ms of clock = STEP * 1.0027 of sidereal time), a
+        // linear transform animation (compositor only: no layout); when it ends it is placed again at the exact instant, so it never drifts.
+        // About 0.9 px a minute on a 1440 px page: the sky's own pace, not a spectacle. Nothing runs with reduced motion (the notch is only
+        // corrected when the page is seen again), in a hidden tab or when the orla is scrolled out of view.
+        if ((still && still.matches) || document.hidden || !onScreen || !mer.el.animate) return;
+        var dx = -boxes.t.clientWidth * (STEP / 3600000) * SID / 24;
+        drift = mer.el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + dx.toFixed(4) + 'px)' }], { duration: STEP, easing: 'linear', fill: 'forwards' });
+        drift.onfinish = place;
+        mer.el.classList.add('viva');                                       // and it «beats» (opacity only, atlas2-marco.css §3); stopDrift() puts it out
       };
       place();
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) place(); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) stopDrift(); else place(); });
       window.addEventListener('pageshow', function (e) { if (e.persisted) place(); });
+      if (still && still.addEventListener) still.addEventListener('change', place);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+        var on = es[es.length - 1].isIntersecting;
+        if (on === onScreen) return;
+        onScreen = on;
+        if (on) place(); else stopDrift();
+      }).observe(boxes.t);
     }
     var ra = parseFloat(skyMain.getAttribute('data-ra')), dec = parseFloat(skyMain.getAttribute('data-dec'));
     if (isFinite(ra) && isFinite(dec)) {
