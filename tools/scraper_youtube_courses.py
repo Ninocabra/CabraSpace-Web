@@ -6,8 +6,9 @@ import os
 import sys
 import time
 import ssl
+from sanear import sanitize_db
 
-ssl_context = ssl._create_unverified_context()
+ssl_context = ssl.create_default_context()   # verifica certificado y host (A6, 02-12-2026)
 
 # Ensure safe console printing
 if hasattr(sys.stdout, 'reconfigure'):
@@ -26,7 +27,8 @@ if os.path.exists(CREATORES_FILE):
                 CREATORS.append({
                     "name": c["name"],
                     "search": f"{c['name']} PixInsight",
-                    "owners": c["owners"]
+                    "owners": c["owners"],
+                    "channel_id": c.get("channel_id", "")
                 })
     except Exception as e:
         print(f"Error loading creadores.json: {e}")
@@ -34,26 +36,71 @@ if os.path.exists(CREATORES_FILE):
 # Fallback default list if json file is missing or empty
 if not CREATORS:
     CREATORS = [
-        {"name": "Adam Block", "search": "Adam Block PixInsight", "owners": ["Adam Block"]},
-        {"name": "Cuiv, The Lazy Geek", "search": "Cuiv PixInsight", "owners": ["Cuiv, The Lazy Geek", "Cuiv"]},
-        {"name": "The Space Koala", "search": "The Space Koala PixInsight", "owners": ["The Space Koala"]},
-        {"name": "SetiAstro", "search": "SetiAstro PixInsight", "owners": ["SetiAstro"]},
-        {"name": "Patriot Astro", "search": "Patriot Astro PixInsight", "owners": ["Patriot Astro"]},
-        {"name": "Utah Desert Remote Observatories", "search": "Utah Desert Remote Observatories PixInsight", "owners": ["Utah Desert Remote Observatories", "Utah Desert Remote"]},
-        {"name": "Lukomatico", "search": "Lukomatico PixInsight", "owners": ["Lukomatico"]},
-        {"name": "TAIC", "search": "The Astro Imaging Channel PixInsight", "owners": ["The Astro Imaging Channel", "TAIC"]},
-        {"name": "View into Space", "search": "View into Space PixInsight", "owners": ["View into Space"]},
-        {"name": "Nebula Photos", "search": "Nebula Photos PixInsight", "owners": ["Nebula Photos"]},
-        {"name": "Astro Academy", "search": "Astro Academy PixInsight", "owners": ["Astro Academy", "AstroAcademy"]},
-        {"name": "Natural Portraits", "search": "Natural Portraits PixInsight", "owners": ["Natural Portraits"]},
-        {"name": "Astrocitas", "search": "Astrocitas PixInsight", "owners": ["Astrocitas"]},
-        {"name": "Astrotivissa", "search": "Astrotivissa PixInsight", "owners": ["Astrotivissa"]},
-        {"name": "Naztronomy", "search": "Naztronomy PixInsight", "owners": ["Naztronomy"]},
-        {"name": "Astrocity", "search": "Astrocity PixInsight", "owners": ["Astrocity", "Astrocity - Astrofotografía"]},
-        {"name": "Ed Ting", "search": "Ed Ting PixInsight", "owners": ["Ed Ting"]},
-        {"name": "Dylan O'Donnell", "search": "Dylan O'Donnell PixInsight", "owners": ["Dylan O'Donnell", "Dylan O’Donnell", "Dylan ODonnell"]},
-        {"name": "Astrobackyard", "search": "Astrobackyard PixInsight", "owners": ["Astrobackyard", "Astro Backyard"]}
+        {"name": "Adam Block", "channel_id": "UCrN82DzPssKUZj2ltFz00VQ", "search": "Adam Block PixInsight", "owners": ["Adam Block"]},
+        {"name": "Cuiv, The Lazy Geek", "channel_id": "UCZ5qRydYf3lMJ9A63cvsSEA", "search": "Cuiv PixInsight", "owners": ["Cuiv, The Lazy Geek", "Cuiv"]},
+        {"name": "The Space Koala", "channel_id": "UCToyE26Iy4-gwi4BowKWClQ", "search": "The Space Koala PixInsight", "owners": ["The Space Koala"]},
+        {"name": "SetiAstro", "channel_id": "UCHeW7wuxfjhMmymXC9KqIbg", "search": "SetiAstro PixInsight", "owners": ["SetiAstro"]},
+        {"name": "Patriot Astro", "channel_id": "UCyf4zn4wd-W4FnBwV98-jXw", "search": "Patriot Astro PixInsight", "owners": ["Patriot Astro"]},
+        {"name": "Utah Desert Remote Observatories", "channel_id": "UCAP_JNj5koMchEFXnhirwnQ", "search": "Utah Desert Remote Observatories PixInsight", "owners": ["Utah Desert Remote Observatories", "Utah Desert Remote"]},
+        {"name": "Lukomatico", "channel_id": "UCBTXZYuFWQ6lx51L4GeY0Lw", "search": "Lukomatico PixInsight", "owners": ["Lukomatico"]},
+        {"name": "TAIC", "channel_id": "UCiR5AmROq4YcXF8hCxxZQ-g", "search": "The Astro Imaging Channel PixInsight", "owners": ["The Astro Imaging Channel", "TAIC"]},
+        {"name": "View into Space", "channel_id": "UCW1F7nyBqtNTzaSWcrpx9LQ", "search": "View into Space PixInsight", "owners": ["View into Space"]},
+        {"name": "Nebula Photos", "channel_id": "UCO_gBdHekc74feh0bWqKJ1Q", "search": "Nebula Photos PixInsight", "owners": ["Nebula Photos"]},
+        {"name": "Astro Academy", "channel_id": "UC56nUa0BeuHUsE3TM0MCpFg", "search": "Astro Academy PixInsight", "owners": ["Astro Academy", "AstroAcademy"]},
+        {"name": "Natural Portraits", "channel_id": "UCQrYBVmH3Gz9IO5ryXIGhdw", "search": "Natural Portraits PixInsight", "owners": ["Natural Portraits"]},
+        {"name": "Astrocitas", "channel_id": "UCO7DwcTu__SZs1a65W99SFA", "search": "Astrocitas PixInsight", "owners": ["Astrocitas"]},
+        {"name": "Astrotivissa", "channel_id": "UCIOTjw9A7ckpkCEbdowmV_g", "search": "Astrotivissa PixInsight", "owners": ["Astrotivissa"]},
+        {"name": "Naztronomy", "channel_id": "UC5L9FO_dFC5ypLPDk1kwopQ", "search": "Naztronomy PixInsight", "owners": ["Naztronomy"]},
+        {"name": "Astrocity", "channel_id": "UCQ-_45PTOmE3ukoWHvmmjoA", "search": "Astrocity PixInsight", "owners": ["Astrocity", "Astrocity - Astrofotografía"]},
+        {"name": "Ed Ting", "channel_id": "UCEQnX-WohTBNGBV5gdhAS5w", "search": "Ed Ting PixInsight", "owners": ["Ed Ting"]},
+        {"name": "Dylan O'Donnell", "channel_id": "UCgOf4wBnoGg8WHHHr_h4otQ", "search": "Dylan O'Donnell PixInsight", "owners": ["Dylan O'Donnell", "Dylan O’Donnell", "Dylan ODonnell"]},
+        {"name": "Astrobackyard", "channel_id": "UCn3npsPixgoi_xLdCg9J-LQ", "search": "Astrobackyard PixInsight", "owners": ["Astrobackyard", "Astro Backyard"]}
     ]
+
+
+def _norm_name(s):
+    """Lower-case with collapsed whitespace: the only normalisation applied to channel names."""
+    return " ".join(str(s or "").lower().split())
+
+
+# Videos rejected because YouTube gave no channel_id for a creator that has one on file (fail-closed, A4).
+NO_ID_REJECTED = 0
+
+
+def match_creator(video, creators):
+    """Trusted-creator rule (A4). Returns the creator `video` belongs to, or None. Two passes:
+
+    1. By channel id: if YouTube gave an id and ANY creator has that id, that creator wins (whatever the visible name).
+    2. Only if no id matched, by EXACT normalised name against the creator's owners:
+       * the creator has no channel_id on file -> the name decides;
+       * the creator has a channel_id and YouTube gave ANOTHER id -> rejected with a warning (impersonation or stale id);
+       * the creator has a channel_id and YouTube gave NONE -> rejected (fail-closed) with a warning and counted in
+         NO_ID_REJECTED (if it is every video, ytInitialData probably changed).
+    The old rule compared by substring (`owner in author or author in owner`), which accepted any channel whose
+    name merely contained a trusted name (or was contained in one, e.g. a one-letter name)."""
+    global NO_ID_REJECTED
+    vid = str(video.get("channel_id") or "").strip()
+    name = _norm_name(video.get("author"))
+    if vid:
+        for creator in creators:
+            if vid == str(creator.get("channel_id") or "").strip():
+                return creator
+    if not name:
+        return None
+    for creator in creators:
+        if name not in {_norm_name(o) for o in creator["owners"]}:
+            continue
+        cid = str(creator.get("channel_id") or "").strip()
+        if not cid:
+            return creator
+        if vid:
+            print(f"Aviso: el canal '{video.get('author')}' ({vid}) se llama como '{creator['name']}' pero su "
+                  f"channel_id no coincide con creadores.json ({cid}): descartado (suplantación o id desactualizado).")
+        else:
+            NO_ID_REJECTED += 1
+            print(f"Aviso: YouTube no devolvió channel_id para '{video.get('author')}' y '{creator['name']}' tiene "
+                  f"({cid}) en creadores.json: descartado (fail-closed). ¿Cambió ytInitialData?")
+    return None
 
 
 def get_years_ago(text):
@@ -437,11 +484,14 @@ def scrape_youtube_videos(query):
                             views_str = video.get('viewCountText', {}).get('simpleText', '0 views')
                             length = video.get('lengthText', {}).get('simpleText', 'N/A')
                             author = video.get('ownerText', {}).get('runs', [{}])[0].get('text', 'Unknown')
+                            channel_id = (video.get('ownerText', {}).get('runs', [{}])[0]
+                                          .get('navigationEndpoint', {}).get('browseEndpoint', {}).get('browseId', ''))
                             
                             videos.append({
                                 "video_id": video_id,
                                 "raw_title": raw_title,
                                 "author": author,
+                                "channel_id": channel_id,
                                 "length": length,
                                 "published_relative": published,
                                 "views_str": views_str
@@ -502,15 +552,12 @@ def main():
     gemini_disabled = False
     groq_disabled = False
     
+    global NO_ID_REJECTED
+    NO_ID_REJECTED = 0
     for video_id, video in unique_videos.items():
         # Apply filters
         # 1. Filter out videos that do not match any creator's owner names
-        author_lower = video["author"].lower()
-        matched_creator = None
-        for creator in CREATORS:
-            if any(owner.lower() in author_lower or author_lower in owner.lower() for owner in creator["owners"]):
-                matched_creator = creator
-                break
+        matched_creator = match_creator(video, CREATORS)
         
         if not matched_creator:
             # Skip video if author doesn't match our creator list
@@ -603,9 +650,12 @@ def main():
         cache[video_id] = course_item
 
     print(f"Total processed videos for database: {len(processed_items)}")
+    if NO_ID_REJECTED:
+        print(f"=== AVISO: {NO_ID_REJECTED} vídeos rechazados por falta de channel_id en la respuesta de YouTube (fail-closed). Si son muchos, revisa el parseo de ytInitialData. ===")
     print(f"Skipped {skipped_count} old/non-classic videos.")
     
     # Save database
+    sanitize_db(processed_items)   # second layer against stored XSS (A4): same as scraper.py / scraper_equipment.py
     try:
         with open(db_path, "w", encoding="utf-8") as f:
             json.dump(processed_items, f, indent=2, ensure_ascii=False)

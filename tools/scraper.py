@@ -9,7 +9,7 @@ import sys
 import ssl
 from sanear import sanitize_db
 
-ssl_context = ssl._create_unverified_context()
+ssl_context = ssl.create_default_context()   # verifica certificado y host (A6, 02-12-2026)
 
 # Redefine print to handle Windows encoding issues with emojis
 _original_print = print
@@ -260,7 +260,7 @@ def process_with_gemini(item, api_key):
     
     for attempt in range(max_retries):
         try:
-            with urllib.request.urlopen(req) as response:
+            with urllib.request.urlopen(req, context=ssl_context) as response:
                 res_data = json.loads(response.read().decode('utf-8'))
                 
             text_response = res_data['candidates'][0]['content']['parts'][0]['text']

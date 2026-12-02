@@ -11,7 +11,7 @@ uniform, which is why none comes out green any more.
 Totality is not in the Vespera frames (18:30:30-18:32:30 only noise comes through the solar filter),
 so its disc is cut from the CabraEclipse corona (Fuji X-T5) around the Moon.
 
-    python tools/fases_eclipse.py
+    python tools/fases_eclipse.py          (set CABRA_ECLIPSE_CORONA to use another corona file)
 """
 import csv
 import glob
@@ -23,7 +23,8 @@ from PIL import Image
 SRC = r"E:\ASTRO Sin Procesar\Vespera PRO\Imagenes\Eclipse Agosto 2026"
 FRAMES = os.path.join(SRC, "02-observation", "01-images")
 CENTRES = os.path.join(SRC, "video", "pipeline", "centros2.csv")
-CORONA = r"C:\Users\ninoc\Downloads\CabraEclipse_v3.45.0_final.jpg"
+# CabraEclipse corona: CABRA_ECLIPSE_CORONA overrides it; by default it is looked up in the current user's Downloads.
+CORONA = os.environ.get("CABRA_ECLIPSE_CORONA") or os.path.join(os.path.expanduser("~"), "Downloads", "CabraEclipse_v3.45.0_final.jpg")
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "obs", "eclipse-2026")
 
 THUMB = 8                      # frames are 3536 px, thumbnails 442 px

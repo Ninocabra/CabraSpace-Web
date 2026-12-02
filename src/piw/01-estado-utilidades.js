@@ -76,7 +76,15 @@
     const time = new Date().toTimeString().split(" ")[0];
     const line = document.createElement("div");
     line.className = "piw-console-line";
-    line.innerHTML = `<span class="time">[${time}]</span><span class="${type}">${msg}</span>`;
+    // msg is plain text (may carry file names / error messages): never innerHTML.
+    const tSpan = document.createElement("span");
+    tSpan.className = "time";
+    tSpan.textContent = `[${time}]`;
+    const mSpan = document.createElement("span");
+    mSpan.className = /^[a-z]+$/i.test(String(type)) ? String(type) : "info";
+    mSpan.textContent = String(msg);
+    line.appendChild(tSpan);
+    line.appendChild(mSpan);
     consoleOutput.appendChild(line);
     consoleOutput.scrollTop = consoleOutput.scrollHeight;
     // TOAST: los ok/err también se muestran como aviso efímero sobre el visor

@@ -8,6 +8,8 @@
  * recorte central sin feather) para dar el mismo resultado, solo que en GPU.
  * Modelo: deepsnr_v2_512.onnx (fp32 — el fp16 da NaN en WebGPU).
  * ============================================================================= */
+// SRI: importScripts() does not support the integrity attribute, so this load (and the wasm files under
+// wasmPaths below) is pinned to an exact version (1.27.0) but NOT hash-verified. Known and accepted (audit A9).
 importScripts('https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/ort.webgpu.min.js');
 
 ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/';

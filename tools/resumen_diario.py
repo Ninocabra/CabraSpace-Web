@@ -19,6 +19,7 @@ import sys
 import json
 import html
 import smtplib
+import ssl
 import email.utils
 from datetime import datetime, timedelta, timezone
 from email.mime.multipart import MIMEMultipart
@@ -201,7 +202,7 @@ def send(subject, body_html, user, to, password, body_text=None, digest_id=None)
     for attempt in (1, 2):
         try:
             with smtplib.SMTP("smtp.gmail.com", 587, timeout=30) as s:
-                s.starttls()
+                s.starttls(context=ssl.create_default_context())
                 s.login(user, password)
                 s.sendmail(user, [to], msg.as_string())
             return
