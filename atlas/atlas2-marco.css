@@ -197,7 +197,7 @@ body.night-vision {
 /* Saltar al contenido (D1): primer elemento enfocable de cada pagina (sync_nav.py). Oculto sin foco (recorte, no display:none: tiene
    que poder recibirlo); con foco se dibuja justo debajo de la cabecera (no tapa el logo), con el mismo anillo de foco que el resto. Apunta a <main id="contenido">. */
 .cab .cab-salto { position: absolute; z-index: 10; left: clamp(16px, 3vw, 40px); top: calc(100% + 10px); width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 1px solid var(--gold); background: var(--bg); color: var(--gold2); font-size: 14.5px; font-weight: 500; line-height: 1; }
-.cab .cab-salto:focus-visible { width: auto; height: auto; overflow: visible; clip-path: none; padding: 13px 18px; }
+.cab .cab-salto:focus, .cab .cab-salto:focus-visible { width: auto; height: auto; overflow: visible; clip-path: none; padding: 13px 18px; }
 main:focus { outline: none; }
 .cab-filtros { position: absolute; width: 0; height: 0; overflow: hidden; }
 .cab-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0 24px; height: 64px; padding: 10px clamp(16px, 3vw, 40px); }
@@ -227,7 +227,13 @@ main:focus { outline: none; }
   .cab-hw:hover { color: var(--ink); }
   .cab-hw:hover::before { transform: scaleX(1); }
 }
-.cab .ic { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--t2); cursor: pointer; }
+.cab .ic { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--t2); cursor: pointer; transition: color .35s var(--ease); }
+/* R8 (2-XII-2026): el relleno de oro de .ic es de atlas2.css; una pagina que solo carga este marco (CabraScripts) lo necesita tambien, o el
+   icono pasa a tinta sobre fondo carbon (invisible) en hover/foco con el modo noche. Misma regla que atlas2.css §2, acotada a la cabecera. */
+.cab .ic::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.cab .ic:focus-visible { color: var(--ink); }
+.cab .ic:focus-visible::before { transform: scaleX(1); }
+@media (hover: hover) { .cab .ic:hover { color: var(--ink); } .cab .ic:hover::before { transform: scaleX(1); } }
 /* el relleno desde la izquierda de .ic (atlas2.css §2) en la cabecera; el modo noche activo ya lleva color con !important, asi que el icono pasa a tinta tambien con !important */
 .cab-noche[aria-pressed="true"]:focus-visible { color: var(--ink) !important; }
 @media (hover: hover) { .cab-noche[aria-pressed="true"]:hover { color: var(--ink) !important; } }
@@ -238,6 +244,7 @@ main:focus { outline: none; }
 .cab-lang a[aria-current] { color: var(--gold2); }
 /* J-hover (D2): ES / EN, enlaces de texto: el filete de oro de 1 px que se traza desde la izquierda (el mismo del menu) */
 .cab-lang a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 11px; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.cab-lang a:focus-visible { color: var(--gold2); }
 .cab-lang a:focus-visible::after { transform: scaleX(1); }
 @media (hover: hover) { .cab-lang a:hover { color: var(--gold2); } .cab-lang a:hover::after { transform: scaleX(1); } }
 .cab-burger { display: none !important; }
@@ -251,6 +258,7 @@ main:focus { outline: none; }
 .cab-burger .i-cerrar, .cab.is-open .cab-burger .i-menu { display: none; }
 .cab.is-open .cab-burger .i-cerrar { display: block; }
 .cab-cl[aria-current] b { color: var(--gold2); }
+.cab-cl:focus-visible b { color: var(--gold2); }
 @media (hover: hover) { .cab-cl:hover b { color: var(--gold2); } }
 .cab-cajon-pie { display: none; align-items: center; justify-content: flex-end; padding-top: 6px; }
 
@@ -334,8 +342,12 @@ body.night-vision .hoja .esq svg { opacity: var(--orla-op) !important; }
   .cab-cl b { font-size: 21px; }
   .pie-base { flex-direction: column; align-items: flex-start; }
 }
+/* R8/R12 (2-XII-2026): sin transiciones tambien en los pseudo-elementos (el filete y el relleno de oro) y sin giro ni desplazamiento al enfocar:
+   queda el cambio estatico de color y de filete. */
 @media (prefers-reduced-motion: reduce) {
-  .cab *, .pie * { transition: none !important; }
+  .cab *, .cab *::before, .cab *::after, .pie *, .pie *::before, .pie *::after { transition: none !important; }
+  .cab-logo:focus-visible img { transform: none; }
+  .cab-logo:hover img { transform: none; }
 }
 
 /* ---------------------------------------------------------------- 9. paso de folio (A, 2-XII-2026)

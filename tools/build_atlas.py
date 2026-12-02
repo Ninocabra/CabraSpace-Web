@@ -388,8 +388,8 @@ def sky_pos(o):
     if not c:
         return None
     h, m, sec = (float(x) for x in re.match(r"(\d+)h(\d+)m([\d.]+)s", c["ra"]).groups())
-    sign, d, mm, ss = re.match(r"([+−-])(\d+)°(\d+)′(\d+)″", c["dec"]).groups()
-    dec = int(d) + int(mm) / 60 + int(ss) / 3600
+    sign, d, mm, ss = re.match(r"([+−-])(\d+)°(\d+)′([\d.]+)″", c["dec"]).groups()      # seconds may be decimal, like RA (R16)
+    dec = int(d) + int(mm) / 60 + float(ss) / 3600
     return (h + m / 60 + sec / 3600) * 15, -dec if sign in "−-" else dec
 
 
@@ -418,7 +418,7 @@ def sky_note(o, other, lang):
     """C7: «a 21° en el cielo · Lince», the line under a neighbouring plate's title (empty if either plate has no coords).
     The constellation is the neighbour's, and only if it is in CONST."""
     sep = sky_sep(o, other)
-    if sep is None:
+    if sep is None or sep < 1:          # the same field (two transits of one star): «a 0°» says nothing, so no note (R16)
         return ""
     con = CONST.get((other.get("coords") or {}).get("const"))
     txt = T(f"a {sep:.0f}° en el cielo", f"{sep:.0f}° away in the sky")(lang) + (f" · {con(lang)}" if con else "")
@@ -444,13 +444,15 @@ def lam_img(img, extra="", o=None):
     return f'<span class="lam-img">{img}{RET}{coord}</span>{extra}'
 
 
-def lam_card(o, lang, cls="lam", kind_attr=True, note=""):
-    """<a class="lam"> plate card (atlas2.css §10). data-kind lets the Observations filters hide it. `note` goes under the title."""
+def lam_card(o, lang, cls="lam", kind_attr=True, note="", coords=True):
+    """<a class="lam"> plate card (atlas2.css §10). data-kind lets the Observations filters hide it. `note` goes under the title.
+    The coordinate line of the reticle goes only on photographs (V4: not on a light-curve chart) and not on the small thumbnails of the
+    previous/next plate (V5: there the note «a N° en el cielo» already says where it is): coords=False."""
     thumb = thumb_src(o)
     enc = ' class="encaja"' if o["kind"] == "transit" else ""
     img = f'<img{enc} src="{thumb}" alt="{esc(thumb_alt(o, lang))}"{wh(img_size(thumb))} loading="lazy">' if thumb else ""
     da = f' data-kind="{o["kind"]}"' if kind_attr else ""
-    return (f'<a class="{cls}" href="{fname(obs_page(o), lang)}"{da} data-vt="{o["slug"]}"><span class="lam-marco">{lam_img(img, o=o)}</span>'
+    return (f'<a class="{cls}" href="{fname(obs_page(o), lang)}"{da} data-vt="{o["slug"]}"><span class="lam-marco">{lam_img(img, o=o if coords and o["kind"] != "transit" else None)}</span>'
             f'{lam_meta(o, lang)}<span class="lam-t">{nb_title(o, lang)}</span>{note}</a>')
 
 
@@ -515,6 +517,12 @@ def log_rows(lang):
     return rows
 
 
+def safe_url(u):
+    """Only http(s) links reach an href: the JSON of the robots comes from outside (R1, 02-12-2026)."""
+    u = str(u or "").strip()
+    return u if re.match(r"https?://[^\s\"<>]+$", u, re.I) else ""
+
+
 def log_items(rows, lang, home=False):
     out, prev = [], None
     for r in rows:
@@ -522,14 +530,22 @@ def log_items(rows, lang, home=False):
         same = dl == prev
         prev = dl
         tag = LOG_TAG[r["k"]](lang)
+        url = safe_url(r["url"])
+
+        def wrap(cls):
+            if url:
+                return f'<a class="{cls}" href="{esc(url)}" target="_blank" rel="noopener noreferrer">', "</a>"
+            return f'<span class="{cls}">', "</span>"
         if home:
-            out.append(f'<li><a class="bit-f" href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer"><span class="bit-d">{dl}</span>'
-                       f'<span class="bit-t">{esc(r["t"])}</span><span class="bit-g">{tag}</span></a></li>')
+            op, cl = wrap("bit-f")
+            out.append(f'<li>{op}<span class="bit-d">{dl}</span>'
+                       f'<span class="bit-t">{esc(r["t"])}</span><span class="bit-g">{tag}</span>{cl}</li>')
             continue
+        op, cl = wrap("bit-f" + (" is-mismo" if same else ""))
         src = f'<span class="bit-s">{esc(r["src"])}</span>' if r["src"] and r["src"].lower() != tag.lower() else ""
-        out.append(f'<li><a class="bit-f{" is-mismo" if same else ""}" href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer">'
+        out.append(f'<li data-k="{r["k"]}">{op}'
                    f'<span class="bit-d">{esc(dl or "—")}</span><span class="bit-t">{esc(r["t"])}{src}</span>'
-                   f'<span class="bit-g">{tag}</span><span class="bit-a">{ARR_SVG}</span></a></li>')
+                   f'<span class="bit-g">{tag}</span><span class="bit-a">{ARR_SVG}</span>{cl}</li>')
     return "".join(out)
 
 
@@ -688,17 +704,21 @@ def build_home(lang, obs):
     var M = en ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
     var TAG = en ? {{ sw: 'Software', hw: 'Equipment' }} : {{ sw: 'Software', hw: 'Equipo' }};
     function d(s) {{ var p = (s || '').split('-'); return p.length < 3 ? '' : (en ? (+p[2]) + ' ' + M[+p[1] - 1] : (+p[2]) + ' · ' + M[+p[1] - 1]); }}
-    function esc(s) {{ var e = document.createElement('span'); e.textContent = s || ''; return e.innerHTML; }}
+    function esc(s) {{ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }}
+    function link(u) {{ u = String(u || '').trim(); return /^https?:\\/\\/[^\\s"<>]+$/i.test(u) ? u : ''; }}   // only http(s) reaches an href
     /* The first paint is already in the HTML (build_atlas.py, log_items); this repaints it with the data of the day.
+       If the fetch fails or the file brings nothing, what is painted stays.
        '<' + 'a' is split on purpose: a static crawler takes a string holding a whole link tag for a real link (404). */
     fetch('latest.json').then(function (r) {{ return r.json(); }}).then(function (j) {{
       var all = (j.software || []).map(function (x) {{ x.k = 'sw'; return x; }}).concat((j.hardware || []).map(function (x) {{ x.k = 'hw'; return x; }}));
+      if (!all.length) return;
       all.sort(function (a, b) {{ return (b.date || '').localeCompare(a.date || ''); }});
       box.innerHTML = all.slice(0, 4).map(function (x) {{
-        return '<li><' + 'a class="bit-f" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer"><span class="bit-d">' + d(x.date) + '</span>'
-          + '<span class="bit-t">' + esc(en ? x.title_en : x.title_es) + '</span><span class="bit-g">' + TAG[x.k] + '</span></a></li>';
+        var u = link(x.url);
+        return '<li>' + (u ? '<' + 'a class="bit-f" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' : '<span class="bit-f">') + '<span class="bit-d">' + d(x.date) + '</span>'
+          + '<span class="bit-t">' + esc(en ? x.title_en : x.title_es) + '</span><span class="bit-g">' + TAG[x.k] + '</span>' + (u ? '</a>' : '</span>') + '</li>';
       }}).join('');
-    }}).catch(function () {{ box.innerHTML = ''; }});
+    }}).catch(function () {{}});
   }})();
   </script>"""
     title = T("CabraSpace · Fotografía y medidas del cielo", "CabraSpace · Photographing and measuring the sky")(lang)
@@ -829,11 +849,12 @@ def build_observaciones(lang, obs):
     window.addEventListener('hashchange', fromHash); fromHash();
   })();
   </script>"""
-    first_img = next((obs_thumb(o) for o in obs if obs_thumb(o) and o["kind"] == "deep-sky"), None)
+    # No og_image: like the other section covers (home, tools, logbook, software) it takes its social card of
+    # img/og/ from seo_inject.py (R6); only the plates keep the photograph as their own.
     return page(lang, "observaciones.html", T("Observaciones · CabraSpace", "Observations · CabraSpace")(lang),
                 T("Imágenes de cielo profundo, tránsitos de exoplanetas y el eclipse de 2026 desde el observatorio AstroCamp.",
                   "Deep-sky images, exoplanet transits and the 2026 eclipse from the AstroCamp observatory.")(lang),
-                body, og_image=first_img, extra_js=js, interior="a2")
+                body, extra_js=js, interior="a2")
 
 
 def build_herramientas(lang):
@@ -917,7 +938,6 @@ def build_programas(lang):
     <div class="pag-tx">
       {cartela("Tabula IV", T("Para instalar", "To install")(lang))}
       <h1 class="tit-1">{T('Programas para <em class="gi">PixInsight</em>', 'Software for <em class="gi">PixInsight</em>')(lang)}</h1>
-      <p class="entradilla">{T("Programas en los que trabajo; saldrán cuando estén listos.", "Programs I am working on; they will be released when ready.")(lang)}</p>
     </div>
     <div class="pag-grab"><span class="grab grab-astrolabio" aria-hidden="true"></span></div>
   </div>
@@ -927,7 +947,6 @@ def build_programas(lang):
 <section class="sec sec--1" aria-labelledby="t-taller">
   <div class="wrap">
     <header class="sec-cab sec-cab--izq">
-      {cartela("Tabula IV", T("En el taller", "In the workshop")(lang))}
       <h2 class="tit-2" id="t-taller">{T('Aún <em class="gi">sin publicar</em>', 'Not <em class="gi">released yet</em>')(lang)}</h2>
     </header>
     <ul class="rejilla rejilla-3 prog">
@@ -948,8 +967,8 @@ def build_bitacora(lang):
     counts = {"all": len(rows), **{k: sum(1 for r in rows if r["k"] == k) for k in ("hw", "sw", "yt")}}
     n_all = counts["all"]
     fin = ("—" if not n_all else
-           (f"The {LOG_PAGE} most recent entries of {n_all}. The rest, in the full catalogues." if lang == "en"
-            else f"Las {LOG_PAGE} entradas más recientes de {n_all}. El resto, en los catálogos completos.") if n_all > LOG_PAGE else
+           (f"The {LOG_PAGE} most recent of {n_all}." if lang == "en"
+            else f"Las {LOG_PAGE} más recientes de {n_all}.") if n_all > LOG_PAGE else
            (f"All {n_all} entries." if lang == "en" else f"Las {n_all} entradas."))
     kinds = [("all", T("Todo", "All")), ("hw", T("Equipo", "Equipment")), ("sw", T("Software", "Software")), ("yt", T("Cursos", "Courses"))]
     chips = "\n          ".join(
@@ -1020,10 +1039,13 @@ def build_bitacora(lang):
       var m = en && s.match(/^hace (\\d+) (a|m|d|sem\\.|h)$/);
       return m ? m[1] + ' ' + UNIT[m[2]] + ' ago' : s;
     }
-    function esc(s) { var e = document.createElement('span'); e.textContent = s == null ? '' : s; return e.innerHTML; }
-    var rows = [], k = 'all', shown = 25;
-    function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }); }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+    function link(u) { u = String(u || '').trim(); return /^https?:\\/\\/[^\\s"<>]+$/i.test(u) ? u : ''; }   // only http(s) reaches an href
+    var rows = [], k = 'all', shown = 25, ready = false, failed = false;
+    // null = that file did not come: the painted list stays (R3); it is only repainted when the three arrive.
+    function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return Array.isArray(j) ? j : null; }).catch(function () { return null; }); }
     Promise.all([get('equipamiento.json'), get('novedades.json'), get('youtube_courses.json')]).then(function (a) {
+      if (!a[0] || !a[1] || !a[2]) { failed = true; mas.hidden = true; return; }
       function cap(s) { s = s || ''; return s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s; }
       a[0].forEach(function (x) { rows.push({ k: 'hw', date: x.date, t: en ? x.title_en : x.title_es, src: x.source || cap(en ? x.category_en : x.category_es), url: x.url }); });
       a[1].forEach(function (x) { rows.push({ k: 'sw', date: x.date, t: en ? x.title_en : x.title_es, src: cap(en ? x.category_en : x.category_es), url: x.url }); });
@@ -1033,24 +1055,32 @@ def build_bitacora(lang):
         var n = key === 'all' ? rows.length : rows.filter(function (r) { return r.k === key; }).length;
         var el = document.querySelector('[data-n="' + key + '"]'); if (el) el.textContent = n;
       });
+      ready = true;
       render();
     });
     function render() {
+      if (failed) {   // no data: the 25 already painted are filtered by kind, nothing is rebuilt
+        list.querySelectorAll('li').forEach(function (li) { li.hidden = !(k === 'all' || li.getAttribute('data-k') === k); });
+        fin.textContent = k === 'all' ? fin0 : '';
+        return;
+      }
+      if (!ready) return;   // the data has not come yet: the painted list stays and this repaints it when they arrive
       var all = rows.filter(function (r) { return k === 'all' || r.k === k; }), prev = null;
       list.innerHTML = all.slice(0, shown).map(function (r) {
-        var dl = r.date ? d(r.date) : rel(r.rel), same = dl === prev;
+        var dl = r.date ? d(r.date) : rel(r.rel), same = dl === prev, u = link(r.url);
         prev = dl;
         var src = r.src && r.src.toLowerCase() !== TAG[r.k].toLowerCase() ? '<span class="bit-s">' + esc(r.src) + '</span>' : '';
-        return '<li><' + 'a class="bit-f' + (same ? ' is-mismo' : '') + '" href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">'
+        return '<li data-k="' + r.k + '">' + (u ? '<' + 'a class="bit-f' + (same ? ' is-mismo' : '') + '" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' : '<span class="bit-f' + (same ? ' is-mismo' : '') + '">')
           + '<span class="bit-d">' + esc(dl || '—') + '</span><span class="bit-t">' + esc(r.t) + src + '</span>'
-          + '<span class="bit-g">' + TAG[r.k] + '</span><span class="bit-a">' + ARR + '</span></a></li>';
+          + '<span class="bit-g">' + TAG[r.k] + '</span><span class="bit-a">' + ARR + '</span>' + (u ? '</a>' : '</span>') + '</li>';
       }).join('');
       var n = all.length, m = Math.min(shown, n);
       fin.textContent = !n ? '—' : m < n
-        ? (en ? 'The ' + m + ' most recent entries of ' + n + '. The rest, in the full catalogues.' : 'Las ' + m + ' entradas más recientes de ' + n + '. El resto, en los catálogos completos.')
+        ? (en ? 'The ' + m + ' most recent of ' + n + '.' : 'Las ' + m + ' más recientes de ' + n + '.')
         : (en ? 'All ' + n + ' entries.' : 'Las ' + n + ' entradas.');
       mas.hidden = !(n > shown);
     }
+    var fin0 = fin.textContent;
     document.querySelectorAll('.chip[data-k]').forEach(function (b) { b.addEventListener('click', function () {
       k = b.getAttribute('data-k'); shown = 25;
       document.querySelectorAll('.chip[data-k]').forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
@@ -1243,9 +1273,13 @@ def phases_block(o, lang):
     ph = o.get("phases") or []
     if not ph:
         return ""
+    def label(p):
+        """«18:31 · totalidad» -> the time, and the note in its own span (V13: on a phone the note goes under the time, out of the row)."""
+        t, sep, note = ((p.get("label") or {}).get(lang, p["time"])).partition(" · ")
+        return esc(t) + (f'<span class="fase-nota"><span class="fase-sep">{esc(sep)}</span>{esc(note)}</span>' if sep else "")
     items = "\n        ".join(
         f'<li><a href="{p["src"]}" target="_blank" rel="noopener"{lupa_attrs(p["src"])}><span class="fase"><img src="{p["src"]}" alt="{T("El Sol a las", "The Sun at")(lang)} {p["time"]} UTC"'
-        f'{wh(img_size(p["src"]))} loading="lazy">{RET}</span><span class="fell">{esc((p.get("label") or {}).get(lang, p["time"]))}</span></a></li>' for p in ph)
+        f'{wh(img_size(p["src"]))} loading="lazy">{RET}</span><span class="fell">{label(p)}</span></a></li>' for p in ph)
     return (f'<div class="panel fases">\n      <span class="caps rotulo">{T("Las fases · hora UTC", "The phases · UTC time")(lang)}</span>\n'
             f'      <ol class="fases-l">\n        {items}\n      </ol>\n    </div>')
 
@@ -1257,7 +1291,7 @@ def pasa_block(o, obs, lang):
     prev = order[i - 1] if i > 0 else None
     nxt = order[i + 1] if i + 1 < len(order) else None
     lam = o["_lam"]
-    card = lambda x: lam_card(x, lang, "lam lam--fila", kind_attr=False, note=sky_note(o, x, lang))
+    card = lambda x: lam_card(x, lang, "lam lam--fila", kind_attr=False, note=sky_note(o, x, lang), coords=False)
     left = (f'<div>\n        <span class="caps rotulo">{T("Lámina anterior", "Previous plate")(lang)}</span>\n        '
             + (card(prev) if prev else f'<span class="fell">{T(f"La lámina {lam} es la primera del cuaderno.", f"Plate {lam} is the first in the notebook.")(lang)}</span>')
             + '\n      </div>')

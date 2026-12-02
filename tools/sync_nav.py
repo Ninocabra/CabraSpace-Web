@@ -41,7 +41,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = "20261203a"
+VERSION = "20261203b"
 TWIN_OVERRIDES = {"index.html": "en.html", "en.html": "index.html"}
 SKIP = {"pi-workflow.html", "pi-workflow-en.html"}          # redirecciones sin cabecera
 SKIP_PREFIX = ("borrador-",)                                 # borradores de diseño
@@ -273,9 +273,21 @@ unroot_re = re.compile(r'(\s(?:href|src))="/(?!/)([^"]*)"')                     
 def main_id(m):
     """<main> gets id="contenido" (target of the skip link) and tabindex="-1" (so focus really moves there)."""
     attrs = m.group(1)
-    if re.search(r'\sid=', attrs):
-        return m.group(0)
+    if re.search(r'\sid=', attrs):          # it already has its own id: the skip link is pointed at it (skip_target)
+        return m.group(0) if re.search(r'\stabindex=', attrs) else f'<main{attrs} tabindex="-1">'
     return f'<main id="contenido" tabindex="-1"{attrs}>'
+
+
+skip_re = re.compile(r'[ \t]*<a class="cab-salto" href="#[^"]*">[^<]*</a>[ \t]*\r?\n?')
+
+
+def skip_target(txt):
+    """The skip link must point at something that exists (R14): the id of the page's <main>; with no <main>, it goes away."""
+    m = main_re.search(txt)
+    mid = re.search(r'\sid="([^"]+)"', m.group(1)) if m else None
+    if not mid:
+        return skip_re.sub("", txt, count=1)
+    return re.sub(r'(<a class="cab-salto" href=")#[^"]*(">)', lambda s: f'{s.group(1)}#{mid.group(1)}{s.group(2)}', txt, count=1)
 
 
 def process(fname, txt):
@@ -336,6 +348,7 @@ def process(fname, txt):
     txt = re.sub(r'[ \t]*' + js_re.pattern + r'[ \t]*\r?\n?', "", txt)
     txt = txt.replace("</body>", f"  {JS_TAG}\n</body>", 1)
     txt = main_re.sub(main_id, txt, count=1)
+    txt = skip_target(txt)
     if fname in ERROR_PAGES:
         txt = root_re.sub(r'\1="/\2"', txt)
     return txt
