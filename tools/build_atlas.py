@@ -90,9 +90,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "atl
 import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the animated figure, stdlib only here)
 
 # Atlas II pieces (F3)
-A2_ASSET_V = "20261203a"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
-NOTAS_V = "20261203a"            # ?v= of atlas/notas.js (G9; its styles are atlas2.css §20: sync_nav VERSION)
-LUPA_V = "20261202c"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
+A2_ASSET_V = "20261203c"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
+NOTAS_V = "20261203c"            # ?v= of atlas/notas.js (G9; its styles are atlas2.css §20: sync_nav VERSION)
+LUPA_V = "20261203c"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
 A2_FONTS = ('\n  <link rel="preconnect" href="https://fonts.googleapis.com">'
             '\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;'
@@ -1211,15 +1211,20 @@ def lower_first(s):
     return s[:1].lower() + s[1:] if s else s
 
 
-def lupa_attrs(href, detail=None):
+def lupa_attrs(href, detail=None, orig=None):
     """Attributes that hand an original image to atlas/lupa.js (G4): data-w/h = px of the file the link opens and, when the
     figure shows the crop of a plate that also has its whole field (crop.jpg + full.jpg), data-det/dw/dh = the crop (the lupa
-    opens on it and offers «Detalle | Campo completo»). Without JS the link is still a plain link to `href`."""
+    opens on it and offers «Detalle | Campo completo»). `orig` (media key "orig", optional): a file with MORE pixels than the one the lupa
+    shows; only then data-orig/ow/oh are written and the lupa offers «Abrir original» (F1, V2: no original bigger than the picture, no link).
+    Without JS the link is still a plain link to `href`."""
     sz = img_size(href)
     a = " data-lupa" + (f' data-w="{sz[0]}" data-h="{sz[1]}"' if sz else "")
     dsz = img_size(detail) if detail else None
     if dsz and os.path.basename(detail) == "crop.jpg" and os.path.basename(href) == "full.jpg":
         a += f' data-det="{detail}" data-dw="{dsz[0]}" data-dh="{dsz[1]}"'
+    osz = img_size(orig) if orig else None
+    if osz and sz and osz[0] * osz[1] > sz[0] * sz[1]:
+        a += f' data-orig="{orig}" data-ow="{osz[0]}" data-oh="{osz[1]}"'
     return a
 
 
@@ -1260,7 +1265,7 @@ def plate_figures(o, lang):
             cls = "lam-natural" if (plot or n > 1) else "lam-natural lam-natural--foto"
             if n > 1:
                 cls = "fig " + cls
-            fig = (f'<figure class="{cls}">\n      <a class="lam-marco" href="{m.get("full", m["src"])}" target="_blank" rel="noopener"{lupa_attrs(m.get("full", m["src"]), m["src"])}>'
+            fig = (f'<figure class="{cls}">\n      <a class="lam-marco" href="{m.get("full", m["src"])}" target="_blank" rel="noopener"{lupa_attrs(m.get("full", m["src"]), m["src"], m.get("orig"))}>'
                    f'<img{enc} src="{m["src"]}" alt="{alt}"{wh(img_size(m["src"]))}{lazy}></a>\n      {fig_pie(n, cap)}\n    </figure>')
         if n == 1:
             main = fig.replace("<figure ", f'<figure data-vt="{o["slug"]}" ', 1)   # the plate's hero: atlas2.js pairs it with the thumbnail that opened it

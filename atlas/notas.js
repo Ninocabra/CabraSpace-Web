@@ -45,14 +45,16 @@
   // desktop: below the call (above if there is no room), left edge on the call, always inside the window
   function place() {
     box.classList.toggle('cita-nota--abajo', narrow.matches);
-    if (narrow.matches) { box.style.left = box.style.top = ''; return; }
+    if (narrow.matches) { box.style.left = box.style.top = box.style.maxHeight = ''; return; }
     var r = owner.getBoundingClientRect(), vw = D.documentElement.clientWidth, vh = window.innerHeight, m = 12;
     box.style.left = '0px'; box.style.top = '0px';
+    box.style.maxHeight = Math.max(80, Math.min(420, vh * 0.56, vh - 2 * m)) + 'px';   // never taller than the window (the CSS cap is 56vh / 420 px)
     var w = box.offsetWidth, h = box.offsetHeight;
     var x = Math.max(m, Math.min(r.left - 14, vw - w - m));
     var y = r.bottom + 6;
     if (y + h > vh - m && r.top - 6 - h >= m) y = r.top - 6 - h;
-    box.style.left = Math.round(x) + 'px'; box.style.top = Math.round(Math.max(m, y)) + 'px';
+    y = Math.max(m, Math.min(y, vh - h - m));              // neither side has room: it is pushed up inside the window, never out of it (R11)
+    box.style.left = Math.round(x) + 'px'; box.style.top = Math.round(y) + 'px';
   }
   function follow() {                                    // the page scrolls under an open ficha: it goes along; if the call leaves the window, it closes
     raf = 0;
@@ -119,10 +121,15 @@
   }, true);
   D.addEventListener('keydown', function (e) {
     if (!owner) return;
-    if (e.key === 'Escape') { e.preventDefault(); close(box.contains(D.activeElement) || mode === 'pin'); }
+    if (e.key === 'Escape') {
+      // a modal dialog (the lupa) opened on top: Esc is its own; the ficha closes with it and the browser closes the dialog (R10)
+      if (e.target.closest && e.target.closest('dialog[open]')) { close(false); return; }
+      e.preventDefault(); close(box.contains(D.activeElement) || mode === 'pin');
+    }
     else if (e.key === 'Tab' && box.contains(D.activeElement)) {            // Tab out of the ficha: back to its call (the next Tab goes on from there)
       var f = [].slice.call(box.querySelectorAll('a[href], button')).filter(function (el) { return el.getClientRects().length; }), last = f[f.length - 1], first = f[0];
-      var out = e.shiftKey ? (D.activeElement === box || D.activeElement === first) : D.activeElement === last;
+      // a ficha with nothing to focus (no link, no visible close button): any Tab leaves it (R2)
+      var out = !f.length || (e.shiftKey ? (D.activeElement === box || D.activeElement === first) : D.activeElement === last);
       if (out) { e.preventDefault(); close(true); }
     }
   });

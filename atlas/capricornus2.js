@@ -115,9 +115,10 @@
     if (a > 3.0e5) return en ? 'genus Homo' : 'género Homo';
     return 'Homo sapiens';
   }
-  var trackEl = document.getElementById('cap-track'), lastNow = '', lastText = '';
+  var trackEl = document.getElementById('cap-track'), lastNow = '', lastText = '', curS = 1;   // curS: where the ruler is; before the first frame the markup is today's sky (R4)
   function show(s) {
     var a = ageAt(s);
+    curS = s;
     place(a);
     var txt = fmt(a);
     ageEl.textContent = txt; eraEl.textContent = era(a); dotEl.style.left = (s * 100).toFixed(2) + '%';
@@ -167,25 +168,50 @@
     show(s);
   }
   var ticks = [].slice.call(ui.querySelectorAll('.cap-tick')).map(function (t) { return sAt(+t.getAttribute('data-age')); }).sort(function (a, b) { return a - b; });
-  function cur() { return clamp(parseFloat(dotEl.style.left) / 100, 0, 1); }
+  function cur() { return curS; }
   function trackS(e, snap) {
     var r = trackEl.getBoundingClientRect(), x = e.clientX - r.left, s = clamp(x / r.width, 0, 1);
     if (snap) for (var i = 0; i < ticks.length; i++) if (Math.abs(ticks[i] * r.width - x) <= 7) return ticks[i];   // a tap near a tick lands on it
     return s;
   }
   if (trackEl) {
-    var drag = null;
+    // A mouse or a pen acts at once. A finger first decides: if it starts going sideways it is the ruler (R15); if it goes up or down it
+    // is the page scrolling (touch-action: pan-y hands it to the browser and sends pointercancel), and the figure is not touched;
+    // a tap that does not move still jumps to the tick / epoch under it.
+    var drag = null, pend = null;
     trackEl.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.pointerType === 'touch') { pend = { id: e.pointerId, x: e.clientX, y: e.clientY }; return; }
       drag = e.pointerId;
       try { trackEl.setPointerCapture(e.pointerId); } catch (_) {}
       setS(trackS(e, true));
     });
-    trackEl.addEventListener('pointermove', function (e) { if (drag === e.pointerId) setS(trackS(e, false)); });
-    function end(e) { if (drag === e.pointerId) drag = null; }
-    trackEl.addEventListener('pointerup', end);
+    trackEl.addEventListener('pointermove', function (e) {
+      if (pend && pend.id === e.pointerId) {
+        var dx = e.clientX - pend.x, dy = e.clientY - pend.y;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+        var sideways = Math.abs(dx) > Math.abs(dy);
+        pend = null;
+        if (!sideways) return;
+        drag = e.pointerId;
+        try { trackEl.setPointerCapture(e.pointerId); } catch (_) {}
+        setS(trackS(e, false));
+        return;
+      }
+      if (drag === e.pointerId) setS(trackS(e, false));
+    });
+    trackEl.addEventListener('pointerup', function (e) {
+      if (pend && pend.id === e.pointerId) { pend = null; setS(trackS(e, true)); return; }   // a tap
+      end(e);
+    });
+    function end(e) { if (pend && pend.id === e.pointerId) pend = null; if (drag === e.pointerId) drag = null; }
     trackEl.addEventListener('pointercancel', end);
     trackEl.addEventListener('lostpointercapture', end);
+    // R10: with the keyboard on the slider the figure stops (WCAG 2.2.2) instead of announcing a new value every 240 ms
+    trackEl.addEventListener('focus', function () {
+      var kb = false; try { kb = trackEl.matches(':focus-visible'); } catch (_) {}
+      if (kb && !paused) { setPaused(true); svg.style.opacity = '1'; }
+    });
     trackEl.addEventListener('keydown', function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       var s = cur(), k = e.key, n = null, i;

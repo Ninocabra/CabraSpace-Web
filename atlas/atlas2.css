@@ -65,7 +65,7 @@
     15. Pie ............... -> atlas2-marco.css
     16. Modo noche ........ tokens y fotos -> atlas2-marco.css; aqui, fondos de piezas del interior
     17. Responsive ........ 1399 / 1080 / 980 / 860 / 700 px ; prefers-reduced-motion
-    18. Lupa de placa ..... .lupa (dialog modal de atlas/lupa.js, solo en las fichas) .lupa-st .lupa-im .lupa-fr .lupa-sw .lupa-ar .lupa-ley
+    18. Lupa de placa ..... .lupa (dialog modal de atlas/lupa.js, solo en las fichas) .lupa-st .lupa-im .lupa-fr .lupa-sw .lupa-nv (‹ ›) .lupa-ar .lupa-ley
     20. Notas al vuelo .... .cita-nota (popover de atlas/notas.js, solo en las fichas) .cita-nota-x ; G3: .cap-track como deslizador (§7)
 
    REGLAS
@@ -951,8 +951,22 @@ body.night-vision .lupa { --lupa-bg: var(--bg); }
 .lupa-sw[hidden] { display: none; }
 .lupa-or, .lupa-sw button, .lupa-x { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border: 0; background: none; font: 400 11.5px/1 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--t2); cursor: pointer; transition: color .25s; }
 .lupa-sw button + button { border-left: 1px solid var(--line); }
-.lupa-sw button[aria-pressed="true"] { color: var(--gold2); cursor: default; }
+.lupa-sw button[aria-pressed="true"] { color: var(--gold2); cursor: default; box-shadow: inset 0 -1px 0 currentColor; }   /* el filete, ademas del color: de noche (todo rojo) tambien se distingue (F1, V2) */
+.lupa-or[hidden] { display: none; }
+.lupa.dos .lupa-sw { top: 58px; }   /* a 360 px, con «Abrir original» presente, el conmutador baja a una segunda fila (R9) */
 .lupa-x { width: 44px; padding: 0; }
+/* ‹ › de una serie (V3): a los lados, un chevron de 1 px sin circulo ni fondo, 44 px de zona tactil; el glifo queda en el margen exterior,
+   la zona puede entrar unos px en la imagen. Al final de la serie, el chevron se atenua (aria-disabled), sin perder el foco. */
+.lupa-nv { position: absolute; z-index: 2; top: 50%; width: 44px; height: 96px; margin-top: -48px; padding: 0; border: 0; background: none; display: flex; align-items: center; color: var(--t2); cursor: pointer; transition: color .25s, opacity .25s; }
+.lupa-nv[hidden] { display: none; }
+.lupa-pr { left: 0; justify-content: flex-start; padding-left: 20px; }
+.lupa-nx { right: 0; justify-content: flex-end; padding-right: 20px; }
+.lupa-nx svg { transform: scaleX(-1); }
+.lupa-nv svg { width: 14px; height: 28px; overflow: visible; }
+.lupa-nv[aria-disabled="true"] { opacity: .25; cursor: default; }
+.lupa-nv:focus-visible { color: var(--gold2); outline: 1px solid var(--gold2); outline-offset: -6px; }
+@media (hover: hover) { .lupa-nv[aria-disabled="false"]:hover { color: var(--gold2); } }
+@media (max-width: 599px) { .lupa-pr { padding-left: 8px; } .lupa-nx { padding-right: 8px; } }
 .lupa-x svg { width: 22px; height: 22px; }
 .lupa-or:focus-visible, .lupa-x:focus-visible, .lupa-sw button:focus-visible { color: var(--gold2); outline: 2px solid var(--gold2); outline-offset: -4px; }
 @media (hover: hover) { .lupa-or:hover, .lupa-x:hover, .lupa-sw button:hover { color: var(--gold2); } }
