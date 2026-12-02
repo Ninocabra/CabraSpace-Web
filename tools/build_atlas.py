@@ -624,8 +624,10 @@ def build_home(lang, obs):
              f'<span class="aviso-b">{T("Ver el vídeo", "Watch the video")(lang)}{PLAY}</span></a>') if eclipse else ""
     pause, play = T("Pausar la animación", "Pause the animation")(lang), T("Reanudar la animación", "Resume the animation")(lang)
     epoca, hoy = T("Época de la figura", "Epoch of the figure")(lang), T("hoy", "today")(lang)      # G3: nombre y valor inicial del deslizador de la regla de tiempo
-    workshop = ", ".join(f"<b>{w}</b> ({tr(sub, lang)})" for w, _, sub, _ in WORKSHOP[:-1])
-    workshop += T(" y ", " and ")(lang) + f"<b>{WORKSHOP[-1][0]}</b> ({tr(WORKSHOP[-1][2], lang)})"
+    # V2 (round-2 visual review): one place on the home page for everything still in the workshop, CabraPlanes included;
+    # the «nothing published» notice lives only in Herramientas › Próximamente.
+    workshop = ", ".join(f"<b>{w}</b> ({tr(sub, lang)})" for w, _, sub, _ in WORKSHOP)
+    workshop += T(" y ", " and ")(lang) + "<b>CabraPlanes</b>" + T(" (aviones que cruzan el Sol o la Luna)", " (aircraft crossing the Sun or the Moon)")(lang)
     body = f"""
 <section class="heroe" aria-labelledby="t-heroe">
   <div class="heroe-carta">
@@ -667,7 +669,6 @@ def build_home(lang, obs):
           {mayor}
           {small}
         </div>
-        <p class="nota"><span class="fell">{T("Próximamente", "Coming soon")(lang)}</span><span><b>CabraPlanes</b></span></p>
       </div>
     </div>
   </div>
@@ -703,8 +704,8 @@ def build_home(lang, obs):
     <div class="taller">
       <span class="grab grab-astrolabio" aria-hidden="true"></span>
       <div>
-        <h2 id="t-prog">{T('Programas, <em class="gi">en el taller</em>', 'Software, <em class="gi">in the workshop</em>')(lang)}</h2>
-        <p>{T("Para instalar en PixInsight no hay ninguno publicado ahora. En el taller: ", "There is nothing to install in PixInsight published right now. In the workshop: ")(lang)}{workshop}.</p>
+        <h2 id="t-prog">{T('<em class="gi">En el taller</em>', '<em class="gi">In the workshop</em>')(lang)}</h2>
+        <p>{workshop}.</p>
       </div>
       <a class="lnk" href="{fname("herramientas.html", lang)}#{T("proximamente", "coming-soon")(lang)}">{T("Próximamente", "Coming soon")(lang)}{ARROW}</a>
     </div>
@@ -1452,7 +1453,7 @@ def build_404():
   (function () {
     var p = location.pathname, en;
     if (/^\/en(\/|$)/i.test(p) || /(^|\/)en\.html$/i.test(p) || /-en\.html$/i.test(p)) en = true;
-    else en = !/^es\b/i.test(navigator.language || 'es');
+    else en = /^en\b/i.test(navigator.language || 'es');   // only an English browser: a Catalan visitor on a Spanish URL stays in Spanish (V4)
     if (!en) return;
     var d = document.documentElement, M = %s;
     d.lang = 'en'; d.setAttribute('data-l', 'en');

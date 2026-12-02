@@ -59,12 +59,15 @@
     b.type = 'button';
     b.className = 'fase-ir';
     b.setAttribute('aria-label', panel.getAttribute('data-ver').replace('{t}', hora) + ' (' + clock(s) + ')');   // visible text in the name (WCAG 2.5.3)
-    var ico = document.createElement('span');           // «▸»: a 375 px no cabe (siete por fila); lo oculta atlas2.css
+    var ico = document.createElement('span');           // «▸»: at 375 px it is the whole label (atlas2.css hides the number)
     ico.className = 'fase-ico';
     ico.setAttribute('aria-hidden', 'true');
     ico.textContent = '▸ ';
     b.appendChild(ico);
-    b.appendChild(document.createTextNode(clock(s)));
+    var num = document.createElement('span');           // on a phone only the «▸» shows (a second number under the hour read as noise, V3)
+    num.className = 'fase-num';
+    num.textContent = clock(s);
+    b.appendChild(num);
     b.addEventListener('click', function () { go(s); });
     li.appendChild(b);
   });

@@ -19,7 +19,7 @@
   (function () {
     var p = location.pathname, en;
     if (/^\/en(\/|$)/i.test(p) || /(^|\/)en\.html$/i.test(p) || /-en\.html$/i.test(p)) en = true;
-    else en = !/^es\b/i.test(navigator.language || 'es');
+    else en = /^en\b/i.test(navigator.language || 'es');   // only an English browser: a Catalan visitor on a Spanish URL stays in Spanish (V4)
     if (!en) return;
     var d = document.documentElement, M = {"Observaciones":"Observations","Bitácora":"Logbook","Herramientas web":"Web tools","Modo noche":"Night mode","Abrir menú":"Open menu","Cerrar menú":"Close menu","CabraSpace, inicio":"CabraSpace, home","Principal":"Main","Secciones":"Sections","Pie de página":"Footer","Idioma":"Language","Saltar al contenido":"Skip to content","Úsalas ahora · sin instalar":"Use them now · nothing to install","Fotografía · Medidas":"Photography · Measurements","Novedades":"News","YouTube · @CabraSpace":"YouTube · @CabraSpace","Contacto":"Contact","Contemplar el cielo.":"To behold the skies.","Ovidio · Metamorfosis I, 85 · trad. Francisco Crivell, 1805":"Ovid · Metamorphoses I, 85 · tr. Brookes More, 1922"};
     d.lang = 'en'; d.setAttribute('data-l', 'en');
