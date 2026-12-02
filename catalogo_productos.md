@@ -128,6 +128,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Alerta de Oferta: Explore Scientific FirstLight 80 con Montura Twilight Nano por solo $129](https://www.youtube.com/watch?v=Z2NhRXisJKg) (2026-09-06)
 - **Modelo: Sidara Essential 102**
   - [Explore Scientific Sidara Essential 102: Telescopio Refractor de 102mm con Montura Alt-Az](https://www.youtube.com/watch?v=IWSq2y9aMmk) (2026-09-30)
+- **Modelo: Telescopios ED**
+  - [Nuevos Telescopios Explore Scientific ED: Explicación de las series de 72° y 92°](https://www.youtube.com/watch?v=iVOtKj2b4CQ) (2026-11-30)
 - **Modelo: astrógrafo**
   - [Prototipo de astrógrafo de Explore Scientific captura Andrómeda](https://www.youtube.com/shorts/LplDNf5p_xs) (2026-09-22)
 
@@ -260,6 +262,10 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 ### MOUNTS
 - **Modelo: HEQ5-R Pro**
   - [Sky-Watcher HEQ5-R Pro: ¿Siguen importando las monturas tradicionales?](https://www.youtube.com/watch?v=_xrPt5XbQT4) (2026-09-25)
+
+### SOFTWARE
+- **Modelo: INDI Library**
+  - [Lanzamiento de INDI Library v2.2.6 con Mejoras y Correcciones](https://github.com/indilib/indi/releases/tag/v2.2.6) (2026-12-01)
 
 ## Skywatcher
 
