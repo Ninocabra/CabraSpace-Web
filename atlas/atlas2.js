@@ -29,8 +29,10 @@
     t.forEach(function (p) { while (n >= p[0]) { out += p[1]; n -= p[0]; } });
     return out;
   }
+  // R2 · 5: the graduation numerals are decorative (aria-hidden, 25 % opacity), so they are painted as generated content (b::after in
+  // atlas2-marco.css) instead of being text nodes: nothing for a contrast checker to guess at, nothing extra for a reader to skip.
   function cells(labels) {
-    return labels.map(function (l) { return l ? '<i><b>' + l + '</b></i>' : '<i></i>'; }).join('');
+    return labels.map(function (l) { return l ? '<i><b data-n="' + l + '"></b></i>' : '<i></i>'; }).join('');
   }
   function strip(cls, labels) {
     var d = document.createElement('div');

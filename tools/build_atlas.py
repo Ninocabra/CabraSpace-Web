@@ -340,6 +340,18 @@ def thumb_src(o):
     return t
 
 
+def page_src(rel):
+    """What a plate page shows for an image: the full-size WebP copy <name>.webp next to a PNG if tools/miniaturas.py wrote
+    one (the transit curves: 1600 px, 120-190 KB instead of 600-860 KB; Ronda 2 · 4), else the file itself. The lupa link
+    keeps pointing at the PNG original, which is only downloaded when it is asked for. A plain <img src>, no <picture>: every
+    browser the site supports reads WebP, and the PNG is one click away through the lupa."""
+    if rel and rel.lower().endswith(".png"):
+        w = os.path.splitext(rel)[0] + ".webp"
+        if os.path.isfile(os.path.join(ROOT, w)):
+            return w
+    return rel
+
+
 # ---------------------------------------------------------------- Atlas II index pages (F3, 12-11-2026)
 # Marcado del prototipo aprobado (propuestas-estetica/v2/index.html, observaciones.html, herramientas.html,
 # bitacora.html, programas.html) con las piezas de atlas/atlas2.css. Datos: obs/observaciones.json y, en el
@@ -1269,7 +1281,7 @@ def plate_figures(o, lang):
             if n > 1:
                 cls = "fig " + cls
             fig = (f'<figure class="{cls}">\n      <a class="lam-marco" href="{m.get("full", m["src"])}" target="_blank" rel="noopener"{lupa_attrs(m.get("full", m["src"]), m["src"], m.get("orig"))}>'
-                   f'<img{enc} src="{m["src"]}" alt="{alt}"{wh(img_size(m["src"]))}{lazy}></a>\n      {fig_pie(n, cap)}\n    </figure>')
+                   f'<img{enc} src="{page_src(m["src"])}" alt="{alt}"{wh(img_size(page_src(m["src"])))}{lazy}></a>\n      {fig_pie(n, cap)}\n    </figure>')
         if n == 1:
             main = fig.replace("<figure ", f'<figure data-vt="{o["slug"]}" ', 1)   # the plate's hero: atlas2.js pairs it with the thumbnail that opened it
         else:
