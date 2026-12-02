@@ -170,9 +170,9 @@ body.night-vision {
 /* Ronda 2 · 7: la muesca del meridiano avanza sola (atlas2.js §7, a su ritmo real) y ademas «late»: su opacidad baja a .45 y vuelve cada 6,4 s, de modo que
    el ojo la reconoce como el «ahora» sin que nada se desplace. Solo opacity. La clase .viva la pone el JS mientras la muesca esta en marcha:
    la quita con la pestana oculta, con la orla fuera de pantalla y con «reducir movimiento» (que ademas la anula aqui). */
-.mar--mer.viva { animation: mer-late 3.2s ease-in-out infinite alternate; }   /* un latido que sube y baja simetrico: la --ease (de arranque brusco) lo haria parpadear */
+.mar--mer.viva::before, .mar--mer.viva::after { animation: mer-late 3.2s ease-in-out infinite alternate; }   /* on the drawn notch only: its tooltip must not beat (R7, round-2 review) */   /* un latido que sube y baja simetrico: la --ease (de arranque brusco) lo haria parpadear */
 @keyframes mer-late { to { opacity: .45; } }
-@media (prefers-reduced-motion: reduce) { .mar--mer.viva { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mar--mer.viva::before, .mar--mer.viva::after { animation: none; } }
 .orla-m-t .mar { top: 0; width: 17px; height: 24px; margin-left: -8px; }
 .orla-m-l .mar { left: 0; width: 24px; height: 17px; margin-top: -8px; }
 .mar::before, .mar::after { content: ""; position: absolute; background: currentColor; }
@@ -419,7 +419,7 @@ body.night-vision .hoja .esq svg { opacity: var(--orla-op) !important; }
      inferior del boton (oro sobre oro: no se ve en reposo) que es la meta o la salida del viaje. Sin seccion (portada, 404) la marca se
      traza desde la izquierda al llegar y se recoge a la derecha al salir (:only-child). Con menos de 981 px el menu esta oculto: no hay
      elemento que nombrar y queda el fundido. */
-  .cab-l[aria-current]::after, .cab-hw[aria-current]::after { view-transition-name: vt-marca; }
+  @media (min-width: 981px) { .cab-l[aria-current]::after, .cab-hw[aria-current]::after { view-transition-name: vt-marca; } }   /* only where the menu is shown (R10) */
   .vt-sin-marca .cab-l[aria-current]::after, .vt-sin-marca .cab-hw[aria-current]::after { view-transition-name: none; }   /* atlas2.js §6: pagina desplazada */
   .cab-hw[aria-current]::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -1px; height: 1px; background: var(--gold); }
   ::view-transition-group(vt-marca) { animation-duration: 450ms; animation-timing-function: var(--ease); }

@@ -467,7 +467,7 @@ a.herr:focus-visible .herr-lam { transform: translateX(-3px); }
 /* R2·1 (G5): «▸ 0:29», el segundo del video de esa fase. Lo anade atlas/fases-video.js (sin JS no existe); la miniatura sigue abriendo la lupa. */
 .fases-l li { display: flex; flex-direction: column; align-items: center; }
 .fases-l li > a { width: 100%; }
-.fase-ir { margin-top: 4px; padding: 4px 6px; border: 0; background: none; color: var(--t3); font: 400 11.5px/1.2 var(--f-mono); letter-spacing: .02em; white-space: nowrap; cursor: pointer; transition: color .35s var(--ease); }
+.fase-ir { margin-top: 4px; min-height: 28px; padding: 4px 6px; border: 0; background: none; color: var(--t3); font: 400 11.5px/1.2 var(--f-mono); letter-spacing: .02em; white-space: nowrap; cursor: pointer; transition: color .35s var(--ease); }
 @media (hover: hover) { .fase-ir:hover { color: var(--gold2); } }
 .fase-ir:focus-visible { color: var(--gold2); outline: 1px solid var(--gold); outline-offset: 1px; }
 
@@ -903,10 +903,10 @@ body.night-vision .cap-dot { box-shadow: none; }
    Las laminas de tipo grafica (img.encaja: las curvas de transito) ocupan la fila entera, y su miniatura se encuadra en la parte util,
    el panel principal con la curva y su leyenda (sin el titulo, que ya esta debajo, ni los residuos y la masa de aire): 5:2 en lugar de la
    grafica entera en una caja de 112 px. Las fotografias siguen a dos columnas. La fila «anterior / siguiente» (.lam--fila) no se toca. */
-@media (max-width: 520px) {
+@media (max-width: 520px) { @supports selector(:has(*)) {   /* without :has the card stays in half a column: then no 5:2 crop either (R5, round-2 review) */
   .lam:not(.lam--fila):has(img.encaja) { grid-column: 1 / -1; }
   .lam:not(.lam--fila) .lam-marco img.encaja { height: auto; aspect-ratio: 5 / 2; object-position: 50% 23%; object-fit: cover; }
-}
+} }
 /* F4: cartelas de lamina mas largas (el subtitulo): > 40 caracteres, sin rotulo por debajo de 760 px; > 52, por
    debajo de 960 px (medido: la del eclipse se salia de su columna entre 540 y 860 px) */
 @media (max-width: 760px) { html:not(.fit-js) .cartela--l40 .cartela-l { display: none; } }

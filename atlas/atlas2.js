@@ -117,13 +117,13 @@
     var burger = cab.querySelector('.cab-burger');
     var drawer = document.getElementById(burger ? burger.getAttribute('aria-controls') || 'atlas-drawer' : 'atlas-drawer');
     if (!burger || !drawer) return;
-    var labels = { open: burger.getAttribute('data-open') || burger.getAttribute('aria-label'),
-                   close: burger.getAttribute('data-close') || burger.getAttribute('aria-label') };
+    var base = burger.getAttribute('aria-label');
     function set(open, focusBurger) {
       drawer.hidden = !open;
       cab.classList.toggle('is-open', open);
       burger.setAttribute('aria-expanded', String(open));
-      burger.setAttribute('aria-label', open ? labels.close : labels.open);
+      // read live: the 404 switches data-open/data-close to English after this script ran (R4, round-2 review)
+      burger.setAttribute('aria-label', (open ? burger.getAttribute('data-close') : burger.getAttribute('data-open')) || base);
       if (!open && focusBurger) burger.focus();
     }
     set(false);
@@ -284,7 +284,7 @@
         // linear transform animation (compositor only: no layout); when it ends it is placed again at the exact instant, so it never drifts.
         // About 0.9 px a minute on a 1440 px page: the sky's own pace, not a spectacle. Nothing runs with reduced motion (the notch is only
         // corrected when the page is seen again), in a hidden tab or when the orla is scrolled out of view.
-        if ((still && still.matches) || document.hidden || !onScreen || !mer.el.animate) return;
+        if ((still && still.matches) || document.hidden || !onScreen || !mer.el.animate || !boxes.t.clientWidth) return;   // hidden orla (phones): nothing to run (R9)
         var dx = -boxes.t.clientWidth * (STEP / 3600000) * SID / 24;
         drift = mer.el.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + dx.toFixed(4) + 'px)' }], { duration: STEP, easing: 'linear', fill: 'forwards' });
         drift.onfinish = place;

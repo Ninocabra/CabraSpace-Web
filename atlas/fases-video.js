@@ -28,16 +28,25 @@
     if (p && p.catch) p.catch(function () { /* el navegador pidió otro gesto: el vídeo queda en su sitio con sus controles */ });
   }
 
+  // One pending target and one listener, whatever the number of clicks before the metadata arrive (R2 of round-2
+  // review). play() runs inside the click so the user gesture is not lost (Safari/iOS, R3): with preload="none" it
+  // also starts the download, so load() is never called (it would abort a download in progress).
+  var pending = null;
+  video.addEventListener('loadedmetadata', function () {
+    if (pending === null) return;
+    var t = pending; pending = null;
+    try { video.currentTime = t; } catch (e) {}
+  });
+
   function go(t) {
     intoView();
-    var seek = function () {
-      try { video.currentTime = t; } catch (e) { /* sin metadatos aún: se reintenta abajo */ }
-      play();
-    };
-    if (video.readyState >= 1) { seek(); return; }
-    video.addEventListener('loadedmetadata', seek, { once: true });
-    video.preload = 'auto';
-    video.load();                                       // preload="none": hay que pedir el fichero
+    video.focus({ preventScroll: true });               // Space now pauses the video instead of re-pressing the button (R6)
+    if (video.readyState >= 1) {
+      try { video.currentTime = t; } catch (e) {}
+    } else {
+      pending = t;
+    }
+    play();
   }
 
   Array.prototype.forEach.call(items, function (li) {
@@ -49,7 +58,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'fase-ir';
-    b.setAttribute('aria-label', panel.getAttribute('data-ver').replace('{t}', hora));
+    b.setAttribute('aria-label', panel.getAttribute('data-ver').replace('{t}', hora) + ' (' + clock(s) + ')');   // visible text in the name (WCAG 2.5.3)
     var ico = document.createElement('span');           // «▸»: a 375 px no cabe (siete por fila); lo oculta atlas2.css
     ico.className = 'fase-ico';
     ico.setAttribute('aria-hidden', 'true');

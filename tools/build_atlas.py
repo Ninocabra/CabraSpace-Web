@@ -927,6 +927,8 @@ def build_herramientas(lang):
     </div>
 
     <p class="cierre"><span class="fell">{T("Guías y vídeos sobre contaminación lumínica", "Guides and videos on light pollution")(lang)}</span><a class="lnk" href="{fname("contaminacion.html", lang)}">{T("Guías", "Guides")(lang)}{ARROW}</a></p>
+  </div>
+</section>
 
 <section class="sec sec--pronto" id="{T("proximamente", "coming-soon")(lang)}" aria-labelledby="t-proximamente">
   <div class="wrap">
@@ -959,7 +961,7 @@ WORKSHOP = [  # name, description, short subject (home line), subject (card labe
 def build_programas_redirect(lang):
     """programas*.html ya no es una página (R2·3): redirección a «Próximamente» en Herramientas, para no romper enlaces externos."""
     dest = fname("herramientas.html", lang) + "#" + T("proximamente", "coming-soon")(lang)
-    url = "https://cabraspace.com/" + dest
+    url = "https://cabraspace.com/" + fname("herramientas.html", lang)   # canonical without the #fragment (R11, round-2 review)
     es = lang == "es"
     return f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -970,6 +972,7 @@ def build_programas_redirect(lang):
   <link rel="canonical" href="{url}">
   <meta name="robots" content="noindex, follow">
   <meta http-equiv="refresh" content="0; url={dest}">
+  <script>location.replace("{dest}");</script>
   <style>
     body {{ font-family: system-ui, sans-serif; background:#110d09; color:#fbf2e0;
            display:flex; min-height:100vh; align-items:center; justify-content:center; margin:0; padding:0 16px; }}
@@ -1441,14 +1444,14 @@ def build_404():
             pares[v] = w
     pares["Contemplar el cielo."], pares[sync_nav.SIGN_DEFAULT[1]["es"][1]] = sync_nav.SIGN_DEFAULT[1]["en"][0], sync_nav.SIGN_DEFAULT[1]["en"][1]
     pares["Pie de página"] = sync_nav.TEXT["en"]["foot_nav"]
-    es_en = json.dumps(pares, ensure_ascii=False, separators=(",", ":"))
+    es_en = json.dumps(pares, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")   # inside <script> (R11)
     head = r"""
   <meta name="robots" content="noindex">
   <style>html:not([data-l="en"]) .en404{display:none}html[data-l="en"] .es404{display:none}</style>
   <script>
   (function () {
     var p = location.pathname, en;
-    if (/^\/en(\/|$)/.test(p) || /(^|\/)en\.html$/.test(p) || /-en\.html$/.test(p)) en = true;
+    if (/^\/en(\/|$)/i.test(p) || /(^|\/)en\.html$/i.test(p) || /-en\.html$/i.test(p)) en = true;
     else en = !/^es\b/i.test(navigator.language || 'es');
     if (!en) return;
     var d = document.documentElement, M = %s;
