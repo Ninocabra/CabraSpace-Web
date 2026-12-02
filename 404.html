@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Folio extraviado · CabraSpace</title>
-  <meta name="description" content="Esta lámina no está en el cuaderno: la página que buscas no existe o ha cambiado de sitio. This plate is not in the notebook.">
+  <meta name="description" content="Esta lámina no está en el cuaderno: la página que buscas no existe o ha cambiado de sitio.">
   <!-- ATLAS-PAGE: generada por tools/build_atlas.py; editar ahí y re-ejecutar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +14,35 @@
   <link rel="stylesheet" href="/atlas/atlas2-marco.css?v=20261203c">
   <link rel="stylesheet" href="/atlas/atlas2.css?v=20261203c">
   <meta name="robots" content="noindex">
+  <style>html:not([data-l="en"]) .en404{display:none}html[data-l="en"] .es404{display:none}</style>
+  <script>
+  (function () {
+    var p = location.pathname, en;
+    if (/^\/en(\/|$)/.test(p) || /(^|\/)en\.html$/.test(p) || /-en\.html$/.test(p)) en = true;
+    else en = !/^es\b/i.test(navigator.language || 'es');
+    if (!en) return;
+    var d = document.documentElement, M = {"Observaciones":"Observations","Programas":"Software","Bitácora":"Logbook","Herramientas web":"Web tools","Modo noche":"Night mode","Abrir menú":"Open menu","Cerrar menú":"Close menu","CabraSpace, inicio":"CabraSpace, home","Principal":"Main","Secciones":"Sections","Pie de página":"Footer","Idioma":"Language","Saltar al contenido":"Skip to content","Úsalas ahora · sin instalar":"Use them now · nothing to install","Fotografía · Medidas":"Photography · Measurements","Novedades":"News","Para instalar":"Desktop software","YouTube · @CabraSpace":"YouTube · @CabraSpace","Contacto":"Contact","Contemplar el cielo.":"To behold the skies.","Ovidio · Metamorfosis I, 85 · trad. Francisco Crivell, 1805":"Ovid · Metamorphoses I, 85 · tr. Brookes More, 1922"};
+    d.lang = 'en'; d.setAttribute('data-l', 'en');
+    document.addEventListener('DOMContentLoaded', function () {
+      document.title = 'Misplaced folio \u00b7 CabraSpace';
+      var raiz = document.querySelectorAll('header.cab, footer.pie');
+      Array.prototype.forEach.call(raiz, function (r) {
+        var w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), n, t;
+        while ((n = w.nextNode())) { t = n.nodeValue.trim(); if (M[t]) n.nodeValue = n.nodeValue.replace(t, M[t]); }
+        Array.prototype.forEach.call(r.querySelectorAll('[aria-label],[data-open],[data-close]'), function (e) {
+          ['aria-label', 'data-open', 'data-close'].forEach(function (a) { var v = e.getAttribute(a); if (v && M[v]) e.setAttribute(a, M[v]); });
+        });
+        Array.prototype.forEach.call(r.querySelectorAll('a[href^="/"]:not([hreflang])'), function (a) {
+          var h = a.getAttribute('href');
+          a.setAttribute('href', h === '/index.html' ? '/en.html' : h.replace(/\.html$/, '-en.html'));
+        });
+        Array.prototype.forEach.call(r.querySelectorAll('.cab-lang a'), function (a) {
+          if (a.getAttribute('hreflang') === 'en') a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      });
+    });
+  })();
+  </script>
 </head>
 <body>
   <script>
@@ -45,10 +74,12 @@
 <div class="wrap">
   <div class="pag-cab">
     <div class="pag-tx">
-      <p class="cartela cartela--l26">Tabula Ø<span class="cartela-l"> <i>·</i> Folio extraviado</span></p>
-      <h1 class="tit-1">Esta lámina no está <em class="gi">en el cuaderno</em>.</h1>
-      <p class="entradilla" lang="en"><span class="fell">This plate is not in the notebook.</span></p>
-      <a class="btn-linea" href="/index.html">Volver a la portada<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <p class="cartela cartela--l26 es404">Tabula Ø<span class="cartela-l"> <i>·</i> Folio extraviado</span></p>
+      <p class="cartela cartela--l26 en404" lang="en">Tabula Ø<span class="cartela-l"> <i>·</i> Misplaced folio</span></p>
+      <h1 class="tit-1 es404">Esta lámina no está <em class="gi">en el cuaderno</em>.</h1>
+      <h1 class="tit-1 en404" lang="en">This plate is not <em class="gi">in the notebook</em>.</h1>
+      <a class="btn-linea es404" href="/index.html">Volver a la portada<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <a class="btn-linea en404" lang="en" href="/en.html">Back to the home page<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
     <div class="pag-grab"><span class="grab grab-octante" aria-hidden="true"></span></div>
   </div>

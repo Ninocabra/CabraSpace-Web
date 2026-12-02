@@ -5302,7 +5302,7 @@
     // Mostrar QUÉ contiene el slot (título puesto por "Comparar": algoritmo/método). Sin esto,
     // al ciclar slots comparando no se sabía cuál se estaba viendo. "ok" → también sale como toast.
     const lang = document.documentElement.lang || "es";
-    const what = btn.title ? ` — ${btn.title}` : "";
+    const what = btn.title ? ` (${btn.title})` : "";
     logConsole((lang === "es" ? `Viendo Slot ${idx + 1}` : `Viewing Slot ${idx + 1}`) + what, "ok");
     render();
     drawHistogram();
@@ -8009,7 +8009,7 @@
     const wcs = annotWcs();
     const hasImg = !!state.activeImage;
     if (wcs) {
-      lbl.textContent = (lang === "es" ? "● WCS resuelto — AR " : "● WCS solved — RA ") +
+      lbl.textContent = (lang === "es" ? "● WCS resuelto: AR " : "● WCS solved: RA ") +
         wcs.ra.toFixed(3) + "°, DEC " + wcs.dec.toFixed(3) + "° · " + wcs.pixscale.toFixed(2) + '"/px';
       lbl.style.color = "#7ed89b";
     } else {

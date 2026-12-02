@@ -690,7 +690,7 @@ a.bit-f:focus-visible .bit-a { transform: translateX(4px); }
 .chips-g { flex: none; align-self: stretch; width: 0; min-height: 44px; margin-left: 8px; border-left: 1px solid var(--line); }
 /* paso a la lamina anterior / siguiente, al pie de una pagina de detalle */
 .pasa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(36px, 4.4vw, 60px); align-items: center; padding-top: 30px; border-top: 1px dotted var(--pt); }
-.pasa-fin { justify-self: end; text-align: right; }
+.pasa-fin { grid-column: 2; justify-self: end; text-align: right; }   /* V6: also when alone (first plate) */
 .pasa-fin .fell { font-size: 17px; color: var(--t3); }
 /* la lamina «siguiente», espejada: miniatura a la derecha y rotulos alineados a ella (en movil vuelve a la izquierda) */
 .pasa-fin .lam--fila { grid-template-columns: minmax(0, 1fr) minmax(0, 196px); }
@@ -860,7 +860,7 @@ body.night-vision .cap-dot { box-shadow: none; }
   .laminas--3 .lam-marco img, .laminas--4 .lam-marco img { height: 112px; }
   .lam-natural .lam-marco { padding: 5px; }
   .pasa { grid-template-columns: minmax(0, 1fr); }
-  .pasa-fin { justify-self: start; text-align: left; }
+  .pasa-fin { grid-column: auto; justify-self: start; text-align: left; }
   .pasa-fin .lam--fila { grid-template-columns: minmax(0, 118px) minmax(0, 1fr); }
   .pasa-fin .lam--fila .lam-marco { grid-column: 1; }
   .pasa-fin .lam--fila .lam-meta { justify-content: flex-start; }

@@ -86,7 +86,7 @@
     // Mostrar QUÉ contiene el slot (título puesto por "Comparar": algoritmo/método). Sin esto,
     // al ciclar slots comparando no se sabía cuál se estaba viendo. "ok" → también sale como toast.
     const lang = document.documentElement.lang || "es";
-    const what = btn.title ? ` — ${btn.title}` : "";
+    const what = btn.title ? ` (${btn.title})` : "";
     logConsole((lang === "es" ? `Viendo Slot ${idx + 1}` : `Viewing Slot ${idx + 1}`) + what, "ok");
     render();
     drawHistogram();

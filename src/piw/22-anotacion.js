@@ -326,7 +326,7 @@
     const wcs = annotWcs();
     const hasImg = !!state.activeImage;
     if (wcs) {
-      lbl.textContent = (lang === "es" ? "● WCS resuelto — AR " : "● WCS solved — RA ") +
+      lbl.textContent = (lang === "es" ? "● WCS resuelto: AR " : "● WCS solved: RA ") +
         wcs.ra.toFixed(3) + "°, DEC " + wcs.dec.toFixed(3) + "° · " + wcs.pixscale.toFixed(2) + '"/px';
       lbl.style.color = "#7ed89b";
     } else {

@@ -812,28 +812,28 @@
     "en": "  <!-- pyodide.js (CDN) removed: SAS Pro + SPCC + stretches are 100% JS; loadPyodide is never invoked. -->"
   },
   {
-    "es": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostColorBalanceLive\" disabled> Live — preview en tiempo real</label>",
-    "en": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostColorBalanceLive\" disabled> Live — real-time preview</label>"
+    "es": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostColorBalanceLive\" disabled> Live: preview en tiempo real</label>",
+    "en": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostColorBalanceLive\" disabled> Live: real-time preview</label>"
   },
   {
-    "es": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostCurvesLive\" disabled> Live — preview en tiempo real</label>",
-    "en": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostCurvesLive\" disabled> Live — real-time preview</label>"
+    "es": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostCurvesLive\" disabled> Live: preview en tiempo real</label>",
+    "en": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostCurvesLive\" disabled> Live: real-time preview</label>"
   },
   {
-    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkCmLive\"> Live — preview en tiempo real</label>",
-    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkCmLive\"> Live — real-time preview</label>"
+    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkCmLive\"> Live: preview en tiempo real</label>",
+    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkCmLive\"> Live: real-time preview</label>"
   },
   {
-    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkDetailLive\"> Live — preview en tiempo real</label>",
-    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkDetailLive\"> Live — real-time preview</label>"
+    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkDetailLive\"> Live: preview en tiempo real</label>",
+    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkDetailLive\"> Live: real-time preview</label>"
   },
   {
     "es": "            <label class=\"piw-checkbox-row\" style=\"margin:2px 0 8px;\" title=\"Aplica la misma transformada a los 3 canales (como el STF enlazado de PixInsight). Desmárcalo solo si quieres re-balancear el fondo canal a canal.\">\n              <input type=\"checkbox\" id=\"chkStretchLinked\" checked> Canales enlazados (conserva el color)\n            </label>",
     "en": "            <label class=\"piw-checkbox-row\" style=\"margin:2px 0 8px;\" title=\"Applies the same transform to all 3 channels (like PixInsight's linked STF). Untick only if you want to re-balance the background channel by channel.\">\n              <input type=\"checkbox\" id=\"chkStretchLinked\" checked> Linked channels (preserves color)\n            </label>"
   },
   {
-    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkMaskLive\"> Live — preview en tiempo real</label>",
-    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkMaskLive\"> Live — real-time preview</label>"
+    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkMaskLive\"> Live: preview en tiempo real</label>",
+    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkMaskLive\"> Live: real-time preview</label>"
   },
   {
     "es": "          <button class=\"piw-tab-btn\" data-tab=\"tab-annotate\">Anotar</button>",
@@ -896,8 +896,8 @@
     "en": "            <!-- ANNOTATE: sky map (Aladin Lite v3, CDS; script loaded on demand) -->"
   },
   {
-    "es": "                <span>Tu imagen en el cielo — Aladin Lite (CDS)</span>",
-    "en": "                <span>Your image on the sky — Aladin Lite (CDS)</span>"
+    "es": "                <span>Tu imagen en el cielo (Aladin Lite, CDS)</span>",
+    "en": "                <span>Your image on the sky (Aladin Lite, CDS)</span>"
   },
   {
     "es": "      Anotación: <a href=\"https://github.com/mattiaverga/OpenNGC\" target=\"_blank\" rel=\"noopener\">OpenNGC</a> (CC-BY-SA) ·",

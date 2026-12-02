@@ -729,7 +729,7 @@
   width: 100%;
   /* Tope para que en pantallas anchas no se coma la página entera: es un
      círculo, y lo que crece de ancho crece igual de alto. */
-  max-width: 660px;
+  max-width: 440px; /* V14: era 660; de dia, un disco amarillo enorme */
   margin: 0 auto;
   aspect-ratio: 1;
 }
@@ -936,12 +936,12 @@
    Se activa sola con la clase que pone `PALETA_FRANJA` en el JS. Quitando ese
    interruptor -- una linea -- estas reglas dejan de aplicarse y vuelve el
    semaforo sin tocar nada mas. Los tres colores son los de `AWDome.paleta`:
-   dia (255,204,56), Luna (82,140,255) y nube (219,224,235). */
+   dia (229,181,63), Luna (82,140,255) y nube (219,224,235). */
 .paleta-cupula .aw-franja .barra { background: #0a0b0e; }
 .paleta-cupula .aw-franja .nub { opacity: 1; }
 /* El crepusculo deja de ser un velo oscuro y pasa a ser lo que ES: luz de dia
    que todavia estorba. En la boveda ese amarillo significa exactamente esto. */
-.paleta-cupula .aw-franja .crep { background: rgba(255, 204, 56, 0.16); }
+.paleta-cupula .aw-franja .crep { background: rgba(229, 181, 63, 0.16); }
 .paleta-cupula .aw-franja .lin { background: rgba(255, 255, 255, 0.35); }
 .paleta-cupula .aw-franja .barra > i.luna { background: rgb(82, 140, 255); opacity: 1; }
 /* El carril del seeing, arriba del todo y separado del color: la turbulencia

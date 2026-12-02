@@ -206,13 +206,6 @@ SIGNS = {
                "Evangelio de Juan 1, 5 · Reina-Valera, 1909"),
         "en": ("And the light shineth in darkness; and the darkness comprehended it not.",
                "Gospel of John 1:5 · King James Version, 1611")}),
-    "programas.html": ("Os homini sublime dedit caelumque videre iussit et erectos ad sidera tollere vultus.", {
-        "es": ("Un rostro sublime al hombre dio y el cielo ver le ordenó y erguido hacia las estrellas "
-               "levantar su semblante.",
-               "Ovidio · Metamorfosis I, 85-86 · trad. Ana Pérez Vega"),
-        "en": ("Man was given a lofty countenance and was commanded to behold the skies; "
-               "and with an upright face may view the stars.",
-               "Ovid · Metamorphoses I, 85–86 · tr. Brookes More, 1922")}),
     "bitacora.html": ("Sic itur ad astra.", {
         "es": ("¡Sigue! ¡ése es de los astros el camino!",
                "Virgilio · Eneida IX, 641 · trad. Miguel Antonio Caro"),
