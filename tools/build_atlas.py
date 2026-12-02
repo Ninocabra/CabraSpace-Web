@@ -90,7 +90,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "atl
 import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the animated figure, stdlib only here)
 
 # Atlas II pieces (F3)
-A2_ASSET_V = "20261204b"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
+A2_ASSET_V = "20261204c"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
 NOTAS_V = "20261203c"            # ?v= of atlas/notas.js (G9; its styles are atlas2.css §20: sync_nav VERSION)
 LUPA_V = "20261203c"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
 A2_FONTS = ('\n  <link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -1437,7 +1437,7 @@ def build_404():
     """404.html, which GitHub Pages serves for any missing path (also nested ones: sync_nav.py makes its links root-absolute).
     There is only one 404 per site, so it picks ONE language (V11, 2-XII-2026): Spanish by default and with no JS; English when the
     requested URL is on the English side (/en…, …en.html, …-en.html) or, if the URL says nothing, when navigator.language is not «es».
-    The EN copy sits in the page hidden (class en404); the script flips <html data-l>, and also swaps the header / footer labels
+    The EN copy sits in an inert <template> (so the document has one h1); an inline script swaps it in while parsing. The head script flips <html data-l>, and also swaps the header / footer labels
     (the same strings sync_nav.py uses) and points their links at the EN twins. The body has a single way out: the home page."""
     import sync_nav
     pares = {}
@@ -1452,7 +1452,6 @@ def build_404():
     es_en = json.dumps(pares, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")   # inside <script> (R11)
     head = r"""
   <meta name="robots" content="noindex">
-  <style>html:not([data-l="en"]) .en404{display:none}html[data-l="en"] .es404{display:none}</style>
   <script>
   (function () {
     var p = location.pathname, en;
@@ -1484,14 +1483,17 @@ def build_404():
     body = f"""
 <div class="wrap">
   <div class="pag-cab">
-    <div class="pag-tx">
-      <p class="cartela cartela--l26 es404">Tabula Ø<span class="cartela-l"> <i>·</i> Folio extraviado</span></p>
-      <p class="cartela cartela--l26 en404" lang="en">Tabula Ø<span class="cartela-l"> <i>·</i> Misplaced folio</span></p>
-      <h1 class="tit-1 es404">Esta lámina no está <em class="gi">en el cuaderno</em>.</h1>
-      <h1 class="tit-1 en404" lang="en">This plate is not <em class="gi">in the notebook</em>.</h1>
-      <a class="btn-linea es404" href="index.html">Volver a la portada{ARROW}</a>
-      <a class="btn-linea en404" lang="en" href="en.html">Back to the home page{ARROW}</a>
+    <div class="pag-tx" id="tx404">
+      <p class="cartela cartela--l26">Tabula Ø<span class="cartela-l"> <i>·</i> <span id="t404a">Folio extraviado</span></span></p>
+      <h1 class="tit-1"><span id="t404b">Esta lámina no está</span> <em class="gi" id="t404c">en el cuaderno</em>.</h1>
+      <a class="btn-linea" id="t404d" href="index.html"><span id="t404e">Volver a la portada</span>{ARROW}</a>
     </div>
+    <script>/* E (2-XII-2026): ONE h1 in the file and in the document; on the English side its words are swapped while parsing (no flash) */
+    if (document.documentElement.getAttribute('data-l') === 'en') {{
+      var T404 = {{ t404a: 'Misplaced folio', t404b: 'This plate is not', t404c: 'in the notebook', t404e: 'Back to the home page' }};
+      for (var k in T404) document.getElementById(k).textContent = T404[k];
+      document.getElementById('tx404').setAttribute('lang', 'en'); document.getElementById('t404d').setAttribute('href', '/en.html');   // root-absolute: the 404 also answers nested paths
+    }}</script>
     <div class="pag-grab"><span class="grab grab-octante" aria-hidden="true"></span></div>
   </div>
 </div>

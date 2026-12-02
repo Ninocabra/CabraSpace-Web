@@ -165,3 +165,18 @@ aside.simulator-card { top: 24px; }
 .cm-maps .card, .cm-maps .card::after, .cm-maps .btn, .cm-maps .ghost, .cm-maps .med, .cm-maps .tile, .cm-maps .tile::after { border-radius: 0 !important; }
 @media (hover: hover) { .cm-maps a.card:hover { transform: none; box-shadow: none; border-color: var(--gold); } }
 .cm-maps a.card:focus-visible { border-color: var(--gold); }
+
+/* ---------- B (jury r3, 2-XII-2026): CabraSpace Web, gestos y dianas ----------
+   Los botones de pestaña, de modo y «Borrar todo» solo cambiaban de color al pasar el ratón: ahora la pestaña dibuja un filete de oro
+   superior, el modo se enmarca y «Borrar todo» se rellena (como los primarios). Los créditos de los modelos pasan de 13 px de alto a
+   ~24 px de diana sin mover el texto (relleno en línea + interlineado). La letra de las pestañas NO se sube: la barra mide 204 px y con
+   6 pestañas ya desborda 7 px a 1440 en producción; a 9 px desbordaba 29 px y cortaba «Anotar» (medido, 2-XII-2026). */
+.piw-tab-btn { transition: color .4s var(--ease), background-color .4s var(--ease), box-shadow .4s var(--ease) !important; }
+@media (hover: hover) {
+  .piw-tab-btn:hover:not(.active) { box-shadow: inset 0 2px 0 var(--gold); }   /* arriba: la barra recorta el borde inferior */
+.piw-segment-btn { transition: color .4s var(--ease), background-color .4s var(--ease), box-shadow .4s var(--ease) !important; }
+  .piw-segment-btn:hover:not(.active) { box-shadow: inset 0 0 0 1px var(--gold); color: var(--tx) !important; }   /* var: rojo en modo noche */
+  .btn-reset-inputs:hover { background: var(--gold) !important; color: var(--ink) !important; border-color: var(--gold) !important; }
+}   /* hover:hover: en táctil «Borrar todo» no se queda relleno tras el toque */
+.piw-credits { line-height: 2.05; }
+.piw-credits a { padding: 7px 0; }   /* 7 px: 24 px también a 1024 px, donde la letra baja a 8,4 px */

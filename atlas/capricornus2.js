@@ -54,6 +54,17 @@
   var segs = D.segs.map(function (_, i) { return document.getElementById('cap-s' + i); });
   if (D.stars.some(function (s) { return !el[s.n].star; }) || segs.some(function (p) { return !p; })) return;
 
+  // C (2-XII-2026): a faint dotted ghost of TODAY's figure stays put, so every frame reads as Capricornus even when, millions of
+  // years back, the travelling stars are too faint to draw it. The markup holds today's sky, so the ghost is a copy taken now.
+  var ghosts = [];
+  function unghost() { for (var i = 0; i < ghosts.length; i++) ghosts[i].style.opacity = ''; }   // back to the class's .38
+  if (!reduced) segs.forEach(function (p) {
+    var g = p.cloneNode(false);
+    ghosts.push(g);
+    g.removeAttribute('id'); g.removeAttribute('style'); g.setAttribute('class', 'cap-fantasma'); g.setAttribute('aria-hidden', 'true');
+    p.parentNode.insertBefore(g, p.parentNode.firstChild);
+  });
+
   // 1 inside the window, falling to 0 over the last m pixels before its edge
   function inside(x, y, m) {
     return clamp(Math.min(x - V[0], V[0] + V[2] - x, y - V[1], V[1] + V[3] - y) / m, 0, 1);
@@ -137,7 +148,10 @@
     pauseAt = t;
     show(Math.min(1, t / RUN));
     var fade = t > RUN + HOLD - FADE ? (RUN + HOLD - t) / FADE : t < FADE ? t / FADE : 1;
-    svg.style.opacity = (0.35 + 0.65 * fade).toFixed(3);
+    var op = 0.35 + 0.65 * fade;
+    svg.style.opacity = op.toFixed(3);
+    // the ghost lives inside the svg: undo the loop's fade on it, so it stays at its own opacity (.38) all the way round
+    for (var gi = 0; gi < ghosts.length; gi++) ghosts[gi].style.opacity = (0.38 / op).toFixed(3);
     requestAnimationFrame(frame);
   }
   function setPaused(p) {
@@ -165,7 +179,7 @@
     s = clamp(s, 0, 1);
     setPaused(true); pauseAt = s * RUN;             // where ▶ will continue from
     ui.classList.add('tocada');                     // R3·2: the «drag the ruler» hint has done its job (atlas2.css fades it)
-    svg.style.opacity = '1';                        // the loop's fade must not leave the figure dim
+    svg.style.opacity = '1'; unghost();             // the loop's fade must not leave the figure dim
     show(s);
   }
   var ticks = [].slice.call(ui.querySelectorAll('.cap-tick')).map(function (t) { return sAt(+t.getAttribute('data-age')); }).sort(function (a, b) { return a - b; });
@@ -211,7 +225,7 @@
     // R10: with the keyboard on the slider the figure stops (WCAG 2.2.2) instead of announcing a new value every 240 ms
     trackEl.addEventListener('focus', function () {
       var kb = false; try { kb = trackEl.matches(':focus-visible'); } catch (_) {}
-      if (kb && !paused) { setPaused(true); svg.style.opacity = '1'; }
+      if (kb && !paused) { setPaused(true); svg.style.opacity = '1'; unghost(); }
     });
     trackEl.addEventListener('keydown', function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
