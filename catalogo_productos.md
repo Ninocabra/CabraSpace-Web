@@ -319,6 +319,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: SV48P**
   - [Telescopio Svbony SV48P: Observación visual y astrofotografía](https://www.youtube.com/shorts/X-zaYwA2O1s) (2026-11-26)
 - **Modelo: SV503**
+  - [Eligiendo el SV503 adecuado: pros de la apertura y para quién es cada telescopio](https://www.youtube.com/watch?v=398M4wny9d8) (2026-12-03)
   - [Descuento en Telescopio Svbony SV503](https://www.youtube.com/shorts/kKtTs1HjgeM) (2026-11-19)
 - **Modelo: SV530**
   - [Revisión del Telescopio Refractor ED SVBONY SV530 80mm F/6](https://www.youtube.com/watch?v=OU3vzv_FSY4) (2026-12-02)
