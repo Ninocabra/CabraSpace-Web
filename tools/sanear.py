@@ -11,12 +11,16 @@ import re
 
 SAFE_URL = re.compile(r'^https?://[^\s"<>]+$', re.I)
 _TAG = re.compile(r'</?[A-Za-z!][^<>]*>')
+_OPEN = re.compile(r'<[/A-Za-z!].*\Z', re.S)   # an unclosed '<tag...' that no '>' ever completes
 _KEEP = ('url', 'id')
 
 
 def _clean(v):
     if isinstance(v, str):
-        return _TAG.sub('', v)
+        prev = None
+        while prev != v:          # to a fixpoint: removing a tag can recompose '<scr<b>ipt>' into a new one
+            prev, v = v, _TAG.sub('', v)
+        return _OPEN.sub('', v)   # what survives a fixpoint has no closing '>': drop the unclosed tail
     if isinstance(v, list):
         return [_clean(x) for x in v]
     if isinstance(v, dict):

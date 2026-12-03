@@ -4,6 +4,132 @@ import re
 import time
 import os
 import sys
+import xml.etree.ElementTree as ET
+from xml.parsers import expat
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sanear import sanitize_item  # noqa: E402
+
+RSS_URL = "https://feeds.acast.com/public/shows/coffee-break-senal-y-ruido"
+SLUG_RE = re.compile(r'[A-Za-z0-9_-]{1,200}')   # always used with fullmatch (a '$' anchor would accept a trailing \n)
+ACAST_NS = "{https://schema.acast.com/1.0/}"
+RSS_MAX_BYTES = 8 * 1024 * 1024
+
+
+def _warn(reason):
+    print(f"Warning: latest episode not refreshed ({reason})")
+
+
+def _valid_slug(s):
+    return s if isinstance(s, str) and SLUG_RE.fullmatch(s) else ''
+
+
+def extract_slug(link):
+    """Slug of an Acast episode link (.../episodes/SLUG), or '' unless it is EXACTLY SLUG ([A-Za-z0-9_-]{1,200}).
+
+    The slug ends up in an iframe src on the public page: anything else (query, fragment, extra path, whitespace,
+    non-strings) is rejected, never trimmed or repaired.
+    """
+    if not isinstance(link, str) or '/episodes/' not in link:
+        return ''
+    return _valid_slug(link.rsplit('/episodes/', 1)[1])
+
+
+def _slug_from_episode_url(v):
+    """<acast:episodeUrl> is a bare slug today; if it ever becomes a URL, take what follows /episodes/ (exact)."""
+    if not isinstance(v, str):
+        return ''
+    return extract_slug(v) if '/episodes/' in v else _valid_slug(v)
+
+
+def _refuse_dtd(raw):
+    """Raises if the document declares a DOCTYPE or any ENTITY. Done with expat handlers, so it also works for
+    UTF-16/other encodings (a byte-substring search does not) and ignores the text '<!DOCTYPE' in content/CDATA."""
+    def no(*_a):
+        raise ValueError("DOCTYPE/ENTITY declarations are not allowed")
+    p = expat.ParserCreate()
+    p.StartDoctypeDeclHandler = no
+    p.EntityDeclHandler = no
+    p.Parse(raw, True)
+
+
+def _download(url, timeout, deadline):
+    """Body of url as bytes; aborts past RSS_MAX_BYTES or after `deadline` seconds in total (not only per read)."""
+    t_end = time.monotonic() + deadline
+    r = requests.get(url, timeout=timeout, stream=True, headers={"User-Agent": "CabraSpace-coffeebreak/1.0"})
+    try:
+        r.raise_for_status()
+        try:
+            if int(r.headers.get("Content-Length", 0)) > RSS_MAX_BYTES:
+                raise ValueError("feed too large (Content-Length)")
+        except (TypeError, ValueError) as e:
+            if "too large" in str(e):
+                raise
+        buf = bytearray()
+        for chunk in r.iter_content(chunk_size=65536):
+            buf += chunk
+            if len(buf) > RSS_MAX_BYTES:
+                raise ValueError("feed too large")
+            if time.monotonic() > t_end:
+                raise TimeoutError("feed download exceeded the total deadline")
+        return bytes(buf)
+    finally:
+        r.close()
+
+
+def fetch_latest_episode(url=RSS_URL, timeout=20, deadline=45):
+    """Newest episode of the Acast RSS as {slug, title, pubDate}, or None on ANY failure (never raises; says why).
+
+    Runs server-side because Acast sends no CORS headers (the browser could never read the feed).
+    """
+    try:
+        raw = _download(url, timeout, deadline)
+        _refuse_dtd(raw)
+        item = ET.fromstring(raw).find("./channel/item")
+        if item is None:
+            _warn("no <item> in the feed")
+            return None
+        slug = _slug_from_episode_url((item.findtext(ACAST_NS + "episodeUrl") or "").strip()) \
+            or extract_slug((item.findtext("link") or "").strip())
+        if not slug:
+            _warn("newest item has no valid slug")
+            return None
+        # sanitise BEFORE truncating (truncating first could cut a tag in half and leave a tail)
+        clean = sanitize_item({"title": (item.findtext("title") or "").strip(),
+                               "pubDate": (item.findtext("pubDate") or "").strip()})
+        return {"slug": slug, "title": clean["title"][:300], "pubDate": clean["pubDate"][:64]}
+    except Exception as e:  # network, TLS, HTTP, XML, DTD: this must never take the scraper down
+        _warn(f"{type(e).__name__}: {e}")
+        return None
+
+
+def _rebuild_previous(prev):
+    """The stored latest_episode re-validated and re-sanitised field by field, or None."""
+    if not isinstance(prev, dict):
+        return None
+    slug = _valid_slug(prev.get("slug"))
+    if not slug:
+        return None
+    clean = sanitize_item({k: (prev.get(k) if isinstance(prev.get(k), str) else "") for k in ("title", "pubDate")})
+    return {"slug": slug, "title": clean["title"][:300], "pubDate": clean["pubDate"][:64]}
+
+
+def resolve_latest_episode(previous_path="fragments_data.json", fetcher=None):
+    """Fresh latest episode, or the one already stored in the previous JSON (never wiped), or None.
+
+    Returns (episode_or_None, "new" | "reused" | "none")."""
+    fresh = (fetcher or fetch_latest_episode)()
+    if fresh:
+        return fresh, "new"
+    try:
+        with open(previous_path, "r", encoding="utf-8") as f:
+            prev = _rebuild_previous(json.load(f).get("latest_episode"))
+        if prev:
+            return prev, "reused"
+    except Exception as e:
+        _warn(f"previous value unreadable: {type(e).__name__}")
+    return None, "none"
+
 
 def main():
     print("Starting Coffee Break outreach scraper...")
@@ -467,6 +593,12 @@ def main():
         "groups": fragments_by_group,
         "last_updated": time.strftime("%Y-%m-%d %H:%M:%S")
     }
+    latest, how = resolve_latest_episode()
+    if latest:
+        output_data["latest_episode"] = latest
+        print(f"Latest episode: {latest['slug']} ({'new from the RSS' if how == 'new' else 'REUSED from the previous JSON, RSS failed'})")
+    else:
+        print("Latest episode: none (RSS failed and no previous value); the page uses the generic player")
 
     # Minificado (sin indent): el fichero lo descarga el navegador en cada visita a la pagina
     # de Coffee Break. gzip de GitHub Pages ya reduce la transferencia, pero compactar recorta

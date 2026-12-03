@@ -873,7 +873,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
 
-      // Untrusted data (fragments_data.json, RSS, search box) is escaped before it reaches innerHTML.
+      // Untrusted data (fragments_data.json, search box) is escaped before it reaches innerHTML.
       function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
       function link(u) { u = String(u || '').trim(); return /^https?:\/\/[^\s"<>]+$/i.test(u) ? u : ''; }   // only http(s) reaches an href
       // Labels carry <em> on purpose: escape everything, then restore only these four exact tags.
@@ -884,40 +884,24 @@
       // Dynamically load the latest episode from the Acast RSS feed
       const playerContainer = document.getElementById('podcast-player-container');
       const playerLoading = document.getElementById('player-loading');
+      // One download of fragments_data.json shared by the player and the explorer.
+      const fragmentsPromise = fetch('fragments_data.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
       if (playerContainer) {
-        const RSS_URL = 'https://feeds.acast.com/public/shows/coffee-break-senal-y-ruido';
-        fetch(RSS_URL)
-          .then(response => response.text())
-          .then(xmlText => {
-            const parser = new DOMParser();
-            const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-            const items = xmlDoc.querySelectorAll('item');
-            if (items.length > 0) {
-              // Extract the latest episode slug from the link
-              const firstLink = items[0].querySelector('link');
-              let episodeSlug = '';
-              if (firstLink && firstLink.textContent) {
-                // Link format: https://shows.acast.com/coffee-break-senal-y-ruido/episodes/SLUG
-                const parts = firstLink.textContent.trim().split('/episodes/');
-                if (parts.length > 1) {
-                  const slug = parts[1].split(/[?#]/)[0].replace(/\/+$/, '');
-                  if (/^[A-Za-z0-9_-]+$/.test(slug)) episodeSlug = slug;
-                }
-              }
-              if (episodeSlug) {
-                const embedUrl = `https://embed.acast.com/$/coffee-break-senal-y-ruido/${encodeURIComponent(episodeSlug)}`;
-                playerContainer.innerHTML = `<iframe src="${embedUrl}" width="100%" height="200" frameBorder="0" style="border:none; display:block;" title="Coffee Break - Latest Episode"></iframe>`;
-              } else {
-                // Fallback: show the general show player
-                playerContainer.innerHTML = `<iframe src="https://embed.acast.com/$/coffee-break-senal-y-ruido" width="100%" height="480" frameBorder="0" style="border:none; display:block;" title="Coffee Break Acast Player"></iframe>`;
-              }
+        const GENERIC_PLAYER = `<iframe src="https://embed.acast.com/$/coffee-break-senal-y-ruido" width="100%" height="480" frameBorder="0" style="border:none; display:block;" title="Coffee Break Acast Player"></iframe>`;
+        // The latest-episode slug is written server-side by the scraper into fragments_data.json: Acast sends no CORS headers, so the browser cannot read the RSS.
+        fragmentsPromise
+          .then(jsonData => {
+            const slug = jsonData && jsonData.latest_episode && jsonData.latest_episode.slug;
+            if (typeof slug === 'string' && /^[A-Za-z0-9_-]{1,200}$/.test(slug)) {
+              const embedUrl = `https://embed.acast.com/$/coffee-break-senal-y-ruido/${encodeURIComponent(slug)}`;
+              playerContainer.innerHTML = `<iframe src="${embedUrl}" width="100%" height="200" frameBorder="0" style="border:none; display:block;" title="Coffee Break - Latest Episode"></iframe>`;
             } else {
-              playerContainer.innerHTML = `<iframe src="https://embed.acast.com/$/coffee-break-senal-y-ruido" width="100%" height="480" frameBorder="0" style="border:none; display:block;" title="Coffee Break Acast Player"></iframe>`;
+              playerContainer.innerHTML = GENERIC_PLAYER;
             }
           })
           .catch(err => {
-            console.warn('Could not load RSS, using general player:', err);
-            playerContainer.innerHTML = `<iframe src="https://embed.acast.com/$/coffee-break-senal-y-ruido" width="100%" height="480" frameBorder="0" style="border:none; display:block;" title="Coffee Break Acast Player"></iframe>`;
+            console.warn('Could not read the latest episode, using general player:', err);
+            playerContainer.innerHTML = GENERIC_PLAYER;
           });
       }
 
@@ -957,8 +941,7 @@
 
       if (categoriesTabs && explorerSearch && fragmentsGrid) {
         // Load database
-        fetch('fragments_data.json')
-          .then(response => response.json())
+        fragmentsPromise
           .then(jsonData => {
             // Sort from newest to oldest
             const sortedData = {};
