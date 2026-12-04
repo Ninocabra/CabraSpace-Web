@@ -62,6 +62,8 @@ def fname(base, lang):
         return base
     if base == "index.html":
         return "en.html"
+    if base.endswith("/"):            # an app in its own folder (cabraplanes/): the English twin lives in <folder>/en/
+        return base + "en/"
     page, _, anchor = base.partition("#")
     return page[:-5] + "-en.html" + ("#" + anchor if anchor else "")
 
@@ -126,6 +128,14 @@ def cartela(num, label=""):
 TOOLS = [  # href, engraving (.grab-*), name, short, long, tag, more (second line on the Web tools page)
     # «more»: texts of the approved prototype (propuestas-estetica/v2/herramientas.html), taken from each tool's own
     # page; the EN from the EN twin of that page where it has one.
+    # TOOLS[0] is the major card (Nº I, with a capture: MAJOR_CAPTURE). CabraPlanes became Nº I on 03-12-2026 (Nino).
+    ("cabraplanes/", "transito", "CabraPlanes",
+     T("Aviones por delante del Sol y la Luna.", "Aircraft crossing the Sun and the Moon."),
+     T("Te avisa minutos antes de que un avión cruce el Sol o la Luna desde donde estás, y te dice a qué horas cruzan las aerovías.",
+       "Warns you minutes before an aircraft crosses the Sun or the Moon from where you stand, and tells you when the airways cross them."),
+     T("En vivo", "Live"),
+     T("Para el móvil o la tableta en el campo: cuenta atrás con sonido, el disco a escala con las trayectorias, tu encuadre y el plan de hoy y mañana.",
+       "For your phone or tablet in the field: audible countdown, the disc to scale with the tracks, your camera frame and the plan for today and tomorrow.")),
     ("cabraspace-imaging-workflow.html", "placa", "CabraSpace Web",
      T("Procesa tu imagen en el navegador.", "Process your image in the browser."),
      T("Procesa tus imágenes en el navegador: estirado, máscaras, anotación y separación de estrellas.",
@@ -161,7 +171,8 @@ TOOLS = [  # href, engraving (.grab-*), name, short, long, tag, more (second lin
      T("Prueba las mezclas en el simulador con tus propias imágenes y copia las ecuaciones directamente a PixInsight.",
        "Try the blends in the simulator with your own images and copy the equations straight into PixInsight.")),
 ]
-TOOL_NAME_HTML = {"CabraSpace Web": 'CabraSpace <em class="gi">Web</em>', "PixelMath-teca": '<span class="nb">PixelMath-teca</span>'}
+TOOL_NAME_HTML = {"CabraSpace Web": 'CabraSpace <em class="gi">Web</em>', "PixelMath-teca": '<span class="nb">PixelMath-teca</span>',
+                  "CabraPlanes": 'Cabra<em class="gi">Planes</em>'}
 
 KIND = {
     "deep-sky": T("Cielo profundo", "Deep sky"),
@@ -609,9 +620,9 @@ def home_picks(obs, n=4):
 
 
 def tool_name(n, lang):
-    """Name of a minor tool card (CabraSpace Web, the major one, uses TOOL_NAME_HTML directly)."""
+    """Name of a tool card: the italic-gold form of TOOL_NAME_HTML when the tool has one, else the escaped name."""
     n = tr(n, lang)
-    return '<span class="nb">PixelMath-teca</span>' if n == "PixelMath-teca" else esc(n)
+    return TOOL_NAME_HTML.get(n, esc(n))
 
 
 # Jury r4 (fix 3, 2-XII-2026): a detail of the viewer at about its real size (M82 and the viewer toolbar), captured from the
@@ -620,16 +631,27 @@ def tool_name(n, lang):
 CSW_ALT = T("Detalle de CabraSpace Web: el visor con una imagen de M82 y su barra de herramientas",
             "Detail of CabraSpace Web: the viewer with an image of M82 and its toolbar")
 
+# The major card (TOOLS[0]) carries a capture of the tool at about its real size, 1460 x 828 like the CabraSpace Web one.
+# CabraPlanes (Nº I since 03-12-2026): the disc drawing during the Demo, from the real page.
+MAJOR_CAPTURE = ("atlas/img/cabraplanes-detalle.jpg", 1460, 828,
+                 T("Detalle de CabraPlanes: el disco de la Luna a escala con las trayectorias previstas de los aviones y su hora",
+                   "Detail of CabraPlanes: the Moon's disc to scale with the predicted aircraft tracks and their times"))
+
+
+def major_capture(lang):
+    src, w, h, alt = MAJOR_CAPTURE
+    return f'<span class="herr-captura"><img src="{src}" alt="{alt(lang)}" width="{w}" height="{h}"></span>'
+
 
 def build_home(lang, obs):
     open_ = T("Abrir", "Open")(lang)
     h, g, n, short, lng, tag, more = TOOLS[0]
     mayor = (f'<a class="herr herr--mayor" href="{fname(h, lang)}">'
-             f'<span class="herr-captura"><img src="atlas/img/cabraspace-web-detalle.jpg" alt="{CSW_ALT(lang)}" width="1460" height="828"></span>'
+             f'{major_capture(lang)}'
              f'<span class="herr-cuerpo"><span class="herr-top"><span class="herr-n">Nº I</span><span class="etq">{tr(tag, lang)}</span></span>'
              f'<h3 class="herr-t">{TOOL_NAME_HTML[n]}</h3><span class="herr-d">{tr(lng, lang)}</span>'
              f'<span class="grab grab-{g} herr-lam" aria-hidden="true"></span>'
-             f'<span class="btn">{T("Abrir CabraSpace Web", "Open CabraSpace Web")(lang)}{ARROW}</span></span></a>')
+             f'<span class="btn">{T("Abrir ", "Open ")(lang)}{n}{ARROW}</span></span></a>')
     small = "\n          ".join(
         f'<a class="herr" href="{fname(h, lang)}"><span class="herr-n">Nº {roman(k + 2)}</span>'
         f'<h3 class="herr-t">{tool_name(n, lang)}</h3><span class="herr-d">{tr(s, lang)}</span>'
@@ -647,8 +669,8 @@ def build_home(lang, obs):
     pista = T("‹ Arrastra la regla para viajar en el tiempo ›", "‹ Drag the ruler to travel in time ›")(lang)
     # V2 (round-2 visual review): one place on the home page for everything still in the workshop, CabraPlanes included;
     # the «nothing published» notice lives only in Herramientas › Próximamente.
-    workshop = ", ".join(f"<b>{w}</b> ({tr(sub, lang)})" for w, _, sub, _ in WORKSHOP)
-    workshop += T(" y ", " and ")(lang) + "<b>CabraPlanes</b>" + T(" (aviones que cruzan el Sol o la Luna)", " (aircraft crossing the Sun or the Moon)")(lang)
+    items = [f"<b>{w}</b> ({tr(sub, lang)})" for w, _, sub, _ in WORKSHOP]
+    workshop = ", ".join(items[:-1]) + T(" y ", " and ")(lang) + items[-1]
     body = f"""
 <section class="heroe" aria-labelledby="t-heroe">
   <div class="heroe-carta">
@@ -914,9 +936,7 @@ def build_herramientas(lang):
     pronto = "\n      ".join(
         f'<li class="herr herr--pronto"><span class="herr-n">{tr(lab, lang)}</span><h3 class="herr-t">{nm}</h3>'
         f'<p class="herr-d">{tr(ds, lang)}</p></li>' for nm, ds, lab in
-        [(n_, d_, l_) for n_, d_, _, l_ in WORKSHOP] +
-        [("CabraPlanes", T("Qué aviones cruzarán el Sol o la Luna desde donde estás.", "Which aircraft will transit the Sun or the Moon from your location."),
-          T("Aviones en tránsito", "Aircraft transits"))])
+        [(n_, d_, l_) for n_, d_, _, l_ in WORKSHOP])   # CabraPlanes left the workshop on 03-12-2026: it is Nº I
     body = f"""
 <div class="wrap">
   <div class="pag-cab pag-cab--par">
@@ -936,13 +956,13 @@ def build_herramientas(lang):
   <div class="wrap">
 
     <a class="herr herr--mayor herr--ancha" href="{fname(h, lang)}">
-      <span class="herr-captura"><img src="atlas/img/cabraspace-web-detalle.jpg" alt="{CSW_ALT(lang)}" width="1460" height="828"></span>
+      {major_capture(lang)}
       <span class="herr-cuerpo">
         <span class="herr-top"><span class="herr-n">{T("Nº I · la principal", "Nº I · Flagship")(lang)}</span><span class="etq">{tr(tag, lang)}</span></span>
         <h2 class="herr-t">{TOOL_NAME_HTML[n]}</h2>
         <span class="herr-d">{tr(lng, lang)}</span>
         <span class="herr-usos">{tr(more, lang)}</span>
-        <span class="btn">{T("Abrir CabraSpace Web", "Open CabraSpace Web")(lang)}{ARROW}</span>
+        <span class="btn">{T("Abrir ", "Open ")(lang)}{n}{ARROW}</span>
       </span>
     </a>
 
@@ -967,8 +987,8 @@ def build_herramientas(lang):
 </section>
 """
     return page(lang, "herramientas.html", T("Herramientas web · CabraSpace", "Web tools · CabraSpace")(lang),
-                T("Herramientas gratuitas en el navegador para astrofotografía: CabraSpace Web, Astro Forecast, AutoGHS, mapa de contaminación lumínica y PixelMath-teca.",
-                  "Free in-browser astrophotography tools: CabraSpace Web, Astro Forecast, AutoGHS, light pollution map and PixelMath-teca.")(lang),
+                T("Herramientas gratuitas en el navegador para astrofotografía: CabraPlanes, CabraSpace Web, Astro Forecast, AutoGHS, mapa de contaminación lumínica y PixelMath-teca.",
+                  "Free in-browser astrophotography tools: CabraPlanes, CabraSpace Web, Astro Forecast, AutoGHS, light pollution map and PixelMath-teca.")(lang),
                 body, interior="a2", main_extra=MERIDIANO_AMBIENTE)
 
 

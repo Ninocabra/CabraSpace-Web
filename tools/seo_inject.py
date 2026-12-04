@@ -141,6 +141,9 @@ def inject_all():
     print(f"Inyectadas/actualizadas {changed} paginas.")
 
 
+APP_FOLDERS = ["cabraplanes"]   # 03-12-2026: CabraPlanes is web tool Nº I
+
+
 def write_sitemap():
     files = pages()
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -157,6 +160,18 @@ def write_sitemap():
         lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>')
         lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{es_url}"/>')
         lines.append("  </url>")
+    # Apps in their own folder, built elsewhere and copied in (CabraPlanes: its repo's tools/publicar_web.ps1): ES at
+    # /<app>/, EN at /<app>/en/. They carry their own canonical and hreflang; here they only enter the sitemap.
+    for app in APP_FOLDERS:
+        es_url, en_url = f"{SITE}/{app}/", f"{SITE}/{app}/en/"
+        for self_url in (es_url, en_url):
+            lines.append("  <url>")
+            lines.append(f"    <loc>{self_url}</loc>")
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="es" href="{es_url}"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{es_url}"/>')
+            lines.append("  </url>")
+        files = files + [es_url, en_url]
     lines.append("</urlset>")
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print(f"sitemap.xml: {len(files)} URLs")

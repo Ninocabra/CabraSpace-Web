@@ -280,6 +280,7 @@ a.lnk:focus-visible svg, a.serie:focus-visible .lnk svg, a.herr:focus-visible .h
 .grab-pizarra { --m: url(img/pizarra.svg); aspect-ratio: 480 / 420; }
 .grab-histograma { --m: url(img/histograma.svg); aspect-ratio: 480 / 420; }
 .grab-placa { --m: url(img/placa.svg); aspect-ratio: 480 / 420; }
+.grab-transito { --m: url(img/transito.svg); aspect-ratio: 480 / 420; }   /* CabraPlanes: el disco y las trayectorias (03-12-2026) */
 /* observatorio de techo corredizo, en corte (D3, version 2; tools/atlas2/d3/techo.py). La mascara se declara
    ENTERA y no por --m: una url() relativa dentro de una variable CSS puede acabar resuelta contra otra hoja
    (le paso al dibujarla en d3-techo/prueba.html); asi no depende de donde se use. Letras a-f: tools/atlas2/d3/llamadas.json. */
