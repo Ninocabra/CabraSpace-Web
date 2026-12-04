@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Generated from index.html by src/web/pageEn.ts («npm run pagina:en»): edit index.html and regenerate, never this file. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#110d09" />
+    <!-- Root-absolute: Vite puts the base in front, so the same file works from /cabraplanes/ and /cabraplanes/en/ (R18). -->
+    <link rel="icon" href="/cabraplanes/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/cabraplanes/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CabraPlanes" />
+    <!-- The web's fonts and Atlas II sheets, from the site root (vite.marco.ts fills this from the web's NAV-AUTO copy). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="/atlas/atlas2-marco.css?v=20261204f">
+<link rel="stylesheet" href="/atlas/atlas2.css?v=20261204f">
+    <title>CabraPlanes · Aircraft crossing the Sun and the Moon</title>
+    <meta name="description" content="Warns you minutes before an aircraft crosses the Sun or the Moon from where you stand, and works out when the airways cross them, from your location." />
+    <link rel="canonical" href="https://cabraspace.com/cabraplanes/en/" />
+    <!-- R19: the two language pages point at each other, x-default = Spanish, as the web's sitemap. en/index.html is
+         generated from this file (src/web/pageEn.ts, «npm run pagina:en»): edit index.html, then regenerate. -->
+    <link rel="alternate" hreflang="es" href="https://cabraspace.com/cabraplanes/" />
+    <link rel="alternate" hreflang="en" href="https://cabraspace.com/cabraplanes/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://cabraspace.com/cabraplanes/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CabraSpace" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:title" content="CabraPlanes · Aircraft crossing the Sun and the Moon" />
+    <meta property="og:description" content="Warns you minutes before an aircraft crosses the Sun or the Moon from where you stand, and works out when the airways cross them, from your location." />
+    <meta property="og:url" content="https://cabraspace.com/cabraplanes/en/" />
+    <meta property="og:image" content="https://cabraspace.com/cabraplanes/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="/cabraplanes/assets/main-BLHxXGVl.js"></script>
+    <link rel="stylesheet" crossorigin href="/cabraplanes/assets/main-DgE8mh2r.css">
+  <link rel="manifest" href="/cabraplanes/manifest.webmanifest"></head>
+  <body>
+    <!-- Before the web's night script (MARCO:noche) and the first paint (R24): night mode saved by an older version of the app
+         («cabraplanes:night» = true, or the oldest «night» = true if the one-time key migration never ran) becomes the web's
+         own «night-vision», only if the web has none yet (a «disabled» set on purpose stays). A «cabraplanes:night» = false is
+         written too, as «disabled», before the key goes: otherwise a leftover oldest «night» = true would turn night mode on
+         at a later visit, against that choice (review H8). The generic «night» is only read (a generic key cannot be proven
+         ours: src/app/settings.ts). If a write fails, the prefixed key stays and the next visit tries again. -->
+    <script id="cp-noche-antigua">try { var cpOld = localStorage.getItem('cabraplanes:night'), cpOwn = cpOld !== null; if (!cpOwn && localStorage.getItem('cabraplanes:migrated') === null) cpOld = localStorage.getItem('night'); if (localStorage.getItem('night-vision') === null) { if (cpOld === 'true') localStorage.setItem('night-vision', 'enabled'); else if (cpOwn && cpOld === 'false') localStorage.setItem('night-vision', 'disabled'); } localStorage.removeItem('cabraplanes:night'); } catch (e) {}</script>
+    <script>
+    if (localStorage.getItem('night-vision') === 'enabled') { document.body.classList.add('night-vision'); }
+  </script>
+    <div class="hoja" data-marco><div class="hoja-in">
+  <header id="navbar" class="cab">
+    <!-- NAV-AUTO: cabecera, cajón y pie generados por tools/sync_nav.py; editar ahí y re-ejecutar -->
+    <a class="cab-salto" href="#contenido">Skip to content</a>
+    <svg class="cab-filtros" width="0" height="0" aria-hidden="true" focusable="false"><filter id="cb-noche" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.17 0.57 0.06 0 0  0.008 0.028 0.003 0 0  0 0 0 0 0  0 0 0 1 0"></feColorMatrix></filter></svg>
+    <div class="cab-bar">
+      <a href="/en.html" class="cab-logo" aria-label="CabraSpace, home"><img src="/atlas/img/logo-gold.png" alt="" width="30" height="36"><span>CabraSpace</span></a>
+      <nav class="cab-nav" aria-label="Main"><a href="/observaciones-en.html" class="cab-l">Observations</a><a href="/bitacora-en.html" class="cab-l">Logbook</a></nav>
+      <div class="cab-r">
+        <a href="/herramientas-en.html" aria-current="true" class="cab-hw" aria-label="Web tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg><span>Web tools</span></a>
+        <button class="ic cab-noche" type="button" aria-label="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+        <span class="cab-lang" role="group" aria-label="Language"><a href="/cabraplanes/" lang="es" hreflang="es">ES</a><span aria-hidden="true">·</span><a href="/cabraplanes/en/" lang="en" hreflang="en" aria-current="true">EN</a></span>
+        <button class="ic cab-burger" type="button" aria-label="Open menu" data-open="Open menu" data-close="Close menu" aria-controls="atlas-drawer" aria-expanded="false"><svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+    </div>
+    <div class="cab-cajon" id="atlas-drawer" hidden>
+      <nav aria-label="Sections"><a href="/herramientas-en.html" aria-current="true" class="cab-cl"><i>I.</i><b>Web tools</b><small>Use them now · nothing to install</small></a><a href="/observaciones-en.html" class="cab-cl"><i>II.</i><b>Observations</b><small>Photography · Measurements</small></a><a href="/bitacora-en.html" class="cab-cl"><i>III.</i><b>Logbook</b><small>News</small></a></nav>
+      <div class="cab-cajon-pie"><span class="cab-lang" role="group" aria-label="Language"><a href="/cabraplanes/" lang="es" hreflang="es">ES</a><span aria-hidden="true">·</span><a href="/cabraplanes/en/" lang="en" hreflang="en" aria-current="true">EN</a></span></div>
+    </div>
+    <div class="filete" aria-hidden="true"></div>
+  </header>
+    <!-- Served as HTML, before any JavaScript (jury J12): the page header of the web's tools (atlas2.css .pag-cab), as
+         astroforecast.html. Visible texts of this block: here; the app's own texts: src/app/texts.ts. -->
+    <main id="contenido" tabindex="-1">
+      <div class="wrap pag-wrap">
+        <div class="pag-cab pag-cab--campo">
+          <div class="pag-tx">
+            <a class="miga" href="/herramientas-en.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Web tools</a>
+            <p class="cartela cartela--l26">Tabula I <i>·</i> Nº I<span class="cartela-l"> <i>·</i> Aircraft transits</span></p>
+            <h1 class="tit-1">Cabra<em class="gi">Planes</em></h1>
+            <p class="entradilla">Aircraft in front of the <b>Sun</b> and the <b>Moon</b>: it warns you minutes before the pass and tells you when the airways cross them.</p>
+          </div>
+          <div class="pag-grab"><span class="grab grab-transito" aria-hidden="true"></span></div>
+        </div>
+      </div>
+      <div class="filete" aria-hidden="true"></div>
+      <div id="app" class="wrap cp"></div>
+    </main>
+    <footer class="pie">
+    <div class="filete" aria-hidden="true"></div>
+    <div class="pie-in">
+      <div class="pie-g">
+        <figure><blockquote class="pie-cita" lang="la">Caelum videre.</blockquote><figcaption><p class="pie-tr">To behold the skies.</p><span class="caps pie-src">Ovid · Metamorphoses I, 85 · tr. Brookes More, 1922</span></figcaption></figure>
+        <div class="pie-enl"><a class="btn-linea" href="https://www.youtube.com/@CabraSpace" target="_blank" rel="noopener noreferrer">YouTube · @CabraSpace</a><a class="btn-linea" href="mailto:info@cabraspace.com">Contact</a></div>
+      </div>
+      <div class="pie-base"><span class="pie-marca"><img src="/atlas/img/logo-gold.png" alt="" width="22" height="26"><span class="caps">CabraSpace · MMXXVI</span></span><nav class="pie-nav" aria-label="Footer"><a href="/herramientas-en.html" aria-current="true">Web tools</a><a href="/observaciones-en.html">Observations</a><a href="/bitacora-en.html">Logbook</a></nav></div>
+    </div>
+  </footer>
+  </div></div><!-- /hoja -->
+    <script src="/atlas/atlas2.js?v=20261204f"></script>
+  </body>
+</html>
