@@ -248,6 +248,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Cámara QHYCCD miniCAM8M Juega un Rol Clave en el Descubrimiento de la Nebulosa Planetaria HMK 1](https://www.qhyccd.com/qhyccd-minicam8m-helps-reveal-hmk-1-a-newly-documented-planetary-nebula/) (2026-10-12)
 
 ### SOFTWARE
+- **Modelo: ChatCosmos**
+  - [QHYCCD presenta ChatCosmos, un sistema de observación y investigación astronómica de código abierto con IA](https://www.qhyccd.com/chatcosmos/) (2026-12-04)
 - **Modelo: seguridad**
   - [Advertencia de seguridad de QHYCCD sobre código malicioso en su sitio web](https://www.qhyccd.com/security-advisory-malicious-code-on-www-qhyccd-com-10-12-august-2026/) (2026-08-12)
 
