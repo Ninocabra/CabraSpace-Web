@@ -239,6 +239,10 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: mounting**
   - [PrimaLuceLab: Menos montaje, más cielo](https://www.youtube.com/shorts/1a3E0RDQdVo) (2026-09-21)
 
+### TELESCOPES
+- **Modelo: SPIDER 5m**
+  - [Instalación del radiotelescopio SPIDER de 5 metros en la Universidad de Colombo, Sri Lanka](https://www.primalucelab.com/blog/spider-5-meter-radio-telescope-installed-in-university-of-colombo-sri-lanka/) (2026-12-04)
+
 ## QHYCCD
 
 ### CAMERAS
