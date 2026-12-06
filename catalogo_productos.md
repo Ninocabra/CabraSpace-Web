@@ -198,6 +198,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: Vicent Peris**
   - [Novedades de PixInsight 1.9.6 presentadas por Vicent Peris](https://www.youtube.com/watch?v=pz9Ha3dvQ_A) (2026-11-11)
 - **Modelo: View into Space**
+  - [Presentan una guía exhaustiva de PixInsight con más de 330 herramientas explicadas](https://www.youtube.com/watch?v=hWp3dG8RQ38) (2026-12-05)
   - [Tu telescopio inteligente puede rastrear manchas solares: Creé una aplicación gratuita para ello](https://www.youtube.com/watch?v=dpPPufLFdHs) (2026-09-29)
 - **Modelo: Workflow**
   - [Optimiza tu flujo de trabajo en PixInsight: Crea tu proceso una vez](https://www.youtube.com/watch?v=CAqrZ44zW_Y) (2026-11-15)
