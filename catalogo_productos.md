@@ -216,6 +216,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [RESEÑA: Spectrum Optics SkyPilot 127](https://www.astronomy.com/observing/review-spectrum-optics-skypilot-127/) (2026-11-13)
 - **Modelo: StellaLyra**
   - [Anuncio de Oferta Especial: Telescopio Newtoniano StellaLyra 12" f/4](https://stargazerslounge.com/topic/448696-stellalyra-12-f4-m-lrn-newtonian-3-focuser/) (2026-09-27)
+- **Modelo: telescopio inteligente**
+  - [Guía para elegir un telescopio inteligente](https://www.youtube.com/watch?v=UQTzxmiVY70) (2026-12-06)
 - **Modelo: telescopios inteligentes**
   - [El Futuro de la Astrofotografía: Telescopios Inteligentes](https://www.youtube.com/watch?v=r3GS68Ysf34) (2026-11-15)
 
