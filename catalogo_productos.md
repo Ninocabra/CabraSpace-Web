@@ -454,6 +454,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Anuncio de la Cámara ZWO ASI2600MC Duo](https://www.youtube.com/watch?v=5O7mjMxv1pw) (2026-09-22)
 - **Modelo: ASI676MM**
   - [ZWO ASI676MM: Primeras impresiones de usuarios como cámara "all-sky"](https://stargazerslounge.com/topic/441691-new-camera-zwo-asi676mm/) (2026-10-15)
+- **Modelo: Cámara de astronomía**
+  - [Qué puede capturar una cámara de astronomía ZWO](https://www.youtube.com/shorts/fUteRLdn_jA) (2026-12-07)
 - **Modelo: Planetary Imaging**
   - [Misión Planetaria Nocturna con Equipamiento ZWO](https://www.youtube.com/shorts/Vl2adV52j1g) (2026-11-23)
 - **Modelo: S50 Pro**
