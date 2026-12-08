@@ -427,6 +427,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: ASI Week**
   - [ZWO ASI Semana: De Cielos Bortle 9 a Mejores Cielos](https://www.youtube.com/shorts/WJ5NkC96prs) (2026-08-22)
 - **Modelo: ASIAIR**
+  - [ZWO celebra 15 años, de una cámara casera a una comunidad global](https://www.zwoastro.com/2026/12/08/zwo-at-15-from-a-homemade-camera-to-a-global-community/) (2026-12-08)
   - [Equipo ZWO: De la fábrica al observatorio remoto](https://www.youtube.com/shorts/gxnVU4VNd08) (2026-10-22)
 - **Modelo: Equipamiento**
   - [Stellafane 2026 — What an Experience! 🔭✨ #zwo #starparty #astronomy  #Stellafane (ZWO (YouTube))](https://www.youtube.com/shorts/xtxH2WVT_pU) (2026-08-21)
