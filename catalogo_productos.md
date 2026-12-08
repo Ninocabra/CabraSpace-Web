@@ -337,6 +337,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: SV550**
   - [SVBONY SV550 80mm Triplet APO: Desempaquetado y Ensamblaje](https://www.youtube.com/watch?v=la9dpejHKxA) (2026-08-01)
 - **Modelo: SV555**
+  - [Svbony lanza el telescopio SV555 de cuadro completo para astrofotografía de cielo profundo](https://www.youtube.com/shorts/JCfHfRN9x68) (2026-12-06)
   - [Observación del eclipse solar en España con la SVBONY SV555](https://www.youtube.com/watch?v=b4DjxdUNjuM) (2026-09-16)
   - [SVBONY presenta el nuevo astrógrafo SV555 de 54 mm f/4.5 APO Petzval](https://www.youtube.com/watch?v=abla3V1YJNM) (2026-08-19)
 - **Modelo: SV580**
