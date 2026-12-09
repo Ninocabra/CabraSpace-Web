@@ -137,6 +137,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ### SOFTWARE
 - **Modelo: INDI Library**
+  - [Lanzamiento de la versión menor INDI Library v2.2.6.1](https://github.com/indilib/indi/releases/tag/v2.2.6.1) (2026-12-09)
   - [INDI Library v2.2.5: nueva versión del ecosistema de control astronómico](https://github.com/indilib/indi/releases/tag/v2.2.5) (2026-10-01)
   - [Lanzamiento de la Biblioteca INDI v2.2.4](https://github.com/indilib/indi/releases/tag/v2.2.4) (2026-08-01)
 - **Modelo: Linux**
@@ -179,6 +180,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Solución para scripts rotos en PixInsight 1.9.4 en Apple Silicon](https://www.youtube.com/watch?v=0CjJHVG_vNQ) (2026-08-17)
 - **Modelo: Astrocitas**
   - [Astrocitas presenta su agente inteligente para PixInsight](https://www.youtube.com/watch?v=YoepS5KyOvo) (2026-11-20)
+- **Modelo: Eliminación de estrellas**
+  - [PixInsight 1.9.6 Build 1723: eliminación de estrellas integrada y nuevo Blink](https://www.youtube.com/watch?v=Jn7eKlsLTjU) (2026-12-08)
 - **Modelo: Luminar Neo**
   - [Luminar Neo: ¿El secreto para mejores fotos con telescopios inteligentes?](https://www.youtube.com/watch?v=xlVSZKcjZSc) (2026-08-02)
 - **Modelo: MLDenoise**
