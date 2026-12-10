@@ -165,6 +165,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: Nebula Photos**
   - [Cómo añadir autoenfoque a tu telescopio](https://www.youtube.com/watch?v=5aFmfiffPVM) (2026-07-31)
 - **Modelo: ToupTek Astro**
+  - [Presentamos StellaVita Pro: el nuevo controlador inteligente de astrofotografía de ecosistema abierto](https://www.youtube.com/watch?v=kHEOqHpAUGw) (2026-12-09)
   - [Gateway todo en uno para astrofotografía de cielo profundo](https://www.youtube.com/shorts/3Tc0QbWQSho) (2026-08-29)
 - **Modelo: View into Space**
   - [Midiendo la calidad del cielo con el medidor Lanternfish](https://www.youtube.com/watch?v=iKfAyqW2rqg) (2026-10-17)
@@ -234,6 +235,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ### ACCESSORIES
 - **Modelo: DUAL-COMPACT**
+  - [PrimaLuceLab instala una estación de observatorio DUAL-COMPACT en Sri Lanka](https://www.primalucelab.com/blog/dual-compact-observatory-station-installed-in-sri-lanka/) (2026-12-09)
   - [Instalación de la Estación de Observatorio DUAL-COMPACT en el Planetario de Morelia](https://www.youtube.com/watch?v=HshLziS6bK8) (2026-09-30)
   - [PrimaLuceLab instala una estación observatorio DUAL-COMPACT en el Planetario de Morelia, México](https://www.primalucelab.com/blog/dual-compact-observatory-station-installed-in-morelia-planetarium-mexico/) (2026-09-29)
 - **Modelo: ESATTO**
@@ -433,6 +435,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: ASIAIR**
   - [ZWO celebra 15 años, de una cámara casera a una comunidad global](https://www.zwoastro.com/2026/12/08/zwo-at-15-from-a-homemade-camera-to-a-global-community/) (2026-12-08)
   - [Equipo ZWO: De la fábrica al observatorio remoto](https://www.youtube.com/shorts/gxnVU4VNd08) (2026-10-22)
+- **Modelo: Aniversario**
+  - [ZWO celebra su 15º aniversario con descuentos de hasta el 30%](https://www.youtube.com/shorts/9f36UDRmorc) (2026-12-09)
 - **Modelo: Equipamiento**
   - [Stellafane 2026 — What an Experience! 🔭✨ #zwo #starparty #astronomy  #Stellafane (ZWO (YouTube))](https://www.youtube.com/shorts/xtxH2WVT_pU) (2026-08-21)
 - **Actualizaciones Generales / Revisiones:**
