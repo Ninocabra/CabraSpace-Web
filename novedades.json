@@ -1,5 +1,23 @@
 [
   {
+    "id": "https://www.youtube.com/watch?v=xcOsw_Uv5Tg",
+    "title_es": "Actualizaciones de PixInsight 1723: Gaia DR4, errores en scripts y nueva prueba de extracción de estrellas",
+    "title_en": "PixInsight 1723: Gaia DR4, Broken Scripts and a Star Extraction Retest",
+    "summary_es": "Este video analiza las últimas novedades en PixInsight, incluyendo el impacto de la base de datos Gaia DR4, problemas recientes con scripts y una nueva evaluación de las herramientas de extracción de estrellas. Se discuten las implicaciones para los flujos de trabajo de calibración y procesamiento avanzado.",
+    "summary_en": "This video covers the latest PixInsight news and updates, including the Gaia DR4 database integration, recent script issues, and a retest of star extraction tools. It discusses practical implications for calibration and advanced processing workflows.",
+    "category_es": "SOFTWARE",
+    "category_en": "SOFTWARE",
+    "date": "2026-12-12",
+    "url": "https://www.youtube.com/watch?v=xcOsw_Uv5Tg",
+    "tags": [
+      "Gaia DR4",
+      "Star Extraction",
+      "Scripts",
+      "Update",
+      "Tutorial"
+    ]
+  },
+  {
     "id": "https://www.youtube.com/watch?v=Jn7eKlsLTjU",
     "title_es": "PixInsight 1.9.6 build 1723: eliminación de estrellas integrada y nueva herramienta Blink",
     "title_en": "PixInsight 1.9.6 Build 1723: Built-In Star Removal and a New Blink",
@@ -1861,25 +1879,6 @@
       "ColorCombination",
       "Narrowband",
       "RosetteNebula"
-    ]
-  },
-  {
-    "id": "https://www.reddit.com/r/pixinsight/comments/1toskho/pixinsight_194_update_and_gpu_acceleration/",
-    "title_es": "Actualización PixInsight 1.9.4 y Aceleración por GPU",
-    "title_en": "PixInsight 1.9.4 Update and GPU Acceleration",
-    "summary_es": "Este recurso detalla las novedades de la versión 1.9.4 de PixInsight, enfocándose en la implementación de aceleración por GPU para ciertos procesos, lo que mejora significativamente el rendimiento en tareas como deconvolución y apilado.",
-    "summary_en": "This resource details the new features of PixInsight version 1.9.4, focusing on the implementation of GPU acceleration for certain processes, which significantly improves performance in tasks such as deconvolution and stacking.",
-    "category_es": "SOFTWARE",
-    "category_en": "SOFTWARE",
-    "date": "2026-05-27",
-    "url": "https://www.reddit.com/r/pixinsight/comments/1toskho/pixinsight_194_update_and_gpu_acceleration/",
-    "tags": [
-      "PixInsight 1.9.4",
-      "GPU Acceleration",
-      "Update",
-      "Performance",
-      "Deconvolution",
-      "Stacking"
     ]
   }
 ]

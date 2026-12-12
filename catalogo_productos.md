@@ -183,6 +183,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Astrocitas presenta su agente inteligente para PixInsight](https://www.youtube.com/watch?v=YoepS5KyOvo) (2026-11-20)
 - **Modelo: Eliminación de estrellas**
   - [PixInsight 1.9.6 Build 1723: eliminación de estrellas integrada y nuevo Blink](https://www.youtube.com/watch?v=Jn7eKlsLTjU) (2026-12-08)
+- **Modelo: Gaia DR4**
+  - [PixInsight 1723: Gaia DR4, scripts rotos y una nueva prueba de extracción de estrellas](https://www.youtube.com/watch?v=xcOsw_Uv5Tg) (2026-12-12)
 - **Modelo: Luminar Neo**
   - [Luminar Neo: ¿El secreto para mejores fotos con telescopios inteligentes?](https://www.youtube.com/watch?v=xlVSZKcjZSc) (2026-08-02)
 - **Modelo: MLDenoise**
