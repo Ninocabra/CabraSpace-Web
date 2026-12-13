@@ -272,6 +272,7 @@ a.lnk:focus-visible svg, a.serie:focus-visible .lnk svg, a.herr:focus-visible .h
 .grab--der { -webkit-mask-position: right bottom; mask-position: right bottom; }
 .grab-armilar { --m: url(img/armilar.svg); aspect-ratio: 560 / 596; }
 .grab-astrolabio { --m: url(img/astrolabio.svg); aspect-ratio: 400 / 470; }
+.grab-profundidad { --m: url(img/profundidad-planos.svg); aspect-ratio: 400 / 440; }   /* FieldDepth3D: planos sucesivos (tools/grabado_planos.py) */
 .grab-octante { --m: url(img/octante.svg); aspect-ratio: 340 / 400; }
 .grab-refractor { --m: url(img/refractor.svg); aspect-ratio: 450 / 460; }
 .grab-cupula { --m: url(img/cupula.svg); aspect-ratio: 480 / 458; }

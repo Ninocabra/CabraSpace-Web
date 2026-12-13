@@ -1080,7 +1080,7 @@ def build_fd3d(lang):
                                "FieldDepth3D places every star, cluster, nebula and galaxy of your plate-solved image at its real distance and lets you fly through the field in 3D, inside PixInsight.")(lang)}</p>
       <a class="btn" href="#{T("instalar", "install")(lang)}">{T("Cómo instalarlo", "How to install it")(lang)}{ARROW}</a>
     </div>
-    <div class="pag-grab"><span class="grab grab-astrolabio" aria-hidden="true"></span></div>
+    <div class="pag-grab"><span class="grab grab-profundidad" aria-hidden="true"></span></div>
   </div>
 </div>
 {FILETE}
