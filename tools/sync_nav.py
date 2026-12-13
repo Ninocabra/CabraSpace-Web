@@ -41,7 +41,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = "20261204f"
+VERSION = "20261213a"
 TWIN_OVERRIDES = {"index.html": "en.html", "en.html": "index.html"}
 SKIP = {"pi-workflow.html", "pi-workflow-en.html", "programas.html", "programas-en.html"}   # redirecciones sin cabecera
 SKIP_PREFIX = ("borrador-",)                                 # borradores de diseño
@@ -66,7 +66,8 @@ FONT_HREF = "https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&d
 # cielo-* are observations too (Atlas I missed them: atlas/atlas.js:8).
 SECTIONS = [
     ("herr", ("herramientas", "cabraspace-imaging-workflow", "pi-workflow", "astroforecast", "autoghs",
-              "contaminacion-mapa", "contaminacion.html", "pixelmath")),   # F5 (D): las guías cuelgan del mapa, en Herramientas
+              "contaminacion-mapa", "contaminacion.html", "pixelmath",
+              "cabrascripts")),   # F5 (D): las guías cuelgan del mapa, en Herramientas; FieldDepth3D (13-12-2026) se enlaza desde su «Próximamente»
     ("obs", ("observaciones", "eclipse-", "transito-", "cielo-")),
     ("bit", ("bitacora", "novedades", "equipamiento", "cursos-youtube", "divulgacion-")),
 ]

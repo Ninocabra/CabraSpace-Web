@@ -113,7 +113,6 @@ def pages():
     for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
         f = os.path.basename(path)
         if f.startswith("borrador-") or f in ("pi-workflow.html", "pi-workflow-en.html",
-                                               "cabrascripts.html", "cabrascripts-en.html",
                                                "programas.html", "programas-en.html",    # redirecciones a herramientas#proximamente (R2·3)
                                                "404.html"):             # 404: no canonical, no hreflang, not in the sitemap
             continue

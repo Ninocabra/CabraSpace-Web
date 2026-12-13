@@ -67,6 +67,7 @@
     17. Responsive ........ 1399 / 1080 / 980 / 860 / 700 px ; prefers-reduced-motion
     18. Lupa de placa ..... .lupa (dialog modal de atlas/lupa.js, solo en las fichas) .lupa-st .lupa-im .lupa-fr .lupa-sw .lupa-nv (‹ ›) .lupa-ar .lupa-ley
     20. Notas al vuelo .... .cita-nota (popover de atlas/notas.js, solo en las fichas) .cita-nota-x ; G3: .cap-track como deslizador (§7)
+    21. Programa .......... (FieldDepth3D, 13-XII-2026) .fd-anim .h-n .pasos .copiar .yt (fachada de YouTube) .yt-nota .fd-figs
 
    REGLAS
      - Los grabados son SVG de mascara pintados con una variable: asi se vuelven
@@ -660,8 +661,7 @@ a.bit-f:focus-visible .bit-a { transform: translateX(4px); }
 .prog .herr { min-height: 0; padding: 26px 26px 28px; }
 .prog .herr-t { margin-top: 10px; font-size: 26px; font-weight: 400; letter-spacing: -.01em; }
 .prog .herr-d { margin-top: 10px; font-size: 15.5px; line-height: 1.6; }
-/* J-prog (D2): el aviso «ahora mismo no hay ninguno publicado» pasa de abrir la pagina a nota al pie de la lista del taller */
-.prog-aviso { max-width: 640px; margin-top: 28px; padding-top: 16px; border-top: 1px dotted var(--pt); font-size: 15px; line-height: 1.6; color: var(--t3); }
+/* (.prog-aviso, el aviso «no hay ninguno publicado», se retiro el 13-12-2026: Proximamente acaba ahora en una .cierre con FieldDepth3D) */
 /* miga de dos pasos: <nav class="ruta"><a class="miga">Uno</a><span aria-hidden="true">›</span><a class="miga">Dos</a></nav> */
 .ruta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; margin-bottom: -10px; color: var(--t3); }
 .ruta .miga { margin-bottom: 0; }
@@ -723,6 +723,10 @@ a.bit-f:focus-visible .bit-a { transform: translateX(4px); }
 .ficha > div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 11px 2px; border-bottom: 1px dotted var(--pt); }
 .ficha dt { font-size: 15px; color: var(--t3); }
 .ficha dd { font-family: var(--f-mono); font-size: 13.5px; color: var(--tx); text-align: right; }
+/* G7 (13-12-2026): un enlace en la ficha se ve como enlace, con diana de 24 px y sin salirse de la columna */
+.ficha dd a { padding: 4px 0; color: var(--gold2); text-decoration: underline; text-decoration-color: var(--c2); text-underline-offset: 3px; overflow-wrap: break-word; }
+.ficha dd a:focus-visible { text-decoration-color: var(--gold2); }
+@media (hover: hover) { .ficha dd a:hover { text-decoration-color: var(--gold2); } }
 /* cifras que se alinean en columna (D1): fechas de la bitacora y del registro, y valores de las fichas tecnicas */
 .ficha dd, .bit-d, .lam-meta, .coord { font-variant-numeric: tabular-nums; }
 /* filtros: <div class="chips"><button class="chip is-on">Todo</button>...</div> */
@@ -1089,4 +1093,56 @@ body.night-vision .lupa { --lupa-bg: var(--bg); }
 .cita-nota--abajo .cita-nota-x { display: inline-flex; }
 .cita-nota-x:focus-visible { outline: 1px solid var(--gold2); outline-offset: -6px; color: var(--tx); }
 @media (hover: hover) { .cita-nota-x:hover { color: var(--tx); } }
+
+/* ---------------------------------------------------------------- 21. programa para instalar (FieldDepth3D, 13-XII-2026)
+   cabrascripts(-en).html, que escribe build_fd3d() de tools/build_atlas.py: cabecera .prog-cab con el astrolabio (§14), el vuelo en
+   bucle (.fd-anim), el texto con secciones numeradas (.h-n), los pasos de instalacion (.pasos), la direccion del repositorio con su
+   boton de copiar (.copiar; el boton nace hidden y lo muestra el script solo si hay portapapeles), la fachada de YouTube (.yt: un
+   enlace con poster local; al pulsar, el script pone el iframe de youtube-nocookie en su sitio) y las capturas (.fd-figs). */
+.fd-anim { max-width: 1000px; margin: 0 auto; }                /* el video mide 960 x 540: con el marco, a su tamano */
+.prog-cab .btn { margin-top: 4px; }
+.prosa h2 .h-n { margin-right: .18em; font-family: var(--f-fell); font-style: italic; color: var(--gold); }
+.prosa h2:first-child { margin-top: 0; }
+.prosa h2[id] { scroll-margin-top: 24px; }
+.pasos { counter-reset: paso; }
+.pasos > li { position: relative; padding-left: 34px; counter-increment: paso; }
+.pasos > li + li { margin-top: .7em; }
+.pasos > li::before { content: counter(paso) "."; position: absolute; left: 0; top: .1em; font-family: var(--f-mono); font-size: 13.5px; color: var(--gold); }
+.copiar { display: flex; align-items: stretch; margin-top: 10px; border: 1px solid var(--line); background: var(--bg); }
+.copiar code { flex: 1 1 auto; min-width: 0; padding: 11px 14px; font: 13.5px/1.55 var(--f-mono); color: var(--tx); overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+.copiar button { flex: none; min-width: 92px; min-height: 44px; padding: 0 16px; border: 0; border-left: 1px solid var(--line); background: none; color: var(--gold2); font-size: 14.5px; font-weight: 500; cursor: pointer; transition: background-color .2s; }
+.copiar button[hidden] { display: none; }
+.copiar button:focus-visible { outline: 2px solid var(--gold2); outline-offset: -4px; }
+@media (hover: hover) { .copiar button:hover { background: var(--s1); } }
+.yt { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; outline: 1px solid var(--line); color: var(--gold2); }
+.yt img { width: 100%; height: 100%; object-fit: cover; opacity: .8; transition: opacity .3s; }
+.yt-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.yt-play svg { filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .7)); transition: transform .35s var(--ease); }
+a.yt:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+@media (hover: hover) { a.yt:hover img { opacity: 1; } a.yt:hover .yt-play svg { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { a.yt .yt-play svg { transform: none !important; } }   /* G4: como R12 de §17, sin crecer */
+/* G1: boton de pausa / reproduccion del vuelo, arriba a la derecha (abajo pisaria el texto grabado en el video) */
+.fd-anim-bt { position: absolute; right: 22px; top: 22px; border: 1px solid var(--line); background: rgba(var(--bg-rgb), .72); color: var(--gold2); }
+.fd-anim-bt[hidden] { display: none; }
+.fd-anim-bt .i-play, .fd-anim-bt.is-paused .i-pause { display: none; }
+.fd-anim-bt.is-paused .i-play { display: inline; }
+@media (max-width: 700px) { .fd-anim-bt { right: 11px; top: 11px; } }
+/* G3/H3: estado del boton de copiar. Con exito, solo para lectores de pantalla (el boton ya dice «Copiada» y no empuja los pasos);
+   si no se pudo, el aviso se ve y se queda */
+.copiar-st { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.copiar-st--mal { position: static; display: block; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal;
+  margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--gold2); }
+.copiar-st--mal:empty { margin-top: 0; }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.prosa .yt-nota { margin-top: 12px; font-size: 14.5px; color: var(--t3); }
+/* capturas de la ayuda, una por fila y recortadas a lo que explica su pie (_rec.webp, ~1370 px): a 1440 se ven casi a su tamano */
+.fd-figs { display: grid; gap: clamp(40px, 4.4vw, 64px); margin-top: clamp(8px, 1vw, 16px); }
+/* en movil el astrolabio (190 px encima del titulo, §17) empujaba el boton «Como instalarlo» fuera de la primera pantalla: pasa a la
+   esquina, pequeno, como el refractor de Observaciones (§19). .prog-cab solo la usa esta pagina (programas*.html es una redireccion). */
+@media (max-width: 700px) {
+  .prog-cab { position: relative; }
+  .pag-cab.prog-cab .pag-grab { position: absolute; top: 4px; right: 0; width: 48px; }   /* a la altura de la miga: no pisa la cartela larga (ES; medido a 375 px) */
+  .copiar { flex-direction: column; }                          /* la direccion entera a lo ancho, cortada solo en las barras (<wbr>) */
+  .copiar button { border-left: 0; border-top: 1px solid var(--line); }
+}
 

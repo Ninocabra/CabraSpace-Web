@@ -5,6 +5,7 @@ Genera las páginas Atlas de la web (ES y EN) a partir de:
 
 Páginas que genera (y su gemela -en / en.html):
   index.html · observaciones.html · herramientas.html · bitacora.html (+ programas*.html: redirección)
+  cabrascripts.html: la página de FieldDepth3D, el primer script publicado (13-12-2026; antes, a mano y «retirado»)
   eclipse-2026.html · una ficha por observación (cielo-*.html, transito-*.html)
 
 Después ejecuta SIEMPRE, en este orden y desde la raíz del repo:
@@ -94,7 +95,7 @@ import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the 
 # Atlas II pieces (F3)
 A2_ASSET_V = "20261204e"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
 NOTAS_V = "20261203c"            # ?v= of atlas/notas.js (G9; its styles are atlas2.css §20: sync_nav VERSION)
-LUPA_V = "20261203c"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
+LUPA_V = "20261213a"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
 A2_FONTS = ('\n  <link rel="preconnect" href="https://fonts.googleapis.com">'
             '\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;'
@@ -668,7 +669,7 @@ def build_home(lang, obs):
     # capricornus2.js fades it out after the first touch (the space stays, so nothing moves)
     pista = T("‹ Arrastra la regla para viajar en el tiempo ›", "‹ Drag the ruler to travel in time ›")(lang)
     # V2 (round-2 visual review): one place on the home page for everything still in the workshop, CabraPlanes included;
-    # the «nothing published» notice lives only in Herramientas › Próximamente.
+    # the published program (FieldDepth3D, 13-12-2026) is linked only from Herramientas › Próximamente.
     items = [f"<b>{w}</b> ({tr(sub, lang)})" for w, _, sub, _ in WORKSHOP]
     workshop = ", ".join(items[:-1]) + T(" y ", " and ")(lang) + items[-1]
     body = f"""
@@ -932,7 +933,8 @@ def build_herramientas(lang):
         f'<span class="herr-usos">{tr(mo, lang)}</span>'
         f'<span class="grab grab-{gr} herr-lam" aria-hidden="true"></span><span class="herr-ir">{open_}{ARROW}</span></a>'
         for k, (th, gr, nm, _, lg, tg, mo) in enumerate(TOOLS[1:]))
-    # R2·3: «Próximamente» reúne los programas (antes la página Programas) y CabraPlanes; un solo aviso, al final
+    # R2·3: «Próximamente» reúne los programas (antes la página Programas); al final, una sola línea: el programa ya publicado
+    # (FieldDepth3D, 13-12-2026; antes, el aviso «no hay ningún programa publicado»), con el único enlace a su página
     pronto = "\n      ".join(
         f'<li class="herr herr--pronto"><span class="herr-n">{tr(lab, lang)}</span><h3 class="herr-t">{nm}</h3>'
         f'<p class="herr-d">{tr(ds, lang)}</p></li>' for nm, ds, lab in
@@ -982,7 +984,7 @@ def build_herramientas(lang):
     <ul class="rejilla rejilla-4 prog">
       {pronto}
     </ul>
-    <p class="prog-aviso">{T("Ahora mismo no hay ningún programa para PixInsight publicado. El script que estaba aquí se ha retirado temporalmente mientras se revisa su compatibilidad; volverá cuando esté listo.", "There is no PixInsight software published right now. The script that used to be here has been temporarily withdrawn while its compatibility is reviewed; it will return when it is ready.")(lang)}</p>
+    <p class="cierre"><span class="fell">{T("Ya publicado, gratis, para PixInsight", "Out now, free, for PixInsight")(lang)}</span><a class="lnk" href="{fname(FD3D_PAGE, lang)}">FieldDepth3D{ARROW}</a></p>
   </div>
 </section>
 """
@@ -1000,6 +1002,234 @@ WORKSHOP = [  # name, description, short subject (home line), subject (card labe
     ("CabraTransit", T("Fotometría de tránsitos de exoplanetas, del FITS a la curva de luz.", "Exoplanet transit photometry, from FITS to light curve."),
      T("fotometría de tránsitos", "transit photometry"), T("Exoplanetas", "Exoplanets")),
 ]
+
+
+# ---------------------------------------------------------------- FieldDepth3D (13-12-2026)
+# The first published PixInsight script. Its page keeps the old URL cabrascripts(-en).html (the «temporarily withdrawn»
+# page, hand-made, noindex) so links that already point there land on it. Facts only from the brief of 13-12-2026 and the
+# script's own help (Cabra3D/doc/FieldDepth3D*.pidoc, figure captions): nothing invented here.
+FD3D_PAGE = "cabrascripts.html"
+FD3D_DIR = "atlas/img/fd3d/"
+# What it holds (13-12-2026, second pass): fd3d-vuelo-<lang>.webm/.mp4/.jpg = the M 82 flight cut from the YouTube teaser of each
+# language (docs/publicaciones/media/FieldDepth3D_teaser_<ES|EN>.mp4, 20.0-28.2 s, 960x540, muted, 0.35 s fade at both ends so the
+# loop does not jump); fd3d-miniatura-<lang>.jpg = the real YouTube thumbnail chosen by Nino (docs/videos/youtube/miniatura_fd_C_<lang>.jpg,
+# 960 px); fd3d_<figure>_<lang>.webp = the help figure (opened by the lupa) and _rec.webp = its crop to the zone the caption explains.
+FD3D_REPO = "https://raw.githubusercontent.com/Ninocabra/CabraSpace/main/"
+FD3D_GITHUB = "https://github.com/Ninocabra/CabraSpace"
+FD3D_VIDEO = {"es": "gPXh-GqJ0Bs", "en": "u212wN5NVGk"}        # each language shows its own video; the other one is a link
+FD3D_FIGS = [  # file stem (…_es.webp / …_en.webp), alt, caption (from the help's captions)
+    ("fd3d_maquina_tiempo",
+     T("Captura de FieldDepth3D, vista 3D con la máquina del tiempo: la foto de M 82 a la izquierda como boca de un túnel y, detrás, estrellas, galaxias y cuásares a su distancia",
+       "FieldDepth3D screenshot, 3D view with the time machine: the M 82 photo on the left as the mouth of a tunnel and, behind it, stars, galaxies and quasars at their distance"),
+     T("La máquina del tiempo sobre M 82, un millón de años atrás: la foto como boca de un túnel y, detrás, cada objeto a su distancia; arriba a la izquierda, el reloj del instante.",
+       "The time machine on M 82, one million years back: the photo as the mouth of a tunnel and, behind it, every object at its distance; top left, the clock of the instant.")),
+    ("fd3d_cielo_desde_estrella",
+     T("Captura de FieldDepth3D: el cielo visto desde una estrella de la foto de M 82, con el Sol marcado entre las constelaciones",
+       "FieldDepth3D screenshot: the sky seen from a star of the M 82 photo, with the Sun marked among the constellations"),
+     T("El cielo visto desde una estrella de la foto de M 82, a 3 220 años luz: desde allí, el Sol es una estrella de magnitud 14,8 en Indus.",
+       "The sky seen from a star of the M 82 photo, 3,220 light years away: from there, the Sun is a magnitude 14.8 star in Indus.")),
+    ("fd3d_galaxia",
+     T("Captura de FieldDepth3D: la vista Galaxia desde arriba, con las órbitas de las estrellas del campo alrededor del centro galáctico",
+       "FieldDepth3D screenshot: the Galaxy view from above, with the orbits of the field stars around the galactic centre"),
+     T("La vista Galaxia, desde arriba: las órbitas de las estrellas del campo de M 82 que tienen velocidad radial, alrededor del centro galáctico.",
+       "The Galaxy view, from above: the orbits of the stars of the M 82 field that have a radial velocity, around the galactic centre.")),
+]
+PLAY_BIG = ('<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true">'
+            '<circle cx="12" cy="12" r="10.5"></circle><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"></path></svg>')
+
+
+def fd3d_facade(lang):
+    """YouTube facade: a plain link to youtu.be (works without JS) with a local poster; on click the inline script swaps it for
+    a youtube-nocookie iframe. Nothing is requested from YouTube before that click."""
+    vid = FD3D_VIDEO[lang]
+    poster = FD3D_DIR + f"fd3d-miniatura-{lang}.jpg"
+    title = T("FieldDepth3D, vídeo de presentación (YouTube)", "FieldDepth3D, presentation video (YouTube)")(lang)
+    return (f'<a class="yt" href="https://youtu.be/{vid}" data-yt="{vid}" data-title="{esc(title)}" target="_blank" rel="noopener noreferrer">'
+            f'<img src="{poster}" alt=""{wh(img_size(poster))} loading="lazy">'
+            f'<span class="yt-play">{PLAY_BIG}</span>'
+            f'<span class="sr">{T("Reproducir el vídeo", "Play the video")(lang)}</span></a>')   # G8: no visible label over the thumbnail's own text
+
+
+def build_fd3d(lang):
+    other = "en" if lang == "es" else "es"
+    # one per row, each cropped to the zone its caption explains (_rec.webp, legible without a click); the link opens the whole window
+    figs = "\n      ".join(
+        f'<figure class="fig lam-natural">\n        <a class="lam-marco" href="{FD3D_DIR}{stem}_{lang}.webp" target="_blank" rel="noopener"{lupa_attrs(f"{FD3D_DIR}{stem}_{lang}.webp")}>'
+        f'<img src="{FD3D_DIR}{stem}_{lang}_rec.webp" alt="{esc(alt(lang))}"{wh(img_size(f"{FD3D_DIR}{stem}_{lang}_rec.webp"))} loading="lazy"></a>\n'
+        f'        {fig_pie(roman(k + 2), cap(lang))}\n      </figure>'
+        for k, (stem, alt, cap) in enumerate(FD3D_FIGS))
+    pause_l, play_l = T("Pausar la animación", "Pause the animation")(lang), T("Reproducir la animación", "Play the animation")(lang)
+    # H5 (13-12-2026): what the clip shows (frames looked at): the camera moves slowly in front of M 82 and the «from home» counter rises 6 -> 26.6 M ly
+    anim_alt = T("Animación: la cámara se mueve despacio ante M 82, con las estrellas de Gaia marcadas alrededor; en pantalla, la ficha de M 82 (galaxia, 12,2 millones de años luz) y la distancia desde casa, que sube de unos 6 a 26,6 millones de años luz",
+                 "Animation: the camera moves slowly in front of M 82, with the Gaia stars marked around it; on screen, M 82's label (galaxy, 12.2 million light years) and the distance from home, which rises from about 6 to 26.6 million light years")(lang)
+    ficha = "\n          ".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in [
+        (T("Versión", "Version")(lang), "1.0.8"),
+        (T("Precio", "Price")(lang), T("Gratis", "Free")(lang)),
+        (T("Firmado por", "Signed by")(lang), "CabraSpace · Certified PixInsight Developer"),
+        (T("Ayuda", "Help")(lang), T("ES y EN · botón «?» del script", "EN and ES · the script’s «?» button")(lang)),
+        (T("Código", "Source")(lang), f'<a href="{FD3D_GITHUB}" target="_blank" rel="noopener noreferrer">github.com/<wbr>Ninocabra/<wbr>CabraSpace</a>'),
+    ])
+    body = f"""
+<div class="wrap">
+  <div class="pag-cab prog-cab">
+    <div class="pag-tx">
+      <a class="miga" href="{fname("herramientas.html", lang)}#{T("proximamente", "coming-soon")(lang)}">{BACK}{T("Herramientas web", "Web tools")(lang)}</a>
+      {cartela("Tabula IV", T("Para instalar", "To install")(lang))}
+      <h1 class="tit-1">FieldDepth<em class="gi">3D</em></h1>
+      <p class="entradilla">{T("FieldDepth3D sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen astrométricamente resuelta a su distancia real y te deja volar por el campo en 3D, dentro de PixInsight.",
+                               "FieldDepth3D places every star, cluster, nebula and galaxy of your plate-solved image at its real distance and lets you fly through the field in 3D, inside PixInsight.")(lang)}</p>
+      <a class="btn" href="#{T("instalar", "install")(lang)}">{T("Cómo instalarlo", "How to install it")(lang)}{ARROW}</a>
+    </div>
+    <div class="pag-grab"><span class="grab grab-astrolabio" aria-hidden="true"></span></div>
+  </div>
+</div>
+{FILETE}
+
+<section class="sec">
+  <div class="wrap">
+    <figure class="lam-natural fd-anim">
+      <div class="lam-marco"><video class="video video--16x9" data-bucle muted loop playsinline controls preload="metadata" poster="{FD3D_DIR}fd3d-vuelo-{lang}.jpg" width="960" height="540" aria-label="{esc(anim_alt)}"><source src="{FD3D_DIR}fd3d-vuelo-{lang}.webm" type="video/webm"><source src="{FD3D_DIR}fd3d-vuelo-{lang}.mp4" type="video/mp4"></video>
+        <button type="button" class="ic fd-anim-bt is-paused" aria-label="{play_l}" data-pause="{pause_l}" data-play="{play_l}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"></path></svg></button></div>
+      {fig_pie("I", T("Vuelo por el campo de M 82, hecho y grabado con FieldDepth3D dentro de PixInsight.", "A flight through the M 82 field, made and recorded with FieldDepth3D inside PixInsight.")(lang))}
+    </figure>
+    <div class="duo det">
+      <div class="col">
+        <div class="prosa">
+          <h2><span class="h-n">I.</span> {T('Lo que <em class="gi">permite</em>', 'What it <em class="gi">does</em>')(lang)}</h2>
+          <ul>
+            <li>{T("Volar por el campo en 3D, desde la estrella más cercana hasta la galaxia del fondo.", "Fly through the field in 3D, from the nearest star to the galaxy in the background.")(lang)}</li>
+            <li>{T("Una máquina del tiempo: las estrellas moviéndose en el tiempo, o sus órbitas por la Vía Láctea.", "A time machine: the stars moving through time, or their orbits around the Milky Way.")(lang)}</li>
+            <li>{T("Ver el polvo interestelar que hay entre tú y el objeto, con el mapa 3D de Edenhofer et al. (2024).", "See the interstellar dust between you and the object, with the 3D map of Edenhofer et al. (2024).")(lang)}</li>
+            <li>{T("Saltar a cualquier estrella con distancia fiable y ver el cielo desde allí.", "Jump to any star with a reliable distance and see the sky from there.")(lang)}</li>
+            <li>{T("Exportar vuelos y animaciones a vídeo.", "Export flights and animations to video.")(lang)}</li>
+          </ul>
+          <p>{T("Solo se coloca lo que se ve de verdad en la foto: no se inventa nada.", "Only what really shows in the photo is placed: nothing is made up.")(lang)}</p>
+
+          <h2 id="{T("instalar", "install")(lang)}"><span class="h-n">II.</span> {T('Cómo <em class="gi">instalarlo</em>', 'How to <em class="gi">install</em> it')(lang)}</h2>
+          <ol class="pasos">
+            <li>{T("En PixInsight, abre <b>Resources › Updates › Manage Repositories</b> y pulsa <b>Add</b>.", "In PixInsight, open <b>Resources › Updates › Manage Repositories</b> and click <b>Add</b>.")(lang)}</li>
+            <li>{T("Pega esta dirección:", "Paste this address:")(lang)}
+              <div class="copiar"><code id="fd-repo">{FD3D_REPO.replace("/", "/<wbr>").replace("/<wbr>/<wbr>", "//<wbr>")}</code><button type="button" data-copiar="fd-repo" data-ok="{T("Copiada", "Copied")(lang)}" data-mal="{T("No se ha podido copiar: la dirección queda seleccionada; cópiala con Ctrl+C (⌘C en Mac).", "Could not copy: the address is selected; copy it with Ctrl+C (⌘C on a Mac).")(lang)}" hidden>{T("Copiar", "Copy")(lang)}</button></div>
+              <span class="copiar-st" role="status" id="fd-repo-st"></span></li>
+            <li>{T("Pulsa <b>Resources › Updates › Check for Updates</b>.", "Click <b>Resources › Updates › Check for Updates</b>.")(lang)}</li>
+            <li>{T("Reinicia PixInsight.", "Restart PixInsight.")(lang)}</li>
+            <li>{T("Ábrelo en <b>Script › CabraSpace › FieldDepth3D</b>.", "Open it from <b>Script › CabraSpace › FieldDepth3D</b>.")(lang)}</li>
+          </ol>
+
+          <h2><span class="h-n">III.</span> {T('Lo que <em class="gi">necesita</em>', 'What it <em class="gi">needs</em>')(lang)}</h2>
+          <ul>
+            <li>{T("PixInsight 1.9.6 build 1723 o posterior. Con builds hasta la 1722, el repositorio ofrece la versión 1.0.7.", "PixInsight 1.9.6 build 1723 or later. With builds up to 1722, the repository offers version 1.0.7.")(lang)}</li>
+            <li>{T("Una imagen con solución astrométrica. Si no la tiene, FieldDepth3D llama a ImageSolver.", "An image with an astrometric solution. If it has none, FieldDepth3D calls ImageSolver.")(lang)}</li>
+            <li>{T("Una base de datos Gaia en PixInsight: recomendada, no obligatoria.", "A Gaia database in PixInsight: recommended, not required.")(lang)}</li>
+            <li>{T("Probado en Windows. En macOS y Linux aún no se ha probado.", "Tested on Windows. Not yet tested on macOS or Linux.")(lang)}</li>
+          </ul>
+
+          <h2><span class="h-n">IV.</span> {T('Gaia y tus <em class="gi">datos</em>', 'Gaia and your <em class="gi">data</em>')(lang)}</h2>
+          <p>{T("Usa la base Gaia DR4 de PixInsight si está instalada (build 1723 o posterior); si no, Gaia DR3 local y, si no hay base local, consulta por Internet. Siempre dice de qué versión sale cada dato.",
+                "It uses PixInsight’s Gaia DR4 database if it is installed (build 1723 or later); if not, local Gaia DR3 and, with no local database, it queries over the Internet. It always says which version each value comes from.")(lang)}</p>
+          <p>{T("Por la red solo se envían las coordenadas de la imagen, nunca la imagen: son consultas HTTPS a catálogos públicos.",
+                "Only the image coordinates go over the network, never the image: they are HTTPS queries to public catalogues.")(lang)}</p>
+
+          <h2 id="video"><span class="h-n">V.</span> {T('En <em class="gi">vídeo</em>', 'On <em class="gi">video</em>')(lang)}</h2>
+          {fd3d_facade(lang)}
+          <p class="yt-nota">{T("El vídeo se carga desde YouTube, sin cookies, solo al pulsar. ", "The video loads from YouTube, without cookies, only when you press play. ")(lang)}<a href="https://youtu.be/{FD3D_VIDEO[other]}" target="_blank" rel="noopener noreferrer" hreflang="{other}">{T("Versión en inglés", "Spanish version")(lang)}</a>.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="caps">{T("Ficha técnica", "Technical details")(lang)}</span>
+        <dl class="ficha">
+          {ficha}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--pegada" aria-label="{T("Capturas", "Screenshots")(lang)}">
+  <div class="wrap">
+    <div class="fd-figs">
+      {figs}
+    </div>
+  </div>
+</section>
+"""
+    js = f"""  <script src="atlas/lupa.js?v={LUPA_V}" defer></script>
+  <script>
+  (function () {{
+    /* the looping flight (G1 of the Gemini review, 13-12-2026): no autoplay attribute; this script starts it only without «reduce
+       motion», follows that setting live, and gives it a pause / play button (WCAG 2.2.2). Without JS: the native controls. */
+    var v = document.querySelector('video[data-bucle]'), bt = document.querySelector('.fd-anim-bt');
+    if (v && bt) {{
+      var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null, chose = false;
+      v.controls = false; bt.hidden = false;
+      var sync = function () {{
+        bt.classList.toggle('is-paused', v.paused);
+        bt.setAttribute('aria-label', bt.getAttribute(v.paused ? 'data-play' : 'data-pause'));
+      }};
+      var play = function () {{ var p = v.play(); if (p && p.catch) p.catch(function () {{ v.pause(); sync(); }}); }};   /* H2: no source -> «Play», not «Pause» */
+      var auto = function () {{
+        if (chose) return;                                   /* the reader's own choice wins over the setting */
+        if (mq && mq.matches) {{ v.pause(); if (v.currentTime > 0) v.load(); }}   /* load(): back to the poster, not a frozen frame */
+        else play();
+        sync();                                              /* load() drops the queued «pause» event: label it here */
+      }};
+      bt.addEventListener('click', function () {{ chose = true; if (v.paused) play(); else v.pause(); }});
+      v.addEventListener('play', sync); v.addEventListener('pause', sync);
+      /* H2: if every source fails, play() never settles (networkState NO_SOURCE) and v.paused stays false: the error of the
+         last <source> is the signal; pause so the button offers «Play» */
+      var last = v.querySelector('source:last-of-type');
+      if (last) last.addEventListener('error', function () {{ v.pause(); sync(); }});
+      if (mq) {{ if (mq.addEventListener) mq.addEventListener('change', auto); else if (mq.addListener) mq.addListener(auto); }}
+      auto(); sync();
+    }}
+    /* copy button of the repository address (G3, G5): the clipboard API if there is one, else (or if it refuses) select the address
+       and try the old copy command; if that fails too, say so and leave it selected. The status is emptied first so that a second
+       press is announced again. */
+    document.querySelectorAll('[data-copiar]').forEach(function (b) {{
+      var src = document.getElementById(b.getAttribute('data-copiar')), st = document.getElementById(b.getAttribute('data-copiar') + '-st');
+      if (!src) return;
+      var label = b.textContent, t, t2; b.hidden = false;
+      /* H3: on success the button says it and the live region (hidden, takes no room) announces it; only a failure shows text */
+      var say = function (msg, ok) {{
+        clearTimeout(t); clearTimeout(t2);
+        b.textContent = ok ? b.getAttribute('data-ok') : label;
+        if (st) {{ st.textContent = ''; st.classList.toggle('copiar-st--mal', !ok); t2 = setTimeout(function () {{ st.textContent = msg; }}, 60); }}
+        if (ok) t = setTimeout(function () {{ b.textContent = label; if (st) st.textContent = ''; }}, 2200);
+      }};
+      var fallback = function () {{
+        var r = document.createRange(); r.selectNodeContents(src); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        var ok = false; try {{ ok = document.execCommand('copy'); }} catch (e) {{}}
+        if (ok) s.removeAllRanges();                         /* copied: the selection has done its job */
+        say(b.getAttribute(ok ? 'data-ok' : 'data-mal'), ok);
+      }};
+      b.addEventListener('click', function () {{
+        if (navigator.clipboard && navigator.clipboard.writeText)
+          navigator.clipboard.writeText(src.textContent.trim()).then(function () {{ say(b.getAttribute('data-ok'), true); }}, fallback);
+        else fallback();
+      }});
+    }});
+    /* YouTube facade: nothing from YouTube until the click; then a youtube-nocookie iframe takes the link's place */
+    document.querySelectorAll('a.yt[data-yt]').forEach(function (a) {{
+      a.addEventListener('click', function (e) {{
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+        var id = a.getAttribute('data-yt'); if (!/^[A-Za-z0-9_-]{{11}}$/.test(id)) return;
+        e.preventDefault();
+        var box = document.createElement('div'), f = document.createElement('iframe');
+        box.className = 'yt yt--on';
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        f.title = a.getAttribute('data-title') || 'YouTube';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.appendChild(f); a.parentNode.replaceChild(box, a); f.focus();
+      }});
+    }});
+  }})();
+  </script>"""
+    title = T("FieldDepth3D, script gratuito para PixInsight · CabraSpace", "FieldDepth3D, free PixInsight script · CabraSpace")(lang)
+    desc = T("Script gratuito para PixInsight: sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen a su distancia real y te deja volar por el campo en 3D.",
+             "Free PixInsight script: places every star, cluster, nebula and galaxy of your image at its real distance and lets you fly through the field in 3D.")(lang)
+    return page(lang, FD3D_PAGE, title, desc, body, og_image=FD3D_DIR + f"fd3d-miniatura-{lang}.jpg", extra_js=js, interior="a2",
+                main_extra=MERIDIANO_AMBIENTE)          # G6: the quiet meridian of the orla, like Herramientas
 
 
 def build_programas_redirect(lang):
@@ -1559,7 +1789,8 @@ def main():
         write(fname("herramientas.html", lang), build_herramientas(lang))
         write(fname("programas.html", lang), build_programas_redirect(lang))
         write(fname("bitacora.html", lang), build_bitacora(lang))
-        n += 5
+        write(fname(FD3D_PAGE, lang), build_fd3d(lang))
+        n += 6
         for o in obs:
             write(fname(obs_page(o), lang), build_obs_page(o, obs, lang))
             n += 1

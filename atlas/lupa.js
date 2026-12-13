@@ -65,6 +65,10 @@
   var ONLYDET = /^(Detalle|Detail)\.?$/i;
   function item(a) {
     var pic = a.querySelector('img'), d = a.dataset, o = { a: a, href: a.href, w: +d.w || 0, h: +d.h || 0, ph: pic ? (pic.currentSrc || pic.src) : '' };
+    // the page's picture stands in for the original only if it is the same picture (same proportions, 2 %): a crop of it
+    // (FieldDepth3D's _rec figures, 13-12-2026) would be stretched to the original's box until that arrives, or for good if it fails
+    var pw = pic ? (pic.naturalWidth || +pic.getAttribute('width') || 0) : 0, phh = pic ? (pic.naturalHeight || +pic.getAttribute('height') || 0) : 0;
+    if (o.ph && pw && phh && o.w && o.h && Math.abs((pw / phh) / (o.w / o.h) - 1) > 0.02) o.ph = '';
     if (d.det) o.det = { src: new URL(d.det, location.href).href, w: +d.dw || 0, h: +d.dh || 0 };
     if (d.orig) o.orig = { src: new URL(d.orig, location.href).href, w: +d.ow || 0, h: +d.oh || 0 };
     var fell = a.querySelector('.fell'), fig = a.closest('figure'), cap = fig && fig.querySelector('figcaption'), lab = '', txt;
