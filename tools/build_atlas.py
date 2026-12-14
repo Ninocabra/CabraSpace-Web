@@ -1032,6 +1032,7 @@ FD3D_DIR = "atlas/img/fd3d/"
 FD3D_REPO = "https://raw.githubusercontent.com/Ninocabra/CabraSpace/main/"
 FD3D_GITHUB = "https://github.com/Ninocabra/CabraSpace"
 FD3D_VIDEO = {"es": "gPXh-GqJ0Bs", "en": "u212wN5NVGk"}        # each language shows its own video; the other one is a link
+FD3D_MANUAL = "q7zc7zsKJj8"     # «FieldDepth3D manual EN» on the channel (14-12-2026): the script's manual on video, English only
 FD3D_FIGS = [  # file stem (…_es.webp / …_en.webp), alt, caption (from the help's captions)
     ("fd3d_maquina_tiempo",
      T("Captura de FieldDepth3D, vista 3D con la máquina del tiempo: la foto de M 82 a la izquierda como boca de un túnel y, detrás, estrellas, galaxias y cuásares a su distancia",
@@ -1148,6 +1149,7 @@ def build_fd3d(lang):
           <h2 id="video"><span class="h-n">V.</span> {T('En <em class="gi">vídeo</em>', 'On <em class="gi">video</em>')(lang)}</h2>
           {fd3d_facade(lang)}
           <p class="yt-nota">{T("El vídeo se carga desde YouTube, sin cookies, solo al pulsar. ", "The video loads from YouTube, without cookies, only when you press play. ")(lang)}<a href="https://youtu.be/{FD3D_VIDEO[other]}" target="_blank" rel="noopener noreferrer" hreflang="{other}">{T("Versión en inglés", "Spanish version")(lang)}</a>.</p>
+          <p class="yt-manual" id="manual"><a class="lnk" href="https://youtu.be/{FD3D_MANUAL}" target="_blank" rel="noopener noreferrer" hreflang="en">{T("El manual del script, en vídeo (en inglés)", "The script’s manual, on video")(lang)}{ARROW}</a></p>
         </div>
       </div>
       <div class="panel">
