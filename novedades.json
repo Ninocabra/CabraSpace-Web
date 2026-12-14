@@ -1,5 +1,24 @@
 [
   {
+    "id": "https://www.youtube.com/watch?v=Na2fHSXlgyI",
+    "title_es": "Procesamiento de imagen LRGB y Ha de la nebulosa Estrella Flaming en PixInsight",
+    "title_en": "Flaming Star Nebula LRGB and Ha Processing in PixInsight",
+    "summary_es": "Este video detalla un flujo de trabajo completo de procesamiento de astrofotografía utilizando datos LRGB y de hidrógeno alfa (Ha). Se muestran técnicas avanzadas de calibración, combinación de canales y estiramiento no lineal aplicadas a la nebulosa Estrella Flaming.",
+    "summary_en": "This video details a complete astrophotography processing workflow using LRGB and hydrogen-alpha (Ha) data. It demonstrates advanced calibration techniques, channel combination, and non-linear stretching applied to the Flaming Star Nebula.",
+    "category_es": "TALLERES",
+    "category_en": "WORKSHOPS",
+    "date": "2026-12-13",
+    "url": "https://www.youtube.com/watch?v=Na2fHSXlgyI",
+    "tags": [
+      "LRGB",
+      "Ha",
+      "Workflow",
+      "Nebula",
+      "Processing",
+      "Tutorial"
+    ]
+  },
+  {
     "id": "https://www.youtube.com/watch?v=xcOsw_Uv5Tg",
     "title_es": "Actualizaciones de PixInsight 1723: Gaia DR4, errores en scripts y nueva prueba de extracción de estrellas",
     "title_en": "PixInsight 1723: Gaia DR4, Broken Scripts and a Star Extraction Retest",
@@ -1860,25 +1879,6 @@
       "Narrowband",
       "Tutorial",
       "PixInsight"
-    ]
-  },
-  {
-    "id": "https://www.youtube.com/watch?v=juiZxIa5Pag",
-    "title_es": "Nebulosa Roseta en HOO con verde sintético",
-    "title_en": "Rosette Nebula HOO with Synthetic Green",
-    "summary_es": "Este tutorial de PixInsight enseña cómo procesar la Nebulosa Roseta en el esquema de color HOO, reemplazando la estrella verde sintética usando técnicas de combinación de canales y herramientas como PixelMath. Se cubren pasos de calibración, alineación, integración y mejora del color.",
-    "summary_en": "This PixInsight tutorial teaches how to process the Rosette Nebula in HOO color palette, replacing the synthetic green star using channel combination techniques and PixelMath. Covers calibration, alignment, integration and color enhancement steps.",
-    "category_es": "TALLERES",
-    "category_en": "WORKSHOPS",
-    "date": "2026-03-05",
-    "url": "https://www.youtube.com/watch?v=juiZxIa5Pag",
-    "tags": [
-      "HOO",
-      "Synthetic Green",
-      "PixelMath",
-      "ColorCombination",
-      "Narrowband",
-      "RosetteNebula"
     ]
   }
 ]
