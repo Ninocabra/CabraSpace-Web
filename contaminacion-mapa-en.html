@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Light Pollution Map · CabraSpace</title>
   <meta name="description" content="Find dark skies for astrophotography with DarkSkySites (VIIRS map and APEX simulator) or Light Pollution Map (Bortle scale with decimals).">
-  <link rel="stylesheet" href="index.css?v=20261213b">
+  <link rel="stylesheet" href="index.css?v=20261214a">
   <!-- SEO-AUTO-BEGIN (generado por tools/seo_inject.py; no editar a mano) -->
   <link rel="canonical" href="https://cabraspace.com/contaminacion-mapa-en.html">
   <link rel="alternate" hreflang="es" href="https://cabraspace.com/contaminacion-mapa.html">
@@ -27,10 +27,10 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/contaminacion-mapa-en.html", "name": "Light Pollution Map · CabraSpace", "description": "Find dark skies for astrophotography with DarkSkySites (VIIRS map and APEX simulator) or Light Pollution Map (Bortle scale with decimals).", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomy"}, {"@type": "Thing", "name": "Astrophotography"}, {"@type": "Thing", "name": "Exoplanet transits"}, {"@type": "Thing", "name": "Image processing"}]}}</script>
   <!-- SEO-AUTO-END -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261213b">
-  <link rel="stylesheet" href="atlas/atlas2.css?v=20261213b">
-  <link rel="stylesheet" href="atlas/tools-base.css?v=20261213b">
-  <link rel="stylesheet" href="atlas/tools.css?v=20261213b">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261214a">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261214a">
+  <link rel="stylesheet" href="atlas/tools-base.css?v=20261214a">
+  <link rel="stylesheet" href="atlas/tools.css?v=20261214a">
 </head>
 <body>
   <script>
@@ -47,7 +47,7 @@
     <svg class="cab-filtros" width="0" height="0" aria-hidden="true" focusable="false"><filter id="cb-noche" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.17 0.57 0.06 0 0  0.008 0.028 0.003 0 0  0 0 0 0 0  0 0 0 1 0"></feColorMatrix></filter></svg>
     <div class="cab-bar">
       <a href="en.html" class="cab-logo" aria-label="CabraSpace, home"><img src="atlas/img/logo-gold.png" alt="" width="30" height="36"><span>CabraSpace</span></a>
-      <nav class="cab-nav" aria-label="Main"><a href="observaciones-en.html" class="cab-l">Observations</a><a href="bitacora-en.html" class="cab-l">Logbook</a></nav>
+      <nav class="cab-nav" aria-label="Main"><a href="observaciones-en.html" class="cab-l">Observations</a><a href="bitacora-en.html" class="cab-l">Logbook</a><a href="cabrascripts-en.html" class="cab-l">PixInsight scripts</a></nav>
       <div class="cab-r">
         <a href="herramientas-en.html" class="cab-hw" aria-label="Web tools" aria-current="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg><span>Web tools</span></a>
         <button class="ic cab-noche" type="button" aria-label="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
@@ -56,7 +56,7 @@
       </div>
     </div>
     <div class="cab-cajon" id="atlas-drawer" hidden>
-      <nav aria-label="Sections"><a href="herramientas-en.html" class="cab-cl" aria-current="true"><i>I.</i><b>Web tools</b><small>Use them now · nothing to install</small></a><a href="observaciones-en.html" class="cab-cl"><i>II.</i><b>Observations</b><small>Photography · Measurements</small></a><a href="bitacora-en.html" class="cab-cl"><i>III.</i><b>Logbook</b><small>News</small></a></nav>
+      <nav aria-label="Sections"><a href="herramientas-en.html" class="cab-cl" aria-current="true"><i>I.</i><b>Web tools</b><small>Use them now · nothing to install</small></a><a href="observaciones-en.html" class="cab-cl"><i>II.</i><b>Observations</b><small>Photography · Measurements</small></a><a href="bitacora-en.html" class="cab-cl"><i>III.</i><b>Logbook</b><small>News</small></a><a href="cabrascripts-en.html" class="cab-cl"><i>IV.</i><b>PixInsight scripts</b><small>To install in PixInsight</small></a></nav>
       <div class="cab-cajon-pie"><span class="cab-lang" role="group" aria-label="Language"><a href="contaminacion-mapa.html" lang="es" hreflang="es">ES</a><span aria-hidden="true">·</span><a href="contaminacion-mapa-en.html" lang="en" hreflang="en" aria-current="true">EN</a></span></div>
     </div>
     <div class="filete" aria-hidden="true"></div>
@@ -102,10 +102,10 @@
         <figure><blockquote class="pie-cita" lang="la">Caelum videre.</blockquote><figcaption><p class="pie-tr">To behold the skies.</p><span class="caps pie-src">Ovid · Metamorphoses I, 85 · tr. Brookes More, 1922</span></figcaption></figure>
         <div class="pie-enl"><a class="btn-linea" href="https://www.youtube.com/@CabraSpace" target="_blank" rel="noopener noreferrer">YouTube · @CabraSpace</a><a class="btn-linea" href="mailto:info@cabraspace.com">Contact</a></div>
       </div>
-      <div class="pie-base"><span class="pie-marca"><img src="atlas/img/logo-gold.png" alt="" width="22" height="26"><span class="caps">CabraSpace · MMXXVI</span></span><nav class="pie-nav" aria-label="Footer"><a href="herramientas-en.html" aria-current="true">Web tools</a><a href="observaciones-en.html">Observations</a><a href="bitacora-en.html">Logbook</a></nav></div>
+      <div class="pie-base"><span class="pie-marca"><img src="atlas/img/logo-gold.png" alt="" width="22" height="26"><span class="caps">CabraSpace · MMXXVI</span></span><nav class="pie-nav" aria-label="Footer"><a href="herramientas-en.html" aria-current="true">Web tools</a><a href="observaciones-en.html">Observations</a><a href="bitacora-en.html">Logbook</a><a href="cabrascripts-en.html">PixInsight scripts</a></nav></div>
     </div>
   </footer>
   </div></div><!-- /hoja -->
-  <script src="atlas/atlas2.js?v=20261213b"></script>
+  <script src="atlas/atlas2.js?v=20261214a"></script>
 </body>
 </html>

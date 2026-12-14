@@ -221,7 +221,7 @@ main:focus { outline: none; }
 .cab-l::after, .pie-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
 .cab-l:focus-visible::after, .pie-nav a:focus-visible::after, .cab-l[aria-current]::after, .pie-nav a[aria-current]::after { transform: scaleX(1); }
 @media (hover: hover) { .cab-l:hover::after, .pie-nav a:hover::after { transform: scaleX(1); } }
-.cab-l { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--t2); }
+.cab-l { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--t2); white-space: nowrap; }   /* 14-12-2026: «Scripts PixInsight» se partía en dos líneas entre 981 y ~1000 px */
 .cab-l[aria-current] { color: var(--tx); }
 .cab-r { display: flex; align-items: center; gap: 14px; }
 /* boton de la cabecera: el mismo relleno de oro desde la izquierda que .btn-linea (atlas2.css §5) */

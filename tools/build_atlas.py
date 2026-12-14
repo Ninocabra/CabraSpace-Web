@@ -107,7 +107,7 @@ BACK = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="cur
 
 
 def cartela(num, label=""):
-    """<p class="cartela">Tabula I <i>·</i> label</p> (D2: I Herramientas · II Observaciones · III Bitácora · IV Programas).
+    """<p class="cartela">Tabula I <i>·</i> label</p> (D2: I Herramientas · II Observaciones · III Bitácora · IV Scripts PixInsight).
     Numbering rule (F5, decision J): «Tabula» numbers the SECTION; «Nº» (tools) / «Lám.»·«Pl.» (plates) numbers the PIECE inside
     its section, after the Tabula: «Tabula I · Nº III · Estirado», «Tabula II · Lám. V · Curva de luz». Always pass the Tabula.
     A cartela is one line that never wraps: above 32 characters it does not fit a phone (measured at 390 px with
@@ -668,8 +668,9 @@ def build_home(lang, obs):
     # R3·2 (jury round 2: «the epoch slider is hard to discover»): a visible line under the ruler, also its aria description;
     # capricornus2.js fades it out after the first touch (the space stays, so nothing moves)
     pista = T("‹ Arrastra la regla para viajar en el tiempo ›", "‹ Drag the ruler to travel in time ›")(lang)
-    # V2 (round-2 visual review): one place on the home page for everything still in the workshop, CabraPlanes included;
-    # the published program (FieldDepth3D, 13-12-2026) is linked only from Herramientas › Próximamente.
+    # V2 (round-2 visual review): one place on the home page for everything still in the workshop, CabraPlanes included.
+    # Published PixInsight scripts (FieldDepth3D, 13-12-2026) have their own section, Tabula IV (cabrascripts.html), with
+    # its own band on the home page, just before the workshop.
     items = [f"<b>{w}</b> ({tr(sub, lang)})" for w, _, sub, _ in WORKSHOP]
     workshop = ", ".join(items[:-1]) + T(" y ", " and ")(lang) + items[-1]
     body = f"""
@@ -740,6 +741,20 @@ def build_home(lang, obs):
       </header>
       <ol class="bit bit--compacta" id="home-log" data-lang="{lang}">{log_items(log_home_rows(lang), lang, home=True)}</ol>
       <a class="lnk" href="{fname("bitacora.html", lang)}">{T("Toda la bitácora", "The whole logbook")(lang)}{ARROW}</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--pegada" aria-labelledby="t-scr">
+  <div class="wrap">
+    <div class="taller">
+      <span class="grab grab-profundidad" aria-hidden="true"></span>
+      <div>
+        <h2 id="t-scr">{T('<em class="gi">Scripts PixInsight</em>', '<em class="gi">PixInsight scripts</em>')(lang)}</h2>
+        <p>{T("<b>FieldDepth3D</b>: vuela en 3D por el campo de tu foto, con cada objeto a su distancia real. Gratis, para instalar en PixInsight.",
+              "<b>FieldDepth3D</b>: fly in 3D through the field of your photo, with every object at its real distance. Free, to install in PixInsight.")(lang)}</p>
+      </div>
+      <a class="lnk" href="{fname(FD3D_PAGE, lang)}">{T("Ver los scripts", "See the scripts")(lang)}{ARROW}</a>
     </div>
   </div>
 </section>
@@ -933,8 +948,8 @@ def build_herramientas(lang):
         f'<span class="herr-usos">{tr(mo, lang)}</span>'
         f'<span class="grab grab-{gr} herr-lam" aria-hidden="true"></span><span class="herr-ir">{open_}{ARROW}</span></a>'
         for k, (th, gr, nm, _, lg, tg, mo) in enumerate(TOOLS[1:]))
-    # R2·3: «Próximamente» reúne los programas (antes la página Programas); al final, una sola línea: el programa ya publicado
-    # (FieldDepth3D, 13-12-2026; antes, el aviso «no hay ningún programa publicado»), con el único enlace a su página
+    # R2·3: «Próximamente» reúne los programas (antes la página Programas); al final, una sola línea que remite a la sección
+    # Scripts PixInsight (Tabula IV, 13-12-2026): lo publicado para instalar vive allí, no aquí
     pronto = "\n      ".join(
         f'<li class="herr herr--pronto"><span class="herr-n">{tr(lab, lang)}</span><h3 class="herr-t">{nm}</h3>'
         f'<p class="herr-d">{tr(ds, lang)}</p></li>' for nm, ds, lab in
@@ -984,7 +999,7 @@ def build_herramientas(lang):
     <ul class="rejilla rejilla-4 prog">
       {pronto}
     </ul>
-    <p class="cierre"><span class="fell">{T("Ya publicado, gratis, para PixInsight", "Out now, free, for PixInsight")(lang)}</span><a class="lnk" href="{fname(FD3D_PAGE, lang)}">FieldDepth3D{ARROW}</a></p>
+    <p class="cierre"><span class="fell">{T("¿Buscas scripts para instalar en PixInsight?", "Looking for scripts to install in PixInsight?")(lang)}</span><a class="lnk" href="{fname(FD3D_PAGE, lang)}">{T("Scripts PixInsight", "PixInsight scripts")(lang)}{ARROW}</a></p>
   </div>
 </section>
 """
@@ -1073,8 +1088,8 @@ def build_fd3d(lang):
 <div class="wrap">
   <div class="pag-cab prog-cab">
     <div class="pag-tx">
-      <a class="miga" href="{fname("herramientas.html", lang)}#{T("proximamente", "coming-soon")(lang)}">{BACK}{T("Herramientas web", "Web tools")(lang)}</a>
-      {cartela("Tabula IV", T("Para instalar", "To install")(lang))}
+      <a class="miga" href="{fname("index.html", lang)}">{BACK}{T("Inicio", "Home")(lang)}</a>
+      {cartela("Tabula IV", T("Scripts PixInsight", "PixInsight scripts")(lang))}
       <h1 class="tit-1">FieldDepth<em class="gi">3D</em></h1>
       <p class="entradilla">{T("FieldDepth3D sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen astrométricamente resuelta a su distancia real y te deja volar por el campo en 3D, dentro de PixInsight.",
                                "FieldDepth3D places every star, cluster, nebula and galaxy of your plate-solved image at its real distance and lets you fly through the field in 3D, inside PixInsight.")(lang)}</p>

@@ -30,7 +30,9 @@ apunta a las dos portadas (no tiene gemela).
 La sección actual (aria-current) se escribe aquí, por el nombre del fichero (SECTIONS), no en JavaScript.
 El conmutador ES/EN apunta a la gemela de cada página (twin_of); si la gemela no existe, se avisa.
 Menú simple (decisión D7 de Nino): la cabecera ya no lleva «Lo último», así que una observación nueva
-ya no reescribe todas las páginas. Numeración D2: I Herramientas · II Observaciones · III Bitácora (Programas se retiró: «Próximamente» vive en Herramientas, R2·3).
+ya no reescribe todas las páginas. Numeración D2: I Herramientas · II Observaciones · III Bitácora · IV Scripts PixInsight (Programas se retiró:
+«Próximamente» vive en Herramientas, R2·3; Scripts PixInsight entró el 13-12-2026 como sección propia: lo que se instala en PixInsight
+no cabe en «Herramientas web · sin instalar»; su índice es cabrascripts.html, por ahora la página de FieldDepth3D).
 
 Para cambiar el menú o el pie: edita las plantillas de aquí y ejecuta, desde la raíz del repo:
     python tools/sync_nav.py
@@ -41,7 +43,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = "20261213b"
+VERSION = "20261214a"
 TWIN_OVERRIDES = {"index.html": "en.html", "en.html": "index.html"}
 SKIP = {"pi-workflow.html", "pi-workflow-en.html", "programas.html", "programas-en.html"}   # redirecciones sin cabecera
 SKIP_PREFIX = ("borrador-",)                                 # borradores de diseño
@@ -66,12 +68,12 @@ FONT_HREF = "https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&d
 # cielo-* are observations too (Atlas I missed them: atlas/atlas.js:8).
 SECTIONS = [
     ("herr", ("herramientas", "cabraspace-imaging-workflow", "pi-workflow", "astroforecast", "autoghs",
-              "contaminacion-mapa", "contaminacion.html", "pixelmath",
-              "cabrascripts")),   # F5 (D): las guías cuelgan del mapa, en Herramientas; FieldDepth3D (13-12-2026) se enlaza desde su «Próximamente»
+              "contaminacion-mapa", "contaminacion.html", "pixelmath")),   # F5 (D): las guías cuelgan del mapa, en Herramientas
     ("obs", ("observaciones", "eclipse-", "transito-", "cielo-")),
     ("bit", ("bitacora", "novedades", "equipamiento", "cursos-youtube", "divulgacion-")),
+    ("scr", ("cabrascripts",)),   # 13-12-2026: sección propia; cada script futuro (su página) se añade aquí
 ]
-SECTION_INDEX = {"herr": "herramientas.html", "obs": "observaciones.html", "bit": "bitacora.html"}
+SECTION_INDEX = {"herr": "herramientas.html", "obs": "observaciones.html", "bit": "bitacora.html", "scr": "cabrascripts.html"}
 
 ICON = {
     "grid": '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg>',
@@ -87,24 +89,26 @@ NIGHT_FILTER = ('<svg class="cab-filtros" width="0" height="0" aria-hidden="true
 # Everything that differs between languages. Links are ES file names; EN twins are derived.
 TEXT = {
     "es": {
-        "home": "index.html", "obs": "Observaciones", "bit": "Bitácora",
+        "home": "index.html", "obs": "Observaciones", "bit": "Bitácora", "scr": "Scripts PixInsight",
         "herr": "Herramientas web", "night": "Modo noche", "open": "Abrir menú", "close": "Cerrar menú",
         "home_label": "CabraSpace, inicio", "main_nav": "Principal", "drawer_nav": "Secciones", "foot_nav": "Pie de página",
         "lang_nav": "Idioma", "skip": "Saltar al contenido",
-        # cajón: I Herramientas · II Observaciones · III Bitácora (D2; Programas pasó a «Próximamente» en Herramientas, R2·3)
-        "drawer_sub": {"herr": "Úsalas ahora · sin instalar", "obs": "Fotografía · Medidas", "bit": "Novedades"},
+        # cajón: I Herramientas · II Observaciones · III Bitácora · IV Scripts PixInsight (D2; Programas pasó a «Próximamente» en Herramientas, R2·3)
+        "drawer_sub": {"herr": "Úsalas ahora · sin instalar", "obs": "Fotografía · Medidas", "bit": "Novedades",
+                       "scr": "Para instalar en PixInsight"},
         "youtube": "YouTube · @CabraSpace", "contact": "Contacto",
     },
     "en": {
-        "home": "en.html", "obs": "Observations", "bit": "Logbook",
+        "home": "en.html", "obs": "Observations", "bit": "Logbook", "scr": "PixInsight scripts",
         "herr": "Web tools", "night": "Night mode", "open": "Open menu", "close": "Close menu",
         "home_label": "CabraSpace, home", "main_nav": "Main", "drawer_nav": "Sections", "foot_nav": "Footer",
         "lang_nav": "Language", "skip": "Skip to content",
-        "drawer_sub": {"herr": "Use them now · nothing to install", "obs": "Photography · Measurements", "bit": "News"},
+        "drawer_sub": {"herr": "Use them now · nothing to install", "obs": "Photography · Measurements", "bit": "News",
+                       "scr": "To install in PixInsight"},
         "youtube": "YouTube · @CabraSpace", "contact": "Contact",
     },
 }
-NUMBERED = [("I.", "herr"), ("II.", "obs"), ("III.", "bit")]          # D2 (sin Programas desde R2·3)
+NUMBERED = [("I.", "herr"), ("II.", "obs"), ("III.", "bit"), ("IV.", "scr")]   # D2; IV = Tabula IV de cabrascripts.html
 
 
 def lang_of(f):
@@ -169,7 +173,7 @@ def header(fname):
     t = TEXT[lang]
     ln = lang_links(fname)
     nav = "".join(f'<a href="{L(SECTION_INDEX[k], lang)}" class="cab-l"{current(fname, k)}>{t[k]}</a>'
-                  for k in ("obs", "bit"))                                       # D7: menú simple
+                  for k in ("obs", "bit", "scr"))                                # D7: menú simple; Scripts junto a «Herramientas web»
     drawer = "".join(f'<a href="{L(SECTION_INDEX[k], lang)}" class="cab-cl"{current(fname, k)}><i>{n}</i>'
                      f'<b>{t[k]}</b><small>{t["drawer_sub"][k]}</small></a>' for n, k in NUMBERED)
     return (
