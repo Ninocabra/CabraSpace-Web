@@ -488,6 +488,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: N.I.N.A.**
   - [Secuencia avanzada de NINA para Seestar S50 Pro y S30 Pro](https://www.youtube.com/watch?v=h-ZsygHFPaY) (2026-09-20)
   - [Integración de N.I.N.A. con Seestar S50 Pro y S30 Pro](https://www.youtube.com/watch?v=uCdWJET7YZc) (2026-09-06)
+- **Modelo: Orion Nebula**
+  - [Tutorial de postprocesado: Revela los detalles del Trapecio en el núcleo brillante de Orión con PixInsight](https://www.zwoastro.com/2026/12/14/post-precessing-tutorial-reveal-the-trapeziums-detail-in-orions-bright-core-with-pixinsight/) (2026-12-14)
 - **Modelo: PHD2 Guiding**
   - [PHD2 Guiding v2.6.14dev1: Novedades en Binning, Soporte Alpaca y Mejoras para Cámaras ZWO/ToupTek](https://github.com/OpenPHDGuiding/phd2/releases/tag/v2.6.14dev1) (2026-08-30)
 - **Modelo: communty**
