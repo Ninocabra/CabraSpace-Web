@@ -29,6 +29,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Presentación del Telescopio Askar N210](https://www.youtube.com/watch?v=gPf8nHhGvWE) (2026-08-19)
 - **Modelo: SQA70pro**
   - [Askar presenta el telescopio refractor SQA70pro](https://www.youtube.com/watch?v=T5Qhe64C5r8) (2026-11-11)
+- **Modelo: UF300**
+  - [Askar presenta un video promocional del telescopio UF300](https://www.youtube.com/watch?v=P8wc6obT6yE) (2026-12-16)
 
 ## Baader
 
