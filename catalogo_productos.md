@@ -314,6 +314,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Ofertas de Verano Svbony: Hasta 50% de Descuento en Equipos de Astrofotografía](https://www.youtube.com/watch?v=wA0luIBeOvY) (2026-08-18)
 - **Modelo: SA207**
   - [SVBONY SA207 8x32 ED APO Binoculars de Exploración](https://www.youtube.com/watch?v=SYHEdKS-2h8) (2026-07-29)
+- **Modelo: SA207 Pro**
+  - [SVBONY SA207 Pro 8x42: ¿Los mejores binoculares APO de gama media?](https://www.youtube.com/watch?v=KSEdfys7CFA) (2026-12-16)
 - **Modelo: SV225**
   - [Presentación del Kit Visual Ultraportátil SVBONY: Montura SV225 y Telescopio MK105](https://www.youtube.com/watch?v=nZBfKjHkVXI) (2026-09-16)
 - **Modelo: SV530**
@@ -391,6 +393,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 ### MOUNTS
 - **Modelo: ATLAS**
   - [Análisis del Montaje ToupTek ATLAS SH20](https://www.youtube.com/shorts/gJ7vboOw7bY) (2026-11-06)
+- **Modelo: ATLAS SH20**
+  - [Tutorial ToupTek Astro: cómo montar el ATLAS SH20 con columna de extensión y trípode](https://www.youtube.com/watch?v=d06pVDCVsUc) (2026-12-16)
 - **Modelo: ToupTek Astro**
   - [Presentación de la Montura ToupTek Astro ATLAS SH20 con Transmisión por Onda de Deformación](https://www.youtube.com/watch?v=7UphDpW3Dqw) (2026-11-05)
   - [Anuncio de la Nueva Montura ToupTek Astro SH20](https://www.youtube.com/watch?v=U1XG3ENHXyc) (2026-10-29)
