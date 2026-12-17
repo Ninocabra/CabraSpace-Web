@@ -1059,9 +1059,10 @@ FD3D_FIGS = [  # file stem (…_es.webp / …_en.webp), alt, caption (from the h
 
 SC_PAGE = "stellarchemistry.html"
 SC_DIR = "atlas/img/sc/"
-# What it holds (17-12-2026): sc-vuelo-<lang>.webm/.mp4/.jpg = the orbits of the Collinder 34 stars cut from the 30 s teaser of each
-# language (CabraScripts, release-sc-100: CabraComposition/video/out/StellarChemistry_teaser30_<ES|EN>.mp4, 20.1-27.5 s = the scene
-# between the cuts at 20.03 and 27.57 s, 960x540, muted, 0.35 s fade at both ends); sc-miniatura-<lang>.jpg = the teaser's YouTube
+# What it holds (17-12-2026, Nino: the story of the field, not the orbits): sc-vuelo-<lang>.webm/.mp4/.jpg = «each star lights up when
+# it is born» (photo + the three diagrams + timeline) cut from the 30 s teaser of each language (CabraScripts, release-sc-100:
+# CabraComposition/video/out/StellarChemistry_teaser30_<ES|EN>.mp4, 12.75-20.0 s, 960x540, muted, crf 19 / vp9 crf 30, 0.35 s fade at
+# both ends; poster at 19.4 s); sc-miniatura-<lang>.jpg = the teaser's YouTube
 # thumbnail (video/out/miniaturas/miniatura_teaser30_<ES|EN>.jpg, 960 px); sc_foto / sc_ficha = the help's window captures at full
 # size (capturas/doc_ventana|doc_ficha_<lang>.png, 2000 px) and _rec.webp = the zone the caption explains; sc_galaxia_tiempo = a
 # frame of the «Galaxy through time» video of M 67 (capturas/m67_T24_galaxia_tiempo_9p3Ga_<lang>.png).
@@ -1139,10 +1140,10 @@ SCRIPTS = [
                   "StellarChemistry reads, in the large spectroscopic surveys, the chemical history of the stars in your plate-solved image: what each one is made of, when it was born, in which part of the Milky Way and whether it came from another galaxy. Inside PixInsight."),
         # frames looked at (17-12-2026): the orbits of the Collinder 34 stars round the galactic centre, the clock near today and the
         # «The Galaxy, then: Sagittarius passages» plate; the teaser's own title «Their orbits round the Galaxy» on top
-        "anim_alt": T("Animación: las estrellas del campo de Collinder 34 recorren sus órbitas alrededor del centro de la Vía Láctea; a la izquierda, el reloj del tiempo y lo que pasaba entonces en la Galaxia",
-                      "Animation: the stars of the Collinder 34 field travel along their orbits round the centre of the Milky Way; on the left, the clock and what was happening in the Galaxy at that time"),
-        "anim_cap": T("Las órbitas de las estrellas del campo de Collinder 34 por la Vía Láctea, del vídeo «La Galaxia en el tiempo» que graba StellarChemistry dentro de PixInsight.",
-                      "The orbits of the stars of the Collinder 34 field round the Milky Way, from the video «The Galaxy through time» that StellarChemistry records inside PixInsight."),
+        "anim_alt": T("Animación: corre el tiempo del Big Bang a hoy y las estrellas de la foto de Collinder 34 se van marcando al nacer; a la derecha, los tres diagramas (química, edad-metalicidad y familias cinemáticas) se llenan a la vez, y abajo avanza la línea de tiempo de la Vía Láctea",
+                      "Animation: time runs from the Big Bang to today and the stars in the Collinder 34 photo are marked as they are born; on the right the three diagrams (chemistry, age-metallicity and kinematic families) fill up at the same time, and the Milky Way timeline moves along below"),
+        "anim_cap": T("Del Big Bang a hoy: cada estrella de la foto de Collinder 34 se enciende al nacer y los tres diagramas se llenan con ella. Del vídeo «La historia del campo» que graba StellarChemistry dentro de PixInsight.",
+                      "From the Big Bang to today: each star in the Collinder 34 photo lights up when it is born and the three diagrams fill up with it. From the video «The story of the field» that StellarChemistry records inside PixInsight."),
         "does": [
             T("Para cada estrella con espectro en Gaia DR3, GALAH DR4, APOGEE DR17 o LAMOST: su metalicidad [Fe/H], su [α/Fe] y el resto de abundancias medidas, también el europio, el bario y el litio.",
               "For every star with a spectrum in Gaia DR3, GALAH DR4, APOGEE DR17 or LAMOST: its metallicity [Fe/H], its [α/Fe] and the other abundances that were measured, europium, barium and lithium included."),
