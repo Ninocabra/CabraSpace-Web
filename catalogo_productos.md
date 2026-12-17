@@ -272,6 +272,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 ## Siril
 
 ### SOFTWARE
+- **Modelo: Image Processing**
+  - [Siril lanza la versión 1.4.6 con correcciones importantes](https://gitlab.com/free-astro/siril/-/releases/1.4.6) (2026-12-17)
 - **Modelo: Procesamiento de imágenes**
   - [Siril Versión 1.4.5: Correcciones y Mejoras](https://gitlab.com/free-astro/siril/-/releases/1.4.5) (2026-10-27)
 
