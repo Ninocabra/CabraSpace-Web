@@ -32,7 +32,8 @@ El conmutador ES/EN apunta a la gemela de cada página (twin_of); si la gemela n
 Menú simple (decisión D7 de Nino): la cabecera ya no lleva «Lo último», así que una observación nueva
 ya no reescribe todas las páginas. Numeración D2: I Herramientas · II Observaciones · III Bitácora · IV Scripts PixInsight (Programas se retiró:
 «Próximamente» vive en Herramientas, R2·3; Scripts PixInsight entró el 13-12-2026 como sección propia: lo que se instala en PixInsight
-no cabe en «Herramientas web · sin instalar»; su índice es cabrascripts.html, por ahora la página de FieldDepth3D).
+no cabe en «Herramientas web · sin instalar»; su índice es cabrascripts.html, desde el 17-12-2026 el catálogo, y cada script tiene
+su página: fielddepth3d.html, stellarchemistry.html).
 
 Para cambiar el menú o el pie: edita las plantillas de aquí y ejecuta, desde la raíz del repo:
     python tools/sync_nav.py
@@ -43,7 +44,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = "20261214a"
+VERSION = "20261217b"
 TWIN_OVERRIDES = {"index.html": "en.html", "en.html": "index.html"}
 SKIP = {"pi-workflow.html", "pi-workflow-en.html", "programas.html", "programas-en.html"}   # redirecciones sin cabecera
 SKIP_PREFIX = ("borrador-",)                                 # borradores de diseño
@@ -71,7 +72,7 @@ SECTIONS = [
               "contaminacion-mapa", "contaminacion.html", "pixelmath")),   # F5 (D): las guías cuelgan del mapa, en Herramientas
     ("obs", ("observaciones", "eclipse-", "transito-", "cielo-")),
     ("bit", ("bitacora", "novedades", "equipamiento", "cursos-youtube", "divulgacion-")),
-    ("scr", ("cabrascripts",)),   # 13-12-2026: sección propia; cada script futuro (su página) se añade aquí
+    ("scr", ("cabrascripts", "fielddepth3d", "stellarchemistry")),   # 13-12-2026: sección propia; cada script nuevo (su página) se añade aquí
 ]
 SECTION_INDEX = {"herr": "herramientas.html", "obs": "observaciones.html", "bit": "bitacora.html", "scr": "cabrascripts.html"}
 

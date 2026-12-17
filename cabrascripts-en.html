@@ -4,16 +4,15 @@
   <link rel="icon" href="favicon_cabra.png" type="image/png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FieldDepth3D, free PixInsight script · CabraSpace</title>
-  <meta name="description" content="Free PixInsight script: places every star, cluster, nebula and galaxy of your image at its real distance and lets you fly through the field in 3D.">
-  <meta name="cabra:og-image" content="https://cabraspace.com/atlas/img/fd3d/fd3d-miniatura-en.jpg">
+  <title>PixInsight scripts · CabraSpace</title>
+  <meta name="description" content="Free, signed PixInsight scripts: FieldDepth3D and StellarChemistry. How to install them from the CabraSpace repository.">
   <!-- ATLAS-PAGE: generada por tools/build_atlas.py; editar ahí y re-ejecutar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261214a">
-  <link rel="stylesheet" href="atlas/atlas2.css?v=20261214a">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261217b">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261217b">
   <!-- SEO-AUTO-BEGIN (generado por tools/seo_inject.py; no editar a mano) -->
   <link rel="canonical" href="https://cabraspace.com/cabrascripts-en.html">
   <link rel="alternate" hreflang="es" href="https://cabraspace.com/cabrascripts.html">
@@ -23,14 +22,16 @@
   <meta property="og:site_name" content="CabraSpace">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://cabraspace.com/cabrascripts-en.html">
-  <meta property="og:title" content="FieldDepth3D, free PixInsight script · CabraSpace">
-  <meta property="og:description" content="Free PixInsight script: places every star, cluster, nebula and galaxy of your image at its real distance and lets you fly through the field in 3D.">
-  <meta property="og:image" content="https://cabraspace.com/atlas/img/fd3d/fd3d-miniatura-en.jpg">
+  <meta property="og:title" content="PixInsight scripts · CabraSpace">
+  <meta property="og:description" content="Free, signed PixInsight scripts: FieldDepth3D and StellarChemistry. How to install them from the CabraSpace repository.">
+  <meta property="og:image" content="https://cabraspace.com/img/og/scripts-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FieldDepth3D, free PixInsight script · CabraSpace">
-  <meta name="twitter:description" content="Free PixInsight script: places every star, cluster, nebula and galaxy of your image at its real distance and lets you fly through the field in 3D.">
-  <meta name="twitter:image" content="https://cabraspace.com/atlas/img/fd3d/fd3d-miniatura-en.jpg">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/cabrascripts-en.html", "name": "FieldDepth3D, free PixInsight script · CabraSpace", "description": "Free PixInsight script: places every star, cluster, nebula and galaxy of your image at its real distance and lets you fly through the field in 3D.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomy"}, {"@type": "Thing", "name": "Astrophotography"}, {"@type": "Thing", "name": "Exoplanet transits"}, {"@type": "Thing", "name": "Image processing"}]}}</script>
+  <meta name="twitter:title" content="PixInsight scripts · CabraSpace">
+  <meta name="twitter:description" content="Free, signed PixInsight scripts: FieldDepth3D and StellarChemistry. How to install them from the CabraSpace repository.">
+  <meta name="twitter:image" content="https://cabraspace.com/img/og/scripts-en.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/cabrascripts-en.html", "name": "PixInsight scripts · CabraSpace", "description": "Free, signed PixInsight scripts: FieldDepth3D and StellarChemistry. How to install them from the CabraSpace repository.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomy"}, {"@type": "Thing", "name": "Astrophotography"}, {"@type": "Thing", "name": "Exoplanet transits"}, {"@type": "Thing", "name": "Image processing"}]}}</script>
   <!-- SEO-AUTO-END -->
 </head>
 <body>
@@ -61,97 +62,44 @@
   <main id="contenido" tabindex="-1" data-meridiano="ambiente">
 
 <div class="wrap">
-  <div class="pag-cab prog-cab">
+  <div class="pag-cab pag-cab--par">
     <div class="pag-tx">
       <a class="miga" href="en.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Home</a>
-      <p class="cartela cartela--l26">Tabula IV<span class="cartela-l"> <i>·</i> PixInsight scripts</span></p>
-      <h1 class="tit-1">FieldDepth<em class="gi">3D</em></h1>
-      <p class="entradilla">FieldDepth3D places every star, cluster, nebula and galaxy of your plate-solved image at its real distance and lets you fly through the field in 3D, inside PixInsight.</p>
-      <a class="btn" href="#install">How to install it<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      <p class="cartela cartela--l26 cartela--larga">Tabula IV<span class="cartela-l"> <i>·</i> To install in PixInsight</span></p>
+      <h1 class="tit-1">PixInsight <em class="gi">scripts</em></h1>
     </div>
-    <div class="pag-grab"><span class="grab grab-profundidad" aria-hidden="true"></span></div>
+    <p class="entradilla">Free and signed by CabraSpace, Certified PixInsight Developer. All of them install from the same repository.</p>
   </div>
 </div>
 <div class="filete" aria-hidden="true"></div>
 
-<section class="sec">
+<section class="sec" aria-label="The scripts">
   <div class="wrap">
-    <figure class="lam-natural fd-anim">
-      <div class="lam-marco"><video class="video video--16x9" data-bucle muted loop playsinline controls preload="metadata" poster="atlas/img/fd3d/fd3d-vuelo-en.jpg" width="960" height="540" aria-label="Animation: the camera moves slowly in front of M 82, with the Gaia stars marked around it; on screen, M 82&#x27;s label (galaxy, 12.2 million light years) and the distance from home, which rises from about 6 to 26.6 million light years"><source src="atlas/img/fd3d/fd3d-vuelo-en.webm" type="video/webm"><source src="atlas/img/fd3d/fd3d-vuelo-en.mp4" type="video/mp4"></video>
-        <button type="button" class="ic fd-anim-bt is-paused" aria-label="Play the animation" data-pause="Pause the animation" data-play="Play the animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"></path></svg></button></div>
-      <figcaption class="fig-pie"><b>Fig. I.</b> A flight through the M 82 field, made and recorded with FieldDepth3D inside PixInsight.</figcaption>
-    </figure>
-    <div class="duo det">
-      <div class="col">
-        <div class="prosa">
-          <h2><span class="h-n">I.</span> What it <em class="gi">does</em></h2>
-          <ul>
-            <li>Fly through the field in 3D, from the nearest star to the galaxy in the background.</li>
-            <li>A time machine: the stars moving through time, or their orbits around the Milky Way.</li>
-            <li>See the interstellar dust between you and the object, with the 3D map of Edenhofer et al. (2024).</li>
-            <li>Jump to any star with a reliable distance and see the sky from there.</li>
-            <li>Export flights and animations to video.</li>
-          </ul>
-          <p>Only what really shows in the photo is placed: nothing is made up.</p>
-
-          <h2 id="install"><span class="h-n">II.</span> How to <em class="gi">install</em> it</h2>
-          <ol class="pasos">
-            <li>In PixInsight, open <b>Resources › Updates › Manage Repositories</b> and click <b>Add</b>.</li>
-            <li>Paste this address:
-              <div class="copiar"><code id="fd-repo">https://<wbr>raw.githubusercontent.com/<wbr>Ninocabra/<wbr>CabraSpace/<wbr>main/<wbr></code><button type="button" data-copiar="fd-repo" data-ok="Copied" data-mal="Could not copy: the address is selected; copy it with Ctrl+C (⌘C on a Mac)." hidden>Copy</button></div>
-              <span class="copiar-st" role="status" id="fd-repo-st"></span></li>
-            <li>Click <b>Resources › Updates › Check for Updates</b>.</li>
-            <li>Restart PixInsight.</li>
-            <li>Open it from <b>Script › CabraSpace › FieldDepth3D</b>.</li>
-          </ol>
-
-          <h2><span class="h-n">III.</span> What it <em class="gi">needs</em></h2>
-          <ul>
-            <li>PixInsight 1.9.6 build 1723 or later. With builds up to 1722, the repository offers version 1.0.7.</li>
-            <li>An image with an astrometric solution. If it has none, FieldDepth3D calls ImageSolver.</li>
-            <li>A Gaia database in PixInsight: recommended, not required.</li>
-            <li>Tested on Windows. Not yet tested on macOS or Linux.</li>
-          </ul>
-
-          <h2><span class="h-n">IV.</span> Gaia and your <em class="gi">data</em></h2>
-          <p>It uses PixInsight’s Gaia DR4 database if it is installed (build 1723 or later); if not, local Gaia DR3 and, with no local database, it queries over the Internet. It always says which version each value comes from.</p>
-          <p>Only the image coordinates go over the network, never the image: they are HTTPS queries to public catalogues.</p>
-
-          <h2 id="video"><span class="h-n">V.</span> On <em class="gi">video</em></h2>
-          <a class="yt" href="https://youtu.be/u212wN5NVGk" data-yt="u212wN5NVGk" data-title="FieldDepth3D, presentation video (YouTube)" target="_blank" rel="noopener noreferrer"><img src="atlas/img/fd3d/fd3d-miniatura-en.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5"></circle><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"></path></svg></span><span class="sr">Play the video</span></a>
-          <p class="yt-nota">The video loads from YouTube, without cookies, only when you press play. <a href="https://youtu.be/gPXh-GqJ0Bs" target="_blank" rel="noopener noreferrer" hreflang="es">Spanish version</a>.</p>
-          <p class="yt-manual" id="manual"><a class="lnk" href="https://youtu.be/q7zc7zsKJj8" target="_blank" rel="noopener noreferrer" hreflang="en">The script’s manual, on video<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
-        </div>
-      </div>
-      <div class="panel">
-        <span class="caps">Technical details</span>
-        <dl class="ficha">
-          <div><dt>Version</dt><dd>1.0.8</dd></div>
-          <div><dt>Price</dt><dd>Free</dd></div>
-          <div><dt>Signed by</dt><dd>CabraSpace · Certified PixInsight Developer</dd></div>
-          <div><dt>Help</dt><dd>EN and ES · the script’s «?» button</dd></div>
-          <div><dt>Source</dt><dd><a href="https://github.com/Ninocabra/CabraSpace" target="_blank" rel="noopener noreferrer">github.com/<wbr>Ninocabra/<wbr>CabraSpace</a></dd></div>
-        </dl>
-      </div>
-    </div>
+    <ol class="scr-lista">
+      <li><a class="herr herr--mayor scr" href="fielddepth3d-en.html"><span class="herr-captura"><img src="atlas/img/fd3d/fd3d-miniatura-en.jpg" alt="" width="960" height="540" loading="eager"></span><div class="herr-cuerpo"><span class="herr-top"><span class="herr-n">Nº I</span><span class="etq">Version 1.0.9</span></span><h2 class="herr-t">FieldDepth<em class="gi">3D</em></h2><span class="herr-d">Fly in 3D through the field of your photo, with every star, cluster, nebula and galaxy at its real distance.</span><span class="btn" aria-hidden="true">See FieldDepth3D<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div></a></li>
+      <li><a class="herr herr--mayor scr" href="stellarchemistry-en.html"><span class="herr-captura"><img src="atlas/img/sc/sc-miniatura-en.jpg" alt="" width="960" height="540" loading="eager"></span><div class="herr-cuerpo"><span class="herr-top"><span class="herr-n">Nº II</span><span class="etq">Version 1.0.0</span></span><h2 class="herr-t">Stellar<em class="gi">Chemistry</em></h2><span class="herr-d">The chemistry of the stars in your photo: metallicity, age, population and orbit round the Galaxy, with the catalogue of every value.</span><span class="btn" aria-hidden="true">See StellarChemistry<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></div></a></li>
+    </ol>
   </div>
 </section>
 
-<section class="sec sec--pegada" aria-label="Screenshots">
+<section class="sec sec--pegada" id="instalar">
   <div class="wrap">
-    <div class="fd-figs">
-      <figure class="fig lam-natural">
-        <a class="lam-marco" href="atlas/img/fd3d/fd3d_maquina_tiempo_en.webp" target="_blank" rel="noopener" data-lupa data-w="2000" data-h="1011"><img src="atlas/img/fd3d/fd3d_maquina_tiempo_en_rec.webp" alt="FieldDepth3D screenshot, 3D view with the time machine: the M 82 photo on the left as the mouth of a tunnel and, behind it, stars, galaxies and quasars at their distance" width="1370" height="640" loading="lazy"></a>
-        <figcaption class="fig-pie"><b>Fig. II.</b> The time machine on M 82, one million years back: the photo as the mouth of a tunnel and, behind it, every object at its distance; top left, the clock of the instant.</figcaption>
-      </figure>
-      <figure class="fig lam-natural">
-        <a class="lam-marco" href="atlas/img/fd3d/fd3d_cielo_desde_estrella_en.webp" target="_blank" rel="noopener" data-lupa data-w="2000" data-h="1011"><img src="atlas/img/fd3d/fd3d_cielo_desde_estrella_en_rec.webp" alt="FieldDepth3D screenshot: the sky seen from a star of the M 82 photo, with the Sun marked among the constellations" width="1370" height="565" loading="lazy"></a>
-        <figcaption class="fig-pie"><b>Fig. III.</b> The sky seen from a star of the M 82 photo, 3,220 light years away: from there, the Sun is a magnitude 14.8 star in Indus.</figcaption>
-      </figure>
-      <figure class="fig lam-natural">
-        <a class="lam-marco" href="atlas/img/fd3d/fd3d_galaxia_en.webp" target="_blank" rel="noopener" data-lupa data-w="2000" data-h="1011"><img src="atlas/img/fd3d/fd3d_galaxia_en_rec.webp" alt="FieldDepth3D screenshot: the Galaxy view from above, with the orbits of the field stars around the galactic centre" width="1365" height="535" loading="lazy"></a>
-        <figcaption class="fig-pie"><b>Fig. IV.</b> The Galaxy view, from above: the orbits of the stars of the M 82 field that have a radial velocity, around the galactic centre.</figcaption>
-      </figure>
+    <div class="scr-instalar">
+      <div>
+        <div class="prosa">
+          <h2 id="install">How to <em class="gi">install</em> them</h2>
+          <ol class="pasos">
+            <li>In PixInsight, open <b>Resources › Updates › Manage Repositories</b> and click <b>Add</b>.</li>
+            <li>Paste this address:
+              <div class="copiar"><code id="repo">https://<wbr>raw.githubusercontent.com/<wbr>Ninocabra/<wbr>CabraSpace/<wbr>main/<wbr></code><button type="button" data-copiar="repo" data-ok="Copied" data-mal="Could not copy: the address is selected; copy it with Ctrl+C (⌘C on a Mac)." hidden>Copy</button></div>
+              <span class="copiar-st" role="status" id="repo-st"></span></li>
+            <li>Click <b>Resources › Updates › Check for Updates</b>.</li>
+            <li>Restart PixInsight.</li>
+            <li>Open each script from <b>Script › CabraSpace</b>.</li>
+          </ol>
+          <p>One repository for all of them (FieldDepth3D and StellarChemistry): once it is added, every new script and every new version arrives with <b>Check for Updates</b>.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -168,35 +116,9 @@
     </div>
   </footer>
   </div></div><!-- /hoja -->
-  <script src="atlas/lupa.js?v=20261213a" defer></script>
   <script>
   (function () {
-    /* the looping flight (G1 of the Gemini review, 13-12-2026): no autoplay attribute; this script starts it only without «reduce
-       motion», follows that setting live, and gives it a pause / play button (WCAG 2.2.2). Without JS: the native controls. */
-    var v = document.querySelector('video[data-bucle]'), bt = document.querySelector('.fd-anim-bt');
-    if (v && bt) {
-      var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null, chose = false;
-      v.controls = false; bt.hidden = false;
-      var sync = function () {
-        bt.classList.toggle('is-paused', v.paused);
-        bt.setAttribute('aria-label', bt.getAttribute(v.paused ? 'data-play' : 'data-pause'));
-      };
-      var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () { v.pause(); sync(); }); };   /* H2: no source -> «Play», not «Pause» */
-      var auto = function () {
-        if (chose) return;                                   /* the reader's own choice wins over the setting */
-        if (mq && mq.matches) { v.pause(); if (v.currentTime > 0) v.load(); }   /* load(): back to the poster, not a frozen frame */
-        else play();
-        sync();                                              /* load() drops the queued «pause» event: label it here */
-      };
-      bt.addEventListener('click', function () { chose = true; if (v.paused) play(); else v.pause(); });
-      v.addEventListener('play', sync); v.addEventListener('pause', sync);
-      /* H2: if every source fails, play() never settles (networkState NO_SOURCE) and v.paused stays false: the error of the
-         last <source> is the signal; pause so the button offers «Play» */
-      var last = v.querySelector('source:last-of-type');
-      if (last) last.addEventListener('error', function () { v.pause(); sync(); });
-      if (mq) { if (mq.addEventListener) mq.addEventListener('change', auto); else if (mq.addListener) mq.addListener(auto); }
-      auto(); sync();
-    }
+    if (location.hash === '#video' || location.hash === '#manual') location.replace('fielddepth3d-en.html' + location.hash);
     /* copy button of the repository address (G3, G5): the clipboard API if there is one, else (or if it refuses) select the address
        and try the old copy command; if that fails too, say so and leave it selected. The status is emptied first so that a second
        press is announced again. */
@@ -223,23 +145,8 @@
         else fallback();
       });
     });
-    /* YouTube facade: nothing from YouTube until the click; then a youtube-nocookie iframe takes the link's place */
-    document.querySelectorAll('a.yt[data-yt]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
-        var id = a.getAttribute('data-yt'); if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
-        e.preventDefault();
-        var box = document.createElement('div'), f = document.createElement('iframe');
-        box.className = 'yt yt--on';
-        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-        f.title = a.getAttribute('data-title') || 'YouTube';
-        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-        box.appendChild(f); a.parentNode.replaceChild(box, a); f.focus();
-      });
-    });
   })();
   </script>
-  <script src="atlas/atlas2.js?v=20261214a"></script>
+  <script src="atlas/atlas2.js?v=20261217b"></script>
 </body>
 </html>

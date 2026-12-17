@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link rel="icon" href="favicon_cabra.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FieldDepth3D, script gratuito para PixInsight · CabraSpace</title>
+  <meta name="description" content="Script gratuito para PixInsight: sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen a su distancia real y te deja volar por el campo en 3D.">
+  <meta name="cabra:og-image" content="https://cabraspace.com/atlas/img/fd3d/fd3d-miniatura-es.jpg">
+  <!-- ATLAS-PAGE: generada por tools/build_atlas.py; editar ahí y re-ejecutar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261217b">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261217b">
+  <!-- SEO-AUTO-BEGIN (generado por tools/seo_inject.py; no editar a mano) -->
+  <link rel="canonical" href="https://cabraspace.com/fielddepth3d.html">
+  <link rel="alternate" hreflang="es" href="https://cabraspace.com/fielddepth3d.html">
+  <link rel="alternate" hreflang="en" href="https://cabraspace.com/fielddepth3d-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://cabraspace.com/fielddepth3d.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CabraSpace">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://cabraspace.com/fielddepth3d.html">
+  <meta property="og:title" content="FieldDepth3D, script gratuito para PixInsight · CabraSpace">
+  <meta property="og:description" content="Script gratuito para PixInsight: sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen a su distancia real y te deja volar por el campo en 3D.">
+  <meta property="og:image" content="https://cabraspace.com/atlas/img/fd3d/fd3d-miniatura-es.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FieldDepth3D, script gratuito para PixInsight · CabraSpace">
+  <meta name="twitter:description" content="Script gratuito para PixInsight: sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen a su distancia real y te deja volar por el campo en 3D.">
+  <meta name="twitter:image" content="https://cabraspace.com/atlas/img/fd3d/fd3d-miniatura-es.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/fielddepth3d.html", "name": "FieldDepth3D, script gratuito para PixInsight · CabraSpace", "description": "Script gratuito para PixInsight: sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen a su distancia real y te deja volar por el campo en 3D.", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomía"}, {"@type": "Thing", "name": "Astrofotografía"}, {"@type": "Thing", "name": "Tránsitos de exoplanetas"}, {"@type": "Thing", "name": "Procesado de imagen"}]}}</script>
+  <!-- SEO-AUTO-END -->
+</head>
+<body>
+  <script>
+    if (localStorage.getItem('night-vision') === 'enabled') { document.body.classList.add('night-vision'); }
+  </script>
+  <div class="hoja" data-marco><div class="hoja-in">
+  <header id="navbar" class="cab">
+    <!-- NAV-AUTO: cabecera, cajón y pie generados por tools/sync_nav.py; editar ahí y re-ejecutar -->
+    <a class="cab-salto" href="#contenido">Saltar al contenido</a>
+    <svg class="cab-filtros" width="0" height="0" aria-hidden="true" focusable="false"><filter id="cb-noche" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.17 0.57 0.06 0 0  0.008 0.028 0.003 0 0  0 0 0 0 0  0 0 0 1 0"></feColorMatrix></filter></svg>
+    <div class="cab-bar">
+      <a href="index.html" class="cab-logo" aria-label="CabraSpace, inicio"><img src="atlas/img/logo-gold.png" alt="" width="30" height="36"><span>CabraSpace</span></a>
+      <nav class="cab-nav" aria-label="Principal"><a href="observaciones.html" class="cab-l">Observaciones</a><a href="bitacora.html" class="cab-l">Bitácora</a><a href="cabrascripts.html" class="cab-l" aria-current="true">Scripts PixInsight</a></nav>
+      <div class="cab-r">
+        <a href="herramientas.html" class="cab-hw" aria-label="Herramientas web"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg><span>Herramientas web</span></a>
+        <button class="ic cab-noche" type="button" aria-label="Modo noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+        <span class="cab-lang" role="group" aria-label="Idioma"><a href="fielddepth3d.html" lang="es" hreflang="es" aria-current="true">ES</a><span aria-hidden="true">·</span><a href="fielddepth3d-en.html" lang="en" hreflang="en">EN</a></span>
+        <button class="ic cab-burger" type="button" aria-label="Abrir menú" data-open="Abrir menú" data-close="Cerrar menú" aria-controls="atlas-drawer" aria-expanded="false"><svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+    </div>
+    <div class="cab-cajon" id="atlas-drawer" hidden>
+      <nav aria-label="Secciones"><a href="herramientas.html" class="cab-cl"><i>I.</i><b>Herramientas web</b><small>Úsalas ahora · sin instalar</small></a><a href="observaciones.html" class="cab-cl"><i>II.</i><b>Observaciones</b><small>Fotografía · Medidas</small></a><a href="bitacora.html" class="cab-cl"><i>III.</i><b>Bitácora</b><small>Novedades</small></a><a href="cabrascripts.html" class="cab-cl" aria-current="true"><i>IV.</i><b>Scripts PixInsight</b><small>Para instalar en PixInsight</small></a></nav>
+      <div class="cab-cajon-pie"><span class="cab-lang" role="group" aria-label="Idioma"><a href="fielddepth3d.html" lang="es" hreflang="es" aria-current="true">ES</a><span aria-hidden="true">·</span><a href="fielddepth3d-en.html" lang="en" hreflang="en">EN</a></span></div>
+    </div>
+    <div class="filete" aria-hidden="true"></div>
+  </header>
+  <main id="contenido" tabindex="-1" data-meridiano="ambiente">
+
+<div class="wrap">
+  <div class="pag-cab prog-cab">
+    <div class="pag-tx">
+      <a class="miga" href="cabrascripts.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Scripts PixInsight</a>
+      <p class="cartela cartela--l26 cartela--larga">Tabula IV <i>·</i> Nº I<span class="cartela-l"> <i>·</i> Distancias en 3D</span></p>
+      <h1 class="tit-1">FieldDepth<em class="gi">3D</em></h1>
+      <p class="entradilla">FieldDepth3D sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen astrométricamente resuelta a su distancia real y te deja volar por el campo en 3D, dentro de PixInsight.</p>
+      <a class="btn" href="#instalar">Cómo instalarlo<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+    <div class="pag-grab"><span class="grab grab-profundidad" aria-hidden="true"></span></div>
+  </div>
+</div>
+<div class="filete" aria-hidden="true"></div>
+
+<section class="sec">
+  <div class="wrap">
+    <figure class="lam-natural fd-anim">
+      <div class="lam-marco"><video class="video video--16x9" data-bucle muted loop playsinline controls preload="metadata" poster="atlas/img/fd3d/fd3d-vuelo-es.jpg" width="960" height="540" aria-label="Animación: la cámara se mueve despacio ante M 82, con las estrellas de Gaia marcadas alrededor; en pantalla, la ficha de M 82 (galaxia, 12,2 millones de años luz) y la distancia desde casa, que sube de unos 6 a 26,6 millones de años luz"><source src="atlas/img/fd3d/fd3d-vuelo-es.webm" type="video/webm"><source src="atlas/img/fd3d/fd3d-vuelo-es.mp4" type="video/mp4"></video>
+        <button type="button" class="ic fd-anim-bt is-paused" aria-label="Reproducir la animación" data-pause="Pausar la animación" data-play="Reproducir la animación" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"></path></svg></button></div>
+      <figcaption class="fig-pie"><b>Fig. I.</b> Vuelo por el campo de M 82, hecho y grabado con FieldDepth3D dentro de PixInsight.</figcaption>
+    </figure>
+    <div class="duo det">
+      <div class="col">
+        <div class="prosa">
+          <h2><span class="h-n">I.</span> Lo que <em class="gi">permite</em></h2>
+          <ul>
+            <li>Volar por el campo en 3D, desde la estrella más cercana hasta la galaxia del fondo.</li>
+            <li>Una máquina del tiempo: las estrellas moviéndose en el tiempo, o sus órbitas por la Vía Láctea.</li>
+            <li>Ver el polvo interestelar que hay entre tú y el objeto, con el mapa 3D de Edenhofer et al. (2024).</li>
+            <li>Saltar a cualquier estrella con distancia fiable y ver el cielo desde allí.</li>
+            <li>Exportar vuelos y animaciones a vídeo.</li>
+          </ul>
+          <p>Solo se coloca lo que se ve de verdad en la foto: no se inventa nada.</p>
+
+          <h2 id="instalar"><span class="h-n">II.</span> Cómo <em class="gi">instalarlo</em></h2>
+          <ol class="pasos">
+            <li>En PixInsight, abre <b>Resources › Updates › Manage Repositories</b> y pulsa <b>Add</b>.</li>
+            <li>Pega esta dirección:
+              <div class="copiar"><code id="repo">https://<wbr>raw.githubusercontent.com/<wbr>Ninocabra/<wbr>CabraSpace/<wbr>main/<wbr></code><button type="button" data-copiar="repo" data-ok="Copiada" data-mal="No se ha podido copiar: la dirección queda seleccionada; cópiala con Ctrl+C (⌘C en Mac)." hidden>Copiar</button></div>
+              <span class="copiar-st" role="status" id="repo-st"></span></li>
+            <li>Pulsa <b>Resources › Updates › Check for Updates</b>.</li>
+            <li>Reinicia PixInsight.</li>
+            <li>Ábrelo en <b>Script › CabraSpace › FieldDepth3D</b>.</li>
+          </ol>
+          <p>Si ya tienes el repositorio CabraSpace por otro script, empieza en el paso 3.</p>
+
+          <h2><span class="h-n">III.</span> Lo que <em class="gi">necesita</em></h2>
+          <ul>
+            <li>PixInsight 1.9.6 build 1723 o posterior. Con builds hasta la 1722, el repositorio ofrece la versión 1.0.7.</li>
+            <li>Una imagen con solución astrométrica. Si no la tiene, FieldDepth3D llama a ImageSolver.</li>
+            <li>Una base de datos Gaia en PixInsight: recomendada, no obligatoria.</li>
+            <li>Probado en Windows. En macOS y Linux aún no se ha probado.</li>
+          </ul>
+
+          <h2><span class="h-n">IV.</span> Gaia y tus <em class="gi">datos</em></h2>
+          <p>Usa la base Gaia DR4 de PixInsight si está instalada (build 1723 o posterior); si no, Gaia DR3 local y, si no hay base local, consulta por Internet. Siempre dice de qué versión sale cada dato.</p>
+          <p>Por la red solo se envían las coordenadas de la imagen, nunca la imagen: son consultas HTTPS a catálogos públicos.</p>
+
+          <h2 id="video"><span class="h-n">V.</span> En <em class="gi">vídeo</em></h2>
+          <a class="yt" href="https://youtu.be/gPXh-GqJ0Bs" data-yt="gPXh-GqJ0Bs" data-title="FieldDepth3D, vídeo de presentación (YouTube)" target="_blank" rel="noopener noreferrer"><img src="atlas/img/fd3d/fd3d-miniatura-es.jpg" alt="" width="960" height="540" loading="lazy"><span class="yt-play"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5"></circle><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"></path></svg></span><span class="sr">Reproducir el vídeo</span></a>
+          <p class="yt-nota">El vídeo se carga desde YouTube, sin cookies, solo al pulsar. <a href="https://youtu.be/u212wN5NVGk" target="_blank" rel="noopener noreferrer" hreflang="en">Versión en inglés</a>.</p>
+          <p class="yt-manual" id="manual"><a class="lnk" href="https://youtu.be/q7zc7zsKJj8" target="_blank" rel="noopener noreferrer" hreflang="en">El manual del script, en vídeo (en inglés)<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></p>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="caps">Ficha técnica</span>
+        <dl class="ficha">
+          <div><dt>Versión</dt><dd>1.0.9</dd></div>
+          <div><dt>Precio</dt><dd>Gratis</dd></div>
+          <div><dt>Firmado por</dt><dd>CabraSpace · Certified PixInsight Developer</dd></div>
+          <div><dt>Ayuda</dt><dd>ES y EN · botón «?» del script</dd></div>
+          <div><dt>Código</dt><dd><a href="https://github.com/Ninocabra/CabraSpace" target="_blank" rel="noopener noreferrer">github.com/<wbr>Ninocabra/<wbr>CabraSpace</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--pegada" aria-label="Capturas">
+  <div class="wrap">
+    <div class="fd-figs">
+      <figure class="fig lam-natural">
+        <a class="lam-marco" href="atlas/img/fd3d/fd3d_maquina_tiempo_es.webp" target="_blank" rel="noopener" data-lupa data-w="2000" data-h="1011"><img src="atlas/img/fd3d/fd3d_maquina_tiempo_es_rec.webp" alt="Captura de FieldDepth3D, vista 3D con la máquina del tiempo: la foto de M 82 a la izquierda como boca de un túnel y, detrás, estrellas, galaxias y cuásares a su distancia" width="1370" height="640" loading="lazy"></a>
+        <figcaption class="fig-pie"><b>Fig. II.</b> La máquina del tiempo sobre M 82, un millón de años atrás: la foto como boca de un túnel y, detrás, cada objeto a su distancia; arriba a la izquierda, el reloj del instante.</figcaption>
+      </figure>
+      <figure class="fig lam-natural">
+        <a class="lam-marco" href="atlas/img/fd3d/fd3d_cielo_desde_estrella_es.webp" target="_blank" rel="noopener" data-lupa data-w="2000" data-h="1011"><img src="atlas/img/fd3d/fd3d_cielo_desde_estrella_es_rec.webp" alt="Captura de FieldDepth3D: el cielo visto desde una estrella de la foto de M 82, con el Sol marcado entre las constelaciones" width="1370" height="565" loading="lazy"></a>
+        <figcaption class="fig-pie"><b>Fig. III.</b> El cielo visto desde una estrella de la foto de M 82, a 3 220 años luz: desde allí, el Sol es una estrella de magnitud 14,8 en Indus.</figcaption>
+      </figure>
+      <figure class="fig lam-natural">
+        <a class="lam-marco" href="atlas/img/fd3d/fd3d_galaxia_es.webp" target="_blank" rel="noopener" data-lupa data-w="2000" data-h="1011"><img src="atlas/img/fd3d/fd3d_galaxia_es_rec.webp" alt="Captura de FieldDepth3D: la vista Galaxia desde arriba, con las órbitas de las estrellas del campo alrededor del centro galáctico" width="1365" height="535" loading="lazy"></a>
+        <figcaption class="fig-pie"><b>Fig. IV.</b> La vista Galaxia, desde arriba: las órbitas de las estrellas del campo de M 82 que tienen velocidad radial, alrededor del centro galáctico.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="pie">
+    <div class="filete" aria-hidden="true"></div>
+    <div class="pie-in">
+      <div class="pie-g">
+        <figure><blockquote class="pie-cita" lang="la">Caelum videre.</blockquote><figcaption><p class="pie-tr">Contemplar el cielo.</p><span class="caps pie-src">Ovidio · Metamorfosis I, 85 · trad. Francisco Crivell, 1805</span></figcaption></figure>
+        <div class="pie-enl"><a class="btn-linea" href="https://www.youtube.com/@CabraSpace" target="_blank" rel="noopener noreferrer">YouTube · @CabraSpace</a><a class="btn-linea" href="mailto:info@cabraspace.com">Contacto</a></div>
+      </div>
+      <div class="pie-base"><span class="pie-marca"><img src="atlas/img/logo-gold.png" alt="" width="22" height="26"><span class="caps">CabraSpace · MMXXVI</span></span><nav class="pie-nav" aria-label="Pie de página"><a href="herramientas.html">Herramientas web</a><a href="observaciones.html">Observaciones</a><a href="bitacora.html">Bitácora</a><a href="cabrascripts.html" aria-current="true">Scripts PixInsight</a></nav></div>
+    </div>
+  </footer>
+  </div></div><!-- /hoja -->
+  <script src="atlas/lupa.js?v=20261213a" defer></script>
+  <script>
+  (function () {
+    /* the looping flight (G1 of the Gemini review, 13-12-2026): no autoplay attribute; this script starts it only without «reduce
+       motion», follows that setting live, and gives it a pause / play button (WCAG 2.2.2). Without JS: the native controls. */
+    var v = document.querySelector('video[data-bucle]'), bt = document.querySelector('.fd-anim-bt');
+    if (v && bt) {
+      var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null, chose = false;
+      v.controls = false; bt.hidden = false;
+      var sync = function () {
+        bt.classList.toggle('is-paused', v.paused);
+        bt.setAttribute('aria-label', bt.getAttribute(v.paused ? 'data-play' : 'data-pause'));
+      };
+      var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () { v.pause(); sync(); }); };   /* H2: no source -> «Play», not «Pause» */
+      var auto = function () {
+        if (chose) return;                                   /* the reader's own choice wins over the setting */
+        if (mq && mq.matches) { v.pause(); if (v.currentTime > 0) v.load(); }   /* load(): back to the poster, not a frozen frame */
+        else play();
+        sync();                                              /* load() drops the queued «pause» event: label it here */
+      };
+      bt.addEventListener('click', function () { chose = true; if (v.paused) play(); else v.pause(); });
+      v.addEventListener('play', sync); v.addEventListener('pause', sync);
+      /* H2: if every source fails, play() never settles (networkState NO_SOURCE) and v.paused stays false: the error of the
+         last <source> is the signal; pause so the button offers «Play» */
+      var last = v.querySelector('source:last-of-type');
+      if (last) last.addEventListener('error', function () { v.pause(); sync(); });
+      if (mq) { if (mq.addEventListener) mq.addEventListener('change', auto); else if (mq.addListener) mq.addListener(auto); }
+      auto(); sync();
+    }
+    /* copy button of the repository address (G3, G5): the clipboard API if there is one, else (or if it refuses) select the address
+       and try the old copy command; if that fails too, say so and leave it selected. The status is emptied first so that a second
+       press is announced again. */
+    document.querySelectorAll('[data-copiar]').forEach(function (b) {
+      var src = document.getElementById(b.getAttribute('data-copiar')), st = document.getElementById(b.getAttribute('data-copiar') + '-st');
+      if (!src) return;
+      var label = b.textContent, t, t2; b.hidden = false;
+      /* H3: on success the button says it and the live region (hidden, takes no room) announces it; only a failure shows text */
+      var say = function (msg, ok) {
+        clearTimeout(t); clearTimeout(t2);
+        b.textContent = ok ? b.getAttribute('data-ok') : label;
+        if (st) { st.textContent = ''; st.classList.toggle('copiar-st--mal', !ok); t2 = setTimeout(function () { st.textContent = msg; }, 60); }
+        if (ok) t = setTimeout(function () { b.textContent = label; if (st) st.textContent = ''; }, 2200);
+      };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(src); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        if (ok) s.removeAllRanges();                         /* copied: the selection has done its job */
+        say(b.getAttribute(ok ? 'data-ok' : 'data-mal'), ok);
+      };
+      b.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText)
+          navigator.clipboard.writeText(src.textContent.trim()).then(function () { say(b.getAttribute('data-ok'), true); }, fallback);
+        else fallback();
+      });
+    });
+    /* YouTube facade: nothing from YouTube until the click; then a youtube-nocookie iframe takes the link's place */
+    document.querySelectorAll('a.yt[data-yt]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+        var id = a.getAttribute('data-yt'); if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+        e.preventDefault();
+        var box = document.createElement('div'), f = document.createElement('iframe');
+        box.className = 'yt yt--on';
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        f.title = a.getAttribute('data-title') || 'YouTube';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.appendChild(f); a.parentNode.replaceChild(box, a); f.focus();
+      });
+    });
+  })();
+  </script>
+  <script src="atlas/atlas2.js?v=20261217b"></script>
+</body>
+</html>

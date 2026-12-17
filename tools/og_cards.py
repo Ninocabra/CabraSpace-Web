@@ -23,7 +23,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = os.environ.get("CHROME", r"C:\Program Files\Google\Chrome\Application\chrome.exe")
-SECTIONS = ("portada", "herramientas", "observaciones", "bitacora")
+SECTIONS = ("portada", "herramientas", "observaciones", "bitacora", "scripts")   # scripts: cabrascripts, 17-12-2026
 OUT = os.path.join(ROOT, "img", "og")
 MAX_KB = 300
 

@@ -68,6 +68,7 @@
     18. Lupa de placa ..... .lupa (dialog modal de atlas/lupa.js, solo en las fichas) .lupa-st .lupa-im .lupa-fr .lupa-sw .lupa-nv (‹ ›) .lupa-ar .lupa-ley
     20. Notas al vuelo .... .cita-nota (popover de atlas/notas.js, solo en las fichas) .cita-nota-x ; G3: .cap-track como deslizador (§7)
     21. Programa .......... (FieldDepth3D, 13-XII-2026) .fd-anim .h-n .pasos .copiar .yt (fachada de YouTube) .yt-nota .fd-figs
+                            catalogo de scripts (17-XII-2026): .scr-lista .scr
 
    REGLAS
      - Los grabados son SVG de mascara pintados con una variable: asi se vuelven
@@ -273,6 +274,7 @@ a.lnk:focus-visible svg, a.serie:focus-visible .lnk svg, a.herr:focus-visible .h
 .grab-armilar { --m: url(img/armilar.svg); aspect-ratio: 560 / 596; }
 .grab-astrolabio { --m: url(img/astrolabio.svg); aspect-ratio: 400 / 470; }
 .grab-profundidad { --m: url(img/profundidad-planos.svg); aspect-ratio: 400 / 440; }   /* FieldDepth3D: planos sucesivos (tools/grabado_planos.py) */
+.grab-espectro { --m: url(img/espectro-prisma.svg); aspect-ratio: 400 / 440; }   /* StellarChemistry: la luz de una estrella en un prisma (tools/grabado_espectro.py) */
 .grab-octante { --m: url(img/octante.svg); aspect-ratio: 340 / 400; }
 .grab-refractor { --m: url(img/refractor.svg); aspect-ratio: 450 / 460; }
 .grab-cupula { --m: url(img/cupula.svg); aspect-ratio: 480 / 458; }
@@ -1096,9 +1098,10 @@ body.night-vision .lupa { --lupa-bg: var(--bg); }
 @media (hover: hover) { .cita-nota-x:hover { color: var(--tx); } }
 
 /* ---------------------------------------------------------------- 21. programa para instalar (FieldDepth3D, 13-XII-2026)
-   cabrascripts(-en).html, que escribe build_fd3d() de tools/build_atlas.py: cabecera .prog-cab con el astrolabio (§14), el vuelo en
+   Desde el 17-XII-2026 una pagina por script (fielddepth3d, stellarchemistry: build_script_page() de tools/build_atlas.py) y
+   cabrascripts(-en).html es el catalogo (.scr-lista, al final). Cada pagina de script: cabecera .prog-cab con el astrolabio (§14), el vuelo en
    bucle (.fd-anim), el texto con secciones numeradas (.h-n), los pasos de instalacion (.pasos), la direccion del repositorio con su
-   boton de copiar (.copiar; el boton nace hidden y lo muestra el script solo si hay portapapeles), la fachada de YouTube (.yt: un
+   boton de copiar (.copiar; el boton nace hidden y lo muestra el script: sin JS no hay boton; con JS copia o, si no puede, deja la direccion seleccionada), la fachada de YouTube (.yt: un
    enlace con poster local; al pulsar, el script pone el iframe de youtube-nocookie en su sitio) y las capturas (.fd-figs). */
 .fd-anim { max-width: 1000px; margin: 0 auto; }                /* el video mide 960 x 540: con el marco, a su tamano */
 .prog-cab .btn { margin-top: 4px; }
@@ -1136,6 +1139,19 @@ a.yt:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
 .copiar-st--mal:empty { margin-top: 0; }
 .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .prosa .yt-nota { margin-top: 12px; font-size: 14.5px; color: var(--t3); }
+/* catalogo (cabrascripts, 17-XII-2026): una tarjeta por script, dos por fila; la tarjeta es .herr--mayor (§9) con la miniatura de su
+   video de YouTube arriba y entera (16:9, lleva el nombre escrito), y toda ella es el enlace a la pagina del script */
+.scr-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.scr-lista > li { display: flex; min-width: 0; margin: 0; padding: 0; }
+.scr { flex: 1 1 auto; grid-row: auto; border-color: var(--line); }
+.scr .herr-captura img { aspect-ratio: 16 / 9; object-position: center; }
+.scr .herr-cuerpo { padding: clamp(22px, 2.4vw, 32px); }
+.scr .herr-t { margin-top: 14px; font-size: clamp(28px, 2.6vw, 36px); font-weight: 400; letter-spacing: -.01em; }
+.scr .herr-d { max-width: 470px; margin-bottom: 26px; font-size: 16px; line-height: 1.6; }
+.scr-instalar .prosa { max-width: 32em; }        /* como .det .prosa, sin la segunda columna vacia (revision Gemini H8, 17-XII) */
+#instalar { scroll-margin-top: 24px; }
+@media (max-width: 760px) { .scr-lista { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (max-width: 700px) { .scr .herr-d { max-width: none; margin-bottom: 0; } }   /* H8: el boton ya lleva su margen arriba (§17) */
 /* capturas de la ayuda, una por fila y recortadas a lo que explica su pie (_rec.webp, ~1370 px): a 1440 se ven casi a su tamano */
 .fd-figs { display: grid; gap: clamp(40px, 4.4vw, 64px); margin-top: clamp(8px, 1vw, 16px); }
 /* en movil el astrolabio (190 px encima del titulo, §17) empujaba el boton «Como instalarlo» fuera de la primera pantalla: pasa a la

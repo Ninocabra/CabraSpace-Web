@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Plantilla de la imagen social (Open Graph, 1200 x 630) de las portadas de sección. La rellena tools/og_cards.py
-     (?s=portada|herramientas|observaciones|bitacora|programas &l=es|en) y la captura con Chrome sin cabeza.
+     (?s=portada|herramientas|observaciones|bitacora|programas|scripts &l=es|en) y la captura con Chrome sin cabeza.
      Recursos reales de la web: la carta de Capricornio (atlas/img/carta-*.svg) o el grabado de la sección, la marca,
      y el lema en Bodoni Moda. Debe servirse por http desde la raíz del repo: una máscara por file:// no carga. -->
 <html lang="es">
@@ -47,6 +47,7 @@
   body[data-s="observaciones"] .grab { display: block; --m: url(../../atlas/img/refractor.svg); }
   body[data-s="bitacora"] .grab { display: block; --m: url(../../atlas/img/octante.svg); width: 470px; }
   body[data-s="programas"] .grab { display: block; --m: url(../../atlas/img/astrolabio.svg); width: 500px; }
+  body[data-s="scripts"] .grab { display: block; --m: url(../../atlas/img/astrolabio.svg); width: 500px; }   /* catálogo de Scripts PixInsight (17-12-2026) */
 </style>
 </head>
 <body data-s="portada">
@@ -65,8 +66,8 @@
 <script>
   var Q = new URLSearchParams(location.search), S = Q.get('s') || 'portada', L = Q.get('l') === 'en' ? 'en' : 'es';
   var CARTELA = {
-    es: { portada: 'Cielo profundo · Exoplanetas · Eclipse', herramientas: 'Tabula I · Herramientas web', observaciones: 'Tabula II · Observaciones', bitacora: 'Tabula III · Bitácora', programas: 'Tabula IV · Programas' },
-    en: { portada: 'Deep sky · Exoplanets · Eclipse', herramientas: 'Tabula I · Web tools', observaciones: 'Tabula II · Observations', bitacora: 'Tabula III · Logbook', programas: 'Tabula IV · Software' }
+    es: { portada: 'Cielo profundo · Exoplanetas · Eclipse', herramientas: 'Tabula I · Herramientas web', observaciones: 'Tabula II · Observaciones', bitacora: 'Tabula III · Bitácora', programas: 'Tabula IV · Programas', scripts: 'Tabula IV · Scripts PixInsight' },
+    en: { portada: 'Deep sky · Exoplanets · Eclipse', herramientas: 'Tabula I · Web tools', observaciones: 'Tabula II · Observations', bitacora: 'Tabula III · Logbook', programas: 'Tabula IV · Software', scripts: 'Tabula IV · PixInsight scripts' }
   };
   // el lema de la portada de la web (index.html / en.html), tal cual
   var LEMA = { es: 'Fotografía y <em>medidas</em> del cielo', en: 'Photographing and <em>measuring</em> the sky' };

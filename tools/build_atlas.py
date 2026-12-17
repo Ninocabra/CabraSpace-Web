@@ -5,7 +5,8 @@ Genera las páginas Atlas de la web (ES y EN) a partir de:
 
 Páginas que genera (y su gemela -en / en.html):
   index.html · observaciones.html · herramientas.html · bitacora.html (+ programas*.html: redirección)
-  cabrascripts.html: la página de FieldDepth3D, el primer script publicado (13-12-2026; antes, a mano y «retirado»)
+  cabrascripts.html: el catálogo de Scripts PixInsight (17-12-2026: lista de scripts + cómo instalar el repositorio, #instalar)
+  fielddepth3d.html · stellarchemistry.html: una página por script (SCRIPTS; la de FieldDepth3D fue cabrascripts del 13 al 17-12)
   eclipse-2026.html · una ficha por observación (cielo-*.html, transito-*.html)
 
 Después ejecuta SIEMPRE, en este orden y desde la raíz del repo:
@@ -669,8 +670,8 @@ def build_home(lang, obs):
     # capricornus2.js fades it out after the first touch (the space stays, so nothing moves)
     pista = T("‹ Arrastra la regla para viajar en el tiempo ›", "‹ Drag the ruler to travel in time ›")(lang)
     # V2 (round-2 visual review): one place on the home page for everything still in the workshop, CabraPlanes included.
-    # Published PixInsight scripts (FieldDepth3D, 13-12-2026) have their own section, Tabula IV (cabrascripts.html), with
-    # its own band on the home page, just before the workshop.
+    # Published PixInsight scripts (FieldDepth3D 13-12-2026, StellarChemistry 17-12-2026) have their own section, Tabula IV
+    # (cabrascripts.html, the catalogue), with its own band on the home page, just before the workshop.
     items = [f"<b>{w}</b> ({tr(sub, lang)})" for w, _, sub, _ in WORKSHOP]
     workshop = ", ".join(items[:-1]) + T(" y ", " and ")(lang) + items[-1]
     body = f"""
@@ -751,10 +752,10 @@ def build_home(lang, obs):
       <span class="grab grab-profundidad" aria-hidden="true"></span>
       <div>
         <h2 id="t-scr">{T('<em class="gi">Scripts PixInsight</em>', '<em class="gi">PixInsight scripts</em>')(lang)}</h2>
-        <p>{T("<b>FieldDepth3D</b>: vuela en 3D por el campo de tu foto, con cada objeto a su distancia real. Gratis, para instalar en PixInsight.",
-              "<b>FieldDepth3D</b>: fly in 3D through the field of your photo, with every object at its real distance. Free, to install in PixInsight.")(lang)}</p>
+        <p>{T("<b>FieldDepth3D</b>, para volar en 3D por el campo de tu foto con cada objeto a su distancia real, y <b>StellarChemistry</b>, para leer la química, la edad y la órbita de sus estrellas. Gratis, para instalar en PixInsight.",
+              "<b>FieldDepth3D</b>, to fly in 3D through the field of your photo with every object at its real distance, and <b>StellarChemistry</b>, to read the chemistry, age and orbit of its stars. Free, to install in PixInsight.")(lang)}</p>
       </div>
-      <a class="lnk" href="{fname(FD3D_PAGE, lang)}">{T("Ver los scripts", "See the scripts")(lang)}{ARROW}</a>
+      <a class="lnk" href="{fname(SCRIPTS_INDEX, lang)}">{T("Ver los scripts", "See the scripts")(lang)}{ARROW}</a>
     </div>
   </div>
 </section>
@@ -999,7 +1000,7 @@ def build_herramientas(lang):
     <ul class="rejilla rejilla-4 prog">
       {pronto}
     </ul>
-    <p class="cierre"><span class="fell">{T("¿Buscas scripts para instalar en PixInsight?", "Looking for scripts to install in PixInsight?")(lang)}</span><a class="lnk" href="{fname(FD3D_PAGE, lang)}">{T("Scripts PixInsight", "PixInsight scripts")(lang)}{ARROW}</a></p>
+    <p class="cierre"><span class="fell">{T("¿Buscas scripts para instalar en PixInsight?", "Looking for scripts to install in PixInsight?")(lang)}</span><a class="lnk" href="{fname(SCRIPTS_INDEX, lang)}">{T("Scripts PixInsight", "PixInsight scripts")(lang)}{ARROW}</a></p>
   </div>
 </section>
 """
@@ -1019,18 +1020,23 @@ WORKSHOP = [  # name, description, short subject (home line), subject (card labe
 ]
 
 
-# ---------------------------------------------------------------- FieldDepth3D (13-12-2026)
-# The first published PixInsight script. Its page keeps the old URL cabrascripts(-en).html (the «temporarily withdrawn»
-# page, hand-made, noindex) so links that already point there land on it. Facts only from the brief of 13-12-2026 and the
-# script's own help (Cabra3D/doc/FieldDepth3D*.pidoc, figure captions): nothing invented here.
-FD3D_PAGE = "cabrascripts.html"
+# ---------------------------------------------------------------- PixInsight scripts, Tabula IV (13-12-2026; catalogue 17-12-2026)
+# cabrascripts(-en).html is the CATALOGUE since 17-12-2026 (pending S1 of the web state): the list of the published scripts at the
+# top, then, once, how to add the CabraSpace repository to PixInsight (anchor #instalar in both languages: links outside the site
+# point there; the EN page also keeps #install, the anchor of its old FieldDepth3D page). Each script has its own page with
+# everything about it (build_script_page): fielddepth3d(-en).html (the content cabrascripts had from 13-12 to 17-12) and
+# stellarchemistry(-en).html. Facts only from each script's own help (.pidoc, figure captions) and the briefs: nothing invented here.
+# A new script: its spec in SCRIPTS (and its media in atlas/img/<prefix>/), its page name in the «scr» prefix of tools/sync_nav.py.
+SCRIPTS_INDEX = "cabrascripts.html"
+SCRIPTS_REPO = "https://raw.githubusercontent.com/Ninocabra/CabraSpace/main/"
+SCRIPTS_GITHUB = "https://github.com/Ninocabra/CabraSpace"
+
+FD3D_PAGE = "fielddepth3d.html"
 FD3D_DIR = "atlas/img/fd3d/"
 # What it holds (13-12-2026, second pass): fd3d-vuelo-<lang>.webm/.mp4/.jpg = the M 82 flight cut from the YouTube teaser of each
 # language (docs/publicaciones/media/FieldDepth3D_teaser_<ES|EN>.mp4, 20.0-28.2 s, 960x540, muted, 0.35 s fade at both ends so the
 # loop does not jump); fd3d-miniatura-<lang>.jpg = the real YouTube thumbnail chosen by Nino (docs/videos/youtube/miniatura_fd_C_<lang>.jpg,
 # 960 px); fd3d_<figure>_<lang>.webp = the help figure (opened by the lupa) and _rec.webp = its crop to the zone the caption explains.
-FD3D_REPO = "https://raw.githubusercontent.com/Ninocabra/CabraSpace/main/"
-FD3D_GITHUB = "https://github.com/Ninocabra/CabraSpace"
 FD3D_VIDEO = {"es": "gPXh-GqJ0Bs", "en": "u212wN5NVGk"}        # each language shows its own video; the other one is a link
 FD3D_MANUAL = "q7zc7zsKJj8"     # «FieldDepth3D manual EN» on the channel (14-12-2026): the script's manual on video, English only
 FD3D_FIGS = [  # file stem (…_es.webp / …_en.webp), alt, caption (from the help's captions)
@@ -1050,53 +1056,354 @@ FD3D_FIGS = [  # file stem (…_es.webp / …_en.webp), alt, caption (from the h
      T("La vista Galaxia, desde arriba: las órbitas de las estrellas del campo de M 82 que tienen velocidad radial, alrededor del centro galáctico.",
        "The Galaxy view, from above: the orbits of the stars of the M 82 field that have a radial velocity, around the galactic centre.")),
 ]
+
+SC_PAGE = "stellarchemistry.html"
+SC_DIR = "atlas/img/sc/"
+# What it holds (17-12-2026): sc-vuelo-<lang>.webm/.mp4/.jpg = the orbits of the Collinder 34 stars cut from the 30 s teaser of each
+# language (CabraScripts, release-sc-100: CabraComposition/video/out/StellarChemistry_teaser30_<ES|EN>.mp4, 20.1-27.5 s = the scene
+# between the cuts at 20.03 and 27.57 s, 960x540, muted, 0.35 s fade at both ends); sc-miniatura-<lang>.jpg = the teaser's YouTube
+# thumbnail (video/out/miniaturas/miniatura_teaser30_<ES|EN>.jpg, 960 px); sc_foto / sc_ficha = the help's window captures at full
+# size (capturas/doc_ventana|doc_ficha_<lang>.png, 2000 px) and _rec.webp = the zone the caption explains; sc_galaxia_tiempo = a
+# frame of the «Galaxy through time» video of M 67 (capturas/m67_T24_galaxia_tiempo_9p3Ga_<lang>.png).
+# YouTube (17-12-2026): the StellarChemistry videos are NOT uploaded yet. With an empty id the page shows no video block and no link
+# (no dead links): fill the ids and run the three commands again.
+SC_TEASER = {"es": "", "en": ""}
+SC_MANUAL = ""
+SC_FIGS = [
+    ("sc_foto",
+     T("Captura de StellarChemistry: la foto de Collinder 34 con cada estrella que tiene [Fe/H] o edad marcada y coloreada por su metalicidad, y la leyenda de poblaciones",
+       "StellarChemistry screenshot: the photo of Collinder 34 with every star that has an [Fe/H] or an age marked and coloured by its metallicity, and the population legend"),
+     T("Collinder 34 analizado: cada estrella con [Fe/H] o edad, coloreada por su hierro ([Fe/H]); su símbolo dice la población: disco fino, disco grueso, halo o halo acretado.",
+       "Collinder 34 analysed: every star with an [Fe/H] or an age, coloured by its iron ([Fe/H]); its symbol tells the population: thin disc, thick disc, halo or accreted halo.")),
+    ("sc_ficha",
+     T("Captura de StellarChemistry: los diagramas de química, edad y metalicidad y familias cinemáticas, y la ficha de una estrella con su detalle técnico abierto",
+       "StellarChemistry screenshot: the chemistry, age–metallicity and kinematic family diagrams, and the card of a star with its technical detail open"),
+     T("Los tres diagramas (química, edad–metalicidad y familias cinemáticas) y la ficha de la estrella elegida: en llano y, en «Detalle técnico», cada cifra con su incertidumbre y su catálogo.",
+       "The three diagrams (chemistry, age–metallicity and kinematic families) and the card of the chosen star: in plain words and, under «Technical detail», every value with its uncertainty and its catalogue.")),
+    ("sc_galaxia_tiempo",
+     T("Fotograma del vídeo «La Galaxia en el tiempo»: las órbitas de las estrellas del campo de M 67 alrededor del centro galáctico, con un reloj que marca hace 9,3 mil millones de años",
+       "Frame of the video «The Galaxy through time»: the orbits of the stars of the M 67 field around the galactic centre, with a clock showing 9.3 billion years ago"),
+     T("«La Galaxia en el tiempo», uno de los tres vídeos que graba el script: las estrellas del campo de M 67 nacen y recorren sus órbitas por la Vía Láctea. Aquí, hace 9,3 mil millones de años, la fusión con Sequoia.",
+       "«The Galaxy through time», one of the three videos the script records: the stars of the M 67 field are born and travel along their orbits round the Milky Way. Here, 9.3 billion years ago, the Sequoia merger.")),
+]
+
+# One spec per published script, in the order of the catalogue (Nº I, Nº II…). Everything its page and its catalogue card say.
+SCRIPTS = [
+    {
+        "name": "FieldDepth3D", "name_html": 'FieldDepth<em class="gi">3D</em>', "page": FD3D_PAGE, "dir": FD3D_DIR, "prefix": "fd3d",
+        "version": "1.0.9",     # CabraSpace updates.xri, 15-12-2026: 1.0.9 for build 1723+, 1.0.7 kept for builds up to 1722
+        "grab": "profundidad", "subject": T("Distancias en 3D", "Distances in 3D"),
+        "card": T("Vuela en 3D por el campo de tu foto, con cada estrella, cúmulo, nebulosa y galaxia a su distancia real.",
+                  "Fly in 3D through the field of your photo, with every star, cluster, nebula and galaxy at its real distance."),
+        "lede": T("FieldDepth3D sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen astrométricamente resuelta a su distancia real y te deja volar por el campo en 3D, dentro de PixInsight.",
+                  "FieldDepth3D places every star, cluster, nebula and galaxy of your plate-solved image at its real distance and lets you fly through the field in 3D, inside PixInsight."),
+        # H5 (13-12-2026): what the clip shows (frames looked at): the camera moves slowly in front of M 82 and the «from home» counter rises 6 -> 26.6 M ly
+        "anim_alt": T("Animación: la cámara se mueve despacio ante M 82, con las estrellas de Gaia marcadas alrededor; en pantalla, la ficha de M 82 (galaxia, 12,2 millones de años luz) y la distancia desde casa, que sube de unos 6 a 26,6 millones de años luz",
+                      "Animation: the camera moves slowly in front of M 82, with the Gaia stars marked around it; on screen, M 82's label (galaxy, 12.2 million light years) and the distance from home, which rises from about 6 to 26.6 million light years"),
+        "anim_cap": T("Vuelo por el campo de M 82, hecho y grabado con FieldDepth3D dentro de PixInsight.", "A flight through the M 82 field, made and recorded with FieldDepth3D inside PixInsight."),
+        "does": [
+            T("Volar por el campo en 3D, desde la estrella más cercana hasta la galaxia del fondo.", "Fly through the field in 3D, from the nearest star to the galaxy in the background."),
+            T("Una máquina del tiempo: las estrellas moviéndose en el tiempo, o sus órbitas por la Vía Láctea.", "A time machine: the stars moving through time, or their orbits around the Milky Way."),
+            T("Ver el polvo interestelar que hay entre tú y el objeto, con el mapa 3D de Edenhofer et al. (2024).", "See the interstellar dust between you and the object, with the 3D map of Edenhofer et al. (2024)."),
+            T("Saltar a cualquier estrella con distancia fiable y ver el cielo desde allí.", "Jump to any star with a reliable distance and see the sky from there."),
+            T("Exportar vuelos y animaciones a vídeo.", "Export flights and animations to video."),
+        ],
+        "does_end": T("Solo se coloca lo que se ve de verdad en la foto: no se inventa nada.", "Only what really shows in the photo is placed: nothing is made up."),
+        "needs": [
+            T("PixInsight 1.9.6 build 1723 o posterior. Con builds hasta la 1722, el repositorio ofrece la versión 1.0.7.", "PixInsight 1.9.6 build 1723 or later. With builds up to 1722, the repository offers version 1.0.7."),
+            T("Una imagen con solución astrométrica. Si no la tiene, FieldDepth3D llama a ImageSolver.", "An image with an astrometric solution. If it has none, FieldDepth3D calls ImageSolver."),
+            T("Una base de datos Gaia en PixInsight: recomendada, no obligatoria.", "A Gaia database in PixInsight: recommended, not required."),
+            T("Probado en Windows. En macOS y Linux aún no se ha probado.", "Tested on Windows. Not yet tested on macOS or Linux."),
+        ],
+        "data_h": T('Gaia y tus <em class="gi">datos</em>', 'Gaia and your <em class="gi">data</em>'),
+        "data": [
+            T("Usa la base Gaia DR4 de PixInsight si está instalada (build 1723 o posterior); si no, Gaia DR3 local y, si no hay base local, consulta por Internet. Siempre dice de qué versión sale cada dato.",
+              "It uses PixInsight’s Gaia DR4 database if it is installed (build 1723 or later); if not, local Gaia DR3 and, with no local database, it queries over the Internet. It always says which version each value comes from."),
+            T("Por la red solo se envían las coordenadas de la imagen, nunca la imagen: son consultas HTTPS a catálogos públicos.",
+              "Only the image coordinates go over the network, never the image: they are HTTPS queries to public catalogues."),
+        ],
+        "help": T("ES y EN · botón «?» del script", "EN and ES · the script’s «?» button"),
+        "video": FD3D_VIDEO, "manual": FD3D_MANUAL, "figs": FD3D_FIGS,
+        "title": T("FieldDepth3D, script gratuito para PixInsight · CabraSpace", "FieldDepth3D, free PixInsight script · CabraSpace"),
+        "desc": T("Script gratuito para PixInsight: sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen a su distancia real y te deja volar por el campo en 3D.",
+                  "Free PixInsight script: places every star, cluster, nebula and galaxy of your image at its real distance and lets you fly through the field in 3D."),
+    },
+    {
+        # Facts: StellarChemistry.pidoc / StellarChemistry_es.pidoc of the release-sc-100 worktree (17-12-2026): Description,
+        # Requirements, Network external programs and files, Catalogues and services.
+        "name": "StellarChemistry", "name_html": 'Stellar<em class="gi">Chemistry</em>', "page": SC_PAGE, "dir": SC_DIR, "prefix": "sc",
+        "version": "1.0.0", "grab": "espectro", "subject": T("Química de las estrellas", "Chemistry of the stars"),
+        "card": T("La química de las estrellas de tu foto: metalicidad, edad, población y órbita por la Galaxia, con el catálogo de cada dato.",
+                  "The chemistry of the stars in your photo: metallicity, age, population and orbit round the Galaxy, with the catalogue of every value."),
+        "lede": T("StellarChemistry lee en los grandes catálogos de espectros la historia química de las estrellas de tu imagen astrométricamente resuelta: de qué está hecha cada una, cuándo nació, en qué parte de la Vía Láctea y si vino de otra galaxia. Dentro de PixInsight.",
+                  "StellarChemistry reads, in the large spectroscopic surveys, the chemical history of the stars in your plate-solved image: what each one is made of, when it was born, in which part of the Milky Way and whether it came from another galaxy. Inside PixInsight."),
+        # frames looked at (17-12-2026): the orbits of the Collinder 34 stars round the galactic centre, the clock near today and the
+        # «The Galaxy, then: Sagittarius passages» plate; the teaser's own title «Their orbits round the Galaxy» on top
+        "anim_alt": T("Animación: las estrellas del campo de Collinder 34 recorren sus órbitas alrededor del centro de la Vía Láctea; a la izquierda, el reloj del tiempo y lo que pasaba entonces en la Galaxia",
+                      "Animation: the stars of the Collinder 34 field travel along their orbits round the centre of the Milky Way; on the left, the clock and what was happening in the Galaxy at that time"),
+        "anim_cap": T("Las órbitas de las estrellas del campo de Collinder 34 por la Vía Láctea, del vídeo «La Galaxia en el tiempo» que graba StellarChemistry dentro de PixInsight.",
+                      "The orbits of the stars of the Collinder 34 field round the Milky Way, from the video «The Galaxy through time» that StellarChemistry records inside PixInsight."),
+        "does": [
+            T("Para cada estrella con espectro en Gaia DR3, GALAH DR4, APOGEE DR17 o LAMOST: su metalicidad [Fe/H], su [α/Fe] y el resto de abundancias medidas, también el europio, el bario y el litio.",
+              "For every star with a spectrum in Gaia DR3, GALAH DR4, APOGEE DR17 or LAMOST: its metallicity [Fe/H], its [α/Fe] and the other abundances that were measured, europium, barium and lithium included."),
+            T("Su edad, siempre con su incertidumbre y el método del que sale.", "Its age, always with its uncertainty and the method it comes from."),
+            T("Su población (disco fino, disco grueso, halo o acretada), su familia cinemática (Gaia-Enceladus, Sagitario, las corrientes de Helmi…) y su órbita por la Galaxia.",
+              "Its population (thin disc, thick disc, halo or accreted), its kinematic family (Gaia-Enceladus, Sagittarius, the Helmi streams…) and its orbit round the Galaxy."),
+            T("Las estrellas del campo con su misma «receta» química: las que quizá nacieron juntas.", "The stars of the field with the same chemical «recipe»: the ones that may have been born together."),
+            T("Tres diagramas, la ficha de cada estrella y el mapa de la Vía Láctea con sus órbitas, que viaja hasta el Big Bang.",
+              "Three diagrams, the card of every star and the map of the Milky Way with their orbits, which travels back to the Big Bang."),
+            T("Tres vídeos de tu campo: la historia del campo, el gran recorrido por sus estrellas notables y la Galaxia en el tiempo.",
+              "Three videos of your field: the story of the field, the grand tour of its remarkable stars and the Galaxy through time."),
+        ],
+        "does_end": T("Cada cifra dice de qué catálogo sale. La química es lo sólido; la edad y la población son estimaciones, y el script lo dice cada vez.",
+                      "Every value says which catalogue it comes from. The chemistry is the solid part; age and population are estimates, and the script says so every time."),
+        "needs": [
+            T("PixInsight 1.9.6 build 1723 o posterior.", "PixInsight 1.9.6 build 1723 or later."),
+            T("Una imagen con solución astrométrica. Si no la tiene, StellarChemistry llama a ImageSolver.", "An image with an astrometric solution. If it has none, StellarChemistry calls ImageSolver."),
+            T("Conexión a Internet la primera vez que se analiza cada campo; después se reabre desde la caché, sin red.",
+              "An internet connection the first time each field is analysed; after that it reopens from the cache, without network."),
+            T("Una base de datos Gaia en PixInsight, DR4 o DR3: opcional. Con ella las estrellas Gaia del encuadre salen al momento, sin red.",
+              "A Gaia database in PixInsight, DR4 or DR3: optional. With it the Gaia stars of the frame appear at once, without network."),
+            T("Sirve cualquier imagen, en color o en blanco y negro: la química sale de los catálogos, no de los colores de tu foto.",
+              "Any image will do, colour or black and white: the chemistry comes from the catalogues, not from the colours of your photo."),
+            T("ffmpeg, opcional y elegido por ti, solo para los vídeos en MP4; por defecto salen en AVI, sin programas externos.",
+              "ffmpeg, optional and chosen by you, only for the videos in MP4; by default they come out as AVI, with no external program."),
+            T("Probado en Windows. En macOS y Linux aún no se ha probado.", "Tested on Windows. Not yet tested on macOS or Linux."),
+        ],
+        "data_h": T('Catálogos y tus <em class="gi">datos</em>', 'Catalogues and your <em class="gi">data</em>'),
+        "data": [
+            T("Consulta Gaia DR3, GALAH DR4, APOGEE DR17, LAMOST y los catálogos de edades (Xiang y Rix 2022, Anders et al. 2023, Boin et al. 2026, Kordopatis et al. 2023) en VizieR (CDS) y sus réplicas; Kordopatis et al. 2023, solo en el CDS; GALAH DR4, como último recurso, también en AAO Data Central. La base Gaia local se lee en tu ordenador: por ella no sale nada a la red.",
+              "It queries Gaia DR3, GALAH DR4, APOGEE DR17, LAMOST and the age catalogues (Xiang & Rix 2022, Anders et al. 2023, Boin et al. 2026, Kordopatis et al. 2023) in VizieR (CDS) and its mirrors; Kordopatis et al. 2023, from the CDS only; GALAH DR4, as a last resort, also in AAO Data Central. The local Gaia database is read on your computer: nothing goes to the network for it."),
+            T("Al pulsar el nombre de una estrella se abre su página en SIMBAD, su registro de Gaia, Wikipedia o Aladin Lite.",
+              "Clicking the name of a star opens its page in SIMBAD, its Gaia record, Wikipedia or Aladin Lite."),
+            T("Por la red solo van coordenadas (el contorno de tu foto o los identificadores de sus estrellas): nunca tu imagen, ni datos personales, ni estadísticas de uso. Todo por HTTPS.",
+              "Only coordinates go over the network (the outline of your photo, or the identifiers of its stars): never your image, no personal data and no usage statistics. All over HTTPS."),
+            T("Los agradecimientos que piden Gaia, SDSS, GALAH, AAO Data Central y LAMOST, y las licencias de los datos y del diálogo de ImageSolver que viajan con el script, están en su ayuda («Catálogos y servicios») y en THIRD_PARTY.txt.",
+              "The acknowledgements Gaia, SDSS, GALAH, AAO Data Central and LAMOST ask for, and the licences of the data and of the ImageSolver dialog that travel with the script, are in its help («Catalogues and services») and in THIRD_PARTY.txt."),
+        ],
+        "help": T("ES y EN · botón «?» del script", "EN and ES · the script’s «?» button"),
+        "ui": T("ES y EN", "EN and ES"),     # pidoc: the interface switches language with its «EN»/«ES» button
+        "video": SC_TEASER, "manual": SC_MANUAL, "figs": SC_FIGS,
+        "title": T("StellarChemistry, script gratuito para PixInsight · CabraSpace", "StellarChemistry, free PixInsight script · CabraSpace"),
+        "desc": T("Script gratuito para PixInsight: la química de las estrellas de tu imagen (metalicidad, edad, población y órbita) desde Gaia, GALAH, APOGEE y LAMOST, con la fuente de cada dato.",
+                  "Free PixInsight script: the chemistry of the stars in your image (metallicity, age, population and orbit) from Gaia, GALAH, APOGEE and LAMOST, with the source of every value."),
+    },
+]
 PLAY_BIG = ('<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true">'
             '<circle cx="12" cy="12" r="10.5"></circle><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"></path></svg>')
 
 
-def fd3d_facade(lang):
+def script_facade(s, lang):
     """YouTube facade: a plain link to youtu.be (works without JS) with a local poster; on click the inline script swaps it for
     a youtube-nocookie iframe. Nothing is requested from YouTube before that click."""
-    vid = FD3D_VIDEO[lang]
-    poster = FD3D_DIR + f"fd3d-miniatura-{lang}.jpg"
-    title = T("FieldDepth3D, vídeo de presentación (YouTube)", "FieldDepth3D, presentation video (YouTube)")(lang)
+    vid = s["video"][lang]
+    poster = s["dir"] + f'{s["prefix"]}-miniatura-{lang}.jpg'
+    title = T(f'{s["name"]}, vídeo de presentación (YouTube)', f'{s["name"]}, presentation video (YouTube)')(lang)
     return (f'<a class="yt" href="https://youtu.be/{vid}" data-yt="{vid}" data-title="{esc(title)}" target="_blank" rel="noopener noreferrer">'
             f'<img src="{poster}" alt=""{wh(img_size(poster))} loading="lazy">'
             f'<span class="yt-play">{PLAY_BIG}</span>'
             f'<span class="sr">{T("Reproducir el vídeo", "Play the video")(lang)}</span></a>')   # G8: no visible label over the thumbnail's own text
 
 
-def build_fd3d(lang):
+def install_steps(lang, open_step):
+    """The steps to add the CabraSpace repository (one address for every script): the catalogue and each script page."""
+    return f"""<ol class="pasos">
+            <li>{T("En PixInsight, abre <b>Resources › Updates › Manage Repositories</b> y pulsa <b>Add</b>.", "In PixInsight, open <b>Resources › Updates › Manage Repositories</b> and click <b>Add</b>.")(lang)}</li>
+            <li>{T("Pega esta dirección:", "Paste this address:")(lang)}
+              <div class="copiar"><code id="repo">{SCRIPTS_REPO.replace("/", "/<wbr>").replace("/<wbr>/<wbr>", "//<wbr>")}</code><button type="button" data-copiar="repo" data-ok="{T("Copiada", "Copied")(lang)}" data-mal="{T("No se ha podido copiar: la dirección queda seleccionada; cópiala con Ctrl+C (⌘C en Mac).", "Could not copy: the address is selected; copy it with Ctrl+C (⌘C on a Mac).")(lang)}" hidden>{T("Copiar", "Copy")(lang)}</button></div>
+              <span class="copiar-st" role="status" id="repo-st"></span></li>
+            <li>{T("Pulsa <b>Resources › Updates › Check for Updates</b>.", "Click <b>Resources › Updates › Check for Updates</b>.")(lang)}</li>
+            <li>{T("Reinicia PixInsight.", "Restart PixInsight.")(lang)}</li>
+            <li>{open_step}</li>
+          </ol>"""
+
+
+# Inline scripts of the scripts pages (one copy here, the pages take the pieces they use)
+JS_LOOP = """
+    /* the looping flight (G1 of the Gemini review, 13-12-2026): no autoplay attribute; this script starts it only without «reduce
+       motion», follows that setting live, and gives it a pause / play button (WCAG 2.2.2). Without JS: the native controls. */
+    var v = document.querySelector('video[data-bucle]'), bt = document.querySelector('.fd-anim-bt');
+    if (v && bt) {
+      var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null, chose = false;
+      v.controls = false; bt.hidden = false;
+      var sync = function () {
+        bt.classList.toggle('is-paused', v.paused);
+        bt.setAttribute('aria-label', bt.getAttribute(v.paused ? 'data-play' : 'data-pause'));
+      };
+      var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () { v.pause(); sync(); }); };   /* H2: no source -> «Play», not «Pause» */
+      var auto = function () {
+        if (chose) return;                                   /* the reader's own choice wins over the setting */
+        if (mq && mq.matches) { v.pause(); if (v.currentTime > 0) v.load(); }   /* load(): back to the poster, not a frozen frame */
+        else play();
+        sync();                                              /* load() drops the queued «pause» event: label it here */
+      };
+      bt.addEventListener('click', function () { chose = true; if (v.paused) play(); else v.pause(); });
+      v.addEventListener('play', sync); v.addEventListener('pause', sync);
+      /* H2: if every source fails, play() never settles (networkState NO_SOURCE) and v.paused stays false: the error of the
+         last <source> is the signal; pause so the button offers «Play» */
+      var last = v.querySelector('source:last-of-type');
+      if (last) last.addEventListener('error', function () { v.pause(); sync(); });
+      if (mq) { if (mq.addEventListener) mq.addEventListener('change', auto); else if (mq.addListener) mq.addListener(auto); }
+      auto(); sync();
+    }"""
+JS_COPY = """
+    /* copy button of the repository address (G3, G5): the clipboard API if there is one, else (or if it refuses) select the address
+       and try the old copy command; if that fails too, say so and leave it selected. The status is emptied first so that a second
+       press is announced again. */
+    document.querySelectorAll('[data-copiar]').forEach(function (b) {
+      var src = document.getElementById(b.getAttribute('data-copiar')), st = document.getElementById(b.getAttribute('data-copiar') + '-st');
+      if (!src) return;
+      var label = b.textContent, t, t2; b.hidden = false;
+      /* H3: on success the button says it and the live region (hidden, takes no room) announces it; only a failure shows text */
+      var say = function (msg, ok) {
+        clearTimeout(t); clearTimeout(t2);
+        b.textContent = ok ? b.getAttribute('data-ok') : label;
+        if (st) { st.textContent = ''; st.classList.toggle('copiar-st--mal', !ok); t2 = setTimeout(function () { st.textContent = msg; }, 60); }
+        if (ok) t = setTimeout(function () { b.textContent = label; if (st) st.textContent = ''; }, 2200);
+      };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(src); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        if (ok) s.removeAllRanges();                         /* copied: the selection has done its job */
+        say(b.getAttribute(ok ? 'data-ok' : 'data-mal'), ok);
+      };
+      b.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText)
+          navigator.clipboard.writeText(src.textContent.trim()).then(function () { say(b.getAttribute('data-ok'), true); }, fallback);
+        else fallback();
+      });
+    });"""
+JS_YT = """
+    /* YouTube facade: nothing from YouTube until the click; then a youtube-nocookie iframe takes the link's place */
+    document.querySelectorAll('a.yt[data-yt]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+        var id = a.getAttribute('data-yt'); if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+        e.preventDefault();
+        var box = document.createElement('div'), f = document.createElement('iframe');
+        box.className = 'yt yt--on';
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        f.title = a.getAttribute('data-title') || 'YouTube';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+        box.appendChild(f); a.parentNode.replaceChild(box, a); f.focus();
+      });
+    });"""
+
+
+def inline_js(*parts):
+    return "  <script>\n  (function () {" + "".join(parts) + "\n  })();\n  </script>"
+
+
+def script_card(k, s, lang):
+    """A script in the catalogue: its YouTube thumbnail, number, version, name, one line, and the way to its page (the whole card
+    is the link: one target, no second path to the same page)."""
+    img = s["dir"] + f'{s["prefix"]}-miniatura-{lang}.jpg'
+    return (f'<li><a class="herr herr--mayor scr" href="{fname(s["page"], lang)}">'
+            f'<span class="herr-captura"><img src="{img}" alt=""{wh(img_size(img))} loading="{"eager" if k < 2 else "lazy"}"></span>'
+            f'<div class="herr-cuerpo"><span class="herr-top"><span class="herr-n">Nº {roman(k + 1)}</span>'
+            f'<span class="etq">{T("Versión ", "Version ")(lang)}{s["version"]}</span></span>'
+            f'<h2 class="herr-t">{s["name_html"]}</h2><span class="herr-d">{tr(s["card"], lang)}</span>'
+            f'<span class="btn" aria-hidden="true">{T("Ver ", "See ")(lang)}{s["name"]}{ARROW}</span></div></a></li>')
+
+
+def build_scripts_index(lang):
+    cards = "\n      ".join(script_card(k, s, lang) for k, s in enumerate(SCRIPTS))
+    names = SCRIPTS[-1]["name"] if len(SCRIPTS) == 1 else ", ".join(s["name"] for s in SCRIPTS[:-1]) + T(" y ", " and ")(lang) + SCRIPTS[-1]["name"]
+    body = f"""
+<div class="wrap">
+  <div class="pag-cab pag-cab--par">
+    <div class="pag-tx">
+      <a class="miga" href="{fname("index.html", lang)}">{BACK}{T("Inicio", "Home")(lang)}</a>
+      {cartela("Tabula IV", T("Para instalar en PixInsight", "To install in PixInsight")(lang))}
+      <h1 class="tit-1">{T('Scripts <em class="gi">PixInsight</em>', 'PixInsight <em class="gi">scripts</em>')(lang)}</h1>
+    </div>
+    <p class="entradilla">{T("Gratis y firmados por CabraSpace, Certified PixInsight Developer. Se instalan todos desde el mismo repositorio.",
+                             "Free and signed by CabraSpace, Certified PixInsight Developer. All of them install from the same repository.")(lang)}</p>
+  </div>
+</div>
+{FILETE}
+
+<section class="sec" aria-label="{T("Los scripts", "The scripts")(lang)}">
+  <div class="wrap">
+    <ol class="scr-lista">
+      {cards}
+    </ol>
+  </div>
+</section>
+
+<section class="sec sec--pegada" id="instalar">
+  <div class="wrap">
+    <div class="scr-instalar">
+      <div>
+        <div class="prosa">
+          <h2{T("", ' id="install"')(lang)}>{T('Cómo <em class="gi">instalarlos</em>', 'How to <em class="gi">install</em> them')(lang)}</h2>
+          {install_steps(lang, T("Abre cada script en <b>Script › CabraSpace</b>.", "Open each script from <b>Script › CabraSpace</b>.")(lang))}
+          <p>{T(f"Un solo repositorio para todos ({names}): una vez añadido, cada script nuevo y cada versión llegan con <b>Check for Updates</b>.",
+                f"One repository for all of them ({names}): once it is added, every new script and every new version arrives with <b>Check for Updates</b>.")(lang)}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+"""
+    title = T("Scripts PixInsight · CabraSpace", "PixInsight scripts · CabraSpace")(lang)
+    desc = T(f"Scripts gratuitos y firmados para PixInsight: {names}. Cómo instalarlos desde el repositorio CabraSpace.",
+             f"Free, signed PixInsight scripts: {names}. How to install them from the CabraSpace repository.")(lang)
+    # #video and #manual were anchors of this address while it was the FieldDepth3D page (13-12 to 17-12): they go on to that page
+    old = (f"\n    if (location.hash === '#video' || location.hash === '#manual') location.replace('{fname(FD3D_PAGE, lang)}' + location.hash);")
+    return page(lang, SCRIPTS_INDEX, title, desc, body, extra_js=inline_js(old, JS_COPY), interior="a2", main_extra=MERIDIANO_AMBIENTE)
+
+
+def build_script_page(k, s, lang):
     other = "en" if lang == "es" else "es"
+    d, p = s["dir"], s["prefix"]
     # one per row, each cropped to the zone its caption explains (_rec.webp, legible without a click); the link opens the whole window
     figs = "\n      ".join(
-        f'<figure class="fig lam-natural">\n        <a class="lam-marco" href="{FD3D_DIR}{stem}_{lang}.webp" target="_blank" rel="noopener"{lupa_attrs(f"{FD3D_DIR}{stem}_{lang}.webp")}>'
-        f'<img src="{FD3D_DIR}{stem}_{lang}_rec.webp" alt="{esc(alt(lang))}"{wh(img_size(f"{FD3D_DIR}{stem}_{lang}_rec.webp"))} loading="lazy"></a>\n'
-        f'        {fig_pie(roman(k + 2), cap(lang))}\n      </figure>'
-        for k, (stem, alt, cap) in enumerate(FD3D_FIGS))
+        f'<figure class="fig lam-natural">\n        <a class="lam-marco" href="{d}{stem}_{lang}.webp" target="_blank" rel="noopener"{lupa_attrs(f"{d}{stem}_{lang}.webp")}>'
+        f'<img src="{d}{stem}_{lang}_rec.webp" alt="{esc(alt(lang))}"{wh(img_size(f"{d}{stem}_{lang}_rec.webp"))} loading="lazy"></a>\n'
+        f'        {fig_pie(roman(j + 2), cap(lang))}\n      </figure>'
+        for j, (stem, alt, cap) in enumerate(s["figs"]))
     pause_l, play_l = T("Pausar la animación", "Pause the animation")(lang), T("Reproducir la animación", "Play the animation")(lang)
-    # H5 (13-12-2026): what the clip shows (frames looked at): the camera moves slowly in front of M 82 and the «from home» counter rises 6 -> 26.6 M ly
-    anim_alt = T("Animación: la cámara se mueve despacio ante M 82, con las estrellas de Gaia marcadas alrededor; en pantalla, la ficha de M 82 (galaxia, 12,2 millones de años luz) y la distancia desde casa, que sube de unos 6 a 26,6 millones de años luz",
-                 "Animation: the camera moves slowly in front of M 82, with the Gaia stars marked around it; on screen, M 82's label (galaxy, 12.2 million light years) and the distance from home, which rises from about 6 to 26.6 million light years")(lang)
-    ficha = "\n          ".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in [
-        (T("Versión", "Version")(lang), "1.0.8"),
+    ficha = "\n          ".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in [
+        (T("Versión", "Version")(lang), s["version"]),
         (T("Precio", "Price")(lang), T("Gratis", "Free")(lang)),
         (T("Firmado por", "Signed by")(lang), "CabraSpace · Certified PixInsight Developer"),
-        (T("Ayuda", "Help")(lang), T("ES y EN · botón «?» del script", "EN and ES · the script’s «?» button")(lang)),
-        (T("Código", "Source")(lang), f'<a href="{FD3D_GITHUB}" target="_blank" rel="noopener noreferrer">github.com/<wbr>Ninocabra/<wbr>CabraSpace</a>'),
+        *([(T("Interfaz", "Interface")(lang), tr(s["ui"], lang))] if s.get("ui") else []),
+        (T("Ayuda", "Help")(lang), tr(s["help"], lang)),
+        (T("Código", "Source")(lang), f'<a href="{SCRIPTS_GITHUB}" target="_blank" rel="noopener noreferrer">github.com/<wbr>Ninocabra/<wbr>CabraSpace</a>'),
     ])
+    li = lambda xs: "\n            ".join(f"<li>{tr(x, lang)}</li>" for x in xs)
+    data = "\n          ".join(f"<p>{tr(x, lang)}</p>" for x in s["data"])
+    # V. On video: only with a YouTube id (StellarChemistry, 17-12-2026: not uploaded yet -> no section, no dead link)
+    vid, man = s["video"].get(lang, ""), s["manual"]
+    video = ""
+    if vid or man:
+        parts = []
+        if vid:
+            parts.append(script_facade(s, lang))
+            note = T("El vídeo se carga desde YouTube, sin cookies, solo al pulsar.", "The video loads from YouTube, without cookies, only when you press play.")(lang)
+            if s["video"].get(other):
+                note += (f' <a href="https://youtu.be/{s["video"][other]}" target="_blank" rel="noopener noreferrer" hreflang="{other}">'
+                         f'{T("Versión en inglés", "Spanish version")(lang)}</a>.')
+            parts.append(f'<p class="yt-nota">{note}</p>')
+        if man:
+            parts.append(f'<p class="yt-manual" id="manual"><a class="lnk" href="https://youtu.be/{man}" target="_blank" rel="noopener noreferrer" hreflang="en">'
+                         f'{T("El manual del script, en vídeo (en inglés)", "The script’s manual, on video")(lang)}{ARROW}</a></p>')
+        h_video = T('En <em class="gi">vídeo</em>', 'On <em class="gi">video</em>')(lang)
+        video = (f'\n\n          <h2 id="video"><span class="h-n">V.</span> {h_video}</h2>\n          ' + "\n          ".join(parts))
+    inst = T("instalar", "install")(lang)
     body = f"""
 <div class="wrap">
   <div class="pag-cab prog-cab">
     <div class="pag-tx">
-      <a class="miga" href="{fname("index.html", lang)}">{BACK}{T("Inicio", "Home")(lang)}</a>
-      {cartela("Tabula IV", T("Scripts PixInsight", "PixInsight scripts")(lang))}
-      <h1 class="tit-1">FieldDepth<em class="gi">3D</em></h1>
-      <p class="entradilla">{T("FieldDepth3D sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen astrométricamente resuelta a su distancia real y te deja volar por el campo en 3D, dentro de PixInsight.",
-                               "FieldDepth3D places every star, cluster, nebula and galaxy of your plate-solved image at its real distance and lets you fly through the field in 3D, inside PixInsight.")(lang)}</p>
-      <a class="btn" href="#{T("instalar", "install")(lang)}">{T("Cómo instalarlo", "How to install it")(lang)}{ARROW}</a>
+      <a class="miga" href="{fname(SCRIPTS_INDEX, lang)}">{BACK}{T("Scripts PixInsight", "PixInsight scripts")(lang)}</a>
+      {cartela(f"Tabula IV <i>·</i> Nº {roman(k + 1)}", tr(s["subject"], lang))}
+      <h1 class="tit-1">{s["name_html"]}</h1>
+      <p class="entradilla">{tr(s["lede"], lang)}</p>
+      <a class="btn" href="#{inst}">{T("Cómo instalarlo", "How to install it")(lang)}{ARROW}</a>
     </div>
-    <div class="pag-grab"><span class="grab grab-profundidad" aria-hidden="true"></span></div>
+    <div class="pag-grab"><span class="grab grab-{s["grab"]}" aria-hidden="true"></span></div>
   </div>
 </div>
 {FILETE}
@@ -1104,52 +1411,30 @@ def build_fd3d(lang):
 <section class="sec">
   <div class="wrap">
     <figure class="lam-natural fd-anim">
-      <div class="lam-marco"><video class="video video--16x9" data-bucle muted loop playsinline controls preload="metadata" poster="{FD3D_DIR}fd3d-vuelo-{lang}.jpg" width="960" height="540" aria-label="{esc(anim_alt)}"><source src="{FD3D_DIR}fd3d-vuelo-{lang}.webm" type="video/webm"><source src="{FD3D_DIR}fd3d-vuelo-{lang}.mp4" type="video/mp4"></video>
+      <div class="lam-marco"><video class="video video--16x9" data-bucle muted loop playsinline controls preload="metadata" poster="{d}{p}-vuelo-{lang}.jpg" width="960" height="540" aria-label="{esc(tr(s["anim_alt"], lang))}"><source src="{d}{p}-vuelo-{lang}.webm" type="video/webm"><source src="{d}{p}-vuelo-{lang}.mp4" type="video/mp4"></video>
         <button type="button" class="ic fd-anim-bt is-paused" aria-label="{play_l}" data-pause="{pause_l}" data-play="{play_l}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"></path></svg></button></div>
-      {fig_pie("I", T("Vuelo por el campo de M 82, hecho y grabado con FieldDepth3D dentro de PixInsight.", "A flight through the M 82 field, made and recorded with FieldDepth3D inside PixInsight.")(lang))}
+      {fig_pie("I", tr(s["anim_cap"], lang))}
     </figure>
     <div class="duo det">
       <div class="col">
         <div class="prosa">
           <h2><span class="h-n">I.</span> {T('Lo que <em class="gi">permite</em>', 'What it <em class="gi">does</em>')(lang)}</h2>
           <ul>
-            <li>{T("Volar por el campo en 3D, desde la estrella más cercana hasta la galaxia del fondo.", "Fly through the field in 3D, from the nearest star to the galaxy in the background.")(lang)}</li>
-            <li>{T("Una máquina del tiempo: las estrellas moviéndose en el tiempo, o sus órbitas por la Vía Láctea.", "A time machine: the stars moving through time, or their orbits around the Milky Way.")(lang)}</li>
-            <li>{T("Ver el polvo interestelar que hay entre tú y el objeto, con el mapa 3D de Edenhofer et al. (2024).", "See the interstellar dust between you and the object, with the 3D map of Edenhofer et al. (2024).")(lang)}</li>
-            <li>{T("Saltar a cualquier estrella con distancia fiable y ver el cielo desde allí.", "Jump to any star with a reliable distance and see the sky from there.")(lang)}</li>
-            <li>{T("Exportar vuelos y animaciones a vídeo.", "Export flights and animations to video.")(lang)}</li>
+            {li(s["does"])}
           </ul>
-          <p>{T("Solo se coloca lo que se ve de verdad en la foto: no se inventa nada.", "Only what really shows in the photo is placed: nothing is made up.")(lang)}</p>
+          <p>{tr(s["does_end"], lang)}</p>
 
-          <h2 id="{T("instalar", "install")(lang)}"><span class="h-n">II.</span> {T('Cómo <em class="gi">instalarlo</em>', 'How to <em class="gi">install</em> it')(lang)}</h2>
-          <ol class="pasos">
-            <li>{T("En PixInsight, abre <b>Resources › Updates › Manage Repositories</b> y pulsa <b>Add</b>.", "In PixInsight, open <b>Resources › Updates › Manage Repositories</b> and click <b>Add</b>.")(lang)}</li>
-            <li>{T("Pega esta dirección:", "Paste this address:")(lang)}
-              <div class="copiar"><code id="fd-repo">{FD3D_REPO.replace("/", "/<wbr>").replace("/<wbr>/<wbr>", "//<wbr>")}</code><button type="button" data-copiar="fd-repo" data-ok="{T("Copiada", "Copied")(lang)}" data-mal="{T("No se ha podido copiar: la dirección queda seleccionada; cópiala con Ctrl+C (⌘C en Mac).", "Could not copy: the address is selected; copy it with Ctrl+C (⌘C on a Mac).")(lang)}" hidden>{T("Copiar", "Copy")(lang)}</button></div>
-              <span class="copiar-st" role="status" id="fd-repo-st"></span></li>
-            <li>{T("Pulsa <b>Resources › Updates › Check for Updates</b>.", "Click <b>Resources › Updates › Check for Updates</b>.")(lang)}</li>
-            <li>{T("Reinicia PixInsight.", "Restart PixInsight.")(lang)}</li>
-            <li>{T("Ábrelo en <b>Script › CabraSpace › FieldDepth3D</b>.", "Open it from <b>Script › CabraSpace › FieldDepth3D</b>.")(lang)}</li>
-          </ol>
+          <h2 id="{inst}"><span class="h-n">II.</span> {T('Cómo <em class="gi">instalarlo</em>', 'How to <em class="gi">install</em> it')(lang)}</h2>
+          {install_steps(lang, T(f"Ábrelo en <b>Script › CabraSpace › {s['name']}</b>.", f"Open it from <b>Script › CabraSpace › {s['name']}</b>.")(lang))}
+          <p>{T("Si ya tienes el repositorio CabraSpace por otro script, empieza en el paso 3.", "If you already have the CabraSpace repository for another script, start at step 3.")(lang)}</p>
 
           <h2><span class="h-n">III.</span> {T('Lo que <em class="gi">necesita</em>', 'What it <em class="gi">needs</em>')(lang)}</h2>
           <ul>
-            <li>{T("PixInsight 1.9.6 build 1723 o posterior. Con builds hasta la 1722, el repositorio ofrece la versión 1.0.7.", "PixInsight 1.9.6 build 1723 or later. With builds up to 1722, the repository offers version 1.0.7.")(lang)}</li>
-            <li>{T("Una imagen con solución astrométrica. Si no la tiene, FieldDepth3D llama a ImageSolver.", "An image with an astrometric solution. If it has none, FieldDepth3D calls ImageSolver.")(lang)}</li>
-            <li>{T("Una base de datos Gaia en PixInsight: recomendada, no obligatoria.", "A Gaia database in PixInsight: recommended, not required.")(lang)}</li>
-            <li>{T("Probado en Windows. En macOS y Linux aún no se ha probado.", "Tested on Windows. Not yet tested on macOS or Linux.")(lang)}</li>
+            {li(s["needs"])}
           </ul>
 
-          <h2><span class="h-n">IV.</span> {T('Gaia y tus <em class="gi">datos</em>', 'Gaia and your <em class="gi">data</em>')(lang)}</h2>
-          <p>{T("Usa la base Gaia DR4 de PixInsight si está instalada (build 1723 o posterior); si no, Gaia DR3 local y, si no hay base local, consulta por Internet. Siempre dice de qué versión sale cada dato.",
-                "It uses PixInsight’s Gaia DR4 database if it is installed (build 1723 or later); if not, local Gaia DR3 and, with no local database, it queries over the Internet. It always says which version each value comes from.")(lang)}</p>
-          <p>{T("Por la red solo se envían las coordenadas de la imagen, nunca la imagen: son consultas HTTPS a catálogos públicos.",
-                "Only the image coordinates go over the network, never the image: they are HTTPS queries to public catalogues.")(lang)}</p>
-
-          <h2 id="video"><span class="h-n">V.</span> {T('En <em class="gi">vídeo</em>', 'On <em class="gi">video</em>')(lang)}</h2>
-          {fd3d_facade(lang)}
-          <p class="yt-nota">{T("El vídeo se carga desde YouTube, sin cookies, solo al pulsar. ", "The video loads from YouTube, without cookies, only when you press play. ")(lang)}<a href="https://youtu.be/{FD3D_VIDEO[other]}" target="_blank" rel="noopener noreferrer" hreflang="{other}">{T("Versión en inglés", "Spanish version")(lang)}</a>.</p>
-          <p class="yt-manual" id="manual"><a class="lnk" href="https://youtu.be/{FD3D_MANUAL}" target="_blank" rel="noopener noreferrer" hreflang="en">{T("El manual del script, en vídeo (en inglés)", "The script’s manual, on video")(lang)}{ARROW}</a></p>
+          <h2><span class="h-n">IV.</span> {tr(s["data_h"], lang)}</h2>
+          {data}{video}
         </div>
       </div>
       <div class="panel">
@@ -1170,83 +1455,9 @@ def build_fd3d(lang):
   </div>
 </section>
 """
-    js = f"""  <script src="atlas/lupa.js?v={LUPA_V}" defer></script>
-  <script>
-  (function () {{
-    /* the looping flight (G1 of the Gemini review, 13-12-2026): no autoplay attribute; this script starts it only without «reduce
-       motion», follows that setting live, and gives it a pause / play button (WCAG 2.2.2). Without JS: the native controls. */
-    var v = document.querySelector('video[data-bucle]'), bt = document.querySelector('.fd-anim-bt');
-    if (v && bt) {{
-      var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null, chose = false;
-      v.controls = false; bt.hidden = false;
-      var sync = function () {{
-        bt.classList.toggle('is-paused', v.paused);
-        bt.setAttribute('aria-label', bt.getAttribute(v.paused ? 'data-play' : 'data-pause'));
-      }};
-      var play = function () {{ var p = v.play(); if (p && p.catch) p.catch(function () {{ v.pause(); sync(); }}); }};   /* H2: no source -> «Play», not «Pause» */
-      var auto = function () {{
-        if (chose) return;                                   /* the reader's own choice wins over the setting */
-        if (mq && mq.matches) {{ v.pause(); if (v.currentTime > 0) v.load(); }}   /* load(): back to the poster, not a frozen frame */
-        else play();
-        sync();                                              /* load() drops the queued «pause» event: label it here */
-      }};
-      bt.addEventListener('click', function () {{ chose = true; if (v.paused) play(); else v.pause(); }});
-      v.addEventListener('play', sync); v.addEventListener('pause', sync);
-      /* H2: if every source fails, play() never settles (networkState NO_SOURCE) and v.paused stays false: the error of the
-         last <source> is the signal; pause so the button offers «Play» */
-      var last = v.querySelector('source:last-of-type');
-      if (last) last.addEventListener('error', function () {{ v.pause(); sync(); }});
-      if (mq) {{ if (mq.addEventListener) mq.addEventListener('change', auto); else if (mq.addListener) mq.addListener(auto); }}
-      auto(); sync();
-    }}
-    /* copy button of the repository address (G3, G5): the clipboard API if there is one, else (or if it refuses) select the address
-       and try the old copy command; if that fails too, say so and leave it selected. The status is emptied first so that a second
-       press is announced again. */
-    document.querySelectorAll('[data-copiar]').forEach(function (b) {{
-      var src = document.getElementById(b.getAttribute('data-copiar')), st = document.getElementById(b.getAttribute('data-copiar') + '-st');
-      if (!src) return;
-      var label = b.textContent, t, t2; b.hidden = false;
-      /* H3: on success the button says it and the live region (hidden, takes no room) announces it; only a failure shows text */
-      var say = function (msg, ok) {{
-        clearTimeout(t); clearTimeout(t2);
-        b.textContent = ok ? b.getAttribute('data-ok') : label;
-        if (st) {{ st.textContent = ''; st.classList.toggle('copiar-st--mal', !ok); t2 = setTimeout(function () {{ st.textContent = msg; }}, 60); }}
-        if (ok) t = setTimeout(function () {{ b.textContent = label; if (st) st.textContent = ''; }}, 2200);
-      }};
-      var fallback = function () {{
-        var r = document.createRange(); r.selectNodeContents(src); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        var ok = false; try {{ ok = document.execCommand('copy'); }} catch (e) {{}}
-        if (ok) s.removeAllRanges();                         /* copied: the selection has done its job */
-        say(b.getAttribute(ok ? 'data-ok' : 'data-mal'), ok);
-      }};
-      b.addEventListener('click', function () {{
-        if (navigator.clipboard && navigator.clipboard.writeText)
-          navigator.clipboard.writeText(src.textContent.trim()).then(function () {{ say(b.getAttribute('data-ok'), true); }}, fallback);
-        else fallback();
-      }});
-    }});
-    /* YouTube facade: nothing from YouTube until the click; then a youtube-nocookie iframe takes the link's place */
-    document.querySelectorAll('a.yt[data-yt]').forEach(function (a) {{
-      a.addEventListener('click', function (e) {{
-        if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
-        var id = a.getAttribute('data-yt'); if (!/^[A-Za-z0-9_-]{{11}}$/.test(id)) return;
-        e.preventDefault();
-        var box = document.createElement('div'), f = document.createElement('iframe');
-        box.className = 'yt yt--on';
-        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-        f.title = a.getAttribute('data-title') || 'YouTube';
-        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
-        box.appendChild(f); a.parentNode.replaceChild(box, a); f.focus();
-      }});
-    }});
-  }})();
-  </script>"""
-    title = T("FieldDepth3D, script gratuito para PixInsight · CabraSpace", "FieldDepth3D, free PixInsight script · CabraSpace")(lang)
-    desc = T("Script gratuito para PixInsight: sitúa cada estrella, cúmulo, nebulosa y galaxia de tu imagen a su distancia real y te deja volar por el campo en 3D.",
-             "Free PixInsight script: places every star, cluster, nebula and galaxy of your image at its real distance and lets you fly through the field in 3D.")(lang)
-    return page(lang, FD3D_PAGE, title, desc, body, og_image=FD3D_DIR + f"fd3d-miniatura-{lang}.jpg", extra_js=js, interior="a2",
-                main_extra=MERIDIANO_AMBIENTE)          # G6: the quiet meridian of the orla, like Herramientas
+    js = f'  <script src="atlas/lupa.js?v={LUPA_V}" defer></script>\n' + inline_js(JS_LOOP, JS_COPY, JS_YT if vid else "")
+    return page(lang, s["page"], tr(s["title"], lang), tr(s["desc"], lang), body, og_image=d + f"{p}-miniatura-{lang}.jpg", extra_js=js,
+                interior="a2", main_extra=MERIDIANO_AMBIENTE)          # G6: the quiet meridian of the orla, like Herramientas
 
 
 def build_programas_redirect(lang):
@@ -1806,8 +2017,10 @@ def main():
         write(fname("herramientas.html", lang), build_herramientas(lang))
         write(fname("programas.html", lang), build_programas_redirect(lang))
         write(fname("bitacora.html", lang), build_bitacora(lang))
-        write(fname(FD3D_PAGE, lang), build_fd3d(lang))
-        n += 6
+        write(fname(SCRIPTS_INDEX, lang), build_scripts_index(lang))
+        for k, sc in enumerate(SCRIPTS):
+            write(fname(sc["page"], lang), build_script_page(k, sc, lang))
+        n += 6 + len(SCRIPTS)
         for o in obs:
             write(fname(obs_page(o), lang), build_obs_page(o, obs, lang))
             n += 1
