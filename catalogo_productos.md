@@ -86,6 +86,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ### TELESCOPES
 - **Modelo: DRACO**
+  - [Análisis del Dwarflab DRACO: pruebas y resultados en el mundo real](https://www.youtube.com/watch?v=FhYUgnuQvxA) (2026-12-16)
   - [Análisis del Telescopio DWARFLAB DRACO](https://www.youtube.com/watch?v=85uc8z6ucFw) (2026-09-25)
 - **Modelo: Draco**
   - [Análisis del DWARFLAB Draco: Primeros Resultados Nocturnos](https://www.youtube.com/watch?v=60fm1EKwHvA) (2026-11-25)
@@ -199,6 +200,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Optimiza PixInsight para un Uso Agradable en 5 Minutos](https://www.youtube.com/watch?v=sIu3Wh6yLPo) (2026-10-06)
 - **Modelo: SHO**
   - [No se necesita mono para SHO. Tutoría de PixInsight completa + datos gratuitos](https://www.youtube.com/watch?v=0Brsjiu1w2k) (2026-08-05)
+- **Modelo: Script**
+  - [Script de PixInsight para eliminar manquellas de polvo](https://www.youtube.com/watch?v=U4yjHVJ8w2E) (2026-12-18)
 - **Modelo: SyQon Studio**
   - [SyQon Studio ya está disponible: cómo usarlo con SASpro y PixInsight](https://www.youtube.com/watch?v=ov2L5AErUMQ) (2026-09-25)
 - **Modelo: TAIC**

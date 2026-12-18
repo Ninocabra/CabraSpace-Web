@@ -1,5 +1,23 @@
 [
   {
+    "id": "https://www.youtube.com/watch?v=U4yjHVJ8w2E",
+    "title_es": "Cómo eliminar motas de polvo en PixInsight sin fotogramas flat",
+    "title_en": "How to Remove Dust Donuts in PixInsight Without Flat Frames",
+    "summary_es": "Este video explica el uso de un script especializado dentro de PixInsight para eliminar los molestos círculos de polvo o motas de las imágenes de astrofotografía cuando se han olvidado los fotogramas flat. Se detallan los parámetros de configuración del script para corregir el fondo de la imagen de forma limpia.",
+    "summary_en": "This video explains the use of a specialized script within PixInsight to remove dust donuts from astrophotography images when flat frames were forgotten. The configuration parameters of the script are detailed to clean up the image background properly.",
+    "category_es": "SCRIPTS",
+    "category_en": "SCRIPTS",
+    "date": "2026-12-18",
+    "url": "https://www.youtube.com/watch?v=U4yjHVJ8w2E",
+    "tags": [
+      "Scripts",
+      "Dust Donuts",
+      "Calibración",
+      "Preprocesamiento",
+      "Tutorial"
+    ]
+  },
+  {
     "id": "https://www.youtube.com/watch?v=Na2fHSXlgyI",
     "title_es": "Procesamiento de imagen LRGB y Ha de la nebulosa Estrella Flaming en PixInsight",
     "title_en": "Flaming Star Nebula LRGB and Ha Processing in PixInsight",
@@ -1859,25 +1877,6 @@
       "Automation",
       "Script",
       "Workflow",
-      "PixInsight"
-    ]
-  },
-  {
-    "id": "https://www.reddit.com/r/pixinsight/comments/1rs797d/zwo_duoband_filter_and_pixinsight_spcc/",
-    "title_es": "Uso del filtro ZWO DuoBand con SPCC en PixInsight",
-    "title_en": "Using ZWO DuoBand Filter with SPCC in PixInsight",
-    "summary_es": "Este recurso explica cómo calibrar el color de imágenes tomadas con el filtro ZWO DuoBand utilizando la herramienta SPCC (Spectrophotometric Color Calibration) en PixInsight, que tradicionalmente requiere datos de filtros de banda estrecha. Se discuten técnicas para superar las limitaciones de SPCC con filtros de doble banda.",
-    "summary_en": "This resource explains how to color calibrate images taken with the ZWO DuoBand filter using SPCC (Spectrophotometric Color Calibration) in PixInsight, which traditionally requires narrowband filter data. Techniques to overcome SPCC limitations with dual-band filters are discussed.",
-    "category_es": "TALLERES",
-    "category_en": "WORKSHOPS",
-    "date": "2026-03-12",
-    "url": "https://www.reddit.com/r/pixinsight/comments/1rs797d/zwo_duoband_filter_and_pixinsight_spcc/",
-    "tags": [
-      "SPCC",
-      "DuoBand",
-      "Color Calibration",
-      "Narrowband",
-      "Tutorial",
       "PixInsight"
     ]
   }
