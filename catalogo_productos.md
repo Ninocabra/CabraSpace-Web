@@ -347,6 +347,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Revisión del Telescopio Refractor ED SVBONY SV530 80mm F/6](https://www.youtube.com/watch?v=OU3vzv_FSY4) (2026-12-02)
   - [Revisión del Telescopio Refractor SV530 ED: Ideal para Principiantes en Astrofotografía](https://www.youtube.com/watch?v=cMs26tWSIto) (2026-11-28)
   - [Nuevo Telescopio Refractor SVBONY SV530 80mm ED: Desempaquetado, Montaje y Configuración para Observación Visual](https://www.youtube.com/watch?v=46mQmVGOW9s) (2026-09-02)
+- **Modelo: SV545**
+  - [Análisis del telescopio Svbony SV545](https://www.youtube.com/watch?v=ehaPyWwKvB0) (2026-12-18)
 - **Modelo: SV550**
   - [SVBONY SV550 80mm Triplet APO: Desempaquetado y Ensamblaje](https://www.youtube.com/watch?v=la9dpejHKxA) (2026-08-01)
 - **Modelo: SV555**
