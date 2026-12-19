@@ -193,6 +193,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: MLDenoise**
   - [PixInsight 1.9.5 y MLDenoise: Desmitificando el Procesado Astrofotográfico](https://www.youtube.com/watch?v=UIKeBB0eSXo) (2026-10-01)
   - [Comparativa: Denoise ML de PixInsight vs. NoiseXTerminator](https://www.youtube.com/watch?v=w1e3HRYUyRA) (2026-09-18)
+- **Modelo: N.I.N.A.**
+  - [N.I.N.A.: ¿La secuencia de astrofotografía definitiva?](https://www.youtube.com/watch?v=vvw6vlE553I) (2026-12-19)
 - **Modelo: Pleiades Astrophoto**
   - [Análisis de PixInsight 1.9.5 y nuevos desarrollos en astrofotografía](https://www.youtube.com/watch?v=L1pT3V5fR8s) (2026-09-19)
 - **Modelo: Procesamiento de Imágenes**
