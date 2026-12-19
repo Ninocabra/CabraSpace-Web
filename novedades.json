@@ -1,5 +1,23 @@
 [
   {
+    "id": "https://www.youtube.com/watch?v=3AJGHisck7c",
+    "title_es": "PixInsight 1725: dos grandes mejoras y una idea muy extraña",
+    "title_en": "PixInsight 1725: Two Big Wins and One Very Strange Idea",
+    "summary_es": "Este video analiza las actualizaciones recientes de PixInsight, destacando nuevas funciones útiles y planteando debates sobre enfoques experimentales en el procesamiento de imágenes astronómicas. Se revisan herramientas y novedades clave dentro del software para mejorar los flujos de trabajo.",
+    "summary_en": "This video discusses recent updates in PixInsight, highlighting useful new features and discussing experimental approaches in astronomical image processing. Key tools and updates within the software are reviewed to improve workflows.",
+    "category_es": "SOFTWARE",
+    "category_en": "SOFTWARE",
+    "date": "2026-12-18",
+    "url": "https://www.youtube.com/watch?v=3AJGHisck7c",
+    "tags": [
+      "PixInsight",
+      "Actualización",
+      "Workflow",
+      "Procesamiento",
+      "Novedades"
+    ]
+  },
+  {
     "id": "https://www.youtube.com/watch?v=U4yjHVJ8w2E",
     "title_es": "Cómo eliminar motas de polvo en PixInsight sin fotogramas flat",
     "title_en": "How to Remove Dust Donuts in PixInsight Without Flat Frames",
@@ -1859,25 +1877,6 @@
       "Calibration",
       "Stacking",
       "Tutorial"
-    ]
-  },
-  {
-    "id": "https://www.reddit.com/r/pixinsight/comments/1rtxo3y/mcp_bridge_for_pixinsight_using_claude_code_to/",
-    "title_es": "Puente MCP para PixInsight: procesamiento ultrarrápido con Claude Code",
-    "title_en": "MCP Bridge for PixInsight: Light-Speed Frame Processing with Claude Code",
-    "summary_es": "Este recurso presenta un puente MCP (Model Context Protocol) que integra Claude Code con PixInsight, permitiendo automatizar y acelerar el procesamiento de frames. Se detalla cómo usar comandos de IA para aplicar procesos complejos como calibración, alineación e integración de forma ultrarrápida, reduciendo drásticamente el tiempo de flujo de trabajo.",
-    "summary_en": "This resource introduces an MCP (Model Context Protocol) bridge that integrates Claude Code with PixInsight, enabling automated and accelerated frame processing. It explains how to use AI commands to apply complex processes like calibration, alignment, and integration at light speed, drastically reducing workflow time.",
-    "category_es": "SOFTWARE",
-    "category_en": "SOFTWARE",
-    "date": "2026-03-14",
-    "url": "https://www.reddit.com/r/pixinsight/comments/1rtxo3y/mcp_bridge_for_pixinsight_using_claude_code_to/",
-    "tags": [
-      "MCP Bridge",
-      "Claude Code",
-      "Automation",
-      "Script",
-      "Workflow",
-      "PixInsight"
     ]
   }
 ]
