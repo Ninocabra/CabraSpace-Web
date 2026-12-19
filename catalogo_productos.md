@@ -328,6 +328,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Uso del Telescopio Svbony SV530 con Cámaras DSLR para Astrofotografía](https://www.youtube.com/watch?v=mYyyXz1bGQg) (2026-10-03)
 - **Modelo: SV535**
   - [Svbony SV535: Un objetivo versátil para fotografía de cámara y astrografía de cielo profundo](https://www.youtube.com/watch?v=--XrVJALlSQ) (2026-09-11)
+- **Modelo: SV580**
+  - [Montaje completo de astrofotografía SV580: montaje y desmontaje](https://www.youtube.com/watch?v=18EFW1UaYxo) (2026-12-19)
 - **Modelo: Star Fest 2026**
   - [SVBONY en Star Fest 2026: noticias y novedades](https://www.youtube.com/shorts/Faw5jPxGfM8) (2026-08-14)
 - **Modelo: portabilidad**
