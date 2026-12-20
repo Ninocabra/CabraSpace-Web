@@ -1,970 +1,140 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Box &amp; Find — Habla. Guarda. Encuentra.</title>
-  <style>
-    :root {
-      --bg-canvas: #FAF8F5;
-      --bg-canvas-alt: #F3EFE8;
-      --surface-card: #FFFFFF;
-      --surface-muted: #EFECE6;
-      --border-subtle: #E2DDD4;
-      --text-primary: #14211B;
-      --text-secondary: #4D6258;
-      --brand-primary: #10B981;
-      --brand-action: #047857;
-      --on-brand-action: #FFFFFF;
-      --brand-soft: #E6F8F1;
-      --brand-soft-border: #A7F3D0;
-      --error-bg: #FEE2E2;
-      --on-error-bg: #991B1B;
-      --warn-bg: #FEF3C7;
-      --on-warn-bg: #92400E;
-      --shadow: 0 20px 50px rgba(15, 30, 22, 0.10);
-      --radius: 18px;
-    }
-    [data-theme="dark"] {
-      --bg-canvas: #0F1512;
-      --bg-canvas-alt: #141D18;
-      --surface-card: #19241E;
-      --surface-muted: #223029;
-      --border-subtle: #2C3D34;
-      --text-primary: #ECFDF5;
-      --text-secondary: #9BB5A8;
-      --brand-primary: #34D399;
-      --brand-action: #10B981;
-      --on-brand-action: #052E1E;
-      --brand-soft: #103326;
-      --brand-soft-border: #065F46;
-      --error-bg: #451A1A;
-      --on-error-bg: #FECACA;
-      --warn-bg: #452F0F;
-      --on-warn-bg: #FDE68A;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg-canvas);
-      color: var(--text-primary);
-      line-height: 1.55;
-      transition: background 0.25s, color 0.25s;
-    }
-    a { color: var(--brand-action); text-decoration: none; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
-
-    /* Top Nav */
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 68px; gap: 16px;
-    }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
-    .logo-badge {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--brand-primary), var(--brand-action));
-      color: #fff; display: grid; place-items: center; font-size: 1.1rem;
-    }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.92rem; }
-    .nav-controls { display: flex; align-items: center; gap: 8px; }
-    .btn, .chip-btn {
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-card);
-      color: var(--text-primary);
-      padding: 8px 14px; border-radius: 10px;
-      font-weight: 600; font-size: 0.88rem; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px;
-      transition: transform 0.12s, background 0.15s, border-color 0.15s;
-    }
-    .btn:hover, .chip-btn:hover { border-color: var(--brand-primary); }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: var(--brand-action); color: var(--on-brand-action);
-      border-color: transparent;
-    }
-    .btn-primary:hover { filter: brightness(1.06); }
-    .btn-soft {
-      background: var(--brand-soft); color: var(--brand-action);
-      border-color: var(--brand-soft-border);
-    }
-
-    /* Hero */
-    .hero { padding: 56px 0 40px; }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--brand-soft); color: var(--brand-action);
-      border: 1px solid var(--brand-soft-border);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-      margin-bottom: 16px;
-    }
-    h1 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 16px; }
-    .hero p { font-size: 1.08rem; color: var(--text-secondary); margin-bottom: 24px; max-width: 58ch; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    .kpi {
-      background: var(--surface-card); border: 1px solid var(--border-subtle);
-      border-radius: 14px; padding: 14px;
-    }
-    .kpi-val { font-size: 1.35rem; font-weight: 800; color: var(--brand-action); }
-    .kpi-lbl { font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px; }
-
-    /* Sections */
-    section { padding: 56px 0; }
-    .section-alt { background: var(--bg-canvas-alt); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
-    .section-head { margin-bottom: 28px; }
-    .section-head h2 { font-size: 1.85rem; margin-bottom: 8px; letter-spacing: -0.01em; }
-    .section-head p { color: var(--text-secondary); max-width: 68ch; }
-
-    /* Simulator Layout */
-    .sim-layout {
-      display: grid; grid-template-columns: 390px 1fr; gap: 32px; align-items: start;
-    }
-    .phone-frame {
-      background: #0d1210; border-radius: 38px; padding: 12px;
-      box-shadow: var(--shadow); border: 2px solid #26332c;
-      position: sticky; top: 86px;
-    }
-    .phone-screen {
-      background: var(--bg-canvas); color: var(--text-primary);
-      border-radius: 28px; overflow: hidden; height: 700px;
-      display: flex; flex-direction: column; position: relative;
-    }
-    .phone-status {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 18px 6px; font-size: 0.75rem; font-weight: 700;
-      background: var(--surface-card); border-bottom: 1px solid var(--border-subtle);
-    }
-    .status-pill {
-      padding: 2px 8px; border-radius: 999px; font-size: 0.7rem;
-      background: var(--brand-soft); color: var(--brand-action);
-    }
-    .status-pill.offline { background: var(--warn-bg); color: var(--on-warn-bg); }
-    .phone-body { flex: 1; overflow-y: auto; padding: 14px; }
-    .phone-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      background: var(--surface-card); border-top: 1px solid var(--border-subtle);
-      padding: 6px 4px;
-    }
-    .phone-tab {
-      border: none; background: transparent; color: var(--text-secondary);
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      padding: 6px 2px; font-size: 0.7rem; font-weight: 700; cursor: pointer;
-      border-radius: 10px;
-    }
-    .phone-tab.active { color: var(--brand-action); background: var(--brand-soft); }
-    .phone-tab span.ico { font-size: 1.15rem; }
-
-    /* Phone internal widgets */
-    .p-card {
-      background: var(--surface-card); border: 1px solid var(--border-subtle);
-      border-radius: 14px; padding: 12px; margin-bottom: 10px;
-    }
-    .p-input-row { display: flex; gap: 6px; margin-bottom: 10px; }
-    .p-input {
-      flex: 1; padding: 10px 12px; border-radius: 12px;
-      border: 1px solid var(--border-subtle); background: var(--surface-card);
-      color: var(--text-primary); font-size: 0.9rem;
-    }
-    .p-mic {
-      width: 44px; height: 44px; border-radius: 12px; border: none;
-      background: var(--brand-action); color: var(--on-brand-action);
-      font-size: 1.1rem; cursor: pointer; flex-shrink: 0;
-    }
-    .p-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .p-chip {
-      padding: 5px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
-      background: var(--surface-muted); color: var(--text-primary);
-      border: 1px solid var(--border-subtle); cursor: pointer;
-    }
-    .p-chip:hover { border-color: var(--brand-primary); }
-    .hit-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      cursor: pointer;
-    }
-    .badge {
-      padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
-      white-space: nowrap;
-    }
-    .badge-stored { background: var(--brand-soft); color: var(--brand-action); }
-    .badge-out { background: var(--warn-bg); color: var(--on-warn-bg); }
-    .badge-lent { background: #E0E7FF; color: #3730A3; }
-    [data-theme="dark"] .badge-lent { background: #312E81; color: #C7D2FE; }
-    .small { font-size: 0.8rem; color: var(--text-secondary); }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; }
-
-    /* Modal inside phone */
-    .phone-modal-backdrop {
-      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 20;
-    }
-    .phone-modal-backdrop.open { display: flex; }
-    .phone-modal {
-      background: var(--surface-card); border-radius: 18px; padding: 16px;
-      border: 1px solid var(--border-subtle); max-height: 85%; overflow-y: auto;
-      width: 100%; box-shadow: var(--shadow);
-    }
-
-    /* Side Inspector */
-    .inspector-grid { display: grid; gap: 16px; }
-    .panel {
-      background: var(--surface-card); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius); padding: 20px;
-    }
-    .panel h3 { font-size: 1.05rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
-    .log-box {
-      background: var(--bg-canvas-alt); border: 1px solid var(--border-subtle);
-      border-radius: 12px; padding: 12px; max-height: 210px; overflow-y: auto;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.78rem;
-    }
-    .log-line { padding: 3px 0; border-bottom: 1px dashed var(--border-subtle); }
-    .log-line:last-child { border-bottom: none; }
-
-    /* Cards Grid */
-    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .feature-card {
-      background: var(--surface-card); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius); padding: 20px;
-    }
-    .feature-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
-    .feature-card p { font-size: 0.9rem; color: var(--text-secondary); }
-    .phase-pill {
-      display: inline-block; padding: 2px 8px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 700; background: var(--brand-soft); color: var(--brand-action);
-      margin-bottom: 8px;
-    }
-    .qr-box {
-      width: 112px; height: 112px; margin: 8px auto; border-radius: 10px;
-      background:
-        repeating-conic-gradient(#111 0% 25%, #fff 0% 50%) 50% / 14px 14px;
-      border: 6px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-    }
-
-    footer {
-      padding: 36px 0; text-align: center; color: var(--text-secondary); font-size: 0.86rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid, .sim-layout, .cards-3, .cards-2 { grid-template-columns: 1fr; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .phone-frame { position: static; max-width: 400px; margin: 0 auto; }
-      .nav-links { display: none; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<title>Box & Find</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{--bg:#FFF7F0;--card:#fff;--ink:#3B2E4A;--soft:#8A7B99;--mint:#7FD8BE;--mintD:#2FA37F;--peach:#FFB4A2;--peachD:#E8735A;--lav:#CDB4DB;--sh:0 14px 40px rgba(80,50,90,.13)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Nunito,system-ui,sans-serif;background:radial-gradient(circle at 10% 0%,#FFE5EC 0,transparent 40%),radial-gradient(circle at 100% 30%,#E0F7EF 0,transparent 45%),var(--bg);color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:28px 16px}
+  .app{width:100%;max-width:420px}
+  header{text-align:center;margin-bottom:22px}
+  .logo{font-size:54px;display:inline-block;animation:bob 3s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+  h1{font-weight:900;font-size:34px;letter-spacing:-.5px}
+  h1 span{color:var(--peachD)}
+  .tag{color:var(--soft);font-weight:700;margin-top:4px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+  .big{border:0;border-radius:28px;padding:26px 10px 20px;font:inherit;font-weight:900;font-size:20px;color:#fff;cursor:pointer;box-shadow:var(--sh);transition:transform .15s}
+  .big:active{transform:scale(.95)}
+  .big .ico{font-size:44px;display:block;margin-bottom:8px}
+  .save{background:linear-gradient(160deg,var(--peach),var(--peachD))}
+  .find{background:linear-gradient(160deg,var(--mint),var(--mintD))}
+  .panel{background:var(--card);border-radius:28px;padding:20px;box-shadow:var(--sh);display:none;animation:pop .25s ease-out}
+  .panel.on{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+  .panel h2{font-size:20px;font-weight:900;margin-bottom:12px}
+  input,textarea{width:100%;border:2px solid #F0E6F5;border-radius:18px;padding:14px 16px;font:inherit;font-weight:700;color:var(--ink);background:#FDFBFF;outline:none;margin-bottom:10px}
+  input:focus,textarea:focus{border-color:var(--lav)}
+  .row{display:flex;gap:8px}
+  .mic{flex:0 0 52px;border:0;border-radius:18px;background:#F3EAFB;font-size:22px;cursor:pointer;margin-bottom:10px}
+  .go{width:100%;border:0;border-radius:18px;padding:14px;font:inherit;font-weight:900;font-size:17px;color:#fff;cursor:pointer}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+  .chip{border:0;background:#F3EAFB;border-radius:99px;padding:7px 13px;font:inherit;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer}
+  .photo{position:relative;border-radius:22px;overflow:hidden;margin-top:14px;display:none}
+  .photo img{width:100%;display:block}
+  .pin{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 4px var(--peachD);animation:pulse 1.3s infinite}
+  @keyframes pulse{50%{transform:scale(1.18);box-shadow:0 0 0 10px rgba(232,115,90,.25)}}
+  .answer{margin-top:14px;background:#FFF1EC;border-radius:20px;padding:14px 16px;font-weight:800;display:none}
+  .answer small{display:block;color:var(--soft);font-weight:700;margin-top:3px}
+  .camera{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed #EBD9F3;border-radius:18px;padding:16px;font-weight:800;color:var(--soft);cursor:pointer;margin-bottom:10px}
+  .camera img{max-height:110px;border-radius:12px}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;font-weight:800;padding:14px 22px;border-radius:99px;transition:transform .3s;box-shadow:var(--sh)}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+  footer{text-align:center;color:var(--soft);font-size:11px;margin-top:22px;line-height:1.5}
+  footer a{color:inherit}
+</style>
 </head>
 <body>
+<div class="app">
   <header>
-    <div class="container nav">
-      <div class="logo">
-        <div class="logo-badge">📦</div>
-        <span>Box &amp; Find</span>
-      </div>
-      <nav class="nav-links">
-        <a href="#simulator" data-i18n="navSim">Simulador interactivo</a>
-        <a href="#architecture" data-i18n="navArch">Arquitectura y privacidad</a>
-        <a href="#progress" data-i18n="navProg">Progreso real (T1–T19)</a>
-      </nav>
-      <div class="nav-controls">
-        <button class="btn" id="btnLang" onclick="toggleLang()">EN</button>
-        <button class="btn" id="btnTheme" onclick="toggleTheme()">🌙</button>
-        <a class="btn btn-primary" href="#simulator" data-i18n="ctaTry">Probar simulador</a>
-      </div>
-    </div>
+    <div class="logo">📦</div>
+    <h1>Box <span>&</span> Find</h1>
+    <p class="tag">Guarda tus cosas. Encuéntralas al momento.</p>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow" data-i18n="heroBadge">🚀 Etapa 1 en desarrollo · Android, iOS (+ Windows/macOS)</div>
-          <h1 data-i18n="heroTitle">Habla. Guarda. Encuentra.</h1>
-          <p data-i18n="heroSub">
-            Inventario doméstico y familiar local-first operado por voz: fotografía el interior de una caja, confirma la lista en segundos, pega una etiqueta QR/NFC y pregunta después en voz alta dónde guardaste cualquier objeto — incluso sin cobertura en el trastero.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#simulator" data-i18n="heroBtnSim">▶ Probar la app simulada</a>
-            <a class="btn" href="#progress" data-i18n="heroBtnStatus">Ver estado real del desarrollo</a>
-          </div>
-          <div class="kpi-grid">
-            <div class="kpi"><div class="kpi-val">19 / 19</div><div class="kpi-lbl" data-i18n="kpiTasks">Tareas T1–T19 completadas</div></div>
-            <div class="kpi"><div class="kpi-val">64</div><div class="kpi-lbl" data-i18n="kpiTests">Tests automatizados en verde</div></div>
-            <div class="kpi"><div class="kpi-val">185</div><div class="kpi-lbl" data-i18n="kpiReviews">Hallazgos auditados y corregidos</div></div>
-            <div class="kpi"><div class="kpi-val">100% UE</div><div class="kpi-lbl" data-i18n="kpiEu">Supabase + R2 + Vertex AI UE</div></div>
-          </div>
-        </div>
-        <div class="panel">
-          <h3 data-i18n="whyTitle">✨ Qué hace diferente a Box &amp; Find</h3>
-          <p class="small" style="margin-bottom:12px" data-i18n="whyLead">Construida desde el día 1 con ingeniería adversarial y privacidad verificable:</p>
-          <ul style="padding-left:18px; display:grid; gap:8px; font-size:0.92rem; color:var(--text-secondary)">
-            <li data-i18n="why1"><strong>Offline real (SQLite + SQLCipher 4 + FTS5):</strong> busca en &lt; 1 s en garajes y sótanos sin cobertura.</li>
-            <li data-i18n="why2"><strong>Familia compartida E2EE (libsodium):</strong> invitación solo presencial por QR (SAS 1/2), CRDT LWW por columna con relojes HLC y 24 palabras BIP-39.</li>
-            <li data-i18n="why3"><strong>IA honesta en la UE:</strong> consentimiento claro, limpieza local de EXIF/GPS, modo manual sin IA y cero promesas falsas de «zero-knowledge».</li>
-            <li data-i18n="why4"><strong>Acercar el móvil (NFC + QR + Modo Localizar OCR):</strong> detecta la caja al acercar el teléfono y pregunta si sacas el objeto o metes otro en su lugar.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+  <div class="btns">
+    <button class="big save" onclick="show('pSave')"><span class="ico">📥</span>Guardar</button>
+    <button class="big find" onclick="show('pFind')"><span class="ico">🔍</span>Buscar</button>
+  </div>
 
-    <!-- INTERACTIVE SIMULATOR -->
-    <section id="simulator" class="section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="simTitle">📱 Simulador realista de la aplicación</h2>
-          <p data-i18n="simSub">
-            Este simulador ejecuta las mismas reglas de negocio, normalizador léxico ES/EN, gramática de voz offline, consentimiento honesto de IA, identificación NFC/QR/OCR y fusión CRDT HLC que ya están implementadas y testeadas en el repositorio.
-          </p>
-        </div>
+  <section class="panel" id="pSave">
+    <h2>¿Qué guardamos hoy? ✨</h2>
+    <label class="camera" id="cam"><input type="file" accept="image/*" capture="environment" hidden onchange="preview(this)" />📷 Haz una foto de la caja</label>
+    <div class="row"><textarea id="sWhat" rows="2" placeholder="Qué hay dentro: bufandas, gorros…"></textarea><button class="mic" onclick="listen('sWhat')">🎙️</button></div>
+    <input id="sWhere" placeholder="Dónde la dejas: altillo del pasillo" />
+    <button class="go save" onclick="save()">Guardar caja</button>
+  </section>
 
-        <div class="sim-layout">
-          <!-- Phone Mockup -->
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <div class="phone-status">
-                <span>Box &amp; Find</span>
-                <div style="display:flex; gap:6px; align-items:center">
-                  <span id="simNetPill" class="status-pill" data-i18n="pillOnline">Listo sin conexión</span>
-                  <span class="mono" id="simClock">11:15</span>
-                </div>
-              </div>
-
-              <div class="phone-body" id="phoneBody"></div>
-
-              <div class="phone-tabs">
-                <button class="phone-tab active" data-tab="search" onclick="switchTab('search')">
-                  <span class="ico">🔍</span><span data-i18n="tabSearch">Buscar</span>
-                </button>
-                <button class="phone-tab" data-tab="capture" onclick="switchTab('capture')">
-                  <span class="ico">📸</span><span data-i18n="tabCapture">Guardar</span>
-                </button>
-                <button class="phone-tab" data-tab="identify" onclick="switchTab('identify')">
-                  <span class="ico">📡</span><span data-i18n="tabIdentify">Acercar</span>
-                </button>
-                <button class="phone-tab" data-tab="family" onclick="switchTab('family')">
-                  <span class="ico">🔐</span><span data-i18n="tabFamily">Familia</span>
-                </button>
-              </div>
-
-              <!-- Honest AI Consent Modal (ADR-008 §6) -->
-              <div class="phone-modal-backdrop" id="aiConsentModal">
-                <div class="phone-modal">
-                  <h3 style="font-size:1rem; margin-bottom:8px" data-i18n="aiConsentTitle">Cómo analizamos tus fotos con IA</h3>
-                  <p class="small" style="margin-bottom:14px" data-i18n="aiConsentBody">
-                    Al pulsar «Analizar con IA», la foto de tu caja (ya sin datos EXIF ni ubicación GPS) pasa por nuestro servidor en la Unión Europea (eu-central-1) sin guardarse en claro ni en registros, y se envía por HTTPS a Google Cloud Vertex AI en la Unión Europea. Google Cloud no usa tus fotos para entrenar modelos, pero puede retener peticiones marcadas por abuso hasta 90 días dentro de la UE (con posible revisión de seguridad). Puedes usar el modo manual sin IA manteniendo tus espacios familiares cifrados de extremo a extremo.
-                  </p>
-                  <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap">
-                    <button class="btn" onclick="resolveAiConsent(false)" data-i18n="aiConsentDecline">Usar sin IA (manual)</button>
-                    <button class="btn btn-primary" onclick="resolveAiConsent(true)" data-i18n="aiConsentAccept">Activar análisis con IA</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Interactive Scenario Controls & Live Telemetry -->
-          <div class="inspector-grid">
-            <div class="panel">
-              <h3 data-i18n="ctrlTitle">🎛️ Escenarios guiados para probar con tu equipo</h3>
-              <p class="small" style="margin-bottom:12px" data-i18n="ctrlSub">Pulsa cualquier escenario para ver la app reaccionar en directo:</p>
-              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px">
-                <button class="btn btn-soft" onclick="runDemoVoice('¿Dónde está el taladro?')">🎤 «¿Dónde está el taladro?»</button>
-                <button class="btn btn-soft" onclick="runDemoVoice('¿Qué hay en la caja A-04?')">🎤 «¿Qué hay en la caja A-04?»</button>
-                <button class="btn btn-soft" onclick="runDemoVoice('Le presté el taladro a Carlos')">🎤 «Le presté el taladro a Carlos»</button>
-                <button class="btn btn-soft" onclick="switchTab('capture')">📸 Capturar nueva caja (IA UE)</button>
-                <button class="btn btn-soft" onclick="simulateApproach('nfc', 'A-04')">📡 Acercar móvil NFC a A-04</button>
-                <button class="btn btn-soft" onclick="switchTab('family')">🔐 Simular QR familiar + CRDT</button>
-              </div>
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
-                <button class="btn" id="btnAirplane" onclick="toggleAirplane()">✈️ <span data-i18n="btnAirplane">Activar Modo Avión (offline)</span></button>
-                <button class="btn" onclick="exportLiveJson()">⬇️ <span data-i18n="btnExport">Exportar inventario (T18 JSON)</span></button>
-              </div>
-            </div>
-
-            <div class="panel">
-              <h3 data-i18n="liveStateTitle">🗄️ Estado en vivo del motor local (SQLite FTS5 + HLC)</h3>
-              <div class="kpi-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:12px">
-                <div class="kpi"><div class="kpi-val" id="statBoxes">3</div><div class="kpi-lbl" data-i18n="statBoxes">Cajas activas</div></div>
-                <div class="kpi"><div class="kpi-val" id="statItems">6</div><div class="kpi-lbl" data-i18n="statItems">Objetos indexados</div></div>
-                <div class="kpi"><div class="kpi-val" id="statEvents">2</div><div class="kpi-lbl" data-i18n="statEvents">Eventos HLC</div></div>
-              </div>
-              <div class="log-box" id="eventLog"></div>
-            </div>
-
-            <div class="panel">
-              <h3 data-i18n="crdtPanelTitle">⚡ Demostración CRDT LWW por columna (T11 · P1)</h3>
-              <p class="small" style="margin-bottom:10px" data-i18n="crdtPanelSub">
-                Dos familiares editan la misma caja A-04 sin conexión: Móvil 1 cambia el <strong>nombre</strong> y Móvil 2 cambia las <strong>notas</strong>. Al reconectar, ambos cambios convergen sin pisarse.
-              </p>
-              <button class="btn btn-primary" onclick="runCrdtMergeDemo()" data-i18n="btnRunCrdt">Simular edición offline de 2 móviles y fusionar</button>
-              <div id="crdtResult" class="small mono" style="margin-top:10px; padding:10px; border-radius:10px; background:var(--bg-canvas-alt); display:none"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ARCHITECTURE -->
-    <section id="architecture">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="archTitle">🛡️ Arquitectura y privacidad verificable</h2>
-          <p data-i18n="archSub">Cada decisión técnica está documentada en ADRs (ADR-001 a ADR-008) y validada mediante pruebas automáticas y mutaciones de seguridad.</p>
-        </div>
-        <div class="cards-3">
-          <div class="feature-card">
-            <span class="phase-pill">ADR-002 · T7</span>
-            <h3 data-i18n="arch1T">Local-first cifrado (SQLCipher 4)</h3>
-            <p data-i18n="arch1P">Base SQLite cifrada página a página con sqlite3mc, índice FTS5 sobre vista filtrada estable ante VACUUM, normalizador léxico ES/EN, tombstones sin FK físicas y bandeja automática «Sin caja».</p>
-          </div>
-          <div class="feature-card">
-            <span class="phase-pill">ADR-006 · T10/T11/T17</span>
-            <h3 data-i18n="arch2T">E2EE familiar con libsodium</h3>
-            <p data-i18n="arch2P">SpaceKey de 256 bits por espacio (respaldo obligatorio en 24 palabras BIP-39), deltas AEAD XChaCha20-Poly1305 con padding 256 B, blobs en streaming de 64 KiB e invitación presencial QR con crypto_box_seal + SAS 1/2.</p>
-          </div>
-          <div class="feature-card">
-            <span class="phase-pill">ADR-007 &amp; ADR-008 · T12/T13</span>
-            <h3 data-i18n="arch3T">Nube gratuita UE + IA Vertex UE</h3>
-            <p data-i18n="arch3P">Supabase Free EU (eu-central-1) con RLS estricto y cuotas anti-DoW, Cloudflare R2 Free EU ($0 egress) con SigV4 e If-None-Match: *, y proxy de visión tras VisionProvider hacia Vertex AI europeo.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROGRESS -->
-    <section id="progress" class="section-alt">
-      <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="progTitle">📊 Hoja de ruta y estado real del proyecto</h2>
-          <p data-i18n="progSub">Todo el software base de las Fases 0, 1, 2 y 3 está construido, auditado internamente (autor ≠ revisor) y listo para pruebas en dispositivos físicos y auditoría externa de seguridad.</p>
-        </div>
-        <div class="cards-2">
-          <div class="feature-card">
-            <span class="phase-pill">✅ Fase 0 + Fase 1 (T1–T8)</span>
-            <h3>Cimientos, IA, etiquetas y esquema local</h3>
-            <p>ADRs 001–008, matriz verificada de proveedores UE, banco de visión IA (`bench/vision/`), generador de etiquetas mod-31 + NDEF + hoja PDF (`tools/labels/`), app Flutter 4 plataformas (`apps/app/`) y SQLite SQLCipher 4 + FTS5.</p>
-          </div>
-          <div class="feature-card">
-            <span class="phase-pill">✅ Fase 2 + Fase 3 (T9–T19)</span>
-            <h3>Cifrado, CRDT, Backend, Flujos y E2E</h3>
-            <p>Núcleo `libsodium` + BIP-39 (`packages/box_crypto`), motor CRDT HLC (3 dispositivos × 1.000 ops), migraciones Supabase RLS + R2 SigV4, proxy Vertex AI UE, captura EXIF-strip, búsqueda texto/voz, NFC/QR/OCR + Undo, invitación QR, exportar/importar, spike `T9` y guion `T19`.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container">
-      <strong>Box &amp; Find</strong> · <span data-i18n="footerTxt">Proyecto en desarrollo (Etapa 1 · 2027) · Página promocional interactiva generada desde el estado real del repositorio.</span>
+  <section class="panel" id="pFind">
+    <h2>¿Qué estás buscando? 🧐</h2>
+    <div class="row"><input id="q" placeholder="Las luces de Navidad…" onkeydown="if(event.key==='Enter')find()" /><button class="mic" onclick="listen('q',find)">🎙️</button></div>
+    <div class="chips">
+      <button class="chip" onclick="ask('luces de navidad')">🎄 luces de Navidad</button>
+      <button class="chip" onclick="ask('catan')">🎲 el Catan</button>
+      <button class="chip" onclick="ask('taladro')">🔧 el taladro</button>
     </div>
-  </footer>
+    <button class="go find" onclick="find()">Buscar</button>
+    <div class="photo" id="photo"><img id="pimg" src="casa.jpg" alt="Salón de casa con cajas apiladas" /><div class="pin" id="pin"></div></div>
+    <div class="answer" id="ans"></div>
+  </section>
 
-  <script>
-    // --- Bilingual dictionary (ES / EN) ---
-    const I18N = {
-      es: {
-        navSim: "Simulador interactivo", navArch: "Arquitectura y privacidad", navProg: "Progreso real (T1–T19)",
-        ctaTry: "Probar simulador",
-        heroBadge: "🚀 Etapa 1 en desarrollo · Android, iOS (+ Windows/macOS)",
-        heroTitle: "Habla. Guarda. Encuentra.",
-        heroSub: "Inventario doméstico y familiar local-first operado por voz: fotografía el interior de una caja, confirma la lista en segundos, pega una etiqueta QR/NFC y pregunta después en voz alta dónde guardaste cualquier objeto — incluso sin cobertura en el trastero.",
-        heroBtnSim: "▶ Probar la app simulada", heroBtnStatus: "Ver estado real del desarrollo",
-        kpiTasks: "Tareas T1–T19 completadas", kpiTests: "Tests automatizados en verde", kpiReviews: "Hallazgos auditados y corregidos", kpiEu: "Supabase + R2 + Vertex AI UE",
-        whyTitle: "✨ Qué hace diferente a Box & Find", whyLead: "Construida desde el día 1 con ingeniería adversarial y privacidad verificable:",
-        why1: "<strong>Offline real (SQLite + SQLCipher 4 + FTS5):</strong> busca en &lt; 1 s en garajes y sótanos sin cobertura.",
-        why2: "<strong>Familia compartida E2EE (libsodium):</strong> invitación solo presencial por QR (SAS 1/2), CRDT LWW por columna con relojes HLC y 24 palabras BIP-39.",
-        why3: "<strong>IA honesta en la UE:</strong> consentimiento claro, limpieza local de EXIF/GPS, modo manual sin IA y cero promesas falsas de «zero-knowledge».",
-        why4: "<strong>Acercar el móvil (NFC + QR + Modo Localizar OCR):</strong> detecta la caja al acercar el teléfono y pregunta si sacas el objeto o metes otro en su lugar.",
-        simTitle: "📱 Simulador realista de la aplicación",
-        simSub: "Este simulador ejecuta las mismas reglas de negocio, normalizador léxico ES/EN, gramática de voz offline, consentimiento honesto de IA, identificación NFC/QR/OCR y fusión CRDT HLC que ya están implementadas y testeadas en el repositorio.",
-        pillOnline: "Listo sin conexión", pillOffline: "Modo Avión (Offline)",
-        tabSearch: "Buscar", tabCapture: "Guardar", tabIdentify: "Acercar", tabFamily: "Familia",
-        aiConsentTitle: "Cómo analizamos tus fotos con IA",
-        aiConsentBody: "Al pulsar «Analizar con IA», la foto de tu caja (ya sin datos EXIF ni ubicación GPS) pasa por nuestro servidor en la Unión Europea (eu-central-1) sin guardarse en claro ni en registros, y se envía por HTTPS a Google Cloud Vertex AI en la Unión Europea. Google Cloud no usa tus fotos para entrenar modelos, pero puede retener peticiones marcadas por abuso hasta 90 días dentro de la UE (con posible revisión de seguridad). Puedes usar el modo manual sin IA manteniendo tus espacios familiares cifrados de extremo a extremo.",
-        aiConsentDecline: "Usar sin IA (manual)", aiConsentAccept: "Activar análisis con IA",
-        ctrlTitle: "🎛️ Escenarios guiados para probar con tu equipo", ctrlSub: "Pulsa cualquier escenario para ver la app reaccionar en directo:",
-        btnAirplane: "Activar Modo Avión (offline)", btnAirplaneOff: "Desactivar Modo Avión",
-        btnExport: "Exportar inventario (T18 JSON)",
-        liveStateTitle: "🗄️ Estado en vivo del motor local (SQLite FTS5 + HLC)",
-        statBoxes: "Cajas activas", statItems: "Objetos indexados", statEvents: "Eventos HLC",
-        crdtPanelTitle: "⚡ Demostración CRDT LWW por columna (T11 · P1)",
-        crdtPanelSub: "Dos familiares editan la misma caja A-04 sin conexión: Móvil 1 cambia el nombre y Móvil 2 cambia las notas. Al reconectar, ambos cambios convergen sin pisarse.",
-        btnRunCrdt: "Simular edición offline de 2 móviles y fusionar",
-        archTitle: "🛡️ Arquitectura y privacidad verificable", archSub: "Cada decisión técnica está documentada en ADRs (ADR-001 a ADR-008) y validada mediante pruebas automáticas y mutaciones de seguridad.",
-        arch1T: "Local-first cifrado (SQLCipher 4)", arch1P: "Base SQLite cifrada página a página con sqlite3mc, índice FTS5 sobre vista filtrada estable ante VACUUM, normalizador léxico ES/EN, tombstones sin FK físicas y bandeja automática «Sin caja».",
-        arch2T: "E2EE familiar con libsodium", arch2P: "SpaceKey de 256 bits por espacio (respaldo obligatorio en 24 palabras BIP-39), deltas AEAD XChaCha20-Poly1305 con padding 256 B, blobs en streaming de 64 KiB e invitación presencial QR con crypto_box_seal + SAS 1/2.",
-        arch3T: "Nube gratuita UE + IA Vertex UE", arch3P: "Supabase Free EU (eu-central-1) con RLS estricto y cuotas anti-DoW, Cloudflare R2 Free EU ($0 egress) con SigV4 e If-None-Match: *, y proxy de visión tras VisionProvider hacia Vertex AI europeo.",
-        progTitle: "📊 Hoja de ruta y estado real del proyecto", progSub: "Todo el software base de las Fases 0, 1, 2 y 3 está construido, auditado internamente (autor ≠ revisor) y listo para pruebas en dispositivos físicos y auditoría externa de seguridad.",
-        footerTxt: "Proyecto en desarrollo (Etapa 1 · 2027) · Página promocional interactiva generada desde el estado real del repositorio."
-      },
-      en: {
-        navSim: "Interactive Simulator", navArch: "Architecture & Privacy", navProg: "Real Progress (T1–T19)",
-        ctaTry: "Try Simulator",
-        heroBadge: "🚀 Stage 1 in progress · Android, iOS (+ Windows/macOS)",
-        heroTitle: "Speak. Store. Find.",
-        heroSub: "Local-first, voice-operated home & family box inventory: photograph a box interior, confirm the list in seconds, stick a QR/NFC tag, and ask aloud later where you stored anything — even completely offline in a basement.",
-        heroBtnSim: "▶ Try the simulated app", heroBtnStatus: "View real dev progress",
-        kpiTasks: "Tasks T1–T19 completed", kpiTests: "Automated tests passing", kpiReviews: "Review findings caught & fixed", kpiEu: "Supabase + R2 + Vertex AI EU",
-        whyTitle: "✨ What makes Box & Find different", whyLead: "Built from day 1 with adversarial engineering and verifiable privacy:",
-        why1: "<strong>True Offline (SQLite + SQLCipher 4 + FTS5):</strong> search in &lt; 1 s inside garages and basements with zero signal.",
-        why2: "<strong>Shared Family E2EE (libsodium):</strong> in-person QR invite only (SAS 1/2), column-level HLC CRDT merge, and 24-word BIP-39 backup.",
-        why3: "<strong>Honest EU Vision AI:</strong> transparent consent, local EXIF/GPS stripping, full manual mode without AI, and zero fake «zero-knowledge» claims.",
-        why4: "<strong>Tap or scan (NFC + QR + Locate OCR Mode):</strong> identifies your box as you approach and asks whether you're taking an item out or swapping something in.",
-        simTitle: "📱 Realistic Interactive App Simulator",
-        simSub: "Runs the exact business rules, ES/EN lexical normalizer, offline voice command grammar, honest EU AI consent, NFC/QR/OCR identification, and column HLC CRDT merge already built and tested in the repository.",
-        pillOnline: "Offline ready", pillOffline: "Airplane Mode (Offline)",
-        tabSearch: "Find", tabCapture: "Store", tabIdentify: "Approach", tabFamily: "Family",
-        aiConsentTitle: "How we analyze your photos with AI",
-        aiConsentBody: "When you tap «Analyze with AI», your box photo (with EXIF and GPS stripped) passes through our European Union server (eu-central-1) which never stores unencrypted photos or logs image bytes, and is sent over HTTPS to Google Cloud Vertex AI in the EU. Google Cloud does not train on your photos, but may retain abuse-flagged requests up to 90 days in the EU (with possible safety review). You can use manual mode without AI while keeping E2EE family sync.",
-        aiConsentDecline: "Use without AI (manual)", aiConsentAccept: "Enable AI analysis",
-        ctrlTitle: "🎛️ Guided scenarios to test with your team", ctrlSub: "Click any scenario to see the simulated app react live:",
-        btnAirplane: "Enable Airplane Mode (offline)", btnAirplaneOff: "Disable Airplane Mode",
-        btnExport: "Export inventory (T18 JSON)",
-        liveStateTitle: "🗄️ Live Local Engine State (SQLite FTS5 + HLC)",
-        statBoxes: "Active boxes", statItems: "Indexed items", statEvents: "HLC events",
-        crdtPanelTitle: "⚡ Column-level LWW CRDT Demo (T11 · P1)",
-        crdtPanelSub: "Two family members edit box A-04 offline: Phone 1 renames it and Phone 2 updates its notes. On reconnect, both edits converge without overwriting each other.",
-        btnRunCrdt: "Simulate 2-phone offline edit & merge",
-        archTitle: "🛡️ Verifiable Architecture & Privacy", archSub: "Every technical choice is recorded in ADRs (ADR-001 to ADR-008) and validated by automated tests and security mutation checks.",
-        arch1T: "Encrypted Local-First (SQLCipher 4)", arch1P: "Page-encrypted SQLite via sqlite3mc, VACUUM-safe filtered FTS5 view, ES/EN lexical normalizer, FK-free tombstones and automatic «Unboxed» tray.",
-        arch2T: "Family E2EE with libsodium", arch2P: "256-bit SpaceKey per space (mandatory 24-word BIP-39 backup), padded XChaCha20-Poly1305 AEAD deltas, 64 KiB streaming blobs, and in-person QR invite with crypto_box_seal + SAS 1/2.",
-        arch3T: "EU Free-tier Cloud + EU Vertex AI", arch3P: "Supabase Free EU (eu-central-1) with strict RLS & anti-DoW quotas, Cloudflare R2 Free EU ($0 egress) with SigV4 & If-None-Match: *, and EU Vertex AI behind VisionProvider.",
-        progTitle: "📊 Roadmap & Real Development Status", progSub: "Core software across Phases 0, 1, 2 & 3 is built, independently audited (author ≠ reviewer), and ready for physical device tests and external security audit.",
-        footerTxt: "Project in development (Stage 1 · 2027) · Interactive promotional page generated from the real repository state."
-      }
-    };
+  <footer>Demo para enseñar la idea · Foto: «Partially-Unpacked Living Room», phil_g (<a href="https://www.flickr.com/photos/phil_g/2808656709" target="_blank" rel="noopener">Flickr</a>), <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, recortada</footer>
+</div>
+<div class="toast" id="toast"></div>
 
-    // --- Live In-Memory Inventory State (mirrors SchemaV2 + T14/T15/T16/T17/T18) ---
-    let lang = 'es';
-    let currentTab = 'search';
-    let airplaneMode = false;
-    let aiConsentGranted = false;
-    let searchQuery = '';
-    let recentHitId = 'item-1';
-    let lastUndo = null;
-    let activeIdentifyBoxCode = 'A-04';
-    let activeIdentifyChannel = 'nfc';
-    let qrStep = 1;
+<script>
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const boxes = [
+  { name: 'Caja 1', where: 'Salón, en el suelo junto al sofá', items: 'adornos de navidad, luces de navidad, belen, espumillon', x: 19, y: 82, emoji: '🎄' },
+  { name: 'Caja 2', where: 'Salón, la caja morada de la pila', items: 'juegos de mesa, catan, cartas, puzzle, domino', x: 44, y: 70, emoji: '🎲' },
+  { name: 'Caja 3', where: 'Salón, las cajas rojas del fondo', items: 'herramientas, taladro, destornilladores, martillo, tornillos', x: 63, y: 47, emoji: '🔧' },
+];
+let shot = null;
 
-    const state = {
-      boxes: [
-        { id: 'box-a04', code: 'A-04', name: 'Herramientas', location: 'Garaje · Estantería 1', tagId: '2345678X', notes: 'Estante medio' },
-        { id: 'box-b12', code: 'B-12', name: 'Navidad', location: 'Trastero · Balda alta', tagId: 'ABCDEFG4', notes: 'Caja roja grande' },
-        { id: 'box-c02', code: 'C-02', name: 'Cables y Electrónica', location: 'Despacho · Armario', tagId: '789ABCDK', notes: 'Cargadores y HDMI' }
-      ],
-      items: [
-        { id: 'item-1', boxCode: 'A-04', name: 'Taladro inalámbrico Bosch', syn: 'drill destornillador percutor herramientas tools', status: 'stored', note: '' },
-        { id: 'item-2', boxCode: 'A-04', name: 'Cinta métrica 5m', syn: 'metro tape measure herramientas tools', status: 'stored', note: '' },
-        { id: 'item-3', boxCode: 'B-12', name: 'Luces LED árbol Navidad', syn: 'christmas lights guirnalda adornos navidad', status: 'stored', note: '' },
-        { id: 'item-4', boxCode: 'B-12', name: 'Estrella dorada', syn: 'christmas star navidad adornos', status: 'stored', note: '' },
-        { id: 'item-5', boxCode: 'C-02', name: 'Cargador USB-C 65W', syn: 'charger cable cables usb', status: 'out', note: 'Mochila viaje' },
-        { id: 'item-6', boxCode: null, name: 'Cable HDMI 2m', syn: 'hdmi cables televisor', status: 'stored', note: '' }
-      ],
-      captureDraft: { boxName: 'Camping verano', boxCode: 'D-01', photos: 0, items: [] },
-      events: [
-        '[HLC 1766220000000-0001] SQLCipher 4 DB opened locally (PRAGMA legacy=4)',
-        '[HLC 1766220000050-0002] FTS5 index ready (6 items, 3 boxes)'
-      ]
-    };
-
-    function logEvent(msg) {
-      const ts = `${Date.now()}-${String(state.events.length + 1).padStart(4, '0')}`;
-      state.events.unshift(`[HLC ${ts}] ${msg}`);
-      renderStats();
-    }
-
-    function normalizeText(s) {
-      return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s-]/g, ' ').trim();
-    }
-
-    function parseVoice(raw) {
-      const lower = raw.toLowerCase().trim();
-      const boxMatch = raw.match(/(?:caja|box)\s+([a-z]{1,2}[-\s]?\d{1,3})/i) || raw.match(/\b([a-z]{1,2}-\d{1,3})\b/i);
-      const boxCode = boxMatch ? boxMatch[1].toUpperCase().replace(/\s+/, '-') : null;
-      if (/(qu[eé]\s+hay\s+en|what.*in.*box|abre.*caja)/i.test(lower) && boxCode) {
-        return { intent: 'inspectBox', query: boxCode, boxCode };
-      }
-      const lend = raw.match(/prest[eé]\s+(?:el|la|los|las)?\s*(.+?)\s+a\s+([^\.,!?]+)/i) || raw.match(/lent\s+(?:the\s+)?(.+?)\s+to\s+([^\.,!?]+)/i);
-      if (lend) return { intent: 'lendItem', query: lend[1].trim(), person: lend[2].trim(), boxCode };
-      const cleaned = raw
-        .replace(/^[¿¡\s]*(d[oó]nde\s+(?:est[aá]n?|guard[eé]|met[ií])|busca|encuentra|where\s+(?:is|are)|find)\s+(?:los|las|el|la|the|my)?\s*/i, '')
-        .replace(/[?!.,]+$/, '').trim();
-      return { intent: 'findItem', query: cleaned, boxCode };
-    }
-
-    function searchInventory(raw) {
-      const parsed = parseVoice(raw);
-      if (!parsed.query) return { parsed, hits: state.items };
-      if (parsed.intent === 'inspectBox') {
-        return { parsed, hits: state.items.filter(i => i.boxCode === parsed.boxCode) };
-      }
-      const tokens = normalizeText(parsed.query).split(/\s+/).filter(Boolean);
-      const hits = state.items.filter(item => {
-        const box = state.boxes.find(b => b.code === item.boxCode);
-        const hay = normalizeText(`${item.name} ${item.syn} ${box ? box.name + ' ' + box.code : 'sin caja unboxed'}`);
-        return tokens.every(t => hay.includes(t.replace(/s$/, '')));
-      });
-      return { parsed, hits };
-    }
-
-    function statusBadge(st, note) {
-      const labels = lang === 'es'
-        ? { stored: 'Guardado', out: 'Fuera', lent: 'Prestado' }
-        : { stored: 'Stored', out: 'Out', lent: 'Lent' };
-      const extra = note ? ` (${note})` : '';
-      return `<span class="badge badge-${st}">${labels[st] || st}${extra}</span>`;
-    }
-
-    function renderPhone() {
-      const body = document.getElementById('phoneBody');
-      document.querySelectorAll('.phone-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === currentTab));
-
-      if (currentTab === 'search') {
-        const { parsed, hits } = searchInventory(searchQuery);
-        const chips = lang === 'es' ? ['Herramientas', 'Navidad', 'Cables'] : ['Tools', 'Christmas', 'Cables'];
-        body.innerHTML = `
-          <div class="p-input-row">
-            <input class="p-input" id="simSearchInput" value="${searchQuery.replace(/"/g, '&quot;')}"
-              placeholder="${lang === 'es' ? 'Buscar o preguntar por voz…' : 'Search or ask by voice…'}"
-              oninput="searchQuery=this.value; renderPhone();" />
-            <button class="p-mic" title="Voice" onclick="runDemoVoice(lang==='es' ? '¿Dónde está el taladro?' : 'Where is the drill?')">🎤</button>
-          </div>
-          <div class="p-chips">
-            ${chips.map(c => `<button class="p-chip" onclick="searchQuery='${c}'; logEvent('Chip offline: ${c}'); renderPhone();">${c}</button>`).join('')}
-            ${searchQuery ? `<button class="p-chip" onclick="searchQuery=''; renderPhone();">✕</button>` : ''}
-          </div>
-          ${parsed.intent === 'lendItem' ? `<div class="p-card" style="background:var(--brand-soft); border-color:var(--brand-soft-border)">
-            <div style="font-weight:700; font-size:0.84rem">🎤 ${lang==='es'?'Orden de voz detectada':'Voice command parsed'}: <span class="mono">lendItem</span></div>
-            <div class="small">${parsed.query} → <strong>${parsed.person}</strong></div>
-            <button class="btn btn-primary" style="margin-top:6px; padding:5px 10px; font-size:0.78rem" onclick="applyVoiceLend('${parsed.query}','${parsed.person}')">
-              ${lang==='es' ? 'Marcar como Prestado' : 'Mark as Lent'}
-            </button>
-          </div>` : ''}
-          ${hits.length === 0 ? `<div class="p-card small" style="text-align:center">${lang==='es'?'No se encontraron objetos':'No items found'}</div>` :
-            hits.map(item => {
-              const box = state.boxes.find(b => b.code === item.boxCode);
-              const boxTxt = box ? `${box.code} · ${box.name} — ${box.location}` : (lang==='es' ? '📥 Sin caja (bandeja H10)' : '📥 Unboxed tray (H10)');
-              return `<div class="p-card hit-row" onclick="openItemInIdentify('${item.id}')">
-                <div>
-                  <div style="font-weight:700; font-size:0.9rem">${item.name}</div>
-                  <div class="small">${boxTxt}</div>
-                </div>
-                ${statusBadge(item.status, item.note)}
-              </div>`;
-            }).join('')}
-        `;
-      } else if (currentTab === 'capture') {
-        const d = state.captureDraft;
-        body.innerHTML = `
-          <div class="p-card">
-            <div style="font-weight:800; margin-bottom:8px">${lang==='es'?'Guardar nueva caja (T14)':'Save new box (T14)'}</div>
-            <input class="p-input" style="width:100%; margin-bottom:8px" value="${d.boxName}" onchange="state.captureDraft.boxName=this.value" placeholder="${lang==='es'?'Nombre de la caja':'Box name'}" />
-            <input class="p-input" style="width:100%; margin-bottom:8px" value="${d.boxCode}" onchange="state.captureDraft.boxCode=this.value" placeholder="A-04" />
-            <div class="small" style="margin-bottom:8px">🔒 ${lang==='es'?'Fotografía solo el interior de la caja, sin personas ni documentos sensibles.':'Photograph only the inside of the box, without people or sensitive documents.'}</div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap">
-              <button class="btn" onclick="simAddPhoto()" ${d.photos >= 3 ? 'disabled' : ''}>📸 ${lang==='es'?'Añadir foto':'Add photo'} (${d.photos}/3)</button>
-              <button class="btn btn-primary" onclick="simTriggerAi()" ${d.photos === 0 || airplaneMode ? 'disabled' : ''}>✨ ${lang==='es'?'Analizar con IA':'Analyze with AI'}</button>
-            </div>
-            ${d.photos > 0 ? `<div class="small" style="margin-top:6px; color:var(--brand-action)">✓ ${d.photos} JPEG ${lang==='es'?'sin EXIF/GPS (ExifStripper local)':'EXIF/GPS stripped locally'}</div>` : ''}
-            ${airplaneMode ? `<div class="small" style="margin-top:4px; color:var(--on-warn-bg)">✈️ ${lang==='es'?'Modo Avión: usa el modo manual offline.':'Airplane Mode: use offline manual mode.'}</div>` : ''}
-          </div>
-          <div class="p-card">
-            <div style="font-weight:700; font-size:0.86rem; margin-bottom:6px">${lang==='es'?'Lista editable (toque o voz)':'Editable list (touch or voice)'}</div>
-            <div class="p-input-row">
-              <input class="p-input" id="newManualItem" placeholder="${lang==='es'?'Añadir objeto manual…':'Add manual item…'}" />
-              <button class="btn btn-primary" onclick="simAddManualItem()">+</button>
-            </div>
-            ${d.items.map((it, idx) => `
-              <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px">
-                <input class="p-input" value="${it}" onchange="state.captureDraft.items[${idx}]=this.value" />
-                <button class="btn" style="padding:6px 10px" onclick="state.captureDraft.items.splice(${idx},1); renderPhone();">🗑️</button>
-              </div>
-            `).join('')}
-            <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:6px" onclick="simSaveBox()" ${d.items.length === 0 ? 'disabled' : ''}>
-              ✅ ${lang==='es'?'Confirmar y guardar en SQLite':'Confirm & save to SQLite'}
-            </button>
-          </div>
-        `;
-      } else if (currentTab === 'identify') {
-        const box = state.boxes.find(b => b.code === activeIdentifyBoxCode) || state.boxes[0];
-        const itemsInBox = state.items.filter(i => i.boxCode === box.code);
-        const targetItem = itemsInBox.find(i => i.id === recentHitId) || itemsInBox[0];
-        body.innerHTML = `
-          <div class="p-card">
-            <div style="font-weight:800; margin-bottom:6px">${lang==='es'?'Identificar caja al acercar el móvil (P3 + T16)':'Identify box on approach (P3 + T16)'}</div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px">
-              <button class="p-chip" onclick="simulateApproach('nfc','${box.code}')">📡 NFC NTAG213</button>
-              <button class="p-chip" onclick="simulateApproach('qr','${box.code}')">📷 QR</button>
-              <button class="p-chip" onclick="simulateApproach('ocr','${box.code}')">👁️ Localizar OCR</button>
-            </div>
-            <div class="small mono" style="padding:8px; border-radius:8px; background:var(--bg-canvas-alt)">
-              ${activeIdentifyChannel === 'ocr' ? `OCR Local: "ESTANTE 1 · CAJA ${box.code}"` : `https://bxf.app/t/${box.tagId} (${activeIdentifyChannel.toUpperCase()})`}
-            </div>
-          </div>
-          <div class="p-card" style="border-color:var(--brand-primary)">
-            <div style="font-weight:800; font-size:0.95rem">📦 ${box.code} · ${box.name}</div>
-            <div class="small" style="margin-bottom:10px">${box.location}</div>
-            ${targetItem ? `
-              <div style="padding:10px; border-radius:10px; background:var(--brand-soft); margin-bottom:10px">
-                <div style="font-weight:700; font-size:0.86rem">
-                  ${lang==='es' ? `¿Sacas «${targetItem.name}» o metes algo en su lugar?` : `Taking out «${targetItem.name}» or putting something in its place?`}
-                </div>
-                <div style="margin-top:6px">${statusBadge(targetItem.status, targetItem.note)}</div>
-              </div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap">
-                <button class="btn btn-primary" onclick="simChangeStatus('${targetItem.id}','out','En uso')">↗️ ${lang==='es'?'Sacar (Fuera)':'Take out'}</button>
-                <button class="btn" onclick="simChangeStatus('${targetItem.id}','lent','Carlos')">🤝 ${lang==='es'?'Prestar':'Lend'}</button>
-                <button class="btn" onclick="simSwapItem('${targetItem.id}','${box.code}')">🔄 ${lang==='es'?'Sacar y meter otro':'Swap item'}</button>
-                <button class="btn" onclick="simChangeStatus('${targetItem.id}','stored','')">✅ ${lang==='es'?'Devolver':'Put back'}</button>
-              </div>
-            ` : `<div class="small">${lang==='es'?'Caja vacía':'Empty box'}</div>`}
-            ${lastUndo ? `<button class="btn btn-soft" style="width:100%; justify-content:center; margin-top:10px" onclick="simUndo()">↩️ ${lang==='es'?'Deshacer última acción (Undo)':'Undo last action'}</button>` : ''}
-          </div>
-        `;
-      } else if (currentTab === 'family') {
-        body.innerHTML = `
-          <div class="p-card">
-            <div style="font-weight:800; margin-bottom:6px">${lang==='es'?'Invitación familiar presencial por QR (T17 · ADR-006)':'In-person Family QR Invite (T17 · ADR-006)'}</div>
-            <div class="small" style="margin-bottom:8px">${lang==='es'?'Sin enlaces remotos. SpaceKey viaja sellada con crypto_box_seal y doble huella visual SAS.':'No remote links. SpaceKey travels sealed via crypto_box_seal with dual visual SAS verification.'}</div>
-            <div class="qr-box"></div>
-            <div style="text-align:center; margin:6px 0">
-              <div class="small">${qrStep === 1 ? 'QR 1 · Invitado (X25519 efímera)' : qrStep === 2 ? 'QR 2 · Owner (crypto_box_seal)' : '✅ Espacio compartido activo'}</div>
-              <div class="mono" style="font-weight:800; font-size:1.05rem; color:var(--brand-action)">
-                ${qrStep === 1 ? 'SAS 1: K7MN-4PQR' : qrStep === 2 ? 'SAS 2: V3XY-9W2Z' : 'key_check_aead (85 B) OK'}
-              </div>
-            </div>
-            <div style="display:flex; gap:6px; justify-content:center; margin-top:8px">
-              <button class="btn btn-primary" onclick="advanceQrStep()">
-                ${qrStep === 1 ? (lang==='es'?'Owner escanea QR 1 →':'Owner scans QR 1 →') : qrStep === 2 ? (lang==='es'?'Invitado abre QR 2 →':'Invitee opens QR 2 →') : (lang==='es'?'Reiniciar ceremonia':'Restart ceremony')}
-              </button>
-            </div>
-          </div>
-          <div class="p-card">
-            <div style="font-weight:700; font-size:0.86rem; margin-bottom:4px">🔑 ${lang==='es'?'Respaldo BIP-39 (24 palabras, T10)':'BIP-39 Backup (24 words, T10)'}</div>
-            <div class="mono small" style="background:var(--bg-canvas-alt); padding:8px; border-radius:8px">
-              1. abandon  2. amount  3. liar  4. expire  5. adjust  6. cage … 24. unaware
-            </div>
-            <div class="small" style="margin-top:6px">🛡️ ${lang==='es'?'Revocar miembro = corte RLS inmediato + nuevo espacio conservando pegatinas A-04.':'Revoke member = instant RLS cut + new space preserving A-04 stickers.'}</div>
-          </div>
-        `;
-      }
-      renderStats();
-    }
-
-    function renderStats() {
-      document.getElementById('statBoxes').textContent = state.boxes.length;
-      document.getElementById('statItems').textContent = state.items.length;
-      document.getElementById('statEvents').textContent = state.events.length;
-      document.getElementById('eventLog').innerHTML = state.events.slice(0, 10)
-        .map(e => `<div class="log-line">${e}</div>`).join('');
-    }
-
-    function switchTab(t) { currentTab = t; renderPhone(); }
-
-    function runDemoVoice(phrase) {
-      currentTab = 'search';
-      searchQuery = phrase;
-      logEvent(`STT local (T15): "${phrase}"`);
-      renderPhone();
-    }
-
-    function applyVoiceLend(query, person) {
-      const match = state.items.find(i => normalizeText(i.name + ' ' + i.syn).includes(normalizeText(query)));
-      if (match) {
-        lastUndo = { itemId: match.id, prevStatus: match.status, prevNote: match.note };
-        match.status = 'lent';
-        match.note = person;
-        logEvent(`Voice lendItem -> ${match.name} = lent (${person})`);
-        renderPhone();
-      }
-    }
-
-    function openItemInIdentify(itemId) {
-      recentHitId = itemId;
-      const item = state.items.find(i => i.id === itemId);
-      if (item && item.boxCode) activeIdentifyBoxCode = item.boxCode;
-      currentTab = 'identify';
-      logEvent(`Selected "${item?.name}" -> ready for NFC/QR/OCR approach`);
-      renderPhone();
-    }
-
-    function simulateApproach(channel, boxCode) {
-      activeIdentifyChannel = channel;
-      activeIdentifyBoxCode = boxCode;
-      currentTab = 'identify';
-      logEvent(`Box ${boxCode} identified via ${channel.toUpperCase()} (P3/T16)`);
-      renderPhone();
-    }
-
-    function simChangeStatus(itemId, newStatus, note) {
-      const it = state.items.find(i => i.id === itemId);
-      if (!it) return;
-      lastUndo = { itemId, prevStatus: it.status, prevNote: it.note, addedId: null };
-      it.status = newStatus;
-      it.note = note;
-      logEvent(`SAVEPOINT updateItemStatus(${it.name} -> ${newStatus}) + crdt_field_clocks`);
-      renderPhone();
-    }
-
-    function simSwapItem(itemId, boxCode) {
-      const it = state.items.find(i => i.id === itemId);
-      if (!it) return;
-      const newId = 'item-swap-' + Date.now();
-      const newName = lang === 'es' ? 'Sierra caladora' : 'Jigsaw';
-      lastUndo = { itemId, prevStatus: it.status, prevNote: it.note, addedId: newId };
-      it.status = 'out';
-      it.note = lang === 'es' ? 'Cambiado' : 'Swapped';
-      state.items.push({ id: newId, boxCode, name: newName, syn: 'sierra jigsaw herramientas tools', status: 'stored', note: '' });
-      logEvent(`Swap: ${it.name} -> out; item_put_in "${newName}" -> ${boxCode}`);
-      renderPhone();
-    }
-
-    function simUndo() {
-      if (!lastUndo) return;
-      const it = state.items.find(i => i.id === lastUndo.itemId);
-      if (it) { it.status = lastUndo.prevStatus; it.note = lastUndo.prevNote; }
-      if (lastUndo.addedId) {
-        const idx = state.items.findIndex(i => i.id === lastUndo.addedId);
-        if (idx >= 0) state.items.splice(idx, 1);
-      }
-      logEvent(`UNDO executed atomically (status restored + replacement tombstoned)`);
-      lastUndo = null;
-      renderPhone();
-    }
-
-    function simAddPhoto() {
-      if (state.captureDraft.photos >= 3) return;
-      state.captureDraft.photos++;
-      logEvent(`ExifStripper (fail-closed): stripped APP1/EXIF & GPS from photo #${state.captureDraft.photos}`);
-      renderPhone();
-    }
-
-    function simTriggerAi() {
-      if (!aiConsentGranted) {
-        document.getElementById('aiConsentModal').classList.add('open');
-        return;
-      }
-      runSimulatedAi();
-    }
-
-    function resolveAiConsent(accepted) {
-      document.getElementById('aiConsentModal').classList.remove('open');
-      if (!accepted) {
-        logEvent('AI consent declined -> continuing in offline manual mode (0 bytes sent)');
-        return;
-      }
-      aiConsentGranted = true;
-      logEvent('AI consent granted (ADR-008 §6) -> sending EXIF-free binary multipart to eu-central-1 -> Vertex AI europe-west1');
-      runSimulatedAi();
-    }
-
-    function runSimulatedAi() {
-      const detected = lang === 'es'
-        ? ['Linterna frontal LED', 'Saco de dormir ligero', 'Navaja multiusos']
-        : ['LED headlamp', 'Lightweight sleeping bag', 'Multi-tool knife'];
-      state.captureDraft.items.push(...detected);
-      logEvent(`VisionProvider (gemini-3.5-flash-lite): 3 objects detected (median conf 0.91)`);
-      renderPhone();
-    }
-
-    function simAddManualItem() {
-      const el = document.getElementById('newManualItem');
-      if (!el || !el.value.trim()) return;
-      state.captureDraft.items.push(el.value.trim());
-      el.value = '';
-      renderPhone();
-    }
-
-    function simSaveBox() {
-      const d = state.captureDraft;
-      if (!d.items.length) return;
-      const code = (d.boxCode || 'D-01').toUpperCase();
-      state.boxes.push({ id: 'box-' + Date.now(), code, name: d.boxName || 'Nueva caja', location: 'Casa', tagId: 'NEW7890K', notes: '' });
-      d.items.forEach((name, idx) => {
-        state.items.push({ id: `item-${Date.now()}-${idx}`, boxCode: code, name, syn: normalizeText(name), status: 'stored', note: '' });
-      });
-      logEvent(`Saved box ${code} (${d.photos} box_layers + ${d.items.length} items) in SQLite FTS5`);
-      state.captureDraft = { boxName: 'Deporte', boxCode: 'D-02', photos: 0, items: [] };
-      searchQuery = d.items[0] || code;
-      currentTab = 'search';
-      renderPhone();
-    }
-
-    function advanceQrStep() {
-      qrStep = qrStep >= 3 ? 1 : qrStep + 1;
-      logEvent(qrStep === 2 ? 'Owner verified SAS 1, registered RLS member FIRST, sealed QR 2' : qrStep === 3 ? 'Invitee verified SAS 2 & key_check_aead (85 B), destroyed ephemeral sk' : 'New ephemeral X25519 QR 1 session started (TTL 300 s)');
-      renderPhone();
-    }
-
-    function runCrdtMergeDemo() {
-      const box = state.boxes[0];
-      box.name = 'Herramientas (Editado Móvil 1)';
-      box.notes = 'Estante inferior (Editado Móvil 2)';
-      const el = document.getElementById('crdtResult');
-      el.style.display = 'block';
-      el.innerHTML = `✅ Converged (0 overwrites):<br/>• boxes.name = "${box.name}" [HLC dev-1]<br/>• boxes.notes = "${box.notes}" [HLC dev-2]`;
-      logEvent('CRDT LWW column merge: Phone 1 (name) + Phone 2 (notes) converged identically');
-      renderPhone();
-    }
-
-    function toggleAirplane() {
-      airplaneMode = !airplaneMode;
-      const pill = document.getElementById('simNetPill');
-      pill.classList.toggle('offline', airplaneMode);
-      pill.textContent = airplaneMode ? I18N[lang].pillOffline : I18N[lang].pillOnline;
-      document.querySelector('#btnAirplane span').textContent = airplaneMode ? I18N[lang].btnAirplaneOff : I18N[lang].btnAirplane;
-      logEvent(airplaneMode ? 'Airplane Mode ON: SQLite FTS5 + voice grammar 100% operational offline' : 'Online: E2EE delta sync ready (eu-central-1)');
-      renderPhone();
-    }
-
-    function exportLiveJson() {
-      const payload = JSON.stringify({ format_version: 1, exported_at: new Date().toISOString(), boxes: state.boxes, items: state.items }, null, 2);
-      const blob = new Blob([payload], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'box_and_find_export_demo.json';
-      a.click();
-      logEvent('T18 Exported portable JSON archive (RGPD Art. 20)');
-    }
-
-    function toggleTheme() {
-      const html = document.documentElement;
-      const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
-      html.dataset.theme = next;
-      document.getElementById('btnTheme').textContent = next === 'dark' ? '☀️' : '🌙';
-    }
-
-    function toggleLang() {
-      lang = lang === 'es' ? 'en' : 'es';
-      document.documentElement.lang = lang;
-      document.getElementById('btnLang').textContent = lang === 'es' ? 'EN' : 'ES';
-      applyI18n();
-      renderPhone();
-    }
-
-    function applyI18n() {
-      const dict = I18N[lang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.innerHTML = dict[key];
-      });
-      const pill = document.getElementById('simNetPill');
-      pill.textContent = airplaneMode ? dict.pillOffline : dict.pillOnline;
-    }
-
-    applyI18n();
-    renderPhone();
-  </script>
+function show(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === id));
+  document.querySelector('#' + id + ' textarea, #' + id + ' input:not([type=file])').focus();
+}
+function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 2400); }
+function preview(inp) {
+  const f = inp.files[0]; if (!f) return;
+  shot = URL.createObjectURL(f);
+  document.getElementById('cam').innerHTML = '<img src="' + shot + '" alt="" /> ¡Foto lista!';
+}
+function save() {
+  const what = document.getElementById('sWhat').value.trim();
+  const where = document.getElementById('sWhere').value.trim() || 'En casa';
+  if (!what) { toast('Dime qué hay dentro 🙂'); return; }
+  boxes.push({ name: 'Caja ' + (boxes.length + 1), where, items: norm(what), photo: shot, emoji: '📦' });
+  toast('¡Guardada como Caja ' + boxes.length + '! 🎉');
+  document.getElementById('sWhat').value = ''; document.getElementById('sWhere').value = '';
+  shot = null; document.getElementById('cam').innerHTML = '<input type="file" accept="image/*" capture="environment" hidden onchange="preview(this)" />📷 Haz una foto de la caja';
+}
+function ask(t) { document.getElementById('q').value = t; find(); }
+function find() {
+  const words = norm(document.getElementById('q').value).split(/\s+/).filter(w => w.length > 2 && !['las','los','del','una','unos','donde','esta','estan'].includes(w));
+  const ans = document.getElementById('ans'), photo = document.getElementById('photo'), pin = document.getElementById('pin'), img = document.getElementById('pimg');
+  if (!words.length) return;
+  let best = null, score = 0;
+  for (const b of boxes) { const s = words.filter(w => norm(b.items).includes(w)).length; if (s > score) { score = s; best = b; } }
+  photo.style.display = ans.style.display = 'block';
+  if (!best) { photo.style.display = 'none'; ans.innerHTML = 'Mmm… no lo encuentro 🙈<small>Prueba con otra palabra o guárdalo primero.</small>'; return; }
+  img.src = best.photo || 'casa.jpg';
+  if (best.x) { pin.style.display = 'block'; pin.style.left = best.x + '%'; pin.style.top = best.y + '%'; } else pin.style.display = 'none';
+  ans.innerHTML = best.emoji + ' Está en la <b>' + best.name + '</b><small>' + best.where + '</small>';
+}
+function listen(id, then) {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { toast('Tu navegador no permite dictar 🎙️'); return; }
+  const r = new R(); r.lang = 'es-ES';
+  r.onresult = e => { document.getElementById(id).value = e.results[0][0].transcript; if (then) then(); };
+  r.start(); toast('Te escucho… 👂');
+}
+</script>
 </body>
 </html>
