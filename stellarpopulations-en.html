@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="favicon_cabra.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StellarPopulations, free PixInsight script · CabraSpace</title>
+  <meta name="description" content="Free PixInsight script: the HR diagram of the stars in your image from Gaia, with their distance, luminosity, temperature, population and class, linked to your photo.">
+  <meta name="cabra:og-image" content="https://cabraspace.com/atlas/img/sp/sp-miniatura-en.jpg">
+  <!-- ATLAS-PAGE: generada por tools/build_atlas.py; editar ahí y re-ejecutar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261220b">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261220b">
+  <!-- SEO-AUTO-BEGIN (generado por tools/seo_inject.py; no editar a mano) -->
+  <link rel="canonical" href="https://cabraspace.com/stellarpopulations-en.html">
+  <link rel="alternate" hreflang="es" href="https://cabraspace.com/stellarpopulations.html">
+  <link rel="alternate" hreflang="en" href="https://cabraspace.com/stellarpopulations-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://cabraspace.com/stellarpopulations.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CabraSpace">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://cabraspace.com/stellarpopulations-en.html">
+  <meta property="og:title" content="StellarPopulations, free PixInsight script · CabraSpace">
+  <meta property="og:description" content="Free PixInsight script: the HR diagram of the stars in your image from Gaia, with their distance, luminosity, temperature, population and class, linked to your photo.">
+  <meta property="og:image" content="https://cabraspace.com/atlas/img/sp/sp-miniatura-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="StellarPopulations, free PixInsight script · CabraSpace">
+  <meta name="twitter:description" content="Free PixInsight script: the HR diagram of the stars in your image from Gaia, with their distance, luminosity, temperature, population and class, linked to your photo.">
+  <meta name="twitter:image" content="https://cabraspace.com/atlas/img/sp/sp-miniatura-en.jpg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/stellarpopulations-en.html", "name": "StellarPopulations, free PixInsight script · CabraSpace", "description": "Free PixInsight script: the HR diagram of the stars in your image from Gaia, with their distance, luminosity, temperature, population and class, linked to your photo.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomy"}, {"@type": "Thing", "name": "Astrophotography"}, {"@type": "Thing", "name": "Exoplanet transits"}, {"@type": "Thing", "name": "Image processing"}]}}</script>
+  <!-- SEO-AUTO-END -->
+</head>
+<body>
+  <script>
+    if (localStorage.getItem('night-vision') === 'enabled') { document.body.classList.add('night-vision'); }
+  </script>
+  <div class="hoja" data-marco><div class="hoja-in">
+  <header id="navbar" class="cab">
+    <!-- NAV-AUTO: cabecera, cajón y pie generados por tools/sync_nav.py; editar ahí y re-ejecutar -->
+    <a class="cab-salto" href="#contenido">Skip to content</a>
+    <svg class="cab-filtros" width="0" height="0" aria-hidden="true" focusable="false"><filter id="cb-noche" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.17 0.57 0.06 0 0  0.008 0.028 0.003 0 0  0 0 0 0 0  0 0 0 1 0"></feColorMatrix></filter></svg>
+    <div class="cab-bar">
+      <a href="en.html" class="cab-logo" aria-label="CabraSpace, home"><img src="atlas/img/logo-gold.png" alt="" width="30" height="36"><span>CabraSpace</span></a>
+      <nav class="cab-nav" aria-label="Main"><a href="observaciones-en.html" class="cab-l">Observations</a><a href="bitacora-en.html" class="cab-l">Logbook</a><a href="cabrascripts-en.html" class="cab-l" aria-current="true">PixInsight scripts</a></nav>
+      <div class="cab-r">
+        <a href="herramientas-en.html" class="cab-hw" aria-label="Web tools"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg><span>Web tools</span></a>
+        <button class="ic cab-noche" type="button" aria-label="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+        <span class="cab-lang" role="group" aria-label="Language"><a href="stellarpopulations.html" lang="es" hreflang="es">ES</a><span aria-hidden="true">·</span><a href="stellarpopulations-en.html" lang="en" hreflang="en" aria-current="true">EN</a></span>
+        <button class="ic cab-burger" type="button" aria-label="Open menu" data-open="Open menu" data-close="Close menu" aria-controls="atlas-drawer" aria-expanded="false"><svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+      </div>
+    </div>
+    <div class="cab-cajon" id="atlas-drawer" hidden>
+      <nav aria-label="Sections"><a href="herramientas-en.html" class="cab-cl"><i>I.</i><b>Web tools</b><small>Use them now · nothing to install</small></a><a href="observaciones-en.html" class="cab-cl"><i>II.</i><b>Observations</b><small>Photography · Measurements</small></a><a href="bitacora-en.html" class="cab-cl"><i>III.</i><b>Logbook</b><small>News</small></a><a href="cabrascripts-en.html" class="cab-cl" aria-current="true"><i>IV.</i><b>PixInsight scripts</b><small>To install in PixInsight</small></a></nav>
+      <div class="cab-cajon-pie"><span class="cab-lang" role="group" aria-label="Language"><a href="stellarpopulations.html" lang="es" hreflang="es">ES</a><span aria-hidden="true">·</span><a href="stellarpopulations-en.html" lang="en" hreflang="en" aria-current="true">EN</a></span></div>
+    </div>
+    <div class="filete" aria-hidden="true"></div>
+  </header>
+  <main id="contenido" tabindex="-1" data-meridiano="ambiente">
+
+<div class="wrap">
+  <div class="pag-cab prog-cab">
+    <div class="pag-tx">
+      <a class="miga" href="cabrascripts-en.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>PixInsight scripts</a>
+      <p class="cartela cartela--l26 cartela--larga cartela--l40">Tabula IV <i>·</i> Nº III<span class="cartela-l"> <i>·</i> HR diagram and populations</span></p>
+      <h1 class="tit-1">Stellar<em class="gi">Populations</em></h1>
+      <p class="entradilla">Which stars in your photo are young, which are dying giants, which are dead white dwarfs, and how old is that cluster? The Hertzsprung-Russell diagram tells you: where a star sits on it says what stage of its life it is in. StellarPopulations draws it inside PixInsight with the stars of your plate-solved image, linked to your photo, and tells you for every star with a reliable distance how far it is, how bright and how hot it really is and where in the Milky Way it comes from.</p>
+      <a class="btn" href="#install">How to install it<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+    <div class="pag-grab"><span class="grab grab-hr" aria-hidden="true"></span></div>
+  </div>
+</div>
+<div class="filete" aria-hidden="true"></div>
+
+<section class="sec">
+  <div class="wrap">
+    <figure class="lam-natural fd-anim">
+      <div class="lam-marco"><video class="video video--16x9" data-bucle muted loop playsinline controls preload="metadata" poster="atlas/img/sp/sp-vuelo-en.jpg" width="960" height="540" aria-label="Animation: the camera travels in 3D through the HR diagram of the stars in the photo of the Bubble nebula, with the distance as the third axis; it stops at the nearest star, 209 light years away, crosses the cloud of stars and reaches the next stop"><source src="atlas/img/sp/sp-vuelo-en.webm" type="video/webm"><source src="atlas/img/sp/sp-vuelo-en.mp4" type="video/mp4"></video>
+        <button type="button" class="ic fd-anim-bt is-paused" aria-label="Play the animation" data-pause="Pause the animation" data-play="Play the animation" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"></path></svg></button></div>
+      <figcaption class="fig-pie"><b>Fig. I.</b> A stretch of «Grand tour», one of the flights through the 3D HR diagram that StellarPopulations records: a stop at each remarkable star of the photo of Caldwell 11, the Bubble nebula.</figcaption>
+    </figure>
+    <div class="duo det">
+      <div class="col">
+        <div class="prosa">
+          <h2><span class="h-n">I.</span> What it <em class="gi">does</em></h2>
+          <ul>
+            <li>For every star with a reliable distance: where it falls in the HR diagram (colour against true brightness), in 2D or in 3D with the distance as the third axis.</li>
+            <li>How much it really shines (its luminosity, corrected for the distance), its temperature and its radius.</li>
+            <li>Its probable population (thin disc, thick disc or halo), from its motion and its height above the plane of the Galaxy, and its probable evolutionary class: main sequence, subgiant, red giant, red clump, white dwarf…</li>
+            <li>The photo and the diagram, linked: a click on a star marks it in both and opens its card, with its Gaia BP/RP (XP) spectrum next to the colour of a black body at its temperature.</li>
+            <li>Optional layers: the age of a cluster with PARSEC isochrones, variable stars with their Gaia light curve, binaries, visual doubles and stars with known planets, with the system drawn to scale.</li>
+            <li>Five videos: four flights through the HR diagram in 3D («Dive», «Orbit», «Grand tour», «My flight») and «The Galaxy in time», the stars of the photo along their orbits from the Big Bang to today (illustrative: today’s orbits in today’s Galaxy).</li>
+          </ul>
+          <p>It only uses the stars your photo reaches: it estimates down to which magnitude the photo goes and leaves out the ones that do not stand out in it. Population and class are always probable: statistical estimates from the Gaia data, not a measurement of each star. And without «Correct for dust» (it needs the network), reddened stars look cooler and fainter than they are.</p>
+
+          <h2 id="install"><span class="h-n">II.</span> How to <em class="gi">install</em> it</h2>
+          <ol class="pasos">
+            <li>In PixInsight, open <b>Resources › Updates › Manage Repositories</b> and click <b>Add</b>.</li>
+            <li>Paste this address:
+              <div class="copiar"><code id="repo">https://<wbr>raw.githubusercontent.com/<wbr>Ninocabra/<wbr>CabraSpace/<wbr>main/<wbr></code><button type="button" data-copiar="repo" data-ok="Copied" data-mal="Could not copy: the address is selected; copy it with Ctrl+C (⌘C on a Mac)." hidden>Copy</button></div>
+              <span class="copiar-st" role="status" id="repo-st"></span></li>
+            <li>Click <b>Resources › Updates › Check for Updates</b>.</li>
+            <li>Restart PixInsight.</li>
+            <li>Open it from <b>Script › CabraSpace › StellarPopulations</b>.</li>
+          </ol>
+          <p>If you already have the CabraSpace repository for another script, start at step 3.</p>
+
+          <h2><span class="h-n">III.</span> What it <em class="gi">needs</em></h2>
+          <ul>
+            <li>PixInsight 1.9.6 build 1723 or later.</li>
+            <li>An image with an astrometric solution. If it has none, StellarPopulations calls ImageSolver; the solution is left in the open image: save it if you want to keep it.</li>
+            <li>A Gaia database in PixInsight, DR4 or DR3. Without a local database, the stars are asked to Gaia DR3 over the network (slower).</li>
+            <li>A network connection: required without a local Gaia database; otherwise recommended. With it there arrive the real parallax errors, the Bailer-Jones distances, the radial velocities, the dust maps and the layers.</li>
+            <li>Any image will do, colour or black and white, linear or stretched; a linear colour image calibrated with SPCC gives the best colours measured in your own photo.</li>
+            <li>ffmpeg, optional and chosen by you, only for the videos in MP4; by default they come out as AVI, with no external program.</li>
+            <li>Tested on Windows. Not yet tested on macOS or Linux.</li>
+          </ul>
+
+          <h2><span class="h-n">IV.</span> Gaia and your <em class="gi">data</em></h2>
+          <p>The stars come from PixInsight’s Gaia DR4 database if it is registered; if not, from local Gaia DR3 and, with no local database, from Gaia DR3 over the network. The window says which release each value comes from: «Gaia DR4», «Gaia DR3» or «Gaia DR4 + DR3».</p>
+          <p>Clicking the name of a star opens its page in SIMBAD, in Wikipedia when there is an article or, when SIMBAD does not have it, in Aladin Lite (in your usual browser).</p>
+          <p>Only queries with coordinates go over the network (the centre and radius of your photo, or the identifiers of a few stars): never your image, no personal data and no usage statistics. All over HTTPS.</p>
+          <p>The full list of servers, the credits of the data and their licences are in its help and in THIRD_PARTY.txt.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="caps">Technical details</span>
+        <dl class="ficha">
+          <div><dt>Version</dt><dd>1.0.0</dd></div>
+          <div><dt>Price</dt><dd>Free</dd></div>
+          <div><dt>Signed by</dt><dd>CabraSpace · Certified PixInsight Developer</dd></div>
+          <div><dt>Interface</dt><dd>EN and ES</dd></div>
+          <div><dt>Help</dt><dd>EN and ES · the script’s «?» button</dd></div>
+          <div><dt>Source</dt><dd><a href="https://github.com/Ninocabra/CabraSpace" target="_blank" rel="noopener noreferrer">github.com/<wbr>Ninocabra/<wbr>CabraSpace</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--pegada" aria-label="Screenshots">
+  <div class="wrap">
+    <div class="fd-figs">
+      <figure class="fig lam-natural">
+        <a class="lam-marco" href="atlas/img/sp/sp_inicio_en.webp" target="_blank" rel="noopener" data-lupa data-w="2000" data-h="1059"><img src="atlas/img/sp/sp_inicio_en_rec.webp" alt="StellarPopulations screenshot with M 82 analysed: the photo on the left and, on the right, the HR diagram of the field stars with a distance, the empty star card and the populations of the field" width="1420" height="795" loading="lazy"></a>
+        <figcaption class="fig-pie"><b>Fig. II.</b> M 82, a photo by the author, as the window looks after «Analyse the stars»: the clean photo on the left and the HR diagram of the 500 stars of the field with a distance.</figcaption>
+      </figure>
+      <figure class="fig lam-natural">
+        <a class="lam-marco" href="atlas/img/sp/sp_mapa_en.webp" target="_blank" rel="noopener" data-lupa data-w="2000" data-h="1059"><img src="atlas/img/sp/sp_mapa_en_rec.webp" alt="StellarPopulations screenshot: the M 82 photo in grey with each star with a distance drawn as a disc, larger the more luminous and with the colour of a black body at its temperature" width="1000" height="640" loading="lazy"></a>
+        <figcaption class="fig-pie"><b>Fig. III.</b> «False colour (L–Teff)» on M 82: each star with a distance is a disc; the larger, the more luminous, and its colour is that of a black body at its temperature (almost all orange: cool foreground stars of our Galaxy).</figcaption>
+      </figure>
+      <figure class="fig lam-natural">
+        <a class="lam-marco" href="atlas/img/sp/sp_ficha_en.webp" target="_blank" rel="noopener" data-lupa data-w="2000" data-h="1059"><img src="atlas/img/sp/sp_ficha_en_rec.webp" alt="StellarPopulations screenshot: the HR diagram with a red giant marked and its card, with temperature, distance, luminosity, radius, population and its Gaia BP/RP spectrum next to a black body" width="1000" height="790" loading="lazy"></a>
+        <figcaption class="fig-pie"><b>Fig. IV.</b> HIP 48486, a red giant about 1,120 light years away in the field of M 82: its card and its BP/RP spectrum (Gaia XP) with the black body that fits it best.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="pie">
+    <div class="filete" aria-hidden="true"></div>
+    <div class="pie-in">
+      <div class="pie-g">
+        <figure><blockquote class="pie-cita" lang="la">Caelum videre.</blockquote><figcaption><p class="pie-tr">To behold the skies.</p><span class="caps pie-src">Ovid · Metamorphoses I, 85 · tr. Brookes More, 1922</span></figcaption></figure>
+        <div class="pie-enl"><a class="btn-linea" href="https://www.youtube.com/@CabraSpace" target="_blank" rel="noopener noreferrer">YouTube · @CabraSpace</a><a class="btn-linea" href="mailto:info@cabraspace.com">Contact</a></div>
+      </div>
+      <div class="pie-base"><span class="pie-marca"><img src="atlas/img/logo-gold.png" alt="" width="22" height="26"><span class="caps">CabraSpace · MMXXVI</span></span><nav class="pie-nav" aria-label="Footer"><a href="herramientas-en.html">Web tools</a><a href="observaciones-en.html">Observations</a><a href="bitacora-en.html">Logbook</a><a href="cabrascripts-en.html" aria-current="true">PixInsight scripts</a></nav></div>
+    </div>
+  </footer>
+  </div></div><!-- /hoja -->
+  <script src="atlas/lupa.js?v=20261213a" defer></script>
+  <script>
+  (function () {
+    /* the looping flight (G1 of the Gemini review, 13-12-2026): no autoplay attribute; this script starts it only without «reduce
+       motion», follows that setting live, and gives it a pause / play button (WCAG 2.2.2). Without JS: the native controls. */
+    var v = document.querySelector('video[data-bucle]'), bt = document.querySelector('.fd-anim-bt');
+    if (v && bt) {
+      var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null, chose = false;
+      v.controls = false; bt.hidden = false;
+      var sync = function () {
+        bt.classList.toggle('is-paused', v.paused);
+        bt.setAttribute('aria-label', bt.getAttribute(v.paused ? 'data-play' : 'data-pause'));
+      };
+      var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () { v.pause(); sync(); }); };   /* H2: no source -> «Play», not «Pause» */
+      var auto = function () {
+        if (chose) return;                                   /* the reader's own choice wins over the setting */
+        if (mq && mq.matches) { v.pause(); if (v.currentTime > 0) v.load(); }   /* load(): back to the poster, not a frozen frame */
+        else play();
+        sync();                                              /* load() drops the queued «pause» event: label it here */
+      };
+      bt.addEventListener('click', function () { chose = true; if (v.paused) play(); else v.pause(); });
+      v.addEventListener('play', sync); v.addEventListener('pause', sync);
+      /* H2: if every source fails, play() never settles (networkState NO_SOURCE) and v.paused stays false: the error of the
+         last <source> is the signal; pause so the button offers «Play» */
+      var last = v.querySelector('source:last-of-type');
+      if (last) last.addEventListener('error', function () { v.pause(); sync(); });
+      if (mq) { if (mq.addEventListener) mq.addEventListener('change', auto); else if (mq.addListener) mq.addListener(auto); }
+      auto(); sync();
+    }
+    /* copy button of the repository address (G3, G5): the clipboard API if there is one, else (or if it refuses) select the address
+       and try the old copy command; if that fails too, say so and leave it selected. The status is emptied first so that a second
+       press is announced again. */
+    document.querySelectorAll('[data-copiar]').forEach(function (b) {
+      var src = document.getElementById(b.getAttribute('data-copiar')), st = document.getElementById(b.getAttribute('data-copiar') + '-st');
+      if (!src) return;
+      var label = b.textContent, t, t2; b.hidden = false;
+      /* H3: on success the button says it and the live region (hidden, takes no room) announces it; only a failure shows text */
+      var say = function (msg, ok) {
+        clearTimeout(t); clearTimeout(t2);
+        b.textContent = ok ? b.getAttribute('data-ok') : label;
+        if (st) { st.textContent = ''; st.classList.toggle('copiar-st--mal', !ok); t2 = setTimeout(function () { st.textContent = msg; }, 60); }
+        if (ok) t = setTimeout(function () { b.textContent = label; if (st) st.textContent = ''; }, 2200);
+      };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(src); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        if (ok) s.removeAllRanges();                         /* copied: the selection has done its job */
+        say(b.getAttribute(ok ? 'data-ok' : 'data-mal'), ok);
+      };
+      b.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText)
+          navigator.clipboard.writeText(src.textContent.trim()).then(function () { say(b.getAttribute('data-ok'), true); }, fallback);
+        else fallback();
+      });
+    });
+  })();
+  </script>
+  <script src="atlas/atlas2.js?v=20261220b"></script>
+</body>
+</html>

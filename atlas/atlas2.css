@@ -275,6 +275,7 @@ a.lnk:focus-visible svg, a.serie:focus-visible .lnk svg, a.herr:focus-visible .h
 .grab-astrolabio { --m: url(img/astrolabio.svg); aspect-ratio: 400 / 470; }
 .grab-profundidad { --m: url(img/profundidad-planos.svg); aspect-ratio: 400 / 440; }   /* FieldDepth3D: planos sucesivos (tools/grabado_planos.py) */
 .grab-espectro { --m: url(img/espectro-prisma.svg); aspect-ratio: 400 / 440; }   /* StellarChemistry: la luz de una estrella en un prisma (tools/grabado_espectro.py) */
+.grab-hr { --m: url(img/hr-diagrama.svg); aspect-ratio: 400 / 440; }   /* StellarPopulations: el diagrama HR (tools/grabado_hr.py) */
 .grab-octante { --m: url(img/octante.svg); aspect-ratio: 340 / 400; }
 .grab-refractor { --m: url(img/refractor.svg); aspect-ratio: 450 / 460; }
 .grab-cupula { --m: url(img/cupula.svg); aspect-ratio: 480 / 458; }
@@ -1150,6 +1151,11 @@ a.yt:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
 .scr .herr-d { max-width: 470px; margin-bottom: 26px; font-size: 16px; line-height: 1.6; }
 .scr-instalar .prosa { max-width: 32em; }        /* como .det .prosa, sin la segunda columna vacia (revision Gemini H8, 17-XII) */
 #instalar { scroll-margin-top: 24px; }
+/* tres por fila en pantalla ancha (20-XII-2026, con StellarPopulations: con dos, el tercero dejaba media fila vacia a 1440) */
+@media (min-width: 1280px) {
+  .scr-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scr .herr-t { font-size: clamp(26px, 2.1vw, 32px); }
+}
 @media (max-width: 760px) { .scr-lista { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 @media (max-width: 700px) { .scr .herr-d { max-width: none; margin-bottom: 0; } }   /* H8: el boton ya lleva su margen arriba (§17) */
 /* capturas de la ayuda, una por fila y recortadas a lo que explica su pie (_rec.webp, ~1370 px): a 1440 se ven casi a su tamano */

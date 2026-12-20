@@ -6,7 +6,7 @@ Genera las páginas Atlas de la web (ES y EN) a partir de:
 Páginas que genera (y su gemela -en / en.html):
   index.html · observaciones.html · herramientas.html · bitacora.html (+ programas*.html: redirección)
   cabrascripts.html: el catálogo de Scripts PixInsight (17-12-2026: lista de scripts + cómo instalar el repositorio, #instalar)
-  fielddepth3d.html · stellarchemistry.html: una página por script (SCRIPTS; la de FieldDepth3D fue cabrascripts del 13 al 17-12)
+  fielddepth3d.html · stellarchemistry.html · stellarpopulations.html: una página por script (SCRIPTS; la de FieldDepth3D fue cabrascripts del 13 al 17-12)
   eclipse-2026.html · una ficha por observación (cielo-*.html, transito-*.html)
 
 Después ejecuta SIEMPRE, en este orden y desde la raíz del repo:
@@ -752,8 +752,8 @@ def build_home(lang, obs):
       <span class="grab grab-profundidad" aria-hidden="true"></span>
       <div>
         <h2 id="t-scr">{T('<em class="gi">Scripts PixInsight</em>', '<em class="gi">PixInsight scripts</em>')(lang)}</h2>
-        <p>{T("<b>FieldDepth3D</b>, para volar en 3D por el campo de tu foto con cada objeto a su distancia real, y <b>StellarChemistry</b>, para leer la química, la edad y la órbita de sus estrellas. Gratis, para instalar en PixInsight.",
-              "<b>FieldDepth3D</b>, to fly in 3D through the field of your photo with every object at its real distance, and <b>StellarChemistry</b>, to read the chemistry, age and orbit of its stars. Free, to install in PixInsight.")(lang)}</p>
+        <p>{T("<b>FieldDepth3D</b>, para volar en 3D por el campo de tu foto con cada objeto a su distancia real; <b>StellarChemistry</b>, para leer la química, la edad y la órbita de sus estrellas, y <b>StellarPopulations</b>, para ver su diagrama HR y sus poblaciones. Gratis, para instalar en PixInsight.",
+              "<b>FieldDepth3D</b>, to fly in 3D through the field of your photo with every object at its real distance; <b>StellarChemistry</b>, to read the chemistry, age and orbit of its stars; and <b>StellarPopulations</b>, to see their HR diagram and their populations. Free, to install in PixInsight.")(lang)}</p>
       </div>
       <a class="lnk" href="{fname(SCRIPTS_INDEX, lang)}">{T("Ver los scripts", "See the scripts")(lang)}{ARROW}</a>
     </div>
@@ -1025,7 +1025,7 @@ WORKSHOP = [  # name, description, short subject (home line), subject (card labe
 # top, then, once, how to add the CabraSpace repository to PixInsight (anchor #instalar in both languages: links outside the site
 # point there; the EN page also keeps #install, the anchor of its old FieldDepth3D page). Each script has its own page with
 # everything about it (build_script_page): fielddepth3d(-en).html (the content cabrascripts had from 13-12 to 17-12) and
-# stellarchemistry(-en).html. Facts only from each script's own help (.pidoc, figure captions) and the briefs: nothing invented here.
+# stellarchemistry(-en).html and stellarpopulations(-en).html (20-12-2026). Facts only from each script's own help (.pidoc, figure captions) and the briefs: nothing invented here.
 # A new script: its spec in SCRIPTS (and its media in atlas/img/<prefix>/), its page name in the «scr» prefix of tools/sync_nav.py.
 SCRIPTS_INDEX = "cabrascripts.html"
 SCRIPTS_REPO = "https://raw.githubusercontent.com/Ninocabra/CabraSpace/main/"
@@ -1086,6 +1086,38 @@ SC_FIGS = [
        "Frame of the video «The Galaxy through time»: the orbits of the stars of the M 67 field around the galactic centre, with a clock showing 9.3 billion years ago"),
      T("«La Galaxia en el tiempo», uno de los tres vídeos que graba el script: las estrellas del campo de M 67 nacen y recorren sus órbitas por la Vía Láctea. Aquí, hace 9,3 mil millones de años, la fusión con Sequoia.",
        "«The Galaxy through time», one of the three videos the script records: the stars of the M 67 field are born and travel along their orbits round the Milky Way. Here, 9.3 billion years ago, the Sequoia merger.")),
+]
+
+SP_PAGE = "stellarpopulations.html"
+SP_DIR = "atlas/img/sp/"
+# What it holds (20-12-2026): sp-vuelo-<lang>.webm/.mp4/.jpg = a stretch of the «Grand tour» flight through the 3D HR diagram of
+# Caldwell 11 (the Bubble nebula, the author's photo), cut from the 30 s teaser of each language (CabraScripts, release-sp-100:
+# CabraStars/video/out/StellarPopulations_teaser30_<ES|EN>.mp4, 15.1-22.6 s, 960x540, muted, two-pass 1 Mbit/s vp9 / h264 (the
+# point cloud does not compress at constant quality under 1 MB), 0.35 s fade at both ends; poster at 17.8 s, the stop «the nearest»);
+# both languages show the nearest star and arrive at the next stop (EN «the hottest», ES «the largest»: the tour picks its stops
+# from the data, see CabraStars/video/INFORME_teaser30.md). sp-miniatura-<lang>.jpg = a web thumbnail made for the catalogue card
+# and the social image (photo pane of the teaser at 5.6 s, C11 with its Gaia stars; there is no YouTube thumbnail yet: when there
+# is one, it replaces this file). sp_inicio / sp_mapa / sp_ficha = the help's figures (CabraStars/doc/images/sp_<name>_<lang>.webp,
+# 2000 px, M 82, the author's photo) and _rec.webp = the zone the caption explains.
+# YouTube (20-12-2026): the StellarPopulations videos are NOT uploaded yet. Empty ids: no video block and no link (no dead links).
+SP_TEASER = {"es": "", "en": ""}
+SP_MANUAL = ""
+SP_FIGS = [  # captions from the help's figure captions (StellarPopulations.pidoc / _es.pidoc)
+    ("sp_inicio",
+     T("Captura de StellarPopulations con M 82 analizada: la foto a la izquierda y, a la derecha, el diagrama HR de las estrellas del campo con distancia, la ficha vacía y las poblaciones del campo",
+       "StellarPopulations screenshot with M 82 analysed: the photo on the left and, on the right, the HR diagram of the field stars with a distance, the empty star card and the populations of the field"),
+     T("M 82, una foto del autor, tal como queda la ventana tras «Analizar las estrellas»: la foto limpia a la izquierda y el diagrama HR de las 500 estrellas del campo con distancia.",
+       "M 82, a photo by the author, as the window looks after «Analyse the stars»: the clean photo on the left and the HR diagram of the 500 stars of the field with a distance.")),
+    ("sp_mapa",
+     T("Captura de StellarPopulations: la foto de M 82 en gris con cada estrella con distancia dibujada como un disco, mayor cuanto más luminosa y del color de un cuerpo negro a su temperatura",
+       "StellarPopulations screenshot: the M 82 photo in grey with each star with a distance drawn as a disc, larger the more luminous and with the colour of a black body at its temperature"),
+     T("«Falso color (L–Teff)» sobre M 82: cada estrella con distancia es un disco; cuanto mayor, más luminosa, y su color es el de un cuerpo negro a su temperatura (casi todas naranjas: estrellas frías de primer plano de nuestra Galaxia).",
+       "«False colour (L–Teff)» on M 82: each star with a distance is a disc; the larger, the more luminous, and its colour is that of a black body at its temperature (almost all orange: cool foreground stars of our Galaxy).")),
+    ("sp_ficha",
+     T("Captura de StellarPopulations: el diagrama HR con una gigante roja marcada y su ficha, con temperatura, distancia, luminosidad, radio, población y su espectro BP/RP de Gaia junto a un cuerpo negro",
+       "StellarPopulations screenshot: the HR diagram with a red giant marked and its card, with temperature, distance, luminosity, radius, population and its Gaia BP/RP spectrum next to a black body"),
+     T("HIP 48486, una gigante roja a unos 1 120 años luz en el campo de M 82: su ficha y su espectro BP/RP (Gaia XP) con el cuerpo negro que mejor lo ajusta.",
+       "HIP 48486, a red giant about 1,120 light years away in the field of M 82: its card and its BP/RP spectrum (Gaia XP) with the black body that fits it best.")),
 ]
 
 # One spec per published script, in the order of the catalogue (Nº I, Nº II…). Everything its page and its catalogue card say.
@@ -1188,6 +1220,72 @@ SCRIPTS = [
         "title": T("StellarChemistry, script gratuito para PixInsight · CabraSpace", "StellarChemistry, free PixInsight script · CabraSpace"),
         "desc": T("Script gratuito para PixInsight: la química de las estrellas de tu imagen (metalicidad, edad, población y órbita) desde Gaia, GALAH, APOGEE y LAMOST, con la fuente de cada dato.",
                   "Free PixInsight script: the chemistry of the stars in your image (metallicity, age, population and orbit) from Gaia, GALAH, APOGEE and LAMOST, with the source of every value."),
+    },
+    {
+        # Facts: StellarPopulations.pidoc / StellarPopulations_es.pidoc of the release-sp-100 worktree (20-12-2026): brief, Description,
+        # Requirements, How to open it, Network external programs and files, Which Gaia release, Limitations; and the package
+        # description (tools/cpd/release.py, StellarPopulations). The clip is Caldwell 11, the figures M 82: both the author's photos.
+        "name": "StellarPopulations", "name_html": 'Stellar<em class="gi">Populations</em>', "page": SP_PAGE, "dir": SP_DIR, "prefix": "sp",
+        "version": "1.0.0", "grab": "hr", "subject": T("Diagrama HR y poblaciones", "HR diagram and populations"),
+        # Nino, 20-12-2026: the first thing read says what the HR diagram is FOR (same sentences as the Facebook and YouTube texts);
+        # the card carries a short form of them
+        "card": T("¿Qué estrellas de tu foto son jóvenes, gigantes o enanas blancas? Te lo dice su diagrama HR: el lugar de cada una dice en qué fase de su vida está.",
+                  "Which stars in your photo are young, giants or white dwarfs? Their HR diagram tells you: where each one sits says what stage of its life it is in."),
+        "lede": T("¿Qué estrellas de tu foto son jóvenes, cuáles son gigantes a punto de morir, cuáles enanas blancas ya muertas, y qué edad tiene ese cúmulo? Te lo dice el diagrama de Hertzsprung-Russell: el lugar que ocupa una estrella en él dice en qué fase de su vida está. StellarPopulations lo dibuja dentro de PixInsight con las estrellas de tu imagen astrométricamente resuelta, enlazado con tu foto, y te dice de cada estrella con distancia fiable a qué distancia está, cuánto brilla y qué temperatura tiene de verdad y de qué parte de la Vía Láctea viene.",
+                  "Which stars in your photo are young, which are dying giants, which are dead white dwarfs, and how old is that cluster? The Hertzsprung-Russell diagram tells you: where a star sits on it says what stage of its life it is in. StellarPopulations draws it inside PixInsight with the stars of your plate-solved image, linked to your photo, and tells you for every star with a reliable distance how far it is, how bright and how hot it really is and where in the Milky Way it comes from."),
+        # frames looked at (20-12-2026): the box of the 3D HR diagram turning, the stop «the nearest · 209 ly» with its plate, the
+        # camera through the cloud and the next stop (EN «the hottest», ES «the largest»); the teaser's own title on top
+        "anim_alt": T("Animación: la cámara recorre en 3D el diagrama HR de las estrellas de la foto de la nebulosa de la Burbuja, con la distancia como tercer eje; se para en la estrella más cercana, a 209 años luz, cruza la nube de estrellas y llega a la parada siguiente",
+                      "Animation: the camera travels in 3D through the HR diagram of the stars in the photo of the Bubble nebula, with the distance as the third axis; it stops at the nearest star, 209 light years away, crosses the cloud of stars and reaches the next stop"),
+        "anim_cap": T("Un tramo de «El gran viaje», uno de los vuelos por el diagrama HR en 3D que graba StellarPopulations: una parada en cada estrella notable de la foto de Caldwell 11, la nebulosa de la Burbuja.",
+                      "A stretch of «Grand tour», one of the flights through the 3D HR diagram that StellarPopulations records: a stop at each remarkable star of the photo of Caldwell 11, the Bubble nebula."),
+        "does": [
+            T("Para cada estrella con distancia fiable: dónde cae en el diagrama HR (color frente a brillo verdadero), en 2D o en 3D con la distancia como tercer eje.",
+              "For every star with a reliable distance: where it falls in the HR diagram (colour against true brightness), in 2D or in 3D with the distance as the third axis."),
+            T("Cuánto brilla de verdad (su luminosidad, corregida por la distancia), su temperatura y su radio.",
+              "How much it really shines (its luminosity, corrected for the distance), its temperature and its radius."),
+            T("Su población probable (disco fino, disco grueso o halo), por su movimiento y su altura sobre el plano de la Galaxia, y su clase evolutiva probable: secuencia principal, subgigante, gigante roja, grumo rojo, enana blanca…",
+              "Its probable population (thin disc, thick disc or halo), from its motion and its height above the plane of the Galaxy, and its probable evolutionary class: main sequence, subgiant, red giant, red clump, white dwarf…"),
+            T("La foto y el diagrama, enlazados: un clic en una estrella la marca en los dos y abre su ficha, con su espectro BP/RP de Gaia (XP) junto al color de un cuerpo negro a su temperatura.",
+              "The photo and the diagram, linked: a click on a star marks it in both and opens its card, with its Gaia BP/RP (XP) spectrum next to the colour of a black body at its temperature."),
+            T("Capas opcionales: la edad de un cúmulo con isócronas PARSEC, estrellas variables con su curva de luz de Gaia, binarias, dobles visuales y estrellas con planetas conocidos, con el sistema dibujado a escala.",
+              "Optional layers: the age of a cluster with PARSEC isochrones, variable stars with their Gaia light curve, binaries, visual doubles and stars with known planets, with the system drawn to scale."),
+            T("Cinco vídeos: cuatro vuelos por el diagrama HR en 3D («Zambullida», «Órbita», «El gran viaje», «Mi vuelo») y «La Galaxia en el tiempo», las estrellas de la foto a lo largo de sus órbitas desde el Big Bang hasta hoy (ilustrativo: las órbitas de hoy en la Galaxia de hoy).",
+              "Five videos: four flights through the HR diagram in 3D («Dive», «Orbit», «Grand tour», «My flight») and «The Galaxy in time», the stars of the photo along their orbits from the Big Bang to today (illustrative: today’s orbits in today’s Galaxy)."),
+        ],
+        "does_end": T("Solo usa las estrellas que tu foto alcanza: estima hasta qué magnitud llega la foto y deja fuera las que no destacan en ella. La población y la clase son siempre probables: estimaciones estadísticas con los datos de Gaia, no una medida de cada estrella. Y sin «Corregir el polvo» (necesita la red), las estrellas enrojecidas parecen más frías y más débiles de lo que son.",
+                      "It only uses the stars your photo reaches: it estimates down to which magnitude the photo goes and leaves out the ones that do not stand out in it. Population and class are always probable: statistical estimates from the Gaia data, not a measurement of each star. And without «Correct for dust» (it needs the network), reddened stars look cooler and fainter than they are."),
+        "needs": [
+            T("PixInsight 1.9.6 build 1723 o posterior.", "PixInsight 1.9.6 build 1723 or later."),
+            T("Una imagen con solución astrométrica. Si no la tiene, StellarPopulations llama a ImageSolver; la solución queda en la imagen abierta: guárdala si la quieres conservar.",
+              "An image with an astrometric solution. If it has none, StellarPopulations calls ImageSolver; the solution is left in the open image: save it if you want to keep it."),
+            T("Una base de datos Gaia en PixInsight, DR4 o DR3. Sin base local, las estrellas se piden a Gaia DR3 por la red (más despacio).",
+              "A Gaia database in PixInsight, DR4 or DR3. Without a local database, the stars are asked to Gaia DR3 over the network (slower)."),
+            T("Conexión a la red: imprescindible sin base Gaia local; con ella, recomendable. Con la red llegan los errores reales de paralaje, las distancias de Bailer-Jones, las velocidades radiales, los mapas de polvo y las capas.",
+              "A network connection: required without a local Gaia database; otherwise recommended. With it there arrive the real parallax errors, the Bailer-Jones distances, the radial velocities, the dust maps and the layers."),
+            T("Sirve cualquier imagen, en color o en blanco y negro, lineal o estirada; una en color, lineal y calibrada con SPCC da los mejores colores medidos en tu propia foto.",
+              "Any image will do, colour or black and white, linear or stretched; a linear colour image calibrated with SPCC gives the best colours measured in your own photo."),
+            T("ffmpeg, opcional y elegido por ti, solo para los vídeos en MP4; por defecto salen en AVI, sin programas externos.",
+              "ffmpeg, optional and chosen by you, only for the videos in MP4; by default they come out as AVI, with no external program."),
+            T("Probado en Windows. En macOS y Linux aún no se ha probado.", "Tested on Windows. Not yet tested on macOS or Linux."),
+        ],
+        "data_h": T('Gaia y tus <em class="gi">datos</em>', 'Gaia and your <em class="gi">data</em>'),
+        "data": [
+            T("Las estrellas salen de la base Gaia DR4 de PixInsight si está registrada; si no, de Gaia DR3 local y, sin base local, de Gaia DR3 por la red. La ventana dice de qué versión sale cada cifra: «Gaia DR4», «Gaia DR3» o «Gaia DR4 + DR3».",
+              "The stars come from PixInsight’s Gaia DR4 database if it is registered; if not, from local Gaia DR3 and, with no local database, from Gaia DR3 over the network. The window says which release each value comes from: «Gaia DR4», «Gaia DR3» or «Gaia DR4 + DR3»."),
+            T("Al pulsar el nombre de una estrella se abre su página en SIMBAD, en Wikipedia si tiene artículo o, si SIMBAD no la tiene, en Aladin Lite (en tu navegador habitual).",
+              "Clicking the name of a star opens its page in SIMBAD, in Wikipedia when there is an article or, when SIMBAD does not have it, in Aladin Lite (in your usual browser)."),
+            T("Por la red solo van consultas con coordenadas (el centro y el radio de tu foto, o los identificadores de unas pocas estrellas): nunca tu imagen, ni datos personales, ni estadísticas de uso. Todo por HTTPS.",
+              "Only queries with coordinates go over the network (the centre and radius of your photo, or the identifiers of a few stars): never your image, no personal data and no usage statistics. All over HTTPS."),
+            T("La lista completa de servidores, los créditos de los datos y sus licencias están en su ayuda y en THIRD_PARTY.txt.",
+              "The full list of servers, the credits of the data and their licences are in its help and in THIRD_PARTY.txt."),
+        ],
+        "help": T("ES y EN · botón «?» del script", "EN and ES · the script’s «?» button"),
+        "ui": T("ES y EN", "EN and ES"),     # pidoc: the «EN»/«ES» button switches the whole interface
+        "video": SP_TEASER, "manual": SP_MANUAL, "figs": SP_FIGS,
+        "title": T("StellarPopulations, script gratuito para PixInsight · CabraSpace", "StellarPopulations, free PixInsight script · CabraSpace"),
+        "desc": T("Script gratuito para PixInsight: el diagrama HR de las estrellas de tu imagen con Gaia, con su distancia, luminosidad, temperatura, población y clase, enlazado con tu foto.",
+                  "Free PixInsight script: the HR diagram of the stars in your image from Gaia, with their distance, luminosity, temperature, population and class, linked to your photo."),
     },
 ]
 PLAY_BIG = ('<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" aria-hidden="true">'
