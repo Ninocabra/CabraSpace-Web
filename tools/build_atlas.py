@@ -1097,27 +1097,28 @@ SP_DIR = "atlas/img/sp/"
 # both languages show the nearest star and arrive at the next stop (EN «the hottest», ES «the largest»: the tour picks its stops
 # from the data, see CabraStars/video/INFORME_teaser30.md). sp-miniatura-<lang>.jpg = a web thumbnail made for the catalogue card
 # and the social image (photo pane of the teaser at 5.6 s, C11 with its Gaia stars; there is no YouTube thumbnail yet: when there
-# is one, it replaces this file). sp_inicio / sp_mapa / sp_ficha = the help's figures (CabraStars/doc/images/sp_<name>_<lang>.webp,
-# 2000 px, M 82, the author's photo) and _rec.webp = the zone the caption explains.
+# is one, it replaces this file). sp_inicio / sp_mapa / sp_ficha = window captures of CabraStars with the same photo as the header and the videos (Caldwell 11,
+# the author's photo; 2000 px, 21-12-2026, instance 251, factory settings, VizieR refinement; HIP 115198 in the card figure; the help's own
+# figures, doc/images, are still M 82) and _rec.webp = the zone the caption explains.
 # YouTube (20-12-2026): the StellarPopulations videos are NOT uploaded yet. Empty ids: no video block and no link (no dead links).
 SP_TEASER = {"es": "", "en": ""}
 SP_MANUAL = ""
-SP_FIGS = [  # captions from the help's figure captions (StellarPopulations.pidoc / _es.pidoc)
+SP_FIGS = [  # same photo as the header and the videos (Caldwell 11); every figure is a capture of the window, every number is read off it
     ("sp_inicio",
-     T("Captura de StellarPopulations con M 82 analizada: la foto a la izquierda y, a la derecha, el diagrama HR de las estrellas del campo con distancia, la ficha vacía y las poblaciones del campo",
-       "StellarPopulations screenshot with M 82 analysed: the photo on the left and, on the right, the HR diagram of the field stars with a distance, the empty star card and the populations of the field"),
-     T("M 82, una foto del autor, tal como queda la ventana tras «Analizar las estrellas»: la foto limpia a la izquierda y el diagrama HR de las 500 estrellas del campo con distancia.",
-       "M 82, a photo by the author, as the window looks after «Analyse the stars»: the clean photo on the left and the HR diagram of the 500 stars of the field with a distance.")),
+     T("Captura de StellarPopulations con C 11 analizada: la foto de la nebulosa de la Burbuja a la izquierda y, a la derecha, el diagrama HR de las estrellas del campo con distancia, la ficha vacía y las poblaciones del campo",
+       "StellarPopulations screenshot with C 11 analysed: the photo of the Bubble nebula on the left and, on the right, the HR diagram of the field stars with a distance, the empty star card and the populations of the field"),
+     T("C 11 (Caldwell 11, la nebulosa de la Burbuja), una foto del autor, tal como queda la ventana tras «Analizar las estrellas»: la foto limpia a la izquierda y el diagrama HR de las 1 386 estrellas del campo con distancia.",
+       "C 11 (Caldwell 11, the Bubble nebula), a photo by the author, as the window looks after «Analyse the stars»: the clean photo on the left and the HR diagram of the 1,386 stars of the field with a distance.")),
     ("sp_mapa",
-     T("Captura de StellarPopulations: la foto de M 82 en gris con cada estrella con distancia dibujada como un disco, mayor cuanto más luminosa y del color de un cuerpo negro a su temperatura",
-       "StellarPopulations screenshot: the M 82 photo in grey with each star with a distance drawn as a disc, larger the more luminous and with the colour of a black body at its temperature"),
-     T("«Falso color (L–Teff)» sobre M 82: cada estrella con distancia es un disco; cuanto mayor, más luminosa, y su color es el de un cuerpo negro a su temperatura (casi todas naranjas: estrellas frías de primer plano de nuestra Galaxia).",
-       "«False colour (L–Teff)» on M 82: each star with a distance is a disc; the larger, the more luminous, and its colour is that of a black body at its temperature (almost all orange: cool foreground stars of our Galaxy).")),
+     T("Captura de StellarPopulations: la foto de C 11 en gris con cada estrella con distancia dibujada como un disco, mayor cuanto más luminosa y del color de un cuerpo negro a su temperatura",
+       "StellarPopulations screenshot: the C 11 photo in grey with each star with a distance drawn as a disc, larger the more luminous and with the colour of a black body at its temperature"),
+     T("«Falso color (L–Teff)» sobre C 11: cada estrella con distancia es un disco; cuanto mayor, más luminosa, y su color es el de un cuerpo negro a su temperatura (naranjas las frías; blancas y azuladas las calientes).",
+       "«False colour (L–Teff)» on C 11: each star with a distance is a disc; the larger, the more luminous, and its colour is that of a black body at its temperature (orange the cool ones; white and bluish the hot ones).")),
     ("sp_ficha",
-     T("Captura de StellarPopulations: el diagrama HR con una gigante roja marcada y su ficha, con temperatura, distancia, luminosidad, radio, población y su espectro BP/RP de Gaia junto a un cuerpo negro",
-       "StellarPopulations screenshot: the HR diagram with a red giant marked and its card, with temperature, distance, luminosity, radius, population and its Gaia BP/RP spectrum next to a black body"),
-     T("HIP 48486, una gigante roja a unos 1 120 años luz en el campo de M 82: su ficha y su espectro BP/RP (Gaia XP) con el cuerpo negro que mejor lo ajusta.",
-       "HIP 48486, a red giant about 1,120 light years away in the field of M 82: its card and its BP/RP spectrum (Gaia XP) with the black body that fits it best.")),
+     T("Captura de StellarPopulations: el diagrama HR con una estrella blanquiazul de tipo B marcada y su ficha, con temperatura, distancia, luminosidad, radio, población y su espectro BP/RP de Gaia junto a un cuerpo negro",
+       "StellarPopulations screenshot: the HR diagram with a blue-white B-type star marked and its card, with temperature, distance, luminosity, radius, population and its Gaia BP/RP spectrum next to a black body"),
+     T("HIP 115198, una estrella de tipo ~B (blanquiazul, 16 500 K) a unos 1 250 años luz en el campo de C 11: su ficha y su espectro BP/RP (Gaia XP) con el cuerpo negro que mejor lo ajusta.",
+       "HIP 115198, a star of type ~B (blue-white, 16 500 K) about 1,250 light years away in the field of C 11: its card and its BP/RP spectrum (Gaia XP) with the black body that fits it best.")),
 ]
 
 # One spec per published script, in the order of the catalogue (Nº I, Nº II…). Everything its page and its catalogue card say.
@@ -1224,7 +1225,7 @@ SCRIPTS = [
     {
         # Facts: StellarPopulations.pidoc / StellarPopulations_es.pidoc of the release-sp-100 worktree (20-12-2026): brief, Description,
         # Requirements, How to open it, Network external programs and files, Which Gaia release, Limitations; and the package
-        # description (tools/cpd/release.py, StellarPopulations). The clip is Caldwell 11, the figures M 82: both the author's photos.
+        # description (tools/cpd/release.py, StellarPopulations). The clip and the figures are all Caldwell 11, the author's photo.
         "name": "StellarPopulations", "name_html": 'Stellar<em class="gi">Populations</em>', "page": SP_PAGE, "dir": SP_DIR, "prefix": "sp",
         "version": "1.0.0", "grab": "hr", "subject": T("Diagrama HR y poblaciones", "HR diagram and populations"),
         # Nino, 20-12-2026: the first thing read says what the HR diagram is FOR (same sentences as the Facebook and YouTube texts);
