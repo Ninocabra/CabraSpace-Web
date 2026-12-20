@@ -5,136 +5,232 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <title>Box & Find</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
 <style>
-  :root{--bg:#FFF7F0;--card:#fff;--ink:#3B2E4A;--soft:#8A7B99;--mint:#7FD8BE;--mintD:#2FA37F;--peach:#FFB4A2;--peachD:#E8735A;--lav:#CDB4DB;--sh:0 14px 40px rgba(80,50,90,.13)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:Nunito,system-ui,sans-serif;background:radial-gradient(circle at 10% 0%,#FFE5EC 0,transparent 40%),radial-gradient(circle at 100% 30%,#E0F7EF 0,transparent 45%),var(--bg);color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:28px 16px}
-  .app{width:100%;max-width:420px}
-  header{text-align:center;margin-bottom:22px}
-  .logo{font-size:54px;display:inline-block;animation:bob 3s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
-  h1{font-weight:900;font-size:34px;letter-spacing:-.5px}
-  h1 span{color:var(--peachD)}
-  .tag{color:var(--soft);font-weight:700;margin-top:4px}
-  .btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
-  .big{border:0;border-radius:28px;padding:26px 10px 20px;font:inherit;font-weight:900;font-size:20px;color:#fff;cursor:pointer;box-shadow:var(--sh);transition:transform .15s}
-  .big:active{transform:scale(.95)}
-  .big .ico{font-size:44px;display:block;margin-bottom:8px}
-  .save{background:linear-gradient(160deg,var(--peach),var(--peachD))}
-  .find{background:linear-gradient(160deg,var(--mint),var(--mintD))}
-  .panel{background:var(--card);border-radius:28px;padding:20px;box-shadow:var(--sh);display:none;animation:pop .25s ease-out}
-  .panel.on{display:block}
-  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
-  .panel h2{font-size:20px;font-weight:900;margin-bottom:12px}
-  input,textarea{width:100%;border:2px solid #F0E6F5;border-radius:18px;padding:14px 16px;font:inherit;font-weight:700;color:var(--ink);background:#FDFBFF;outline:none;margin-bottom:10px}
-  input:focus,textarea:focus{border-color:var(--lav)}
-  .row{display:flex;gap:8px}
-  .mic{flex:0 0 52px;border:0;border-radius:18px;background:#F3EAFB;font-size:22px;cursor:pointer;margin-bottom:10px}
-  .go{width:100%;border:0;border-radius:18px;padding:14px;font:inherit;font-weight:900;font-size:17px;color:#fff;cursor:pointer}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
-  .chip{border:0;background:#F3EAFB;border-radius:99px;padding:7px 13px;font:inherit;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer}
-  .photo{position:relative;border-radius:22px;overflow:hidden;margin-top:14px;display:none}
-  .photo img{width:100%;display:block}
-  .pin{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 4px var(--peachD);animation:pulse 1.3s infinite}
-  @keyframes pulse{50%{transform:scale(1.18);box-shadow:0 0 0 10px rgba(232,115,90,.25)}}
-  .answer{margin-top:14px;background:#FFF1EC;border-radius:20px;padding:14px 16px;font-weight:800;display:none}
-  .answer small{display:block;color:var(--soft);font-weight:700;margin-top:3px}
-  .camera{display:flex;align-items:center;justify-content:center;gap:8px;border:2px dashed #EBD9F3;border-radius:18px;padding:16px;font-weight:800;color:var(--soft);cursor:pointer;margin-bottom:10px}
-  .camera img{max-height:110px;border-radius:12px}
-  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;font-weight:800;padding:14px 22px;border-radius:99px;transition:transform .3s;box-shadow:var(--sh)}
-  .toast.on{transform:translateX(-50%) translateY(0)}
-  footer{text-align:center;color:var(--soft);font-size:11px;margin-top:22px;line-height:1.5}
-  footer a{color:inherit}
+:root{--bg:#FFF6EF;--ink:#33283F;--soft:#8C7F98;--line:#F1E8F3;--peach:#FF9F86;--peachD:#EE6F55;--mint:#6FD3B5;--mintD:#25A07B;--lav:#EDE3F7;--sh:0 30px 70px rgba(70,40,80,.22)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);min-height:100vh;background:radial-gradient(circle at 0 0,#FFE1EA 0,transparent 45%),radial-gradient(circle at 100% 100%,#DDF6EC 0,transparent 45%),var(--bg);display:flex;align-items:center;justify-content:center;gap:60px;padding:30px 20px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+/* lado izquierdo */
+.intro{max-width:340px}
+.intro .logo{font-size:46px}
+.intro h1{font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1}
+.intro h1 b{color:var(--peachD)}
+.intro p{color:var(--soft);font-weight:700;font-size:18px;margin:10px 0 24px}
+.try{display:flex;flex-direction:column;gap:10px}
+.try button{background:#fff;border-radius:18px;padding:13px 16px;text-align:left;font-weight:800;box-shadow:0 6px 18px rgba(70,40,80,.08);transition:transform .15s}
+.try button:hover{transform:translateX(4px)}
+.try small{display:block;color:var(--soft);font-weight:700}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.badges span{background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:800;color:var(--soft)}
+/* teléfono */
+.phone{width:360px;height:740px;border-radius:54px;background:#1E1726;padding:12px;box-shadow:var(--sh);position:relative;flex:0 0 auto}
+.screen{width:100%;height:100%;border-radius:43px;background:#FFFBF8;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:110px;height:30px;background:#1E1726;border-radius:20px;z-index:5}
+.status{display:flex;justify-content:space-between;padding:16px 28px 0;font-size:13px;font-weight:900;height:44px}
+.body{flex:1;overflow-y:auto;padding:8px 20px 20px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.tabs{display:flex;justify-content:space-around;padding:10px 8px 22px;border-top:1px solid var(--line);background:#fff}
+.tab{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;color:var(--soft);gap:2px;width:70px}
+.tab i{font-style:normal;font-size:22px;filter:grayscale(1);opacity:.6;transition:.2s}
+.tab.on{color:var(--ink)}.tab.on i{filter:none;opacity:1;transform:translateY(-2px)}
+h2{font-size:26px;font-weight:900;letter-spacing:-.5px;margin:6px 0 14px}
+.hi{color:var(--soft);font-weight:800;font-size:14px;margin-top:4px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:6px 6px 6px 14px}
+.search input{flex:1;border:0;outline:0;font:inherit;font-weight:800;font-size:15px;color:var(--ink);background:none;min-width:0}
+.micb{width:42px;height:42px;border-radius:14px;background:linear-gradient(160deg,var(--peach),var(--peachD));font-size:19px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.chip{background:var(--lav);border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:800}
+.photo{position:relative;border-radius:22px;overflow:hidden;margin-top:6px}
+.photo img{width:100%;display:block}
+.pin{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px var(--peachD);animation:pulse 1.3s infinite}
+@keyframes pulse{50%{transform:scale(1.2);box-shadow:0 0 0 9px rgba(238,111,85,.25)}}
+.card{background:#fff;border-radius:22px;padding:14px 16px;margin-top:12px;box-shadow:0 6px 20px rgba(70,40,80,.07)}
+.card .t{font-weight:900;font-size:17px}
+.card .s{color:var(--soft);font-weight:700;font-size:13px;margin-top:2px}
+.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:900;margin-top:8px}
+.p-stored{background:#DDF6EC;color:var(--mintD)}.p-out{background:#FFF0D6;color:#B7791F}.p-lent{background:#FFE4DD;color:var(--peachD)}
+.acts{display:flex;gap:7px;margin-top:10px}
+.act{flex:1;background:var(--lav);border-radius:14px;padding:9px 4px;font-size:12.5px;font-weight:900}
+.cta{width:100%;border-radius:18px;padding:15px;font-weight:900;font-size:16px;color:#fff;background:linear-gradient(160deg,var(--mint),var(--mintD));margin-top:14px;box-shadow:0 8px 20px rgba(37,160,123,.3)}
+.cta.peach{background:linear-gradient(160deg,var(--peach),var(--peachD));box-shadow:0 8px 20px rgba(238,111,85,.3)}
+.shot{height:150px;border:2px dashed #E7D7F0;border-radius:22px;display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--soft);font-weight:800;gap:4px;overflow:hidden;position:relative;width:100%}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot b{font-size:34px}
+.field{width:100%;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font:inherit;font-weight:800;color:var(--ink);outline:0;margin-top:10px;background:#fff}
+.ghost{border-radius:16px;padding:12px;font-weight:900;background:var(--lav);width:100%;margin-top:10px}
+.tag{display:inline-flex;align-items:center;gap:5px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px 11px;font-weight:800;font-size:13px;margin:8px 6px 0 0;animation:pop .3s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.box{display:flex;align-items:center;gap:12px}
+.box .e{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto}
+.list li{list-style:none;padding:9px 0;border-bottom:1px solid var(--line);font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.list li:last-child{border:0}
+.back{font-weight:900;color:var(--soft);margin-bottom:6px}
+.av{display:flex;margin:6px 0 4px}
+.av span{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;border:3px solid #FFFBF8;margin-right:-10px}
+.qr{width:170px;height:170px;margin:14px auto 6px;display:grid;grid-template-columns:repeat(17,1fr);padding:10px;background:#fff;border-radius:18px;box-shadow:0 6px 20px rgba(70,40,80,.1)}
+.qr i{background:var(--ink);border-radius:1.5px}
+.switch{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.sw{width:50px;height:30px;border-radius:99px;background:#E4DAEA;position:relative;transition:.2s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--mintD)}.sw.on::after{left:23px}
+.sheet{position:absolute;inset:0;background:rgba(30,23,38,.4);display:none;align-items:flex-end;z-index:8}
+.sheet.on{display:flex}
+.sheet>div{background:#fff;border-radius:28px 28px 0 0;padding:22px 22px 30px;animation:up .25s}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet h3{font-weight:900;font-size:19px}
+.sheet p{color:var(--soft);font-weight:700;font-size:13.5px;margin:8px 0 4px;line-height:1.45}
+.toast{position:absolute;left:50%;top:58px;transform:translate(-50%,-140px);background:var(--ink);color:#fff;font-weight:800;font-size:13.5px;padding:11px 18px;border-radius:99px;transition:transform .3s;z-index:9;white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+.listen{position:absolute;inset:0;background:rgba(255,251,248,.94);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:7;font-weight:900;font-size:17px;gap:16px}
+.listen.on{display:flex}
+.listen b{width:96px;height:96px;border-radius:50%;background:linear-gradient(160deg,var(--peach),var(--peachD));display:flex;align-items:center;justify-content:center;font-size:42px;animation:pulse 1s infinite}
+.listen em{font-style:normal;color:var(--soft);font-size:15px;max-width:240px;text-align:center}
+footer{width:100%;text-align:center;color:var(--soft);font-size:11px}
+footer a{color:inherit}
+@media(max-width:820px){.intro{text-align:center}.intro .try{display:none}.badges{justify-content:center}}
+@media(max-width:420px){body{padding:0;gap:0}.intro{padding:24px 20px 18px}.phone{width:100vw;height:100svh;border-radius:0;padding:0;box-shadow:none}.screen{border-radius:0}.notch{display:none}}
 </style>
 </head>
 <body>
-<div class="app">
-  <header>
-    <div class="logo">📦</div>
-    <h1>Box <span>&</span> Find</h1>
-    <p class="tag">Guarda tus cosas. Encuéntralas al momento.</p>
-  </header>
-
-  <div class="btns">
-    <button class="big save" onclick="show('pSave')"><span class="ico">📥</span>Guardar</button>
-    <button class="big find" onclick="show('pFind')"><span class="ico">🔍</span>Buscar</button>
+<div class="intro">
+  <div class="logo">📦</div>
+  <h1>Box <b>&</b> Find</h1>
+  <p>Hazle una foto a la caja.<br>Pregunta dónde está cada cosa.</p>
+  <div class="try">
+    <button onclick="voice('¿Dónde está el taladro?')">🎙️ «¿Dónde está el taladro?»<small>Buscar hablando</small></button>
+    <button onclick="go('save');demoSave()">📸 Guardar una caja nueva<small>La IA reconoce lo que hay dentro</small></button>
+    <button onclick="nfc('B-12')">📡 Acercar el móvil a una caja<small>Etiqueta NFC o QR</small></button>
+    <button onclick="voice('Le he prestado el taladro a Carlos')">🤝 «Le he prestado el taladro a Carlos»<small>Recuerda a quién se lo dejaste</small></button>
   </div>
-
-  <section class="panel" id="pSave">
-    <h2>¿Qué guardamos hoy? ✨</h2>
-    <label class="camera" id="cam"><input type="file" accept="image/*" capture="environment" hidden onchange="preview(this)" />📷 Haz una foto de la caja</label>
-    <div class="row"><textarea id="sWhat" rows="2" placeholder="Qué hay dentro: bufandas, gorros…"></textarea><button class="mic" onclick="listen('sWhat')">🎙️</button></div>
-    <input id="sWhere" placeholder="Dónde la dejas: altillo del pasillo" />
-    <button class="go save" onclick="save()">Guardar caja</button>
-  </section>
-
-  <section class="panel" id="pFind">
-    <h2>¿Qué estás buscando? 🧐</h2>
-    <div class="row"><input id="q" placeholder="Las luces de Navidad…" onkeydown="if(event.key==='Enter')find()" /><button class="mic" onclick="listen('q',find)">🎙️</button></div>
-    <div class="chips">
-      <button class="chip" onclick="ask('luces de navidad')">🎄 luces de Navidad</button>
-      <button class="chip" onclick="ask('catan')">🎲 el Catan</button>
-      <button class="chip" onclick="ask('taladro')">🔧 el taladro</button>
-    </div>
-    <button class="go find" onclick="find()">Buscar</button>
-    <div class="photo" id="photo"><img id="pimg" src="casa.jpg" alt="Salón de casa con cajas apiladas" /><div class="pin" id="pin"></div></div>
-    <div class="answer" id="ans"></div>
-  </section>
-
-  <footer>Demo para enseñar la idea · Foto: «Partially-Unpacked Living Room», phil_g (<a href="https://www.flickr.com/photos/phil_g/2808656709" target="_blank" rel="noopener">Flickr</a>), <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, recortada</footer>
+  <div class="badges"><span>✈️ Sin cobertura</span><span>🔐 Cifrado</span><span>👨‍👩‍👧 En familia</span></div>
 </div>
-<div class="toast" id="toast"></div>
+
+<div class="phone"><div class="screen">
+  <div class="notch"></div>
+  <div class="status"><span id="clock">9:41</span><span id="net">📶 🔋</span></div>
+  <div class="body" id="body"></div>
+  <nav class="tabs">
+    <button class="tab" data-t="find" onclick="go('find')"><i>🔍</i>Buscar</button>
+    <button class="tab" data-t="save" onclick="go('save')"><i>📥</i>Guardar</button>
+    <button class="tab" data-t="boxes" onclick="go('boxes')"><i>📦</i>Cajas</button>
+    <button class="tab" data-t="family" onclick="go('family')"><i>👨‍👩‍👧</i>Familia</button>
+  </nav>
+  <div class="sheet" id="sheet"><div>
+    <h3>✨ ¿Analizamos la foto con IA?</h3>
+    <p>Quitamos la ubicación de la foto, la analizamos en un servidor de la Unión Europea y no se guarda. Si prefieres, escribe tú lo que hay dentro.</p>
+    <button class="cta" onclick="ai(true)">Sí, analizar</button>
+    <button class="ghost" onclick="ai(false)">Mejor lo escribo yo</button>
+  </div></div>
+  <div class="listen" id="listen"><b>🎙️</b><span>Te escucho…</span><em id="heard"></em></div>
+  <div class="toast" id="toast"></div>
+</div></div>
+
+<footer>Demo para enseñar la idea · Foto: «Partially-Unpacked Living Room», phil_g (<a href="https://www.flickr.com/photos/phil_g/2808656709" target="_blank" rel="noopener">Flickr</a>), <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, recortada</footer>
 
 <script>
-const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const N = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const boxes = [
-  { name: 'Caja 1', where: 'Salón, en el suelo junto al sofá', items: 'adornos de navidad, luces de navidad, belen, espumillon', x: 19, y: 82, emoji: '🎄' },
-  { name: 'Caja 2', where: 'Salón, la caja morada de la pila', items: 'juegos de mesa, catan, cartas, puzzle, domino', x: 44, y: 70, emoji: '🎲' },
-  { name: 'Caja 3', where: 'Salón, las cajas rojas del fondo', items: 'herramientas, taladro, destornilladores, martillo, tornillos', x: 63, y: 47, emoji: '🔧' },
+  { code: 'A-04', name: 'Herramientas', where: 'Salón · las cajas rojas del fondo', e: '🔧', c: '#FFE4DD', x: 63, y: 47 },
+  { code: 'B-12', name: 'Navidad', where: 'Salón · en el suelo junto al sofá', e: '🎄', c: '#DDF6EC', x: 19, y: 82 },
+  { code: 'C-02', name: 'Juegos y cables', where: 'Salón · la caja morada de la pila', e: '🎲', c: '#EDE3F7', x: 44, y: 70 },
 ];
-let shot = null;
+const items = [
+  { n: 'Taladro', k: 'taladro bosch herramientas', b: 'A-04', st: 'stored' },
+  { n: 'Cinta métrica', k: 'metro cinta metrica', b: 'A-04', st: 'stored' },
+  { n: 'Luces del árbol', k: 'luces navidad guirnalda arbol', b: 'B-12', st: 'stored' },
+  { n: 'Estrella dorada', k: 'estrella navidad adornos', b: 'B-12', st: 'stored' },
+  { n: 'Catan', k: 'catan juego mesa juegos', b: 'C-02', st: 'stored' },
+  { n: 'Cargador USB-C', k: 'cargador cable usb movil', b: 'C-02', st: 'out', who: 'en la mochila' },
+];
+let tab = 'find', q = '', hit = null, openBox = null, offline = false, draft = { photo: null, items: [] };
+const ST = { stored: ['En su caja', 'p-stored'], out: ['Fuera', 'p-out'], lent: ['Prestado', 'p-lent'] };
+const box = c => boxes.find(b => b.code === c);
+const $ = id => document.getElementById(id);
 
-function show(id) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === id));
-  document.querySelector('#' + id + ' textarea, #' + id + ' input:not([type=file])').focus();
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2300); }
+function go(t) { tab = t; if (t !== 'boxes') openBox = null; render(); $('body').scrollTop = 0; }
+
+function find(text) {
+  q = text; const w = N(text).split(/[\s¿?,.]+/).filter(x => x.length > 2 && !['donde','esta','estan','las','los','del','que','mis'].includes(x));
+  hit = items.find(i => w.some(x => N(i.n + ' ' + i.k).includes(x))) || null;
+  tab = 'find'; render();
 }
-function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 2400); }
-function preview(inp) {
-  const f = inp.files[0]; if (!f) return;
-  shot = URL.createObjectURL(f);
-  document.getElementById('cam').innerHTML = '<img src="' + shot + '" alt="" /> ¡Foto lista!';
+function voice(phrase) {
+  $('listen').classList.add('on'); $('heard').textContent = '';
+  let i = 0; const iv = setInterval(() => { $('heard').textContent = '«' + phrase.slice(0, i += 2) + '»'; if (i >= phrase.length) { clearInterval(iv); setTimeout(() => { $('listen').classList.remove('on'); handle(phrase); }, 500); } }, 45);
 }
-function save() {
-  const what = document.getElementById('sWhat').value.trim();
-  const where = document.getElementById('sWhere').value.trim() || 'En casa';
-  if (!what) { toast('Dime qué hay dentro 🙂'); return; }
-  boxes.push({ name: 'Caja ' + (boxes.length + 1), where, items: norm(what), photo: shot, emoji: '📦' });
-  toast('¡Guardada como Caja ' + boxes.length + '! 🎉');
-  document.getElementById('sWhat').value = ''; document.getElementById('sWhere').value = '';
-  shot = null; document.getElementById('cam').innerHTML = '<input type="file" accept="image/*" capture="environment" hidden onchange="preview(this)" />📷 Haz una foto de la caja';
+function handle(p) {
+  const m = N(p).match(/prestado (?:el |la |los |las )?(\w+) a (\w+)/);
+  if (m) { const it = items.find(i => N(i.n + ' ' + i.k).includes(m[1])); if (it) { it.st = 'lent'; it.who = 'a ' + p.split(' a ').pop(); find(it.n); toast('Apuntado: ' + it.n + ' prestado ' + it.who + ' 🤝'); return; } }
+  find(p);
 }
-function ask(t) { document.getElementById('q').value = t; find(); }
-function find() {
-  const words = norm(document.getElementById('q').value).split(/\s+/).filter(w => w.length > 2 && !['las','los','del','una','unos','donde','esta','estan'].includes(w));
-  const ans = document.getElementById('ans'), photo = document.getElementById('photo'), pin = document.getElementById('pin'), img = document.getElementById('pimg');
-  if (!words.length) return;
-  let best = null, score = 0;
-  for (const b of boxes) { const s = words.filter(w => norm(b.items).includes(w)).length; if (s > score) { score = s; best = b; } }
-  photo.style.display = ans.style.display = 'block';
-  if (!best) { photo.style.display = 'none'; ans.innerHTML = 'Mmm… no lo encuentro 🙈<small>Prueba con otra palabra o guárdalo primero.</small>'; return; }
-  img.src = best.photo || 'casa.jpg';
-  if (best.x) { pin.style.display = 'block'; pin.style.left = best.x + '%'; pin.style.top = best.y + '%'; } else pin.style.display = 'none';
-  ans.innerHTML = best.emoji + ' Está en la <b>' + best.name + '</b><small>' + best.where + '</small>';
+function setSt(n, st, who) { const it = items.find(i => i.n === n); it.st = st; it.who = who; render(); toast(st === 'stored' ? '¡De vuelta en su caja! 📦' : st === 'lent' ? 'Prestado a Carlos 🤝' : 'Marcado como fuera 👍'); }
+function nfc(code) { tab = 'boxes'; openBox = code; render(); toast('📡 Caja ' + code + ' detectada'); }
+function photo(inp) { const f = inp.files[0]; if (f) { draft.photo = URL.createObjectURL(f); render(); $('sheet').classList.add('on'); } }
+function demoSave() { draft = { photo: 'casa.jpg', items: [] }; render(); setTimeout(() => $('sheet').classList.add('on'), 300); }
+function ai(yes) {
+  $('sheet').classList.remove('on'); if (!yes) { toast('Vale, escribe lo que hay dentro ✍️'); return; }
+  toast('✨ Mirando la foto…');
+  ['Saco de dormir', 'Linterna', 'Esterilla'].forEach((n, i) => setTimeout(() => { draft.items.push(n); render(); }, 700 + i * 450));
 }
-function listen(id, then) {
-  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!R) { toast('Tu navegador no permite dictar 🎙️'); return; }
-  const r = new R(); r.lang = 'es-ES';
-  r.onresult = e => { document.getElementById(id).value = e.results[0][0].transcript; if (then) then(); };
-  r.start(); toast('Te escucho… 👂');
+function addItem() { const v = $('newItem').value.trim(); if (v) { draft.items.push(v); render(); $('newItem').focus(); } }
+function saveBox() {
+  if (!draft.items.length) { toast('Añade algo de dentro 🙂'); return; }
+  const code = 'D-0' + (boxes.length - 2), name = $('bName').value || 'Camping', where = $('bWhere').value || 'Trastero · balda alta';
+  boxes.push({ code, name, where, e: '⛺', c: '#FFF0D6' });
+  draft.items.forEach(n => items.push({ n, k: N(n), b: code, st: 'stored' }));
+  draft = { photo: null, items: [] }; toast('¡Caja ' + code + ' guardada! 🎉'); tab = 'boxes'; openBox = code; render();
 }
+function toggleNet() { offline = !offline; render(); toast(offline ? '✈️ Sin cobertura: todo sigue funcionando' : '✅ Sincronizado con la familia'); }
+
+const V = {
+  find() {
+    let h = `<div class="hi">Hola, Nino 👋</div><h2>¿Qué buscas?</h2>
+      <div class="search"><input id="q" value="${q}" placeholder="Las luces de Navidad…" onkeydown="if(event.key==='Enter')find(this.value)"><button class="micb" onclick="voice('¿Dónde están las luces de Navidad?')">🎙️</button></div>
+      <div class="chips"><button class="chip" onclick="find('taladro')">🔧 taladro</button><button class="chip" onclick="find('luces')">🎄 luces</button><button class="chip" onclick="find('catan')">🎲 Catan</button><button class="chip" onclick="find('cargador')">🔌 cargador</button></div>`;
+    if (q && !hit) return h + `<div class="card"><div class="t">Mmm… no lo encuentro 🙈</div><div class="s">Prueba con otra palabra o guárdalo primero.</div></div>`;
+    if (!hit) return h + `<div class="photo"><img src="casa.jpg" alt="Salón de casa con cajas apiladas"></div><div class="card"><div class="t">${items.length} cosas en ${boxes.length} cajas</div><div class="s">Pregunta por cualquiera y te digo dónde está.</div></div>`;
+    const b = box(hit.b), [lbl, cls] = ST[hit.st];
+    return h + `<div class="photo"><img src="casa.jpg" alt="Salón de casa con cajas apiladas">${b.x ? `<div class="pin" style="left:${b.x}%;top:${b.y}%"></div>` : ''}</div>
+      <div class="card"><div class="t">${b.e} ${hit.n}</div><div class="s">Caja ${b.code} · ${b.name}<br>${b.where}</div>
+      <span class="pill ${cls}">${lbl}${hit.who ? ' ' + hit.who : ''}</span>
+      <div class="acts">${hit.st === 'stored' ? `<button class="act" onclick="setSt('${hit.n}','out')">🙋 Lo cojo</button><button class="act" onclick="setSt('${hit.n}','lent','a Carlos')">🤝 Prestar</button>` : `<button class="act" onclick="setSt('${hit.n}','stored')">📦 Lo devuelvo</button>`}</div></div>`;
+  },
+  save() {
+    return `<h2>Guardar caja</h2>
+      <label class="shot">${draft.photo ? `<img src="${draft.photo}" alt="">` : '<b>📸</b>Haz una foto de lo que hay dentro'}<input type="file" accept="image/*" capture="environment" hidden onchange="photo(this)"></label>
+      ${draft.photo ? '' : '<button class="ghost" onclick="demoSave()">Usar una foto de ejemplo</button>'}
+      <div>${draft.items.map((n, i) => `<span class="tag">${n} <button onclick="draft.items.splice(${i},1);render()">✕</button></span>`).join('')}</div>
+      <input class="field" id="newItem" placeholder="➕ Añadir algo a mano" onkeydown="if(event.key==='Enter')addItem()">
+      <input class="field" id="bName" placeholder="Nombre: Camping">
+      <input class="field" id="bWhere" placeholder="Dónde: Trastero · balda alta">
+      <button class="cta peach" onclick="saveBox()">Guardar caja</button>`;
+  },
+  boxes() {
+    if (openBox) {
+      const b = box(openBox), its = items.filter(i => i.b === b.code);
+      return `<button class="back" onclick="openBox=null;render()">‹ Cajas</button><div class="box"><div class="e" style="background:${b.c}">${b.e}</div><div><h2 style="margin:0">${b.name}</h2><div class="hi" style="margin:0">Caja ${b.code} · ${b.where}</div></div></div>
+        <div class="card"><ul class="list">${its.map(i => `<li>${i.n}<span class="pill ${ST[i.st][1]}" style="margin:0">${ST[i.st][0]}</span></li>`).join('')}</ul></div>`;
+    }
+    return `<h2>Mis cajas</h2>` + boxes.map(b => `<button class="card box" style="width:100%;text-align:left" onclick="openBox='${b.code}';render()"><div class="e" style="background:${b.c}">${b.e}</div><div><div class="t">${b.name}</div><div class="s">${items.filter(i => i.b === b.code).length} cosas · ${b.where}</div></div></button>`).join('')
+      + `<button class="cta" onclick="nfc('A-04')">📡 Acercar el móvil a una caja</button>`;
+  },
+  family() {
+    let cells = ''; for (let i = 0; i < 289; i++) { const r = i / 17 | 0, c = i % 17, f = (r < 5 && c < 5) || (r < 5 && c > 11) || (r > 11 && c < 5); const on = f ? !(r % 4 === 1 && c % 4 === 1) && ((r % 16 < 5 && (r === 0 || r === 4 || c % 12 === 0 || c % 12 === 4 || c === 16 || c === 4)) || (r > 0 && r < 4 && c > 0 && c < 4) || (r > 0 && r < 4 && c > 12 && c < 16) || (r > 12 && r < 16 && c > 0 && c < 4)) : ((r * 7 + c * 13 + r * c) % 5 < 2); cells += `<i style="opacity:${on ? 1 : 0}"></i>`; }
+    return `<h2>Familia</h2><div class="av"><span style="background:#FFE4DD">👨</span><span style="background:#DDF6EC">👩</span><span style="background:#EDE3F7">👧</span></div>
+      <div class="hi">Nino, Marta y Lucía ven las mismas cajas</div>
+      <div class="card" style="text-align:center"><div class="t">Invitar a alguien</div><div class="s">Que escanee este código en persona</div><div class="qr">${cells}</div></div>
+      <div class="card switch">✈️ Probar sin cobertura<button class="sw ${offline ? 'on' : ''}" onclick="toggleNet()"></button></div>
+      <div class="card"><div class="t">🔐 Solo lo veis vosotros</div><div class="s">Todo va cifrado en el móvil. Ni nosotros podemos ver tus cajas.</div></div>`;
+  }
+};
+function render() {
+  $('body').innerHTML = V[tab]();
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.t === tab));
+  $('net').textContent = offline ? '✈️ 🔋' : '📶 🔋';
+}
+render();
 </script>
 </body>
 </html>
