@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow, noarchive" />
 <title>Box & Find</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 <style>
-:root{--bg:#F7F6FB;--ink:#14121F;--soft:#6E6A80;--line:#ECEAF3;--pri:#6C5CE7;--pri2:#8E7CFF;--acc:#FF7A59;--acc2:#FF5C8A;--ok:#12B886;--card:#fff;--r:20px}
+:root{--bg:#F6F7F4;--ink:#13201A;--soft:#63716A;--line:#E6EAE5;--pri:#0E9F6E;--pri2:#2BBF8A;--acc:#E9A23B;--acc2:#0B7A55;--ok:#0E9F6E;--card:#fff;--r:20px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);min-height:100vh;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:90px;padding:40px 24px;flex-wrap:wrap;position:relative;overflow-x:hidden}
 body::before,body::after{content:'';position:fixed;width:620px;height:620px;border-radius:50%;filter:blur(110px);opacity:.45;z-index:-1}
-body::before{background:#C9BFFF;top:-200px;left:-160px}
-body::after{background:#FFD0C2;bottom:-240px;right:-140px}
+body::before{background:#BFEBD8;top:-200px;left:-160px}
+body::after{background:#F6E7C8;bottom:-240px;right:-140px}
 button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
 /* intro */
@@ -20,15 +20,12 @@ svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-l
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 8px;font-size:13px;font-weight:700;color:var(--soft);box-shadow:0 4px 14px rgba(20,18,31,.05)}
 .eyebrow i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pri2));display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
 .intro h1{font-size:60px;font-weight:800;letter-spacing:-2.5px;line-height:1;margin:22px 0 0}
-.intro h1 b{background:linear-gradient(120deg,var(--pri),var(--acc2) 60%,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro h1 b{background:linear-gradient(120deg,var(--pri),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro p{color:var(--soft);font-weight:500;font-size:19px;line-height:1.5;margin:16px 0 30px}
 .try{display:flex;flex-direction:column;gap:10px}
 .try button{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:12px 16px 12px 12px;text-align:left;font-weight:700;font-size:15px;transition:.2s}
-.try button:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(108,92,231,.14);border-color:#DCD6FB}
+.try button:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(14,159,110,.14);border-color:#BFE6D3}
 .try .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2))}
-.try button:nth-child(2) .ic{background:linear-gradient(135deg,var(--acc),var(--acc2))}
-.try button:nth-child(3) .ic{background:linear-gradient(135deg,#20C997,#12B886)}
-.try button:nth-child(4) .ic{background:linear-gradient(135deg,#FFB547,#FF8A3D)}
 .try small{display:block;color:var(--soft);font-weight:500;font-size:13px}
 .badges{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--soft);font-size:13.5px;font-weight:600}
 .badges span{display:flex;align-items:center;gap:6px}
@@ -38,46 +35,46 @@ svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-l
 .phone::before,.phone::after{content:'';position:absolute;background:#2A2733;border-radius:3px}
 .phone::before{left:-4px;top:160px;width:4px;height:60px;box-shadow:0 80px 0 #2A2733}
 .phone::after{right:-4px;top:200px;width:4px;height:90px}
-.screen{width:100%;height:100%;border-radius:50px;background:#FBFAFE;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.screen{width:100%;height:100%;border-radius:50px;background:#FAFBF8;overflow:hidden;position:relative;display:flex;flex-direction:column}
 .notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:34px;background:#000;border-radius:20px;z-index:5}
 .status{display:flex;justify-content:space-between;align-items:center;padding:17px 30px 0;font-size:14px;font-weight:700;height:50px}
 .body{flex:1;overflow-y:auto;padding:10px 20px 110px;scrollbar-width:none}
 .body::-webkit-scrollbar{display:none}
 .tabs{position:absolute;left:14px;right:14px;bottom:18px;display:flex;justify-content:space-around;padding:8px;border-radius:26px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(20,18,31,.12);border:1px solid rgba(255,255,255,.9);z-index:4}
-.tab{display:flex;flex-direction:column;align-items:center;font-size:10.5px;font-weight:700;color:#A19DB3;gap:3px;padding:7px 0;width:72px;border-radius:18px;transition:.2s}
-.tab.on{color:var(--pri);background:#F0EDFF}
+.tab{display:flex;flex-direction:column;align-items:center;font-size:10.5px;font-weight:700;color:#97A39C;gap:3px;padding:7px 0;width:72px;border-radius:18px;transition:.2s}
+.tab.on{color:var(--pri);background:#E5F6EE}
 h2{font-size:28px;font-weight:800;letter-spacing:-.8px;margin:4px 0 16px}
 .hi{color:var(--soft);font-weight:600;font-size:14px;margin-top:6px}
 .search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 6px 6px 14px;box-shadow:0 6px 18px rgba(20,18,31,.05)}
-.search>svg{color:#A19DB3;width:19px;height:19px}
+.search>svg{color:#97A39C;width:19px;height:19px}
 .search input{flex:1;border:0;outline:0;font:inherit;font-weight:600;font-size:15px;color:var(--ink);background:none;min-width:0}
-.micb{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(108,92,231,.35)}
+.micb{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(14,159,110,.35)}
 .micb svg{width:20px;height:20px}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
 .chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--soft)}
-.chip:hover{color:var(--pri);border-color:#DCD6FB}
+.chip:hover{color:var(--pri);border-color:#BFE6D3}
 .photo{position:relative;border-radius:var(--r);overflow:hidden;margin-top:4px;box-shadow:0 10px 30px rgba(20,18,31,.12)}
 .photo img{width:100%;display:block}
 .pin{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 3px var(--acc2);animation:pulse 1.4s infinite}
-@keyframes pulse{50%{transform:scale(1.18);box-shadow:0 0 0 10px rgba(255,92,138,.22)}}
+@keyframes pulse{50%{transform:scale(1.18);box-shadow:0 0 0 10px rgba(14,159,110,.22)}}
 .card{background:#fff;border-radius:var(--r);padding:16px;margin-top:12px;box-shadow:0 1px 0 var(--line),0 8px 24px rgba(20,18,31,.06);border:1px solid var(--line)}
 .card .t{font-weight:800;font-size:16.5px;letter-spacing:-.2px}
 .card .s{color:var(--soft);font-weight:500;font-size:13px;margin-top:3px;line-height:1.45}
 .pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:700;margin-top:10px}
 .pill::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
-.p-stored{background:#E6F9F2;color:#0E9F74}.p-out{background:#FFF4E0;color:#C47F12}.p-lent{background:#FFE9EF;color:#E0386A}
+.p-stored{background:#E6F9F2;color:#0E9F74}.p-out{background:#FFF4E0;color:#C47F12}.p-lent{background:#EEF2EE;color:#3B4A42}
 .acts{display:flex;gap:8px;margin-top:12px}
-.act{flex:1;background:#F4F2FA;border-radius:13px;padding:10px 4px;font-size:13px;font-weight:700}
+.act{flex:1;background:#EEF2EE;border-radius:13px;padding:10px 4px;font-size:13px;font-weight:700}
 .act:first-child{background:var(--ink);color:#fff}
-.cta{width:100%;border-radius:16px;padding:15px;font-weight:700;font-size:15.5px;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));margin-top:14px;box-shadow:0 10px 24px rgba(108,92,231,.35)}
-.cta.peach{background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 24px rgba(255,92,138,.32)}
-.shot{height:160px;border:1.5px dashed #D6D1E6;border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--soft);font-weight:600;font-size:14px;gap:8px;overflow:hidden;position:relative;width:100%;background:#fff;cursor:pointer}
+.cta{width:100%;border-radius:16px;padding:15px;font-weight:700;font-size:15.5px;color:#fff;background:linear-gradient(135deg,var(--pri),var(--pri2));margin-top:14px;box-shadow:0 10px 24px rgba(14,159,110,.35)}
+.cta.peach{background:linear-gradient(135deg,var(--pri),var(--acc2));box-shadow:0 10px 24px rgba(14,159,110,.32)}
+.shot{height:160px;border:1.5px dashed #C9D6CD;border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-direction:column;color:var(--soft);font-weight:600;font-size:14px;gap:8px;overflow:hidden;position:relative;width:100%;background:#fff;cursor:pointer}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot b{width:50px;height:50px;border-radius:16px;background:#F0EDFF;color:var(--pri);display:flex;align-items:center;justify-content:center}
+.shot b{width:50px;height:50px;border-radius:16px;background:#E5F6EE;color:var(--pri);display:flex;align-items:center;justify-content:center}
 .field{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;font-weight:600;font-size:14.5px;color:var(--ink);outline:0;margin-top:10px;background:#fff}
-.field:focus{border-color:var(--pri);box-shadow:0 0 0 4px #EEEBFF}
-.ghost{border-radius:14px;padding:12px;font-weight:700;background:#F4F2FA;width:100%;margin-top:10px;font-size:14px}
-.tag{display:inline-flex;align-items:center;gap:6px;background:#F0EDFF;color:#4B3DC9;border-radius:99px;padding:6px 8px 6px 12px;font-weight:700;font-size:13px;margin:10px 6px 0 0;animation:pop .3s}
+.field:focus{border-color:var(--pri);box-shadow:0 0 0 4px #E5F6EE}
+.ghost{border-radius:14px;padding:12px;font-weight:700;background:#EEF2EE;width:100%;margin-top:10px;font-size:14px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:#E5F6EE;color:#0B7A55;border-radius:99px;padding:6px 8px 6px 12px;font-weight:700;font-size:13px;margin:10px 6px 0 0;animation:pop .3s}
 .tag button{width:18px;height:18px;border-radius:50%;background:#fff;font-size:10px}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 .box{display:flex;align-items:center;gap:14px}
@@ -87,17 +84,17 @@ h2{font-size:28px;font-weight:800;letter-spacing:-.8px;margin:4px 0 16px}
 .list .pill{margin:0}
 .back{font-weight:700;color:var(--pri);margin-bottom:10px;font-size:14px}
 .av{display:flex;margin:4px 0}
-.av span{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;border:3px solid #FBFAFE;margin-right:-10px}
+.av span{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;border:3px solid #FAFBF8;margin-right:-10px}
 .qr{width:170px;height:170px;margin:16px auto 4px;display:grid;grid-template-columns:repeat(17,1fr);padding:12px;background:#fff;border-radius:18px;border:1px solid var(--line)}
 .qr i{background:var(--ink);border-radius:1.5px}
 .switch{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14.5px}
-.sw{width:50px;height:30px;border-radius:99px;background:#E3E0EC;position:relative;transition:.2s}
+.sw{width:50px;height:30px;border-radius:99px;background:#DDE3DE;position:relative;transition:.2s}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.15)}
 .sw.on{background:var(--ok)}.sw.on::after{left:23px}
 .sheet{position:absolute;inset:0;background:rgba(20,18,31,.35);backdrop-filter:blur(3px);display:none;align-items:flex-end;z-index:8}
 .sheet.on{display:flex}
 .sheet>div{background:#fff;border-radius:30px 30px 0 0;padding:14px 22px 34px;animation:up .3s cubic-bezier(.2,.9,.3,1)}
-.sheet>div::before{content:'';display:block;width:40px;height:5px;border-radius:9px;background:#E3E0EC;margin:0 auto 16px}
+.sheet>div::before{content:'';display:block;width:40px;height:5px;border-radius:9px;background:#DDE3DE;margin:0 auto 16px}
 @keyframes up{from{transform:translateY(100%)}}
 .sheet h3{font-weight:800;font-size:19px;letter-spacing:-.3px}
 .sheet p{color:var(--soft);font-weight:500;font-size:13.5px;margin:8px 0 4px;line-height:1.5}
@@ -107,12 +104,43 @@ h2{font-size:28px;font-weight:800;letter-spacing:-.8px;margin:4px 0 16px}
 .listen.on{display:flex}
 .listen b{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:flex;align-items:center;justify-content:center;animation:pulse2 1.1s infinite}
 .listen b svg{width:40px;height:40px}
-@keyframes pulse2{50%{box-shadow:0 0 0 18px rgba(108,92,231,.15)}}
+@keyframes pulse2{50%{box-shadow:0 0 0 18px rgba(14,159,110,.15)}}
 .listen em{font-style:normal;color:var(--soft);font-size:15px;font-weight:500;max-width:250px;text-align:center}
-footer{width:100%;text-align:center;color:#A19DB3;font-size:11px}
+footer{width:100%;text-align:center;color:#97A39C;font-size:11px}
 footer a{color:inherit}
 @media(max-width:860px){.intro{text-align:center}.intro .try{display:none}.badges{justify-content:center}.intro h1{font-size:46px}}
 @media(max-width:440px){body{padding:0;gap:0}.intro{display:none}.phone{width:100vw;height:100svh;border-radius:0;padding:0;box-shadow:none}.phone::before,.phone::after,.notch{display:none}.screen{border-radius:0}footer{display:none}}
+
+h1,h2,.card .t,.sheet h3,.stats b,.intro h1{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.intro h1{letter-spacing:-2px;font-weight:800}
+.try{display:grid;grid-template-columns:1fr;gap:8px;max-height:none}
+.try button{padding:10px 14px 10px 10px;font-size:14.5px}
+.try .ic{width:36px;height:36px;border-radius:11px}
+.try .ic svg{width:19px;height:19px}
+.try button:first-child{border-color:#BFE6D3;background:#fff}
+.steps{display:flex;gap:10px;margin-top:20px}
+.steps div{flex:1;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:16px;padding:10px;font-size:12.5px;font-weight:700;color:var(--soft)}
+.steps b{display:flex;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font-size:12px;margin-bottom:6px}
+.pin span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.pin{box-shadow:0 0 0 3px var(--pri)}
+.sec{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--soft);margin:18px 2px 0}
+.stats{display:flex;gap:8px;margin-top:12px}
+.stats div{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-size:12px;font-weight:600;color:var(--soft)}
+.stats b{display:block;font-size:24px;color:var(--ink);line-height:1.1}
+.list small{color:var(--soft);font-weight:600;font-size:11.5px;white-space:nowrap;margin-left:8px}
+.list b{font-weight:800}
+.row1{display:flex;align-items:center;gap:12px}
+.e{width:44px;height:44px;border-radius:14px;background:#EEF4EF;display:flex;align-items:center;justify-content:center;font-size:21px;flex:0 0 auto}
+.e.big{width:54px;height:54px;font-size:26px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mini span{background:#EEF4EF;border-radius:99px;padding:5px 10px;font-size:12.5px;font-weight:700}
+.code{font-weight:800;font-size:12px;color:var(--soft);background:#EEF4EF;border-radius:8px;padding:4px 7px}
+.av span{background:var(--pri);color:#fff;font-weight:800;font-size:17px}
+.av span:nth-child(2){background:var(--acc)}.av span:nth-child(3){background:var(--ink)}
+.bat{display:inline-block;width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;padding:1.5px;vertical-align:-1px;margin-left:4px}
+.bat span{display:block;height:100%;width:80%;background:currentColor;border-radius:1.5px}
+.badges svg{color:var(--pri)}
 </style>
 </head>
 <body>
@@ -120,12 +148,8 @@ footer a{color:inherit}
   <span class="eyebrow"><i>📦</i>Etapa 1 · Android e iOS</span>
   <h1>Box &amp; <b>Find</b></h1>
   <p>Hazle una foto a la caja y pregunta en voz alta dónde está cada cosa. Toda la casa, ordenada en tu bolsillo.</p>
-  <div class="try">
-    <button onclick="voice('¿Dónde está el taladro?')"><span class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span>«¿Dónde está el taladro?»<small>Buscar hablando</small></span></button>
-    <button onclick="go('save');demoSave()"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span>Guardar una caja nueva<small>La IA reconoce lo que hay dentro</small></span></button>
-    <button onclick="nfc('B-12')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 8.5a5 5 0 0 1 0 7M9.5 6a9 9 0 0 1 0 12M13 3.5a13 13 0 0 1 0 17"/></svg></span><span>Acercar el móvil a una caja<small>Etiqueta NFC o QR</small></span></button>
-    <button onclick="voice('Le he prestado el taladro a Carlos')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 11V6a2 2 0 0 1 4 0v4"/><path d="M11 10V5a2 2 0 0 1 4 0v5"/><path d="M15 10V7a2 2 0 0 1 4 0v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.5L3 13a1.8 1.8 0 0 1 3-2l1 1.5"/></svg></span><span>«Le he prestado el taladro a Carlos»<small>Recuerda a quién se lo dejaste</small></span></button>
-  </div>
+  <div class="try"><button onclick="voice('¿Dónde está la ropa de invierno?')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7 4 17M9 4l3 2 3-2M9 20l3-2 3 2"/></svg></span><span>«¿Dónde está la ropa de invierno?»<small>Te enseña todas las cajas a la vez</small></span></button><button onclick="voice('¿Dónde está el taladro?')"><span class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span>«¿Dónde está el taladro?»<small>Buscar hablando</small></span></button><button onclick="demoSave()"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span>Guardar una caja nueva<small>La IA reconoce lo que hay dentro</small></span></button><button onclick="nfc('B-12')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 8.5a5 5 0 0 1 0 7M9.5 6a9 9 0 0 1 0 12M13 3.5a13 13 0 0 1 0 17"/></svg></span><span>Acercar el móvil a una caja<small>Etiqueta NFC o QR</small></span></button><button onclick="voice('Le he prestado el taladro a Carlos')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 11V6a2 2 0 0 1 4 0v4"/><path d="M11 10V5a2 2 0 0 1 4 0v5"/><path d="M15 10V7a2 2 0 0 1 4 0v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.5L3 13a1.8 1.8 0 0 1 3-2l1 1.5"/></svg></span><span>«Le he prestado el taladro a Carlos»<small>Recuerda a quién se lo dejaste</small></span></button><button onclick="voice('¿Qué hay en la caja E-02?')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><span>«¿Qué hay en la caja E-02?»<small>Contenido de una caja</small></span></button><button onclick="voice('¿Qué tengo prestado?')"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></span><span>«¿Qué tengo prestado?»<small>Todo lo que está fuera de casa</small></span></button></div>
+  <div class="steps"><div><b>1</b>Foto de la caja</div><div><b>2</b>Etiqueta NFC o QR</div><div><b>3</b>Pregunta en voz alta</div></div>
   <div class="badges"><span><svg viewBox="0 0 24 24"><path d="M10 13 3 11l1-2 7 1 4-6h2l-2 7 5 1 1-2h1l-1 4 1 4h-1l-1-2-5 1 2 7h-2l-4-6-7 1-1-2z" transform="scale(.9) translate(1 1)"/></svg>Sin cobertura</span><span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Cifrado de extremo a extremo</span><span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/></svg>En familia</span></div>
 </div>
 
@@ -152,108 +176,145 @@ footer a{color:inherit}
 <footer>Demo para enseñar la idea · Foto: «Partially-Unpacked Living Room», phil_g (<a href="https://www.flickr.com/photos/phil_g/2808656709" target="_blank" rel="noopener">Flickr</a>), <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, recortada</footer>
 
 <script>
+const ICON = {"search": "<svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg>", "mic": "<svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg>", "cam": "<svg viewBox=\"0 0 24 24\"><path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/></svg>"};
 const N = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const boxes = [
-  { code: 'A-04', name: 'Herramientas', where: 'Salón · las cajas rojas del fondo', e: '🔧', c: '#FFE4DD', x: 63, y: 47 },
-  { code: 'B-12', name: 'Navidad', where: 'Salón · en el suelo junto al sofá', e: '🎄', c: '#DDF6EC', x: 19, y: 82 },
-  { code: 'C-02', name: 'Juegos y cables', where: 'Salón · la caja morada de la pila', e: '🎲', c: '#EDE3F7', x: 44, y: 70 },
+  { code: 'A-04', name: 'Herramientas', where: 'Salón · cajas rojas del fondo', e: '🔧', x: 63, y: 47 },
+  { code: 'B-12', name: 'Navidad', where: 'Salón · en el suelo, junto al sofá', e: '🎄', x: 19, y: 82 },
+  { code: 'C-02', name: 'Juegos y cables', where: 'Salón · la caja morada de la pila', e: '🎲', x: 44, y: 70 },
+  { code: 'E-01', name: 'Abrigos', where: 'Salón · la caja verde de abajo', e: '🧥', x: 37, y: 86 },
+  { code: 'E-02', name: 'Bufandas y botas', where: 'Salón · caja marrón, a la derecha', e: '🧣', x: 77, y: 62 },
 ];
 const items = [
   { n: 'Taladro', k: 'taladro bosch herramientas', b: 'A-04', st: 'stored' },
-  { n: 'Cinta métrica', k: 'metro cinta metrica', b: 'A-04', st: 'stored' },
+  { n: 'Cinta métrica', k: 'metro cinta metrica herramientas', b: 'A-04', st: 'stored' },
+  { n: 'Destornilladores', k: 'destornillador herramientas', b: 'A-04', st: 'stored' },
   { n: 'Luces del árbol', k: 'luces navidad guirnalda arbol', b: 'B-12', st: 'stored' },
   { n: 'Estrella dorada', k: 'estrella navidad adornos', b: 'B-12', st: 'stored' },
+  { n: 'Belén', k: 'belen navidad figuras', b: 'B-12', st: 'stored' },
   { n: 'Catan', k: 'catan juego mesa juegos', b: 'C-02', st: 'stored' },
+  { n: 'Dominó', k: 'domino juego mesa juegos', b: 'C-02', st: 'lent', who: 'a Laura' },
   { n: 'Cargador USB-C', k: 'cargador cable usb movil', b: 'C-02', st: 'out', who: 'en la mochila' },
+  { n: 'Abrigo de plumas', k: 'abrigo plumas ropa invierno frio chaqueta', b: 'E-01', st: 'stored' },
+  { n: 'Anorak de esquí', k: 'anorak esqui ropa invierno nieve chaqueta', b: 'E-01', st: 'stored' },
+  { n: 'Bufandas', k: 'bufanda ropa invierno frio', b: 'E-02', st: 'stored' },
+  { n: 'Gorros y guantes', k: 'gorro guantes ropa invierno frio', b: 'E-02', st: 'stored' },
+  { n: 'Botas de nieve', k: 'botas nieve calzado ropa invierno esqui', b: 'E-02', st: 'stored' },
 ];
-let tab = 'find', q = '', hit = null, openBox = null, offline = false, draft = { photo: null, items: [] };
+let tab = 'find', q = '', hits = [], mode = '', openBox = null, offline = false, draft = { photo: null, items: [] };
+const log = [{ t: 'Hace 2 h', s: 'Marta prestó el <b>Dominó</b> a Laura' }, { t: 'Ayer', s: 'Lucía guardó la caja <b>Bufandas y botas</b>' }, { t: 'Lunes', s: 'Nino sacó el <b>Cargador USB-C</b>' }];
 const ST = { stored: ['En su caja', 'p-stored'], out: ['Fuera', 'p-out'], lent: ['Prestado', 'p-lent'] };
+const STOP = ['donde','esta','estan','las','los','del','que','mis','hay','tengo','caja','una','unos','unas','para','con'];
 const box = c => boxes.find(b => b.code === c);
 const $ = id => document.getElementById(id);
 
 function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2300); }
 function go(t) { tab = t; if (t !== 'boxes') openBox = null; render(); $('body').scrollTop = 0; }
-
 function find(text) {
-  q = text; const w = N(text).split(/[\s¿?,.]+/).filter(x => x.length > 2 && !['donde','esta','estan','las','los','del','que','mis'].includes(x));
-  hit = items.find(i => w.some(x => N(i.n + ' ' + i.k).includes(x))) || null;
-  tab = 'find'; render();
+  q = text; mode = ''; tab = 'find';
+  const n = N(text), code = n.match(/\b([a-e])-?0?(\d{1,2})\b/);
+  if (/prestad/.test(n) && !/he prestado/.test(n)) { hits = items.filter(i => i.st === 'lent'); mode = 'lent'; return render(); }
+  if (/(que hay|contenido).*caja/.test(n) && code) { const b = boxes.find(x => N(x.code) === code[1] + '-' + code[2].padStart(2, '0')); if (b) { tab = 'boxes'; openBox = b.code; return render(); } }
+  const w = n.split(/[\s¿?,.]+/).filter(x => x.length > 2 && !STOP.includes(x));
+  const sc = i => w.filter(x => N(i.n + ' ' + i.k).includes(x)).length;
+  const best = Math.max(0, ...items.map(sc));
+  hits = best ? items.filter(i => sc(i) === best) : [];
+  render(); $('body').scrollTop = 0;
 }
 function voice(phrase) {
   $('listen').classList.add('on'); $('heard').textContent = '';
-  let i = 0; const iv = setInterval(() => { $('heard').textContent = '«' + phrase.slice(0, i += 2) + '»'; if (i >= phrase.length) { clearInterval(iv); setTimeout(() => { $('listen').classList.remove('on'); handle(phrase); }, 500); } }, 45);
+  let i = 0; const iv = setInterval(() => { $('heard').textContent = '«' + phrase.slice(0, i += 2) + '»'; if (i >= phrase.length) { clearInterval(iv); setTimeout(() => { $('listen').classList.remove('on'); handle(phrase); }, 500); } }, 40);
 }
 function handle(p) {
   const m = N(p).match(/prestado (?:el |la |los |las )?(\w+) a (\w+)/);
-  if (m) { const it = items.find(i => N(i.n + ' ' + i.k).includes(m[1])); if (it) { it.st = 'lent'; it.who = 'a ' + p.split(' a ').pop(); find(it.n); toast('Apuntado: ' + it.n + ' prestado ' + it.who + ' 🤝'); return; } }
+  if (m) { const it = items.find(i => N(i.n + ' ' + i.k).includes(m[1])); if (it) { setSt(it.n, 'lent', 'a ' + p.split(' a ').pop()); find(it.n); return; } }
+  const d = N(p).match(/(?:he sacado|saco) (?:el |la |los |las )?(\w+)/);
+  if (d) { const it = items.find(i => N(i.n + ' ' + i.k).includes(d[1])); if (it) { setSt(it.n, 'out', 'en uso'); find(it.n); return; } }
   find(p);
 }
-function setSt(n, st, who) { const it = items.find(i => i.n === n); it.st = st; it.who = who; render(); toast(st === 'stored' ? '¡De vuelta en su caja! 📦' : st === 'lent' ? 'Prestado a Carlos 🤝' : 'Marcado como fuera 👍'); }
-function nfc(code) { tab = 'boxes'; openBox = code; render(); toast('📡 Caja ' + code + ' detectada'); }
+function setSt(n, st, who) {
+  const it = items.find(i => i.n === n); it.st = st; it.who = who;
+  log.unshift({ t: 'Ahora', s: (st === 'stored' ? 'Nino devolvió ' : st === 'lent' ? 'Nino prestó ' : 'Nino sacó ') + '<b>' + n + '</b>' + (st === 'lent' ? ' ' + who : '') });
+  render(); toast(st === 'stored' ? 'De vuelta en su caja' : st === 'lent' ? 'Apuntado: prestado ' + who : 'Marcado como fuera');
+}
+function nfc(code) { tab = 'boxes'; openBox = code; render(); toast('Caja ' + code + ' detectada'); }
 function photo(inp) { const f = inp.files[0]; if (f) { draft.photo = URL.createObjectURL(f); render(); $('sheet').classList.add('on'); } }
-function demoSave() { draft = { photo: 'casa.jpg', items: [] }; render(); setTimeout(() => $('sheet').classList.add('on'), 300); }
+function demoSave() { tab = 'save'; draft = { photo: 'casa.jpg', items: [] }; render(); setTimeout(() => $('sheet').classList.add('on'), 300); }
 function ai(yes) {
-  $('sheet').classList.remove('on'); if (!yes) { toast('Vale, escribe lo que hay dentro ✍️'); return; }
-  toast('✨ Mirando la foto…');
-  ['Saco de dormir', 'Linterna', 'Esterilla'].forEach((n, i) => setTimeout(() => { draft.items.push(n); render(); }, 700 + i * 450));
+  $('sheet').classList.remove('on'); if (!yes) { toast('Vale, escribe lo que hay dentro'); return; }
+  toast('Mirando la foto…');
+  ['Saco de dormir', 'Linterna', 'Esterilla', 'Hornillo'].forEach((n, i) => setTimeout(() => { draft.items.push(n); render(); }, 700 + i * 400));
 }
 function addItem() { const v = $('newItem').value.trim(); if (v) { draft.items.push(v); render(); $('newItem').focus(); } }
 function saveBox() {
-  if (!draft.items.length) { toast('Añade algo de dentro 🙂'); return; }
-  const code = 'D-0' + (boxes.length - 2), name = $('bName').value || 'Camping', where = $('bWhere').value || 'Trastero · balda alta';
-  boxes.push({ code, name, where, e: '⛺', c: '#FFF0D6' });
-  draft.items.forEach(n => items.push({ n, k: N(n), b: code, st: 'stored' }));
-  draft = { photo: null, items: [] }; toast('¡Caja ' + code + ' guardada! 🎉'); tab = 'boxes'; openBox = code; render();
+  if (!draft.items.length) { toast('Añade algo de dentro'); return; }
+  const code = 'D-0' + (boxes.filter(b => b.code[0] === 'D').length + 1), name = $('bName').value || 'Camping', where = $('bWhere').value || 'Trastero · balda alta';
+  boxes.push({ code, name, where, e: '⛺' });
+  draft.items.forEach(n => items.push({ n, k: N(n) + ' camping', b: code, st: 'stored' }));
+  log.unshift({ t: 'Ahora', s: 'Nino guardó la caja <b>' + name + '</b>' });
+  draft = { photo: null, items: [] }; toast('Caja ' + code + ' guardada'); tab = 'boxes'; openBox = code; render();
 }
-function toggleNet() { offline = !offline; render(); toast(offline ? '✈️ Sin cobertura: todo sigue funcionando' : '✅ Sincronizado con la familia'); }
+function toggleNet() { offline = !offline; render(); toast(offline ? 'Sin cobertura: todo sigue funcionando' : 'Sincronizado con la familia'); }
 
+function itemCard(it) {
+  const b = box(it.b), [lbl, cls] = ST[it.st];
+  return `<div class="card"><div class="row1"><div class="e">${b.e}</div><div style="flex:1"><div class="t">${it.n}</div><div class="s">Caja ${b.code} · ${b.where}</div></div></div>
+    <span class="pill ${cls}">${lbl}${it.who ? ' ' + it.who : ''}</span>
+    <div class="acts">${it.st === 'stored' ? `<button class="act" onclick="setSt('${it.n}','out','en uso')">Lo cojo</button><button class="act" onclick="setSt('${it.n}','lent','a Carlos')">Prestar</button>` : `<button class="act" onclick="setSt('${it.n}','stored')">Lo devuelvo</button>`}</div></div>`;
+}
 const V = {
   find() {
-    let h = `<div class="hi">Hola, Nino 👋</div><h2>¿Qué buscas?</h2>
-      <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" value="${q}" placeholder="Las luces de Navidad…" onkeydown="if(event.key==='Enter')find(this.value)"><button class="micb" onclick="voice('¿Dónde están las luces de Navidad?')"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
-      <div class="chips"><button class="chip" onclick="find('taladro')">🔧 taladro</button><button class="chip" onclick="find('luces')">🎄 luces</button><button class="chip" onclick="find('catan')">🎲 Catan</button><button class="chip" onclick="find('cargador')">🔌 cargador</button></div>`;
-    if (q && !hit) return h + `<div class="card"><div class="t">Mmm… no lo encuentro 🙈</div><div class="s">Prueba con otra palabra o guárdalo primero.</div></div>`;
-    if (!hit) return h + `<div class="photo"><img src="casa.jpg" alt="Salón de casa con cajas apiladas"></div><div class="card"><div class="t">${items.length} cosas en ${boxes.length} cajas</div><div class="s">Pregunta por cualquiera y te digo dónde está.</div></div>`;
-    const b = box(hit.b), [lbl, cls] = ST[hit.st];
-    return h + `<div class="photo"><img src="casa.jpg" alt="Salón de casa con cajas apiladas">${b.x ? `<div class="pin" style="left:${b.x}%;top:${b.y}%"></div>` : ''}</div>
-      <div class="card"><div class="t">${b.e} ${hit.n}</div><div class="s">Caja ${b.code} · ${b.name}<br>${b.where}</div>
-      <span class="pill ${cls}">${lbl}${hit.who ? ' ' + hit.who : ''}</span>
-      <div class="acts">${hit.st === 'stored' ? `<button class="act" onclick="setSt('${hit.n}','out')">🙋 Lo cojo</button><button class="act" onclick="setSt('${hit.n}','lent','a Carlos')">🤝 Prestar</button>` : `<button class="act" onclick="setSt('${hit.n}','stored')">📦 Lo devuelvo</button>`}</div></div>`;
+    let h = `<div class="hi">Hola, Nino</div><h2>¿Qué buscas?</h2>
+      <div class="search">${ICON.search}<input id="q" value="${q}" placeholder="La ropa de invierno…" onkeydown="if(event.key==='Enter')find(this.value)"><button class="micb" onclick="voice('¿Dónde está la ropa de invierno?')">${ICON.mic}</button></div>
+      <div class="chips"><button class="chip" onclick="find('ropa de invierno')">Ropa de invierno</button><button class="chip" onclick="find('taladro')">Taladro</button><button class="chip" onclick="find('navidad')">Navidad</button><button class="chip" onclick="find('¿Qué tengo prestado?')">Prestado</button></div>`;
+    if (q && !hits.length) return h + `<div class="card"><div class="t">No lo encuentro</div><div class="s">Prueba con otra palabra o guárdalo primero.</div></div>`;
+    if (!hits.length) return h + `<div class="photo"><img src="casa.jpg" alt="Salón de casa con cajas apiladas"></div>
+      <div class="stats"><div><b>${items.length}</b>cosas</div><div><b>${boxes.length}</b>cajas</div><div><b>${items.filter(i => i.st !== 'stored').length}</b>fuera</div></div>
+      <div class="sec">Últimos movimientos</div><div class="card"><ul class="list">${log.slice(0, 4).map(l => `<li><span>${l.s}</span><small>${l.t}</small></li>`).join('')}</ul></div>`;
+    const codes = [...new Set(hits.map(i => i.b))];
+    const pins = codes.map((c, i) => { const b = box(c); return b.x ? `<div class="pin" style="left:${b.x}%;top:${b.y}%"><span>${codes.length > 1 ? i + 1 : ''}</span></div>` : ''; }).join('');
+    const head = mode === 'lent' ? `Tienes ${hits.length} ${hits.length > 1 ? 'cosas prestadas' : 'cosa prestada'}` : codes.length > 1 ? `${hits.length} cosas en ${codes.length} cajas` : '';
+    const body = codes.length > 1 && mode !== 'lent'
+      ? codes.map((c, i) => { const b = box(c), its = hits.filter(x => x.b === c); return `<div class="card"><div class="row1"><div class="num">${i + 1}</div><div style="flex:1"><div class="t">${b.name} · ${b.code}</div><div class="s">${b.where}</div></div></div><div class="mini">${its.map(x => `<span>${x.n}</span>`).join('')}</div></div>`; }).join('')
+      : hits.map(itemCard).join('');
+    return h + `<div class="photo"><img src="casa.jpg" alt="Salón de casa con cajas apiladas">${pins}</div>${head ? `<div class="sec">${head}</div>` : ''}${body}`;
   },
   save() {
     return `<h2>Guardar caja</h2>
-      <label class="shot">${draft.photo ? `<img src="${draft.photo}" alt="">` : '<b><svg viewBox=\"0 0 24 24\"><path d=\"M4 8h3l2-3h6l2 3h3v11H4z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/></svg></b>Haz una foto de lo que hay dentro'}<input type="file" accept="image/*" capture="environment" hidden onchange="photo(this)"></label>
+      <label class="shot">${draft.photo ? `<img src="${draft.photo}" alt="">` : '<b>' + ICON.cam + '</b>Haz una foto de lo que hay dentro'}<input type="file" accept="image/*" capture="environment" hidden onchange="photo(this)"></label>
       ${draft.photo ? '' : '<button class="ghost" onclick="demoSave()">Usar una foto de ejemplo</button>'}
       <div>${draft.items.map((n, i) => `<span class="tag">${n} <button onclick="draft.items.splice(${i},1);render()">✕</button></span>`).join('')}</div>
-      <input class="field" id="newItem" placeholder="➕ Añadir algo a mano" onkeydown="if(event.key==='Enter')addItem()">
+      <input class="field" id="newItem" placeholder="+ Añadir algo a mano" onkeydown="if(event.key==='Enter')addItem()">
       <input class="field" id="bName" placeholder="Nombre: Camping">
       <input class="field" id="bWhere" placeholder="Dónde: Trastero · balda alta">
-      <button class="cta peach" onclick="saveBox()">Guardar caja</button>`;
+      <button class="cta" onclick="saveBox()">Guardar caja</button>`;
   },
   boxes() {
     if (openBox) {
       const b = box(openBox), its = items.filter(i => i.b === b.code);
-      return `<button class="back" onclick="openBox=null;render()">‹ Cajas</button><div class="box"><div class="e" style="background:${b.c}">${b.e}</div><div><h2 style="margin:0">${b.name}</h2><div class="hi" style="margin:0">Caja ${b.code} · ${b.where}</div></div></div>
-        <div class="card"><ul class="list">${its.map(i => `<li>${i.n}<span class="pill ${ST[i.st][1]}" style="margin:0">${ST[i.st][0]}</span></li>`).join('')}</ul></div>`;
+      return `<button class="back" onclick="openBox=null;render()">‹ Cajas</button><div class="row1"><div class="e big">${b.e}</div><div><h2 style="margin:0">${b.name}</h2><div class="hi" style="margin:0">Caja ${b.code} · ${b.where}</div></div></div>
+        <div class="card"><ul class="list">${its.map(i => `<li>${i.n}<span class="pill ${ST[i.st][1]}">${ST[i.st][0]}</span></li>`).join('')}</ul></div>
+        <button class="ghost" onclick="find('${N(its[0] ? its[0].n : b.name)}')">Ver dónde está en casa</button>`;
     }
-    return `<h2>Mis cajas</h2>` + boxes.map(b => `<button class="card box" style="width:100%;text-align:left" onclick="openBox='${b.code}';render()"><div class="e" style="background:${b.c}">${b.e}</div><div><div class="t">${b.name}</div><div class="s">${items.filter(i => i.b === b.code).length} cosas · ${b.where}</div></div></button>`).join('')
-      + `<button class="cta" onclick="nfc('A-04')">📡 Acercar el móvil a una caja</button>`;
+    return `<h2>Mis cajas</h2>` + boxes.map(b => `<button class="card row1" style="width:100%;text-align:left" onclick="openBox='${b.code}';render()"><div class="e">${b.e}</div><div style="flex:1"><div class="t">${b.name}</div><div class="s">${items.filter(i => i.b === b.code).length} cosas · ${b.where}</div></div><span class="code">${b.code}</span></button>`).join('')
+      + `<button class="cta" onclick="nfc('A-04')">Acercar el móvil a una caja</button>`;
   },
   family() {
-    let cells = ''; for (let i = 0; i < 289; i++) { const r = i / 17 | 0, c = i % 17, f = (r < 5 && c < 5) || (r < 5 && c > 11) || (r > 11 && c < 5); const on = f ? !(r % 4 === 1 && c % 4 === 1) && ((r % 16 < 5 && (r === 0 || r === 4 || c % 12 === 0 || c % 12 === 4 || c === 16 || c === 4)) || (r > 0 && r < 4 && c > 0 && c < 4) || (r > 0 && r < 4 && c > 12 && c < 16) || (r > 12 && r < 16 && c > 0 && c < 4)) : ((r * 7 + c * 13 + r * c) % 5 < 2); cells += `<i style="opacity:${on ? 1 : 0}"></i>`; }
-    return `<h2>Familia</h2><div class="av"><span style="background:#FFE4DD">👨</span><span style="background:#DDF6EC">👩</span><span style="background:#EDE3F7">👧</span></div>
-      <div class="hi">Nino, Marta y Lucía ven las mismas cajas</div>
+    let cells = ''; for (let i = 0; i < 289; i++) { const r = i / 17 | 0, c = i % 17, f = (r < 5 && c < 5) || (r < 5 && c > 11) || (r > 11 && c < 5); const on = f ? (r % 12 === 0 || r % 12 === 4 || c % 12 === 0 || c % 12 === 4 || c === 16 || ((r % 12 === 2) && (c % 12 === 2 || c === 14))) : ((r * 7 + c * 13 + r * c) % 5 < 2); cells += `<i style="opacity:${on ? 1 : 0}"></i>`; }
+    return `<h2>Familia</h2><div class="av"><span>N</span><span>M</span><span>L</span></div>
+      <div class="hi">Nino, Marta y Lucía comparten las mismas cajas</div>
       <div class="card" style="text-align:center"><div class="t">Invitar a alguien</div><div class="s">Que escanee este código en persona</div><div class="qr">${cells}</div></div>
-      <div class="card switch">✈️ Probar sin cobertura<button class="sw ${offline ? 'on' : ''}" onclick="toggleNet()"></button></div>
-      <div class="card"><div class="t">🔐 Solo lo veis vosotros</div><div class="s">Todo va cifrado en el móvil. Ni nosotros podemos ver tus cajas.</div></div>`;
+      <div class="card switch">Probar sin cobertura<button class="sw ${offline ? 'on' : ''}" onclick="toggleNet()"></button></div>
+      <div class="card"><div class="t">Solo lo veis vosotros</div><div class="s">Todo va cifrado en el móvil. Ni nosotros podemos ver tus cajas.</div></div>`;
   }
 };
 function render() {
   $('body').innerHTML = V[tab]();
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.t === tab));
-  $('net').innerHTML = (offline ? '✈︎' : '5G') + ' <span style="display:inline-block;width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;padding:1.5px;vertical-align:-1px;margin-left:4px"><span style="display:block;height:100%;width:80%;background:currentColor;border-radius:1.5px"></span></span>';
+  $('net').innerHTML = (offline ? '✈︎' : '5G') + ' <span class="bat"><span></span></span>';
 }
 render();
 </script>
+
 </body>
 </html>
