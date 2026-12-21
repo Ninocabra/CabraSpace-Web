@@ -440,6 +440,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: Vespera Pro**
   - [Vaonis Vespera Pro: telescopio inteligente que crea mosaicos de nebulosas de 50 megapíxeles](https://news.google.com/rss/articles/CBMikAFBVV95cUxPRDExR2RHbllyOTF5MGxtbUZpckZBeGJORVNZcXFHRkdZUFItMDZ4Qm5VRHNOVXQ5bDJ4NUtpWWdTNTZQTFdJWWk5SGFaamd5SUdKRlVLa1FxSmlPaGJRd3ZqcEJ4bkpYTGJFb3VhN3pPRzlBZDJSMjNwZ25QMl96ejhHdmY5U2N5UUEwWFNKZEE?oc=5) (2026-12-12)
   - [Oferta: Más de 400$ de descuento en el Vaonis Vespera Pro](https://news.google.com/rss/articles/CBMivwFBVV95cUxQbmhPYV9rejI2c1RoTmlERXFOdXgxTkJrRTlTSnRWMjN5U2p3T29UV1RDUGtJYnRSRW9BRU1EeXlsOGZKWVhUUmd6US1OYzBTOERadGNHc3JQQ05vV1lrYnNieTBPRW9PdUhSZ3ZEcXJDVHlHWTczUGF6bnE3Sk9ySzdaNHVnMUJrY2F1TlQ1X3JoWXdyRWhIVlZuVDc4V09jV1pYWXJfUXIwSDRXcmxDaUVwVlBrN1B5MTh2c29hOA?oc=5) (2026-11-19)
+- **Modelo: Vespera Pro 2**
+  - [Análisis del Vaonis Vespera Pro 2: un telescopio inteligente y costoso con sensor Sony cuadrado dirigido a astrofotógrafos que buscan algo único](https://news.google.com/rss/articles/CBMihwFBVV95cUxQM25tbUN2QTdFdDV5dDZ0bWxManRqZnhkdS01WVJ2bFdtVlo4em16RzRLUElZaThhSzUya3h1b3cyeTNIMEhWSUdZazFUd016b0dtdXRjRXRxWGk0R2RnOWN2NGo3MUNpekdVYVpESEpKWUtmNDBrdDgtcTB3S0phRTJHSmVsamc?oc=5) (2026-12-21)
 - **Modelo: telescopio inteligente**
   - [Vaonis Atlas o DwarfLab Draco: análisis a fondo de los nuevos telescopios inteligentes](https://www.youtube.com/watch?v=9HedLEWT8dU) (2026-10-17)
 
