@@ -62,7 +62,7 @@
 
   // ---- what the link offers
   var INVITE = /\s*(Pulsa para ver el campo completo|Click (to see|for) the full field)\.?\s*$/i;
-  var ONLYDET = /^(Detalle|Detail)\.?$/i;
+  var ONLYDET = /^(Detalle|Detail|Campo completo|Full field)\.?$/i;
   function item(a) {
     var pic = a.querySelector('img'), d = a.dataset, o = { a: a, href: a.href, w: +d.w || 0, h: +d.h || 0, ph: pic ? (pic.currentSrc || pic.src) : '' };
     // the page's picture stands in for the original only if it is the same picture (same proportions, 2 %): a crop of it
@@ -83,7 +83,7 @@
     } else txt = pic ? pic.alt : '';
     // the figure's caption ends with the instruction for the page («Pulsa para ver el campo completo.»); inside the loupe
     // it is already open, so only the description stays, and it says which view is on screen (V2)
-    o.inv = INVITE.test(txt);
+    o.inv = INVITE.test(txt) || d.vista === 'full';           // data-vista: the page already shows the whole field (Atlas III)
     txt = txt.replace(INVITE, '').trim();
     var full = txt, detail = txt;
     if (o.det) {

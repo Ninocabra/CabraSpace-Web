@@ -1,0 +1,44 @@
+/* CabraSpace · Atlas III — engraving over photo (mode «grabado» of a deep-sky plate, and the strip of the home page).
+   Marked up by tools/atlas3/cielo_pagina.py, moved by atlas/pieza-cielo-grabado.js. `.is-velo` = covered; without JavaScript it never is.
+   The engraving is an alpha mask painted with a token (--tinta), so it is gold on charcoal, ink on paper and red at night. */
+.grab-f { --tinta: var(--gold2); }
+body.papel .grab-f { --tinta: var(--tx); }
+.grab-caja { position: relative; display: block; overflow: hidden; background: var(--mat); }
+.grab-velo, .grab-caja canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.grab-velo { display: none; background: var(--bg); }
+.grab-f.is-velo .grab-velo { display: block; }
+.grab-f.is-lienzo .grab-velo { display: none; }                          /* the canvas has taken over */
+.grab-caja canvas { opacity: 1; }
+.grab-f.is-llega canvas { animation: grab-llega .5s var(--ease) both; }
+@keyframes grab-llega { from { opacity: 0; } }
+.grab-f.is-velo .lam-marco { touch-action: pan-y; cursor: crosshair; }      /* a finger still scrolls the page up and down */
+.grab-m { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; min-height: 48px; margin-top: 14px; }
+.grab-ayuda { font-size: 17px; line-height: 1.4; color: var(--t2); }
+.grab-f:not(.is-velo) :is(.grab-ayuda, .grab-abre), .grab-f.is-velo :is(.grab-cierra, .fig-pie) { display: none; }
+.grab-f:not(.is-visto) .grab-cierra { display: none; }
+.grab-cierra { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--t3); font: italic 16px var(--f-fell); text-decoration: underline; text-decoration-color: var(--c2); text-underline-offset: 4px; cursor: pointer; }
+@media (hover: hover) { .grab-cierra:hover { color: var(--gold2); } }
+.grab-f:not(.is-velo):not(.is-visto) .grab-m { display: none; }          /* no JavaScript: just the photo and its caption */
+
+/* ---- the strip of the home page: text on one side, the plate from edge to edge on the other */
+.franja { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+.franja-f { position: relative; margin: 0; }
+.franja-f .lam-marco { position: relative; display: block; height: clamp(280px, 62vw, 460px); padding: 0; border: 0; overflow: hidden; background: var(--mat); }
+.franja-f .grab-caja { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); }
+.franja-f .grab-caja img { width: 100%; height: auto; outline: 0; }
+.franja-f .lam-marco:focus-visible { outline-offset: -4px; }
+.franja-f .grab-m { margin: 0; padding: 12px var(--gx) 0; }
+.franja-tx { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 16px; padding: 22px var(--gx) 40px; }
+.franja-tx .caps { font-size: 13px; letter-spacing: .14em; }
+.franja-tx p { max-width: 30em; color: var(--t2); }
+.franja-tx .lnk { min-height: 44px; }
+@media (min-width: 900px) {
+  .franja { grid-template-columns: minmax(300px, 34fr) minmax(0, 66fr); }
+  .franja-f { grid-column: 2; grid-row: 1; border-left: 1px solid var(--line); }
+  .franja-tx { grid-column: 1; grid-row: 1; padding: 40px clamp(28px, 4vw, 110px) 40px max(var(--gx), calc((100% - 0px) * .12)); }
+  .franja-f .lam-marco { height: clamp(440px, 36vw, 860px); }
+  .franja-f .grab-m { position: absolute; right: 18px; bottom: 18px; z-index: 1; padding: 6px 6px 6px 18px; min-height: 0; border: 1px solid var(--line); background: var(--bg); }
+  .franja-f .grab-m:has(.grab-cierra) { max-width: calc(100% - 36px); }
+}
+@media (min-width: 2400px) { .franja-tx .tit-2 { font-size: 72px; } .franja-tx p { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .grab-f.is-llega canvas { animation: none; } }

@@ -92,11 +92,13 @@ ARROW = ICON["arrow"]
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "atlas2"))
 import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the animated figure, stdlib only here)
+from atlas3 import cielo_pagina  # noqa: E402  (tools/atlas3/cielo_pagina.py: the four entries of a deep-sky plate, and the strip of the home page)
+ATLAS = sys.modules[__name__]    # what cielo_pagina borrows its helpers from
 
 # Atlas II pieces (F3)
 A2_ASSET_V = "20261204e"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
 NOTAS_V = "20261203c"            # ?v= of atlas/notas.js (G9; its styles are atlas2.css §20: sync_nav VERSION)
-LUPA_V = "20261213a"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
+LUPA_V = "20261222a"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
 A3_V = "20261222a"              # ?v= of the Atlas III pieces (atlas/pieza-*.css / .js), linked only by the pages that use them
 A2_FONTS = ('\n  <link rel="preconnect" href="https://fonts.googleapis.com">'
             '\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
@@ -708,7 +710,7 @@ def build_home(lang, obs):
   </figure>
 </section>
 {FILETE}
-
+{cielo_pagina.franja(ATLAS, obs, lang)}
 <section class="sec sec--1" aria-labelledby="t-herr">
   <div class="wrap">
     <div class="herr-zona">
@@ -814,7 +816,8 @@ def build_home(lang, obs):
     title = T("CabraSpace · Fotografía y medidas del cielo", "CabraSpace · Photographing and measuring the sky")(lang)
     desc = T("Astrofotografía de cielo profundo, tránsitos de exoplanetas y el eclipse de 2026 desde AstroCamp, y herramientas web gratuitas para procesar y planificar.",
              "Deep-sky astrophotography, exoplanet transits and the 2026 eclipse from AstroCamp, plus free web tools to process and plan.")(lang)
-    return page(lang, "index.html", title, desc, body, extra_js=js, interior="a2", main_extra=" data-meridiano")
+    franja_head, franja_js = cielo_pagina.franja_recursos(ATLAS, obs)
+    return page(lang, "index.html", title, desc, body, extra_head=franja_head, extra_js=js + franja_js, interior="a2", main_extra=" data-meridiano")
 
 
 SERIE_TEXT = {  # paragraph of the featured series on Observations, by slug (from the page before F3)
@@ -1967,11 +1970,14 @@ def build_obs_page(o, obs, lang):
             f'{T("Observaciones", "Observations")(lang)}</a><span aria-hidden="true">›</span>'
             f'<a class="miga" href="{fname("observaciones.html", lang)}#{ANCHOR[o["kind"]]}">{kind_label}</a></nav>')
     main_fig, more_figs = plate_figures(o, lang)
+    modo = cielo_pagina.modo_de(ATLAS, o)               # Atlas III: how a deep-sky plate opens (tools/atlas3/cielo_pagina.py); None = as always
+    if modo:
+        main_fig = cielo_pagina.entrada(ATLAS, o, lang, modo, story_links(o, obs, lang))
     # left column: story (D4), notes, «made with», secondary figures — each only if there is something to say
     story = o.get("story") or {}
     paras = story.get(lang) or []
     col = []
-    if paras:
+    if paras and modo != "relato":                      # «relato»: the story is already in the steps
         links = story_links(o, obs, lang)
         col.append('<div class="prosa relato">\n          ' + "\n          ".join(story_para(p, lang, links) for p in paras) + "\n        </div>")
     notes = (o.get("notes") or {}).get(lang) or ""
@@ -2029,6 +2035,9 @@ def build_obs_page(o, obs, lang):
   </div>
 </section>
 """
+    if modo:                                          # one box round header + figure + text: pieza-cielo.css lays it out on wide screens
+        first, sep, rest = body.partition('<section class="sec sec--pegada">')
+        body = f'\n<div class="cielo-lam">{first}</div>\n{sep}{rest}'
     body = re.sub(r"\n[ \t]*(?=\n)", "", body)        # blocks a plate does not have leave no blank lines
     og = o.get("og") or obs_thumb(o)
     lupa = f'  <script src="atlas/lupa.js?v={LUPA_V}" defer></script>'      # plate lupa (G4): only on the plate pages
@@ -2036,7 +2045,11 @@ def build_obs_page(o, obs, lang):
     if any(p.get("video_s") is not None for p in o.get("phases") or []):      # R2·1 (G5): each phase jumps to its second of the video
         lupa += f'\n  <script src="atlas/fases-video.js?v={A2_ASSET_V}" defer></script>'
     meta = (o.get("meta_description") or {}).get(lang) or desc          # <meta description> <= 160; `description` is also the visible entradilla
-    return page(lang, obs_page(o), f"{title} · CabraSpace", meta, body, og_image=og, extra_js=lupa, interior="a2", main_extra=main_attrs(o))
+    head, attrs = "", main_attrs(o)
+    if modo:
+        head, modo_js = cielo_pagina.recursos(ATLAS, modo)
+        lupa, attrs = lupa + modo_js, f' class="cielo cielo--{modo}"' + attrs
+    return page(lang, obs_page(o), f"{title} · CabraSpace", meta, body, og_image=og, extra_head=head, extra_js=lupa, interior="a2", main_extra=attrs)
 
 
 # ---------------------------------------------------------------- 404 (D1 / C4, 2-XII-2026)
