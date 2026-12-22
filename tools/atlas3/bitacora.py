@@ -56,7 +56,7 @@ def rel(s, lang):
 def valid_date(s):
     """The date if it is a real yyyy-mm-dd; if not, "" (an entry without a day belongs to no week)."""
     s = str(s or "")
-    if not re.match(r"[0-9]{4}-[0-9]{2}-[0-9]{2}\Z", s):
+    if not re.match(r"20[0-9]{2}-[0-9]{2}-[0-9]{2}\Z", s):
         return ""
     try:
         datetime.date.fromisoformat(s)
@@ -98,10 +98,10 @@ def key(url):
 
 def row(k, x, lang):
     """A record of one of the JSON files, in the language of the page."""
-    s = "en" if lang == "en" else "es"
+    s, o = ("en", "es") if lang == "en" else ("es", "en")
     kinds = [c for c in (x.get("kinds") or []) if c in ORDER] or [k]          # latest.json already comes fused
     img = str(x.get("image") or "")
-    return {"k": kinds, "t": x.get("title_" + s) or "", "s": x.get("summary_" + s) or "", "cat": cap(x.get("category_" + s)),
+    return {"k": kinds, "t": x.get("title_" + s) or x.get("title_" + o) or "", "s": x.get("summary_" + s) or "", "cat": cap(x.get("category_" + s)),
             "by": x.get("source") or x.get("author") or "", "url": x.get("url") or "", "date": valid_date(x.get("date")),
             "rel": x.get("published_relative") or "", "star": x.get("destacada") is True,
             "img": img if re.match(r"[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:webp|jpg|png)\Z", img) and ".." not in img else "", "raw": x}
@@ -137,11 +137,13 @@ def fuse(rows):
 
 
 def load(name):
+    """The list (or the object) of a JSON file; [] if it is not there, is not JSON or is something else. In a list, only the records."""
     try:
         with open(os.path.join(ROOT, name), encoding="utf-8") as f:
-            return json.load(f)
+            j = json.load(f)
     except (OSError, ValueError):
         return []
+    return [x for x in j if isinstance(x, dict)] if isinstance(j, list) else j if isinstance(j, dict) else []
 
 
 def all_rows(lang, data=None):

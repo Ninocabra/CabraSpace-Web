@@ -214,7 +214,7 @@
   addEventListener('popstate', render);
 
   // null = that file did not come: what is painted stays, and it says so (R3)
-  function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return Array.isArray(j) ? j : null; }).catch(function () { return null; }); }
+  function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return Array.isArray(j) ? j.filter(function (x) { return x && typeof x === 'object'; }) : null; }).catch(function () { return null; }); }
   Promise.all([get('equipamiento.json'), get('novedades.json'), get('youtube_courses.json')]).then(function (a) {
     if (!a[0] || !a[1] || !a[2]) {
       chips.forEach(function (b) { b.disabled = true; });

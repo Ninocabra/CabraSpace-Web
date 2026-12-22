@@ -10,7 +10,10 @@ Only real tags are removed: '<' and '>' used as text ("RMS < 0.5", "Script > Uti
 It also corrects, in the Spanish texts and in the tags, the words that the automatic translation invents (ERRATAS, D6 of 22-12-2026:
 «manquellas de polvo» for dust donuts). Only words that do not exist in Spanish go there: a debatable translation is not corrected here.
 Any other field, «destacada» included, goes through untouched.
+
+`date`: a day that is not one, or is ahead of today, becomes today (fix_date).
 """
+import datetime
 import re
 
 SAFE_URL = re.compile(r'^https?://[^\s"<>]+$', re.I)
@@ -61,11 +64,24 @@ def _clean(v):
     return v
 
 
+def fix_date(v, today=None):
+    """The day of a piece of news. One that is not a day would leave it out of every week of the Bitácora, and one ahead of today would open the
+    page in the future: it takes the day it came in, as the robots already do when a feed brings none. One day of grace, for the time zones."""
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
+    try:
+        d = datetime.date.fromisoformat(v) if re.fullmatch(r"\d{4}-\d\d-\d\d", v) else None
+    except (TypeError, ValueError):
+        d = None
+    return v if d and d.year >= 2000 and d <= today + datetime.timedelta(days=1) else today.isoformat()
+
+
 def sanitize_item(item):
     out = {k: (v if k in _KEEP else _clean(v)) for k, v in item.items()}
     for k in out:
         if k.endswith('_es') or k == 'tags':
             out[k] = fix_es(out[k])
+    if 'date' in out:
+        out['date'] = fix_date(out['date'])
     if 'url' in out:
         u = str(out.get('url') or '').strip()
         out['url'] = u if SAFE_URL.match(u) else ''

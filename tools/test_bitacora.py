@@ -162,6 +162,16 @@ class Sanear(unittest.TestCase):
         self.assertEqual((x["id"], x["url"], x["title_en"]), ("manquellas", "https://a.b/manquellas", "manquellas"))
         self.assertIs(x["destacada"], True)
 
+    def test_a_day_that_is_not_one_becomes_today(self):
+        today = datetime.date(2026, 12, 23)
+        for bad in (None, "", "2026-02-31", "18-12-2026", "Tue, 22 Dec", "0500-01-01", "9999-12-31", "2026-12-25", 20261220):
+            self.assertEqual(sanear.fix_date(bad, today), "2026-12-23", bad)
+        for good in ("2026-12-24", "2026-12-23", "2019-01-01"):
+            self.assertEqual(sanear.fix_date(good, today), good)
+        now = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+        self.assertEqual(sanear.sanitize_item({"title_es": "A", "date": "2027-13-01"})["date"], now)
+        self.assertNotIn("date", sanear.sanitize_item({"title": "a course", "pubDate": "x"}))
+
     def test_the_published_data_is_clean(self):
         for _, f in bit.FILES:
             for x in bit.load(f):
@@ -194,6 +204,48 @@ class Sanear(unittest.TestCase):
                     self.assertEqual([x.get("destacada") for x in json.load(h)], [None, True], mod.__name__)
 
 
+class Broken(unittest.TestCase):
+    """What comes from the robots is broken: nothing stops, and the home is not left empty."""
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.old = bit.ROOT, build_latest.ROOT
+        bit.ROOT = build_latest.ROOT = self.dir.name
+
+    def tearDown(self):
+        bit.ROOT, build_latest.ROOT = self.old
+        self.dir.cleanup()
+
+    def put(self, name, text):
+        with open(os.path.join(self.dir.name, name), "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def latest(self):
+        build_latest.main()
+        with open(os.path.join(self.dir.name, "latest.json"), "rb") as f:
+            raw = f.read()
+        self.assertNotIn(b"\r", raw)
+        return json.loads(raw)
+
+    def test_load(self):
+        for text, want in (("null", []), ("[null, 3, {}]", [{}]), ("7", []), ("{", []), ('{"a": 1}', {"a": 1})):
+            self.put("x.json", text)
+            self.assertEqual(bit.load("x.json"), want, text)
+        self.assertEqual(bit.load("not-there.json"), [])
+
+    def test_latest_keeps_what_it_had(self):
+        self.put("novedades.json", json.dumps([entry(1)]))
+        self.put("equipamiento.json", json.dumps([entry(2)]))
+        first = self.latest()
+        self.assertEqual([len(first["software"]), len(first["hardware"])], [1, 1])
+        self.put("novedades.json", "null")
+        self.put("equipamiento.json", json.dumps([entry(3)]))
+        self.assertEqual([x["title_es"] for k in ("software", "hardware") for x in self.latest()[k]], ["T1", "T3"])
+
+    def test_a_title_in_one_language_only(self):
+        for lang, x in (("es", entry(1, title_es="")), ("en", entry(1, title_en=None))):
+            self.assertEqual(bit.row("hw", x, lang)["t"], "E1" if lang == "es" else "T1")
+
+
 @unittest.skipUnless(shutil.which("node"), "Node is not installed")
 class SameInTheBrowser(unittest.TestCase):
     def test_python_and_javascript_agree(self):
@@ -208,6 +260,7 @@ class SameInTheBrowser(unittest.TestCase):
         extra = [{"hw": full, "sw": [entry("z", "2026-12-31"), entry("w", "2027-01-01")], "yt": []}, {"hw": [], "sw": [], "yt": []},
                  {"hw": full[:5], "sw": [entry("s", "2026-12-14", destacada=True), entry("bad", "2026-02-31")], "yt": []},
                  {"hw": [entry("a", "2026-12-14", u, source=f"C{i}") for i, u in enumerate(SAME)], "sw": [], "yt": [entry("b", None, SAME[3], author="A")]},
+                 {"hw": [entry("n", title_es=""), entry("o", "0500-01-01"), entry("p", "9999-12-31", title_es=None)], "sw": [], "yt": []},
                  {"hw": [entry("q", title_es="<b>&'\"", source="Ñ<", summary_es="", category_es="CÁMARAS")], "sw": [entry(1, url="ftp://x")], "yt": []}]
         urls = SAME + OTHER + [u for p in CANON for u in p] + [x["url"] for k in data for x in data[k]] + ["", "x"]
         row = lambda r: [r[f] for f in ("k", "t", "s", "cat", "by", "url", "date", "rel", "star", "img")]      # noqa: E731

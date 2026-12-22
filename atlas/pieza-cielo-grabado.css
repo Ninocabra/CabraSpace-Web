@@ -1,11 +1,11 @@
 /* CabraSpace · Atlas III — engraving over photo (mode «grabado» of a deep-sky plate, and the strip of the home page).
    Marked up by tools/atlas3/cielo_pagina.py, moved by atlas/pieza-cielo-grabado.js. `.is-velo` = covered; without JavaScript it never is.
    The engraving is an alpha mask painted with a token (--tinta), so it is gold on charcoal, ink on paper and red at night. */
-.grab-f { --tinta: var(--gold2); }
+.grab-f { --tinta: var(--gold2); --velo: var(--bg); }      /* --velo is worked out here: inside the frame --bg is always charcoal */
 body.papel .grab-f { --tinta: var(--tx); }
 .grab-caja { position: relative; display: block; overflow: hidden; background: var(--mat); }
 .grab-velo, .grab-caja canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.grab-velo { display: none; background: var(--bg); }
+.grab-velo { display: none; background: var(--velo); }
 .grab-f.is-velo .grab-velo { display: block; }
 .grab-f.is-lienzo .grab-velo { display: none; }                          /* the canvas has taken over */
 .grab-caja canvas { opacity: 1; }

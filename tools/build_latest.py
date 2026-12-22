@@ -30,12 +30,14 @@ def main():
     for k, f in (("sw", "novedades.json"), ("hw", "equipamiento.json")):
         if not any(k in r["k"] for r in rows):
             print(f"  AVISO: {f} falta, no se lee o viene vacio")
+    old = bit.load("latest.json")
+    old = old if isinstance(old, dict) else {}           # a list that does not come leaves the home with what it had, never empty
     latest = {
-        "software": slim(rows, "sw", N),
-        "hardware": slim(rows, "hw", N),
+        "software": slim(rows, "sw", N) or old.get("software") or [],
+        "hardware": slim(rows, "hw", N) or old.get("hardware") or [],
     }
     out = os.path.join(ROOT, "latest.json")
-    with open(out, "w", encoding="utf-8") as f:
+    with open(out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(latest, f, ensure_ascii=False, indent=2)
     print(f"latest.json: {len(latest['software'])} software + {len(latest['hardware'])} hardware")
 

@@ -22,7 +22,7 @@
   }
   function validDate(s) {
     s = String(s || '');
-    if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(s)) return '';
+    if (!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(s)) return '';
     var t = new Date(s + 'T00:00:00Z');
     return !isNaN(t) && t.toISOString().slice(0, 10) === s ? s : '';
   }
@@ -47,9 +47,9 @@
   }
 
   function row(k, x, lang) {
-    var s = lang === 'en' ? 'en' : 'es', img = String(x.image || '');
+    var s = lang === 'en' ? 'en' : 'es', o = s === 'en' ? 'es' : 'en', img = String(x.image || '');
     var kinds = (x.kinds || []).filter(function (c) { return ORDER.indexOf(c) >= 0; });
-    return { k: kinds.length ? kinds : [k], t: x['title_' + s] || '', s: x['summary_' + s] || '', cat: cap(x['category_' + s]), by: x.source || x.author || '',
+    return { k: kinds.length ? kinds : [k], t: x['title_' + s] || x['title_' + o] || '', s: x['summary_' + s] || '', cat: cap(x['category_' + s]), by: x.source || x.author || '',
       url: x.url || '', date: validDate(x.date), rel: x.published_relative || '', star: x.destacada === true,
       img: /^[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:webp|jpg|png)$/.test(img) && img.indexOf('..') < 0 ? img : '' };
   }

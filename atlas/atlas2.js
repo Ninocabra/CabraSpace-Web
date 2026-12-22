@@ -174,7 +174,7 @@
     set(false);
     burger.addEventListener('click', function () { set(drawer.hidden); });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !drawer.hidden) set(false, true);
+      if (e.key === 'Escape' && !drawer.hidden && !document.querySelector('dialog[open]')) set(false, true);      // with a dialog on top, Escape is the dialog's
     });
     var mq = window.matchMedia('(min-width: 981px)');
     var onWide = function () { if (mq.matches && !drawer.hidden) set(false); };
@@ -217,7 +217,7 @@
     return all.indexOf(lastLink) >= 0 ? lastLink : all.filter(function (a) { return visible(a); })[0] || null;
   }
   function name(el, vt) {
-    if (!el || !visible(el)) return false;
+    if (!el || !visible(el) || el.closest('.is-velo, .is-vuelo')) return false;      // still under its engraving, or not reached by the flight: it would be given away
     [].forEach.call(document.querySelectorAll('[style*="view-transition-name"]'), function (o) { o.style.viewTransitionName = ''; });   // never two names at once (R17)
     el.style.viewTransitionName = HERO;
     var off = function () { el.style.viewTransitionName = ''; };
