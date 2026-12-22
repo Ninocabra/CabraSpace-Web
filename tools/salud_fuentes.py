@@ -64,8 +64,9 @@ def _clean(state):
     return {"version": 1, "sources": {name: _entry(raw) for name, raw in sources.items()}}
 
 
-def load(path=STATE_FILE):
+def load(path=None):
     """Estado guardado. Ausente o roto -> estado vacío: nunca lanza."""
+    path = path or STATE_FILE      # se mira al llamar: así una prueba puede poner otro fichero
     try:
         with open(path, encoding="utf-8") as f:
             return _clean(json.load(f))
@@ -76,8 +77,9 @@ def load(path=STATE_FILE):
         return _clean(None)
 
 
-def save(state, path=STATE_FILE):
+def save(state, path=None):
     """Escritura atómica: o queda el fichero nuevo entero o se conserva el anterior."""
+    path = path or STATE_FILE
     tmp = f"{path}.tmp"
     try:
         with open(tmp, "w", encoding="utf-8", newline="\n") as f:
