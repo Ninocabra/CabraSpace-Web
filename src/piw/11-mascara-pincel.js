@@ -12,7 +12,7 @@
   }
   function fameUpdateLabel() {
     const lbl = el("lblPostFameState");
-    if (lbl) lbl.innerHTML = `<b>Shapes:</b> ${fameShapes}  <b>Active:</b> ${fameActive ? "brush" : "none"}`;
+    if (lbl) lbl.innerHTML = `<b>${esEn("Formas", "Shapes")}:</b> ${fameShapes}  <b>${esEn("Activa", "Active")}:</b> ${fameActive ? esEn("pincel", "brush") : esEn("ninguna", "none")}`;
   }
   function fameEnsureMask() {
     const img = state.activeImage;

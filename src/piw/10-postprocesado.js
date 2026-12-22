@@ -251,7 +251,7 @@
         previewActiveImage(res, srcImg, "Noise Reduction");
         render();
         drawHistogram();
-        logConsole(lang === "es" ? "Vista previa de reducción de ruido (Preview). Pulsa 'Apply Denoise' para confirmar." : "Noise reduction preview. Press 'Apply Denoise' to commit.", "info");
+        logConsole(lang === "es" ? "Vista previa de reducción de ruido. Pulsa 'Aplicar Reducción' para confirmar." : "Noise reduction preview. Press 'Apply Denoise' to commit.", "info");
       } catch (e) {
         logConsole(`Reducción de ruido: ${e.message}`, "warn");
       } finally {
@@ -287,13 +287,13 @@
             const r = results[i];
             state.imageSlots[i] = cloneImage({ ch: r.img.ch, w: r.img.w, h: r.img.h, nc: r.img.nc, isColor: r.img.isColor, wcs: srcImg && srcImg.wcs });
             const slotBtn = document.querySelector(`.piw-slot-btn[data-slot="${i + 1}"]`);
-            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = "Denoise: " + r.name; }
-            logConsole(`Slot ${i + 1} ← ${r.name}`, "info");
+            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = esEn("Reducción de ruido: ", "Denoise: ") + r.name; }
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${r.name}`, "info");
           }
           updateMixSourceOptions();
           hideLoader();
           logConsole(lang === "es"
-            ? `Comparación lista: ${results.length} en Slots 1-${results.length}. Carga un slot y pulsa 'Apply Denoise'.`
+            ? `Comparación lista: ${results.length} en las memorias 1-${results.length}. Carga una y pulsa 'Aplicar Reducción'.`
             : `Comparison ready: ${results.length} in Slots 1-${results.length}.`, "ok");
         } catch (e) {
           hideLoader();
@@ -416,7 +416,7 @@
   async function computeSharpen(algo, srcImg) {
     const lang = document.documentElement.lang || "es";
     if (algo === "usm") {
-      showLoader(lang === "es" ? "Aplicando USM Sharpening..." : "Applying USM Sharpening...");
+      showLoader(lang === "es" ? "Aplicando enfoque USM..." : "Applying USM Sharpening...");
       const opts = {
         sigma: parseFloat(el("sldPostUsmSigma").value),
         amount: parseFloat(el("sldPostUsmAmount").value),
@@ -453,7 +453,7 @@
         previewActiveImage(res, srcImg, "Sharpening");
         render();
         drawHistogram();
-        logConsole(lang === "es" ? "Vista previa de enfoque (Preview). Pulsa 'Aplicar Enfoque' para confirmar." : "Sharpening preview. Press 'Apply Sharpen' to commit.", "info");
+        logConsole(lang === "es" ? "Vista previa de enfoque. Pulsa 'Aplicar Enfoque' para confirmar." : "Sharpening preview. Press 'Apply Sharpen' to commit.", "info");
       } catch (e) {
         logConsole(`Enfoque: ${e.message}`, "warn");
       } finally {
@@ -486,13 +486,13 @@
             const r = results[i];
             state.imageSlots[i] = cloneImage({ ch: r.img.ch, w: r.img.w, h: r.img.h, nc: r.img.nc, isColor: r.img.isColor, wcs: srcImg && srcImg.wcs });
             const slotBtn = document.querySelector(`.piw-slot-btn[data-slot="${i + 1}"]`);
-            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = "Sharpen: " + r.name; }
-            logConsole(`Slot ${i + 1} ← ${r.name}`, "info");
+            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = esEn("Enfoque: ", "Sharpen: ") + r.name; }
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${r.name}`, "info");
           }
           updateMixSourceOptions();
           hideLoader();
           logConsole(lang === "es"
-            ? `Comparación lista: ${results.length} en Slots 1-${results.length}. Carga un slot y pulsa 'Aplicar Enfoque'.`
+            ? `Comparación lista: ${results.length} en las memorias 1-${results.length}. Carga una y pulsa 'Aplicar Enfoque'.`
             : `Comparison ready: ${results.length} in Slots 1-${results.length}.`, "ok");
         } catch (e) {
           hideLoader();
@@ -573,7 +573,7 @@
       const ok = state.activeMask && img && state.activeMask.length === img.w * img.h;
       const lang = document.documentElement.lang || "es";
       if (!ok) showToast(lang === "es"
-        ? "No hay máscara activa: genérala o cárgala (sección Máscara / slots M) para que surta efecto."
+        ? "No hay máscara activa: genérala o cárgala (sección Máscara / memorias M) para que surta efecto."
         : "No active mask: generate or load one (Mask section / M slots) for it to take effect.", "err");
     });
   });

@@ -268,7 +268,7 @@
     state.viewingPrevious = !state.viewingPrevious;
     if (state.viewingPrevious) {
       el("btnToolToggleAB").classList.add("active");
-      el("btnToolToggleAB").textContent = "Toggle A/B (A)";
+      el("btnToolToggleAB").textContent = esEn("Alternar A/B (A)", "Toggle A/B (A)");
 
       // Desactivar splitViewMode si estaba activo
       if (state.splitViewMode) {
@@ -279,7 +279,7 @@
       logConsole(lang === "es" ? "Mostrando imagen inicial del menú (A)" : "Showing menu baseline image (A)", "info");
     } else {
       el("btnToolToggleAB").classList.remove("active");
-      el("btnToolToggleAB").textContent = "Toggle A/B (B)";
+      el("btnToolToggleAB").textContent = esEn("Alternar A/B (B)", "Toggle A/B (B)");
       logConsole(lang === "es" ? "Mostrando imagen activa (B)" : "Showing active image (B)", "info");
     }
     render();
@@ -304,7 +304,7 @@
         const btnToggle = el("btnToolToggleAB");
         if (btnToggle) {
           btnToggle.classList.remove("active");
-          btnToggle.textContent = "Toggle A/B";
+          btnToggle.textContent = esEn("Alternar A/B", "Toggle A/B");
         }
       }
       logConsole(lang === "es" ? "Cortinilla de comparación A/B activada (Antes vs Después)" : "Split compare A/B activated (Before vs After)", "info");

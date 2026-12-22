@@ -467,11 +467,11 @@
               slotBtn.classList.add("filled");
               slotBtn.title = "Deconv: " + r.name;
             }
-            logConsole(`Slot ${i + 1} ← ${r.name}`, "info");
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${r.name}`, "info");
           }
           updateMixSourceOptions();
           hideLoader();
-          logConsole(lang === "es" ? `Comparación lista: ${results.length} en Slots 1-${results.length}. Carga un slot y pulsa 'Aplicar Deconvolución'.` : `Comparison ready: ${results.length} in Slots 1-${results.length}. Load a slot and press 'Apply Deconvolve'.`, "ok");
+          logConsole(lang === "es" ? `Comparación lista: ${results.length} en las memorias 1-${results.length}. Carga una y pulsa 'Aplicar Deconvolución'.` : `Comparison ready: ${results.length} in Slots 1-${results.length}. Load a slot and press 'Apply Deconvolve'.`, "ok");
         } catch (e) {
           hideLoader();
           logConsole(`Error: ${e.message}`, "err");

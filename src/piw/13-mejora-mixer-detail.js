@@ -118,14 +118,14 @@
       const srcImg = state.stepInputImage || state.activeImage; if (!srcImg) return;
       const lang = document.documentElement.lang || "es";
       const st = state.colorMixer;
-      showLoader(lang === "es" ? "Preview de Color Mixer..." : "Color Mixer preview...");
+      showLoader(lang === "es" ? "Vista previa del mezclador de color..." : "Color Mixer preview...");
       setTimeout(async () => {
         try {
           await previewProxyThenFull(srcImg, "Color Mixer", (img) => {
             if (img === srcImg) return runImgWorker("colorMixer", img, st).catch(() => computeColorMixer(img, st));
             return computeColorMixer(img, st);
           });
-          logConsole(lang === "es" ? "Preview de Color Mixer. Pulsa 'Aplicar Color Mixer' para confirmar." : "Color Mixer preview. Press 'Apply Color Mixer' to commit.", "info");
+          logConsole(lang === "es" ? "Vista previa del mezclador de color. Pulsa 'Aplicar mezclador' para confirmar." : "Color Mixer preview. Press 'Apply Color Mixer' to commit.", "info");
         } catch (e) {
           logConsole("Color Mixer: " + (e && e.message ? e.message : e), "err");
         } finally { hideLoader(); }
@@ -183,13 +183,13 @@
       const srcImg = state.stepInputImage || state.activeImage; if (!srcImg) return;
       const lang = document.documentElement.lang || "es"; const algo = el("selDetailAlgo").value;
       const pr = Object.assign({ algo }, detailParams());
-      showLoader(lang === "es" ? "Preview de detalle..." : "Detail preview...");
+      showLoader(lang === "es" ? "Vista previa de detalle..." : "Detail preview...");
       setTimeout(async () => {
         try {
           const res = await runImgWorker("detail", srcImg, pr).catch(() => computeDetail(srcImg, algo, detailParams()));
           previewActiveImage(res, srcImg, "Detail");
           render(); drawHistogram();
-          logConsole(lang === "es" ? "Preview de detalle. Pulsa 'Aplicar Detalle' para confirmar." : "Detail preview. Press 'Apply Detail' to commit.", "info");
+          logConsole(lang === "es" ? "Vista previa de detalle. Pulsa 'Aplicar Detalle' para confirmar." : "Detail preview. Press 'Apply Detail' to commit.", "info");
         } catch (e) {
           logConsole("Detail: " + (e && e.message ? e.message : e), "err");
         } finally { hideLoader(); }

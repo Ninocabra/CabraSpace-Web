@@ -335,7 +335,7 @@
     if (!state.activeImage) return;
     const algo = el("selStretchAlgo").value;
     const lang = document.documentElement.lang || "es";
-    showLoader(lang === "es" ? "Estirando imagen (Preview)..." : "Stretching image (Preview)...");
+    showLoader(lang === "es" ? "Estirando imagen (vista previa)..." : "Stretching image (Preview)...");
 
     setTimeout(async () => {
       try {
@@ -356,7 +356,7 @@
           if (btnAutoStf) btnAutoStf.classList.remove("active");
         });
         logConsole(lang === "es" ? `Estirado aplicado: ${algo}` : `Stretch applied: ${algo}`, "info");
-        logConsole(lang === "es" ? "Vista previa de estirado (Preview). Pulsa 'Aplicar Estirado' para confirmar." : "Stretch preview. Press 'Apply Stretch' to commit.", "info");
+        logConsole(lang === "es" ? "Vista previa de estirado. Pulsa 'Aplicar Estirado' para confirmar." : "Stretch preview. Press 'Apply Stretch' to commit.", "info");
       } catch (err) {
         logConsole(`Error en estirado: ${err.message}`, "err");
       } finally {
@@ -393,13 +393,13 @@
             const r = results[i];
             state.imageSlots[i] = cloneImage({ ch: r.img.ch, w: r.img.w, h: r.img.h, nc: r.img.nc, isColor: r.img.isColor, wcs: srcImg && srcImg.wcs });
             const slotBtn = document.querySelector(`.piw-slot-btn[data-slot="${i + 1}"]`);
-            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = "Stretch: " + r.name; }
-            logConsole(`Slot ${i + 1} ← ${r.name}`, "info");
+            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = esEn("Estirado: ", "Stretch: ") + r.name; }
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${r.name}`, "info");
           }
           updateMixSourceOptions();
           hideLoader();
           logConsole(lang === "es"
-            ? `Comparación lista: ${results.length} estirados en Slots 1-${results.length}. Carga un slot para verlo.`
+            ? `Comparación lista: ${results.length} estirados en las memorias 1-${results.length}. Carga una para verla.`
             : `Comparison ready: ${results.length} stretches in Slots 1-${results.length}.`, "ok");
         } catch (e) {
           hideLoader();

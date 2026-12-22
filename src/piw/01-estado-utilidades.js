@@ -2,6 +2,9 @@
   let MAX_PREVIEW_DIM = 4000; // Resolución máx. de trabajo (default 4000 = máxima calidad; ajustable por el selector "Resolución de trabajo"). Se aplica al cargar.
   const wl = [0.2126, 0.7152, 0.0722]; // Pesos de luminancia Rec.709
 
+  // Page language: one place for the ES/EN pairs of labels that code writes over the HTML ones.
+  const esEn = (es, en) => (document.documentElement.lang === "en" ? en : es);
+
   const state = {
     // Canales de carga inicial (Tab 0): 0=R, 1=G, 2=B, 3=L, 4=SII, 5=Ha, 6=OIII, 7=Color RGB Directa
     loadedChannels: [null, null, null, null, null, null, null, null],

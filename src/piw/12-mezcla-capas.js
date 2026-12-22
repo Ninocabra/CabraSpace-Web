@@ -17,7 +17,7 @@
     if (key === "starless") return "Starless";
     if (key === "stars") return "Stars";
     if (key === "active") return (document.documentElement.lang === "es" ? "Activa" : "Active");
-    if (key.indexOf("slot-") === 0) return "Slot " + (parseInt(key.slice(5), 10) + 1);
+    if (key.indexOf("slot-") === 0) return esEn("Memoria ", "Slot ") + (parseInt(key.slice(5), 10) + 1);
     return key;
   }
   function mixAvailableSources() {

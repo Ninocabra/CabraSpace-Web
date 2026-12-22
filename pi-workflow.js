@@ -15,6 +15,9 @@
   let MAX_PREVIEW_DIM = 4000; // Resolución máx. de trabajo (default 4000 = máxima calidad; ajustable por el selector "Resolución de trabajo"). Se aplica al cargar.
   const wl = [0.2126, 0.7152, 0.0722]; // Pesos de luminancia Rec.709
 
+  // Page language: one place for the ES/EN pairs of labels that code writes over the HTML ones.
+  const esEn = (es, en) => (document.documentElement.lang === "en" ? en : es);
+
   const state = {
     // Canales de carga inicial (Tab 0): 0=R, 1=G, 2=B, 3=L, 4=SII, 5=Ha, 6=OIII, 7=Color RGB Directa
     loadedChannels: [null, null, null, null, null, null, null, null],
@@ -835,8 +838,8 @@
       refreshPathBar();
       render();
       const lang = document.documentElement.lang || "es";
-      logConsole(lang === "es" ? `Crop aplicado a imagen actual (${cropped.w}×${cropped.h} px)` : `Crop applied to current image (${cropped.w}×${cropped.h} px)`, "info");
-      if (hadWcs) logConsole(lang === "es" ? "El recorte invalidó la solución astrométrica: vuelve a ejecutar Plate Solving antes de PCC." : "Crop invalidated the astrometric solution: re-run Plate Solving before PCC.", "warn");
+      logConsole(lang === "es" ? `Recorte aplicado a la imagen actual (${cropped.w}×${cropped.h} px)` : `Crop applied to current image (${cropped.w}×${cropped.h} px)`, "info");
+      if (hadWcs) logConsole(lang === "es" ? "El recorte invalidó la solución astrométrica: vuelve a ejecutar Resolución astrométrica antes de PCC." : "Crop invalidated the astrometric solution: re-run Plate Solving before PCC.", "warn");
     });
   }
 
@@ -860,8 +863,8 @@
       refreshPathBar();
       render();
       const lang = document.documentElement.lang || "es";
-      logConsole(lang === "es" ? `Crop aplicado a todo el flujo (${state.activeImage.w}×${state.activeImage.h} px)` : `Crop applied to all workflow images (${state.activeImage.w}×${state.activeImage.h} px)`, "info");
-      if (hadWcs) logConsole(lang === "es" ? "El recorte invalidó la solución astrométrica: vuelve a ejecutar Plate Solving antes de PCC." : "Crop invalidated the astrometric solution: re-run Plate Solving before PCC.", "warn");
+      logConsole(lang === "es" ? `Recorte aplicado a todo el flujo (${state.activeImage.w}×${state.activeImage.h} px)` : `Crop applied to all workflow images (${state.activeImage.w}×${state.activeImage.h} px)`, "info");
+      if (hadWcs) logConsole(lang === "es" ? "El recorte invalidó la solución astrométrica: vuelve a ejecutar Resolución astrométrica antes de PCC." : "Crop invalidated the astrometric solution: re-run Plate Solving before PCC.", "warn");
     });
   }
 
@@ -1053,7 +1056,7 @@
       return;
     }
 
-    showLoader(lang === "es" ? "Iniciando Plate Solving..." : "Starting Plate Solving...");
+    showLoader(lang === "es" ? "Iniciando la resolución astrométrica..." : "Starting Plate Solving...");
     logConsole(lang === "es" ? "Conectando con Astrometry.net..." : "Connecting to Astrometry.net...", "info");
     
     try {
@@ -1120,7 +1123,7 @@
       }
     } catch (err) {
       hideLoader();
-      logConsole(lang === "es" ? `Error en Plate Solving: ${err.message}` : `Plate Solving Error: ${err.message}`, "err");
+      logConsole(lang === "es" ? `Error en la resolución astrométrica: ${err.message}` : `Plate Solving Error: ${err.message}`, "err");
       const statusLbl = el("lblSolveStatus");
       if (statusLbl) {
         statusLbl.textContent = lang === "es" ? "● Error al resolver" : "● Solve failed";
@@ -1623,7 +1626,7 @@
               slotBtn.classList.add("filled");
               slotBtn.title = (lang === "es" ? "Gradiente: " : "Gradient: ") + algos[i].name;
             }
-            logConsole(`Slot ${i + 1} ← ${algos[i].name}`, "info");
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${algos[i].name}`, "info");
           }
           updateMixSourceOptions();
 
@@ -1634,7 +1637,7 @@
 
           hideLoader();
           logConsole(lang === "es"
-            ? "Comparación lista: 3 algoritmos guardados en Slots 1-3. Pulsa un slot para verlo."
+            ? "Comparación lista: 3 algoritmos guardados en las memorias 1-3. Pulsa una para verla."
             : "Comparison ready: 3 algorithms saved to Slots 1-3. Click a slot to view it.", "ok");
         } catch (e) {
           hideLoader();
@@ -2209,7 +2212,7 @@
     const btnToggle = el("btnToolToggleAB");
     if (btnToggle) {
       btnToggle.classList.remove("active");
-      btnToggle.textContent = "Toggle A/B";
+      btnToggle.textContent = esEn("Alternar A/B", "Toggle A/B");
     }
     state.splitViewMode = false;
     const btnSplit = el("btnToolSplitView");
@@ -2253,7 +2256,7 @@
     const btnToggle = el("btnToolToggleAB");
     if (btnToggle) {
       btnToggle.classList.remove("active");
-      btnToggle.textContent = "Toggle A/B";
+      btnToggle.textContent = esEn("Alternar A/B", "Toggle A/B");
     }
     state.splitViewMode = false;
     const btnSplit = el("btnToolSplitView");
@@ -2481,13 +2484,13 @@
     const srcImg = state.stepInputImage || state.activeImage;
     if (!srcImg || !srcImg.isColor || srcImg.nc < 3) return;
     const lang = document.documentElement.lang || "es";
-    showLoader(lang === "es" ? "Aplicando Optimal Transport (Wasserstein 1D)..." : "Applying Optimal Transport (1D Wasserstein)...");
+    showLoader(lang === "es" ? "Aplicando transporte óptimo (Wasserstein 1D)..." : "Applying Optimal Transport (1D Wasserstein)...");
     setTimeout(async () => {
       try {
         // CALIB-PREVIEW + PROXY-PROBAR (V1): preview no destructivo (commit en "Aplicar
         // Calibración"); primero instantáneo sobre el proxy y luego a resolución completa.
         await previewProxyThenFull(srcImg, "Optimal Transport", (img) => computeOptimalTransport(img));
-        logConsole(lang === "es" ? "Vista previa Optimal Transport (Probar). Pulsa 'Aplicar Calibración' para confirmar." : "Optimal Transport preview (Test). Press 'Apply Calibration' to commit.", "info");
+        logConsole(lang === "es" ? "Vista previa de transporte óptimo (Probar). Pulsa 'Aplicar Calibración' para confirmar." : "Optimal Transport preview (Test). Press 'Apply Calibration' to commit.", "info");
       } catch (err) {
         logConsole(`Error en Optimal Transport: ${err.message}`, "err");
       } finally {
@@ -2691,8 +2694,8 @@
           const wcsData = state.wcs || srcImg.wcs;
           const results = [
             { name: "Linear Fit", img: computeLinearFit(srcImg) },
-            { name: "Optimal Transport", img: computeOptimalTransport(srcImg) },
-            { name: "Bkg. Neutralization", img: computeBackgroundNeutralizationCalib(srcImg).img }
+            { name: esEn("Transporte óptimo", "Optimal Transport"), img: computeOptimalTransport(srcImg) },
+            { name: esEn("Neutralización del fondo", "Bkg. Neutralization"), img: computeBackgroundNeutralizationCalib(srcImg).img }
           ];
           if (wcsData) {
             try {
@@ -2701,7 +2704,7 @@
               logConsole((lang === "es" ? "PCC omitido: " : "PCC skipped: ") + e.message, "warn");
             }
           } else {
-            logConsole(lang === "es" ? "PCC omitido: la imagen no está resuelta (Plate Solving)." : "PCC skipped: image is not plate-solved.", "warn");
+            logConsole(lang === "es" ? "PCC omitido: la imagen no está resuelta (Resolución astrométrica)." : "PCC skipped: image is not plate-solved.", "warn");
           }
 
           for (let i = 0; i < results.length; i++) {
@@ -2715,7 +2718,7 @@
               slotBtn.classList.add("filled");
               slotBtn.title = (lang === "es" ? "Calibración: " : "Calibration: ") + r.name;
             }
-            logConsole(`Slot ${i + 1} ← ${r.name}`, "info");
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${r.name}`, "info");
           }
           updateMixSourceOptions();
 
@@ -2729,7 +2732,7 @@
 
           hideLoader();
           logConsole(lang === "es"
-            ? `Comparación lista: ${results.length} métodos en Slots 1-${results.length}. Carga un slot y pulsa 'Aplicar Calibración'.`
+            ? `Comparación lista: ${results.length} métodos en las memorias 1-${results.length}. Carga una y pulsa 'Aplicar Calibración'.`
             : `Comparison ready: ${results.length} methods in Slots 1-${results.length}. Load a slot and press 'Apply Calibration'.`, "ok");
         } catch (e) {
           hideLoader();
@@ -3233,11 +3236,11 @@
               slotBtn.classList.add("filled");
               slotBtn.title = "Deconv: " + r.name;
             }
-            logConsole(`Slot ${i + 1} ← ${r.name}`, "info");
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${r.name}`, "info");
           }
           updateMixSourceOptions();
           hideLoader();
-          logConsole(lang === "es" ? `Comparación lista: ${results.length} en Slots 1-${results.length}. Carga un slot y pulsa 'Aplicar Deconvolución'.` : `Comparison ready: ${results.length} in Slots 1-${results.length}. Load a slot and press 'Apply Deconvolve'.`, "ok");
+          logConsole(lang === "es" ? `Comparación lista: ${results.length} en las memorias 1-${results.length}. Carga una y pulsa 'Aplicar Deconvolución'.` : `Comparison ready: ${results.length} in Slots 1-${results.length}. Load a slot and press 'Apply Deconvolve'.`, "ok");
         } catch (e) {
           hideLoader();
           logConsole(`Error: ${e.message}`, "err");
@@ -3601,7 +3604,7 @@
     if (!state.activeImage) return;
     const algo = el("selStretchAlgo").value;
     const lang = document.documentElement.lang || "es";
-    showLoader(lang === "es" ? "Estirando imagen (Preview)..." : "Stretching image (Preview)...");
+    showLoader(lang === "es" ? "Estirando imagen (vista previa)..." : "Stretching image (Preview)...");
 
     setTimeout(async () => {
       try {
@@ -3622,7 +3625,7 @@
           if (btnAutoStf) btnAutoStf.classList.remove("active");
         });
         logConsole(lang === "es" ? `Estirado aplicado: ${algo}` : `Stretch applied: ${algo}`, "info");
-        logConsole(lang === "es" ? "Vista previa de estirado (Preview). Pulsa 'Aplicar Estirado' para confirmar." : "Stretch preview. Press 'Apply Stretch' to commit.", "info");
+        logConsole(lang === "es" ? "Vista previa de estirado. Pulsa 'Aplicar Estirado' para confirmar." : "Stretch preview. Press 'Apply Stretch' to commit.", "info");
       } catch (err) {
         logConsole(`Error en estirado: ${err.message}`, "err");
       } finally {
@@ -3659,13 +3662,13 @@
             const r = results[i];
             state.imageSlots[i] = cloneImage({ ch: r.img.ch, w: r.img.w, h: r.img.h, nc: r.img.nc, isColor: r.img.isColor, wcs: srcImg && srcImg.wcs });
             const slotBtn = document.querySelector(`.piw-slot-btn[data-slot="${i + 1}"]`);
-            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = "Stretch: " + r.name; }
-            logConsole(`Slot ${i + 1} ← ${r.name}`, "info");
+            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = esEn("Estirado: ", "Stretch: ") + r.name; }
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${r.name}`, "info");
           }
           updateMixSourceOptions();
           hideLoader();
           logConsole(lang === "es"
-            ? `Comparación lista: ${results.length} estirados en Slots 1-${results.length}. Carga un slot para verlo.`
+            ? `Comparación lista: ${results.length} estirados en las memorias 1-${results.length}. Carga una para verla.`
             : `Comparison ready: ${results.length} stretches in Slots 1-${results.length}.`, "ok");
         } catch (e) {
           hideLoader();
@@ -3929,7 +3932,7 @@
         previewActiveImage(res, srcImg, "Noise Reduction");
         render();
         drawHistogram();
-        logConsole(lang === "es" ? "Vista previa de reducción de ruido (Preview). Pulsa 'Apply Denoise' para confirmar." : "Noise reduction preview. Press 'Apply Denoise' to commit.", "info");
+        logConsole(lang === "es" ? "Vista previa de reducción de ruido. Pulsa 'Aplicar Reducción' para confirmar." : "Noise reduction preview. Press 'Apply Denoise' to commit.", "info");
       } catch (e) {
         logConsole(`Reducción de ruido: ${e.message}`, "warn");
       } finally {
@@ -3965,13 +3968,13 @@
             const r = results[i];
             state.imageSlots[i] = cloneImage({ ch: r.img.ch, w: r.img.w, h: r.img.h, nc: r.img.nc, isColor: r.img.isColor, wcs: srcImg && srcImg.wcs });
             const slotBtn = document.querySelector(`.piw-slot-btn[data-slot="${i + 1}"]`);
-            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = "Denoise: " + r.name; }
-            logConsole(`Slot ${i + 1} ← ${r.name}`, "info");
+            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = esEn("Reducción de ruido: ", "Denoise: ") + r.name; }
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${r.name}`, "info");
           }
           updateMixSourceOptions();
           hideLoader();
           logConsole(lang === "es"
-            ? `Comparación lista: ${results.length} en Slots 1-${results.length}. Carga un slot y pulsa 'Apply Denoise'.`
+            ? `Comparación lista: ${results.length} en las memorias 1-${results.length}. Carga una y pulsa 'Aplicar Reducción'.`
             : `Comparison ready: ${results.length} in Slots 1-${results.length}.`, "ok");
         } catch (e) {
           hideLoader();
@@ -4094,7 +4097,7 @@
   async function computeSharpen(algo, srcImg) {
     const lang = document.documentElement.lang || "es";
     if (algo === "usm") {
-      showLoader(lang === "es" ? "Aplicando USM Sharpening..." : "Applying USM Sharpening...");
+      showLoader(lang === "es" ? "Aplicando enfoque USM..." : "Applying USM Sharpening...");
       const opts = {
         sigma: parseFloat(el("sldPostUsmSigma").value),
         amount: parseFloat(el("sldPostUsmAmount").value),
@@ -4131,7 +4134,7 @@
         previewActiveImage(res, srcImg, "Sharpening");
         render();
         drawHistogram();
-        logConsole(lang === "es" ? "Vista previa de enfoque (Preview). Pulsa 'Aplicar Enfoque' para confirmar." : "Sharpening preview. Press 'Apply Sharpen' to commit.", "info");
+        logConsole(lang === "es" ? "Vista previa de enfoque. Pulsa 'Aplicar Enfoque' para confirmar." : "Sharpening preview. Press 'Apply Sharpen' to commit.", "info");
       } catch (e) {
         logConsole(`Enfoque: ${e.message}`, "warn");
       } finally {
@@ -4164,13 +4167,13 @@
             const r = results[i];
             state.imageSlots[i] = cloneImage({ ch: r.img.ch, w: r.img.w, h: r.img.h, nc: r.img.nc, isColor: r.img.isColor, wcs: srcImg && srcImg.wcs });
             const slotBtn = document.querySelector(`.piw-slot-btn[data-slot="${i + 1}"]`);
-            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = "Sharpen: " + r.name; }
-            logConsole(`Slot ${i + 1} ← ${r.name}`, "info");
+            if (slotBtn) { slotBtn.classList.add("filled"); slotBtn.title = esEn("Enfoque: ", "Sharpen: ") + r.name; }
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${r.name}`, "info");
           }
           updateMixSourceOptions();
           hideLoader();
           logConsole(lang === "es"
-            ? `Comparación lista: ${results.length} en Slots 1-${results.length}. Carga un slot y pulsa 'Aplicar Enfoque'.`
+            ? `Comparación lista: ${results.length} en las memorias 1-${results.length}. Carga una y pulsa 'Aplicar Enfoque'.`
             : `Comparison ready: ${results.length} in Slots 1-${results.length}.`, "ok");
         } catch (e) {
           hideLoader();
@@ -4251,7 +4254,7 @@
       const ok = state.activeMask && img && state.activeMask.length === img.w * img.h;
       const lang = document.documentElement.lang || "es";
       if (!ok) showToast(lang === "es"
-        ? "No hay máscara activa: genérala o cárgala (sección Máscara / slots M) para que surta efecto."
+        ? "No hay máscara activa: genérala o cárgala (sección Máscara / memorias M) para que surta efecto."
         : "No active mask: generate or load one (Mask section / M slots) for it to take effect.", "err");
     });
   });
@@ -4488,7 +4491,7 @@
   }
   function fameUpdateLabel() {
     const lbl = el("lblPostFameState");
-    if (lbl) lbl.innerHTML = `<b>Shapes:</b> ${fameShapes}  <b>Active:</b> ${fameActive ? "brush" : "none"}`;
+    if (lbl) lbl.innerHTML = `<b>${esEn("Formas", "Shapes")}:</b> ${fameShapes}  <b>${esEn("Activa", "Active")}:</b> ${fameActive ? esEn("pincel", "brush") : esEn("ninguna", "none")}`;
   }
   function fameEnsureMask() {
     const img = state.activeImage;
@@ -4793,7 +4796,7 @@
     if (key === "starless") return "Starless";
     if (key === "stars") return "Stars";
     if (key === "active") return (document.documentElement.lang === "es" ? "Activa" : "Active");
-    if (key.indexOf("slot-") === 0) return "Slot " + (parseInt(key.slice(5), 10) + 1);
+    if (key.indexOf("slot-") === 0) return esEn("Memoria ", "Slot ") + (parseInt(key.slice(5), 10) + 1);
     return key;
   }
   function mixAvailableSources() {
@@ -5141,14 +5144,14 @@
       const srcImg = state.stepInputImage || state.activeImage; if (!srcImg) return;
       const lang = document.documentElement.lang || "es";
       const st = state.colorMixer;
-      showLoader(lang === "es" ? "Preview de Color Mixer..." : "Color Mixer preview...");
+      showLoader(lang === "es" ? "Vista previa del mezclador de color..." : "Color Mixer preview...");
       setTimeout(async () => {
         try {
           await previewProxyThenFull(srcImg, "Color Mixer", (img) => {
             if (img === srcImg) return runImgWorker("colorMixer", img, st).catch(() => computeColorMixer(img, st));
             return computeColorMixer(img, st);
           });
-          logConsole(lang === "es" ? "Preview de Color Mixer. Pulsa 'Aplicar Color Mixer' para confirmar." : "Color Mixer preview. Press 'Apply Color Mixer' to commit.", "info");
+          logConsole(lang === "es" ? "Vista previa del mezclador de color. Pulsa 'Aplicar mezclador' para confirmar." : "Color Mixer preview. Press 'Apply Color Mixer' to commit.", "info");
         } catch (e) {
           logConsole("Color Mixer: " + (e && e.message ? e.message : e), "err");
         } finally { hideLoader(); }
@@ -5206,13 +5209,13 @@
       const srcImg = state.stepInputImage || state.activeImage; if (!srcImg) return;
       const lang = document.documentElement.lang || "es"; const algo = el("selDetailAlgo").value;
       const pr = Object.assign({ algo }, detailParams());
-      showLoader(lang === "es" ? "Preview de detalle..." : "Detail preview...");
+      showLoader(lang === "es" ? "Vista previa de detalle..." : "Detail preview...");
       setTimeout(async () => {
         try {
           const res = await runImgWorker("detail", srcImg, pr).catch(() => computeDetail(srcImg, algo, detailParams()));
           previewActiveImage(res, srcImg, "Detail");
           render(); drawHistogram();
-          logConsole(lang === "es" ? "Preview de detalle. Pulsa 'Aplicar Detalle' para confirmar." : "Detail preview. Press 'Apply Detail' to commit.", "info");
+          logConsole(lang === "es" ? "Vista previa de detalle. Pulsa 'Aplicar Detalle' para confirmar." : "Detail preview. Press 'Apply Detail' to commit.", "info");
         } catch (e) {
           logConsole("Detail: " + (e && e.message ? e.message : e), "err");
         } finally { hideLoader(); }
@@ -5248,9 +5251,9 @@
         // slots con clic derecho y los convertía todos en copias de la imagen activa).
         if (state.imageSlots[slotIdx] !== null) {
           const lang = document.documentElement.lang || "es";
-          const what = btn.title || (lang === "es" ? `Slot ${slotIdx + 1}` : `Slot ${slotIdx + 1}`);
+          const what = btn.title || (lang === "es" ? `Memoria ${slotIdx + 1}` : `Slot ${slotIdx + 1}`);
           const ok = confirm(lang === "es"
-            ? `El Slot ${slotIdx + 1} ya contiene "${what}". ¿Sobrescribirlo con la imagen activa?\n(Para VER el slot usa clic izquierdo)`
+            ? `La memoria ${slotIdx + 1} ya contiene "${what}". ¿Sobrescribirla con la imagen activa?\n(Para VER la memoria usa clic izquierdo)`
             : `Slot ${slotIdx + 1} already holds "${what}". Overwrite it with the active image?\n(To VIEW the slot use left click)`);
           if (!ok) return;
         }
@@ -5282,7 +5285,7 @@
     
     const btn = document.querySelector(`.piw-slot-btn[data-slot="${idx + 1}"]`);
     btn.classList.add("filled");
-    logConsole(`Imagen activa guardada en Slot de Imagen ${idx + 1}`, "info");
+    logConsole(esEn(`Imagen activa guardada en la memoria ${idx + 1}`, `Imagen activa guardada en Slot de Imagen ${idx + 1}`), "info");
     updateMixSourceOptions();
   }
 
@@ -5311,7 +5314,7 @@
     // al ciclar slots comparando no se sabía cuál se estaba viendo. "ok" → también sale como toast.
     const lang = document.documentElement.lang || "es";
     const what = btn.title ? ` (${btn.title})` : "";
-    logConsole((lang === "es" ? `Viendo Slot ${idx + 1}` : `Viewing Slot ${idx + 1}`) + what, "ok");
+    logConsole((lang === "es" ? `Viendo la memoria ${idx + 1}` : `Viewing Slot ${idx + 1}`) + what, "ok");
     render();
     drawHistogram();
     refreshPathBar();
@@ -5325,7 +5328,7 @@
     state.maskSlots[idx] = Float32Array.from(state.activeMask);
     const btn = document.querySelector(`.piw-slot-btn[data-mask-slot="${idx + 1}"]`);
     btn.classList.add("filled");
-    logConsole(`Máscara activa guardada en Slot de Máscara M${idx + 1}`, "info");
+    logConsole(esEn(`Máscara activa guardada en la memoria M${idx + 1}`, `Máscara activa guardada en Slot de Máscara M${idx + 1}`), "info");
   }
 
   function loadMaskSlot(idx) {
@@ -5346,7 +5349,7 @@
     document.querySelectorAll(".piw-slot-btn").forEach(btn => {
       btn.classList.remove("filled", "active-slot");
     });
-    logConsole("Slots de memoria de imagen y máscaras vaciados", "info");
+    logConsole(esEn("Memorias de imagen y de máscara vaciadas", "Slots de memoria de imagen y máscaras vaciados"), "info");
     updateMixSourceOptions();
   });
 
@@ -5462,7 +5465,7 @@
       const btnToggle = el("btnToolToggleAB");
       if (btnToggle) {
         btnToggle.classList.remove("active");
-        btnToggle.textContent = "Toggle A/B";
+        btnToggle.textContent = esEn("Alternar A/B", "Toggle A/B");
       }
       // La comparación (Toggle y Split) usa siempre la Imagen Inicial del menú como referencia.
       state.splitCompareImage = state.stepInputImage;
@@ -6018,7 +6021,7 @@
     state.viewingPrevious = !state.viewingPrevious;
     if (state.viewingPrevious) {
       el("btnToolToggleAB").classList.add("active");
-      el("btnToolToggleAB").textContent = "Toggle A/B (A)";
+      el("btnToolToggleAB").textContent = esEn("Alternar A/B (A)", "Toggle A/B (A)");
 
       // Desactivar splitViewMode si estaba activo
       if (state.splitViewMode) {
@@ -6029,7 +6032,7 @@
       logConsole(lang === "es" ? "Mostrando imagen inicial del menú (A)" : "Showing menu baseline image (A)", "info");
     } else {
       el("btnToolToggleAB").classList.remove("active");
-      el("btnToolToggleAB").textContent = "Toggle A/B (B)";
+      el("btnToolToggleAB").textContent = esEn("Alternar A/B (B)", "Toggle A/B (B)");
       logConsole(lang === "es" ? "Mostrando imagen activa (B)" : "Showing active image (B)", "info");
     }
     render();
@@ -6054,7 +6057,7 @@
         const btnToggle = el("btnToolToggleAB");
         if (btnToggle) {
           btnToggle.classList.remove("active");
-          btnToggle.textContent = "Toggle A/B";
+          btnToggle.textContent = esEn("Alternar A/B", "Toggle A/B");
         }
       }
       logConsole(lang === "es" ? "Cortinilla de comparación A/B activada (Antes vs Después)" : "Split compare A/B activated (Before vs After)", "info");
@@ -6533,7 +6536,7 @@
           state.viewingPrevious = false;
           state.splitViewMode = false;
           state.splitCompareImage = state.stepInputImage;
-          { const bT = el("btnToolToggleAB"); if (bT) { bT.classList.remove("active"); bT.textContent = "Toggle A/B"; } }
+          { const bT = el("btnToolToggleAB"); if (bT) { bT.classList.remove("active"); bT.textContent = esEn("Alternar A/B", "Toggle A/B"); } }
           { const bS = el("btnToolSplitView"); if (bS) bS.classList.remove("active"); }
           { const sl = el("piwSplitSlider"); if (sl) sl.style.display = "none"; }
         } else {
@@ -7502,7 +7505,7 @@
       mask:        { es: "Guardar Máscara",      en: "Save Mask",         noGate: true },
       saturation:  { es: "Aplicar Saturación",   en: "Apply Saturation" },
       saspro:      { es: "Aplicar SASPro",       en: "Apply SASPro" },
-      colormixer:  { es: "Aplicar Color Mixer",  en: "Apply Color Mixer" },
+      colormixer:  { es: "Aplicar mezclador",    en: "Apply Color Mixer" },
       detail:      { es: "Aplicar Detalle",      en: "Apply Detail" }
     };
 
@@ -7533,7 +7536,7 @@
       newBtn.disabled = !enabled;
       newBtn.style.opacity = enabled ? "" : "0.4";
       newBtn.style.cursor = enabled ? "" : "not-allowed";
-      if (!enabled) newBtn.title = lang === "es" ? "Primero pulsa Probar/Preview para ver el cambio" : "Press Test/Preview first to see the change";
+      if (!enabled) newBtn.title = lang === "es" ? "Primero pulsa Probar o Previsualizar para ver el cambio" : "Press Test/Preview first to see the change";
       btn.parentNode.replaceChild(newBtn, btn);
       newBtn.addEventListener("click", () => { if (!newBtn.disabled) action(); });
     } else {
@@ -7645,10 +7648,10 @@
 
       // 2) Slots de memoria (texto visible "1"/"M1" poco descriptivo para lectores de pantalla). El nombre EMPIEZA por el texto visible (WCAG 2.5.3, axe label-content-name-mismatch).
       document.querySelectorAll(".piw-slot-btn[data-slot]").forEach((b) => {
-        if (!hasName(b)) { b.setAttribute("aria-label", b.dataset.slot + t(" · slot de imagen", " · image slot")); n++; }
+        if (!hasName(b)) { b.setAttribute("aria-label", b.dataset.slot + t(" · memoria de imagen", " · image slot")); n++; }
       });
       document.querySelectorAll(".piw-slot-btn[data-mask-slot]").forEach((b) => {
-        if (!hasName(b)) { b.setAttribute("aria-label", "M" + b.dataset.maskSlot + t(" · slot de máscara", " · mask slot")); n++; }
+        if (!hasName(b)) { b.setAttribute("aria-label", "M" + b.dataset.maskSlot + t(" · memoria de máscara", " · mask slot")); n++; }
       });
 
       // 3) Lienzos/SVG interactivos.

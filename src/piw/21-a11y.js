@@ -56,10 +56,10 @@
 
       // 2) Slots de memoria (texto visible "1"/"M1" poco descriptivo para lectores de pantalla). El nombre EMPIEZA por el texto visible (WCAG 2.5.3, axe label-content-name-mismatch).
       document.querySelectorAll(".piw-slot-btn[data-slot]").forEach((b) => {
-        if (!hasName(b)) { b.setAttribute("aria-label", b.dataset.slot + t(" · slot de imagen", " · image slot")); n++; }
+        if (!hasName(b)) { b.setAttribute("aria-label", b.dataset.slot + t(" · memoria de imagen", " · image slot")); n++; }
       });
       document.querySelectorAll(".piw-slot-btn[data-mask-slot]").forEach((b) => {
-        if (!hasName(b)) { b.setAttribute("aria-label", "M" + b.dataset.maskSlot + t(" · slot de máscara", " · mask slot")); n++; }
+        if (!hasName(b)) { b.setAttribute("aria-label", "M" + b.dataset.maskSlot + t(" · memoria de máscara", " · mask slot")); n++; }
       });
 
       // 3) Lienzos/SVG interactivos.

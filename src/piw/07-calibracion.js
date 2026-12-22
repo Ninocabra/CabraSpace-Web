@@ -140,13 +140,13 @@
     const srcImg = state.stepInputImage || state.activeImage;
     if (!srcImg || !srcImg.isColor || srcImg.nc < 3) return;
     const lang = document.documentElement.lang || "es";
-    showLoader(lang === "es" ? "Aplicando Optimal Transport (Wasserstein 1D)..." : "Applying Optimal Transport (1D Wasserstein)...");
+    showLoader(lang === "es" ? "Aplicando transporte óptimo (Wasserstein 1D)..." : "Applying Optimal Transport (1D Wasserstein)...");
     setTimeout(async () => {
       try {
         // CALIB-PREVIEW + PROXY-PROBAR (V1): preview no destructivo (commit en "Aplicar
         // Calibración"); primero instantáneo sobre el proxy y luego a resolución completa.
         await previewProxyThenFull(srcImg, "Optimal Transport", (img) => computeOptimalTransport(img));
-        logConsole(lang === "es" ? "Vista previa Optimal Transport (Probar). Pulsa 'Aplicar Calibración' para confirmar." : "Optimal Transport preview (Test). Press 'Apply Calibration' to commit.", "info");
+        logConsole(lang === "es" ? "Vista previa de transporte óptimo (Probar). Pulsa 'Aplicar Calibración' para confirmar." : "Optimal Transport preview (Test). Press 'Apply Calibration' to commit.", "info");
       } catch (err) {
         logConsole(`Error en Optimal Transport: ${err.message}`, "err");
       } finally {
@@ -350,8 +350,8 @@
           const wcsData = state.wcs || srcImg.wcs;
           const results = [
             { name: "Linear Fit", img: computeLinearFit(srcImg) },
-            { name: "Optimal Transport", img: computeOptimalTransport(srcImg) },
-            { name: "Bkg. Neutralization", img: computeBackgroundNeutralizationCalib(srcImg).img }
+            { name: esEn("Transporte óptimo", "Optimal Transport"), img: computeOptimalTransport(srcImg) },
+            { name: esEn("Neutralización del fondo", "Bkg. Neutralization"), img: computeBackgroundNeutralizationCalib(srcImg).img }
           ];
           if (wcsData) {
             try {
@@ -360,7 +360,7 @@
               logConsole((lang === "es" ? "PCC omitido: " : "PCC skipped: ") + e.message, "warn");
             }
           } else {
-            logConsole(lang === "es" ? "PCC omitido: la imagen no está resuelta (Plate Solving)." : "PCC skipped: image is not plate-solved.", "warn");
+            logConsole(lang === "es" ? "PCC omitido: la imagen no está resuelta (Resolución astrométrica)." : "PCC skipped: image is not plate-solved.", "warn");
           }
 
           for (let i = 0; i < results.length; i++) {
@@ -374,7 +374,7 @@
               slotBtn.classList.add("filled");
               slotBtn.title = (lang === "es" ? "Calibración: " : "Calibration: ") + r.name;
             }
-            logConsole(`Slot ${i + 1} ← ${r.name}`, "info");
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${r.name}`, "info");
           }
           updateMixSourceOptions();
 
@@ -388,7 +388,7 @@
 
           hideLoader();
           logConsole(lang === "es"
-            ? `Comparación lista: ${results.length} métodos en Slots 1-${results.length}. Carga un slot y pulsa 'Aplicar Calibración'.`
+            ? `Comparación lista: ${results.length} métodos en las memorias 1-${results.length}. Carga una y pulsa 'Aplicar Calibración'.`
             : `Comparison ready: ${results.length} methods in Slots 1-${results.length}. Load a slot and press 'Apply Calibration'.`, "ok");
         } catch (e) {
           hideLoader();

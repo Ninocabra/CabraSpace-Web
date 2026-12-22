@@ -24,9 +24,9 @@
         // slots con clic derecho y los convertía todos en copias de la imagen activa).
         if (state.imageSlots[slotIdx] !== null) {
           const lang = document.documentElement.lang || "es";
-          const what = btn.title || (lang === "es" ? `Slot ${slotIdx + 1}` : `Slot ${slotIdx + 1}`);
+          const what = btn.title || (lang === "es" ? `Memoria ${slotIdx + 1}` : `Slot ${slotIdx + 1}`);
           const ok = confirm(lang === "es"
-            ? `El Slot ${slotIdx + 1} ya contiene "${what}". ¿Sobrescribirlo con la imagen activa?\n(Para VER el slot usa clic izquierdo)`
+            ? `La memoria ${slotIdx + 1} ya contiene "${what}". ¿Sobrescribirla con la imagen activa?\n(Para VER la memoria usa clic izquierdo)`
             : `Slot ${slotIdx + 1} already holds "${what}". Overwrite it with the active image?\n(To VIEW the slot use left click)`);
           if (!ok) return;
         }
@@ -58,7 +58,7 @@
     
     const btn = document.querySelector(`.piw-slot-btn[data-slot="${idx + 1}"]`);
     btn.classList.add("filled");
-    logConsole(`Imagen activa guardada en Slot de Imagen ${idx + 1}`, "info");
+    logConsole(esEn(`Imagen activa guardada en la memoria ${idx + 1}`, `Imagen activa guardada en Slot de Imagen ${idx + 1}`), "info");
     updateMixSourceOptions();
   }
 
@@ -87,7 +87,7 @@
     // al ciclar slots comparando no se sabía cuál se estaba viendo. "ok" → también sale como toast.
     const lang = document.documentElement.lang || "es";
     const what = btn.title ? ` (${btn.title})` : "";
-    logConsole((lang === "es" ? `Viendo Slot ${idx + 1}` : `Viewing Slot ${idx + 1}`) + what, "ok");
+    logConsole((lang === "es" ? `Viendo la memoria ${idx + 1}` : `Viewing Slot ${idx + 1}`) + what, "ok");
     render();
     drawHistogram();
     refreshPathBar();
@@ -101,7 +101,7 @@
     state.maskSlots[idx] = Float32Array.from(state.activeMask);
     const btn = document.querySelector(`.piw-slot-btn[data-mask-slot="${idx + 1}"]`);
     btn.classList.add("filled");
-    logConsole(`Máscara activa guardada en Slot de Máscara M${idx + 1}`, "info");
+    logConsole(esEn(`Máscara activa guardada en la memoria M${idx + 1}`, `Máscara activa guardada en Slot de Máscara M${idx + 1}`), "info");
   }
 
   function loadMaskSlot(idx) {
@@ -122,7 +122,7 @@
     document.querySelectorAll(".piw-slot-btn").forEach(btn => {
       btn.classList.remove("filled", "active-slot");
     });
-    logConsole("Slots de memoria de imagen y máscaras vaciados", "info");
+    logConsole(esEn("Memorias de imagen y de máscara vaciadas", "Slots de memoria de imagen y máscaras vaciados"), "info");
     updateMixSourceOptions();
   });
 
