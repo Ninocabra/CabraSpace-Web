@@ -216,8 +216,8 @@
       refreshPathBar();
       render();
       const lang = document.documentElement.lang || "es";
-      logConsole(lang === "es" ? `Crop aplicado a imagen actual (${cropped.w}×${cropped.h} px)` : `Crop applied to current image (${cropped.w}×${cropped.h} px)`, "info");
-      if (hadWcs) logConsole(lang === "es" ? "El recorte invalidó la solución astrométrica: vuelve a ejecutar Plate Solving antes de PCC." : "Crop invalidated the astrometric solution: re-run Plate Solving before PCC.", "warn");
+      logConsole(lang === "es" ? `Recorte aplicado a la imagen actual (${cropped.w}×${cropped.h} px)` : `Crop applied to current image (${cropped.w}×${cropped.h} px)`, "info");
+      if (hadWcs) logConsole(lang === "es" ? "El recorte invalidó la solución astrométrica: vuelve a ejecutar Resolución astrométrica antes de PCC." : "Crop invalidated the astrometric solution: re-run Plate Solving before PCC.", "warn");
     });
   }
 
@@ -241,8 +241,8 @@
       refreshPathBar();
       render();
       const lang = document.documentElement.lang || "es";
-      logConsole(lang === "es" ? `Crop aplicado a todo el flujo (${state.activeImage.w}×${state.activeImage.h} px)` : `Crop applied to all workflow images (${state.activeImage.w}×${state.activeImage.h} px)`, "info");
-      if (hadWcs) logConsole(lang === "es" ? "El recorte invalidó la solución astrométrica: vuelve a ejecutar Plate Solving antes de PCC." : "Crop invalidated the astrometric solution: re-run Plate Solving before PCC.", "warn");
+      logConsole(lang === "es" ? `Recorte aplicado a todo el flujo (${state.activeImage.w}×${state.activeImage.h} px)` : `Crop applied to all workflow images (${state.activeImage.w}×${state.activeImage.h} px)`, "info");
+      if (hadWcs) logConsole(lang === "es" ? "El recorte invalidó la solución astrométrica: vuelve a ejecutar Resolución astrométrica antes de PCC." : "Crop invalidated the astrometric solution: re-run Plate Solving before PCC.", "warn");
     });
   }
 

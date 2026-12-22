@@ -1365,7 +1365,7 @@
         <!-- Pestañas -->
         <nav class="piw-tabs-nav">
           <button class="piw-tab-btn active" data-tab="tab-pre">Pre</button>
-          <button class="piw-tab-btn" data-tab="tab-stretch">Stretch</button>
+          <button class="piw-tab-btn" data-tab="tab-stretch">Estirado</button>
           <button class="piw-tab-btn" data-tab="tab-post">Post</button>
           <button class="piw-tab-btn" data-tab="tab-combine">Mezcla</button>
           <button class="piw-tab-btn" data-tab="tab-enhance">Mejora</button>
@@ -1491,7 +1491,7 @@
 
           <!-- SECCIÓN 2: Crop (Recorte) -->
           <div class="piw-section collapsed" id="sectionCrop" data-apply="crop">
-            <h2 class="piw-section-title">Crop (Recorte)</h2>
+            <h2 class="piw-section-title">Recorte</h2>
             <div class="piw-readout-lbl" id="lblCropStatus">● Sin selección</div>
             <div class="piw-crop-hint">Mantén <strong>SHIFT</strong> + arrastra en la imagen para dibujar un rectángulo de recorte. Arrastra los bordes/esquinas para redimensionar.</div>
             <div style="display: flex; gap: 8px;">
@@ -1502,7 +1502,7 @@
 
           <!-- SECCIÓN 3: Plate Solving -->
           <div class="piw-section collapsed" id="sectionSolve">
-            <h2 class="piw-section-title">Plate Solving</h2>
+            <h2 class="piw-section-title">Resolución astrométrica</h2>
             <div class="piw-readout-lbl" id="lblSolveStatus">● No resuelto</div>
             <div style="display: flex; gap: 8px;">
               <button class="piw-btn primary" id="btnSolveImage" style="flex:1;">Resolver Imagen</button>
@@ -1511,7 +1511,7 @@
 
           <!-- SECCIÓN 4: Gradient Correction -->
           <div class="piw-section collapsed" id="sectionGradient" data-apply="gradient">
-            <h2 class="piw-section-title">Gradient Correction</h2>
+            <h2 class="piw-section-title">Corrección de gradiente</h2>
             <select class="piw-select" id="selGradientAlgo">
               <option value="graxpert_ia" selected>GraXpert - GraXpert Team (Extracción de fondo IA)</option>
               <option value="abe">ABE (Automatic Background Extractor)</option>
@@ -1521,7 +1521,7 @@
             <!-- Controles AutoDBE -->
             <div id="gradient-dbe-controls" style="display:none;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">AutoDBE Settings</div>
+                <div class="piw-subcard-header">Ajustes de AutoDBE</div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
                     <span class="piw-label">Densidad de muestreo</span>
@@ -1531,14 +1531,14 @@
                 </div>
                 <div class="piw-control-group" style="display:none;">
                   <div class="piw-label-row">
-                    <span class="piw-label">Tolerance</span>
+                    <span class="piw-label">Tolerancia</span>
                     <span class="piw-value" id="valAdbeTol">2.00</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldAdbeTol" min="0.5" max="5" step="0.1" value="2.0">
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Smoothness</span>
+                    <span class="piw-label">Suavizado</span>
                     <span class="piw-value" id="valAdbeSmooth">0.25</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldAdbeSmooth" min="0.05" max="1.0" step="0.05" value="0.25">
@@ -1548,8 +1548,8 @@
                     <span class="piw-label">Corrección</span>
                   </div>
                   <select class="piw-select" id="selAdbeCorrection">
-                    <option value="subtraction">Resta (Subtraction)</option>
-                    <option value="division">División (Division)</option>
+                    <option value="subtraction">Resta</option>
+                    <option value="division">División</option>
                   </select>
                 </div>
               </div>
@@ -1558,20 +1558,20 @@
             <!-- Controles ABE -->
             <div id="gradient-abe-controls" style="display:none;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">ABE Settings</div>
+                <div class="piw-subcard-header">Ajustes de ABE</div>
                 <select class="piw-select" id="selAbeCorrection">
-                  <option value="subtraction">Resta (Subtraction)</option>
-                  <option value="division">División (Division)</option>
+                  <option value="subtraction">Resta</option>
+                  <option value="division">División</option>
                 </select>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Degree</span>
+                    <span class="piw-label">Grado</span>
                     <span class="piw-value" id="valAbeDegree">3</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldAbeDegree" min="1" max="8" step="1" value="3">
                 </div>
                 <label class="piw-checkbox-row" style="margin-top:0;">
-                  <input type="checkbox" id="chkAbeNormalize" checked> Normalize
+                  <input type="checkbox" id="chkAbeNormalize" checked> Normalizar
                 </label>
               </div>
             </div>
@@ -1579,14 +1579,14 @@
             <!-- Controles GraXpert -->
             <div id="gradient-graxpert-controls" style="display:block;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">GraXpert Settings</div>
+                <div class="piw-subcard-header">Ajustes de GraXpert</div>
                 <select class="piw-select" id="selGraXpertCorrection">
-                  <option value="subtraction">Resta (Subtraction)</option>
-                  <option value="division">División (Division)</option>
+                  <option value="subtraction">Resta</option>
+                  <option value="division">División</option>
                 </select>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Smoothness</span>
+                    <span class="piw-label">Suavizado</span>
                     <span class="piw-value" id="valGraXpertSmooth">0.820</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldGraXpertSmooth" min="0.05" max="1" step="0.01" value="0.82">
@@ -1603,7 +1603,7 @@
 
           <!-- SECCIÓN 5: Calibración de Color (Activa / Parcial) -->
           <div class="piw-section collapsed" data-apply="calibration">
-            <h2 class="piw-section-title">Color Calibration</h2>
+            <h2 class="piw-section-title">Calibración de color</h2>
             <span class="piw-eyebrow">Elige un método</span>
             
             <!-- SPCC (Fotométrica) -->
@@ -1611,7 +1611,7 @@
               <div class="piw-action-card-icon">P</div>
               <div class="piw-action-card-content">
                 <div class="piw-action-card-title">PCC</div>
-                <div class="piw-action-card-hint">Calibración fotométrica (Gaia DR3) · requiere Plate Solving</div>
+                <div class="piw-action-card-hint">Calibración fotométrica (Gaia DR3) · requiere resolución astrométrica</div>
               </div>
             </div>
 
@@ -1628,7 +1628,7 @@
             <div class="piw-action-card" id="cardOT">
               <div class="piw-action-card-icon">O</div>
               <div class="piw-action-card-content">
-                <div class="piw-action-card-title">Optimal Transport</div>
+                <div class="piw-action-card-title">Transporte óptimo</div>
                 <div class="piw-action-card-hint">Alineación de histograma Wasserstein 1D</div>
               </div>
             </div>
@@ -1637,7 +1637,7 @@
             <div class="piw-action-card" id="cardBN">
               <div class="piw-action-card-icon">B</div>
               <div class="piw-action-card-content">
-                <div class="piw-action-card-title">Bkg. Neutralization</div>
+                <div class="piw-action-card-title">Neutralización del fondo</div>
                 <div class="piw-action-card-hint">Resta el color del fondo</div>
               </div>
             </div>
@@ -1646,7 +1646,7 @@
 
             <!-- SCNR-PRE-BEGIN -->
             <div class="piw-subcard" style="margin-top:12px;">
-              <div class="piw-subcard-header">SCNR Green (Lineal)</div>
+              <div class="piw-subcard-header">SCNR verde (lineal)</div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
                   <span class="piw-label">Intensidad k</span>
@@ -1654,7 +1654,7 @@
                 </div>
                 <input type="range" class="piw-slider" id="sldScnrIntPre" min="0" max="1" step="0.05" value="0.90" disabled>
               </div>
-              <button class="piw-btn primary" id="btnApplyScnrPre" disabled>Aplicar SCNR Green</button>
+              <button class="piw-btn primary" id="btnApplyScnrPre" disabled>Aplicar SCNR verde</button>
             </div>
             <!-- SCNR-PRE-END -->
           </div>
@@ -1665,7 +1665,7 @@
             <select class="piw-select" id="selDeconAlgo">
               <option value="rl_auto" selected>Richardson-Lucy (auto-PSF, rápida)</option>
               <option value="cosmic_ia">Cosmic Clarity IA - Seti Astro</option>
-              <option value="cs_ia_beta">CS IA Deconvolution (Beta)</option>
+              <option value="cs_ia_beta">Deconvolución CS IA (beta)</option>
             </select>
 
             <!-- Richardson-Lucy clásica (auto-PSF + deringing) -->
@@ -1700,7 +1700,7 @@
             <!-- CS IA Deconvolution (Beta) — modelo de IA propio de CabraSpace (deconv.js) -->
             <div id="decon-csia-controls">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">CS IA Deconvolution (Beta)</div>
+                <div class="piw-subcard-header">Deconvolución CS IA (beta)</div>
                 <div class="piw-value" style="margin-bottom:8px;color:var(--piw-gold,#d4af37);">Modelo de IA propio (Beta). Funciona mejor en imagen lineal.</div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
@@ -1715,35 +1715,35 @@
             <!-- Cosmic Clarity - Activo -->
             <div id="decon-cosmic-controls">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">Cosmic Clarity Sharpening</div>
+                <div class="piw-subcard-header">Enfoque con Cosmic Clarity</div>
                 <select class="piw-select" id="selCcSharpenMode" style="margin-bottom:8px;">
-                  <option value="nonstellar" selected>Non-Stellar Only (rápido, sin halos)</option>
-                  <option value="stellar">Stellar Only</option>
-                  <option value="both">Both (Estrellas y Fondo)</option>
+                  <option value="nonstellar" selected>Solo no estelar (rápido, sin halos)</option>
+                  <option value="stellar">Solo estelar</option>
+                  <option value="both">Ambos (estrellas y fondo)</option>
                 </select>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Stellar Amt</span>
+                    <span class="piw-label">Intensidad estelar</span>
                     <span class="piw-value" id="valCcStellarAmt">0.90</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldCcStellarAmt" min="0" max="1" step="0.05" value="0.90">
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Ns. Size</span>
+                    <span class="piw-label">Tamaño no estelar</span>
                     <span class="piw-value" id="valCcNsStrength">3.00</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldCcNsStrength" min="1" max="8" step="0.1" value="3.0">
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Ns. Amt</span>
+                    <span class="piw-label">Intensidad no estelar</span>
                     <span class="piw-value" id="valCcNsAmount">0.50</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldCcNsAmount" min="0" max="1" step="0.05" value="0.50">
                 </div>
                 <label class="piw-checkbox-row" style="margin-bottom:0;">
-                  <input type="checkbox" id="chkCcRemoveAb"> Remove Aberration First
+                  <input type="checkbox" id="chkCcRemoveAb"> Corregir antes la aberración
                 </label>
               </div>
             </div>
@@ -1758,9 +1758,9 @@
         <!-- Contenido Tab 1: Estirado (Stretching) -->
         <div class="piw-tab-content" id="tab-stretch">
           <div class="piw-section collapsed">
-            <h2 class="piw-section-title">Star Split (Separación)</h2>
+            <h2 class="piw-section-title">Separación de estrellas</h2>
             <label class="piw-checkbox-row" style="display:none;">
-              <input type="checkbox" id="chkStarlessView"> Trabajar capa sin estrellas (Starless)
+              <input type="checkbox" id="chkStarlessView"> Trabajar en la capa sin estrellas (starless)
             </label>
             <div style="display: none; gap: 8px; margin-bottom: 8px;">
               <button class="piw-btn" id="btnLoadStarless" style="flex: 1; font-size: 0.65rem;">Cargar Starless</button>
@@ -1796,14 +1796,14 @@
             <div id="stretch-stf-controls">
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">Target Background</span>
+                  <span class="piw-label">Fondo objetivo</span>
                   <span class="piw-value" id="valStfBg">0.25</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldStfBg" min="0.05" max="0.5" step="0.01" value="0.25">
               </div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">Clipping Sigmas</span>
+                  <span class="piw-label">Sigmas de recorte</span>
                   <span class="piw-value" id="valStfClip">-2.80</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldStfClip" min="-6.0" max="0.0" step="0.1" value="-2.80">
@@ -1814,14 +1814,14 @@
             <div id="stretch-ghs-controls" style="display:none;">
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">Sigmas from Center</span>
+                  <span class="piw-label">Sigmas desde el centro</span>
                   <span class="piw-value" id="valGhsSig">1.00</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldGhsSig" min="-3" max="3" step="0.1" value="1.00">
               </div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">Intensity (S)</span>
+                  <span class="piw-label">Intensidad (S)</span>
                   <span class="piw-value" id="valGhsInt">0.70</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldGhsInt" min="0" max="3" step="0.05" value="0.70">
@@ -1839,14 +1839,14 @@
             <div id="stretch-stat-controls" style="display:none;">
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">Target Median</span>
+                  <span class="piw-label">Mediana objetivo</span>
                   <span class="piw-value" id="valStretchStatTgt">0.15</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldStretchStatTgt" min="0.05" max="0.30" step="0.01" value="0.15">
               </div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">Clipping Sigmas</span>
+                  <span class="piw-label">Sigmas de recorte</span>
                   <span class="piw-value" id="valStretchStatSigma">2.8</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldStretchStatSigma" min="1.0" max="6.0" step="0.1" value="2.8">
@@ -1858,14 +1858,14 @@
               <div class="piw-subcard-header" style="margin-bottom:6px;">Star Stretch (Seti Astro)</div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label" title="Estirado hiperbólico de estrellas (3^amount). Más = más brillo de estrellas.">Stretch Amount</span>
+                  <span class="piw-label" title="Estirado hiperbólico de estrellas (3^amount). Más = más brillo de estrellas.">Cantidad de estirado</span>
                   <span class="piw-value" id="valStarsStretch">5.00</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldStarsStretch" min="0" max="10" step="0.1" value="5.00">
               </div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label" title="Realza el color de las estrellas alrededor de su luminancia (1 = sin cambio)">Color Boost</span>
+                  <span class="piw-label" title="Realza el color de las estrellas alrededor de su luminancia (1 = sin cambio)">Realce de color</span>
                   <span class="piw-value" id="valStarsBoost">1.20</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldStarsBoost" min="0" max="2" step="0.05" value="1.20">
@@ -1892,8 +1892,8 @@
               </div>
             </div>
 
-            <button class="piw-btn primary" id="btnApplyStretch" disabled>Preview Estirado</button>
-            <button class="piw-btn" id="btnCompareStretch" style="width:100%; margin-top:6px;" title="Ejecuta todos los algoritmos de estirado y guarda cada resultado en un Slot de memoria para compararlos">Comparar estirados</button>
+            <button class="piw-btn primary" id="btnApplyStretch" disabled>Previsualizar estirado</button>
+            <button class="piw-btn" id="btnCompareStretch" style="width:100%; margin-top:6px;" title="Ejecuta todos los algoritmos de estirado y guarda cada resultado en una memoria para compararlos">Comparar estirados</button>
           </div>
 
           <!-- SASPRO-TO-STRETCH-BEGIN -->
@@ -1915,13 +1915,13 @@
               <!-- Parámetros Statistical / Star Stretch -->
               <div id="saspro-stretch-params">
                 <div class="piw-row" style="margin-bottom:8px;">
-                  <span class="piw-label">Target Median</span>
+                  <span class="piw-label">Mediana objetivo</span>
                   <span class="piw-value" id="valSasproTgt">0.15</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldSasproTgt" min="0.05" max="0.30" step="0.01" value="0.15">
 
                 <div class="piw-row" style="margin-bottom:8px;">
-                  <span class="piw-label">Clipping Sigmas</span>
+                  <span class="piw-label">Sigmas de recorte</span>
                   <span class="piw-value" id="valSasproSigma">2.8</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldSasproSigma" min="1.0" max="6.0" step="0.1" value="2.8">
@@ -1960,51 +1960,51 @@
             <!-- NoiseXTerminator Controls -->
             <div id="post-noise-nxt-controls" class="piw-disabled-control">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">NoiseXTerminator Settings</div>
+                <div class="piw-subcard-header">Ajustes de NoiseXTerminator</div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Denoise</span>
+                    <span class="piw-label">Reducción de ruido</span>
                     <span class="piw-value" id="valPostNxtDenoise">0.85</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostNxtDenoise" min="0" max="1" step="0.05" value="0.85" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Iterations</span>
+                    <span class="piw-label">Iteraciones</span>
                     <span class="piw-value" id="valPostNxtIter">2</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostNxtIter" min="1" max="5" step="1" value="2" disabled>
                 </div>
                 <label class="piw-checkbox-row" style="margin-bottom:6px;">
-                  <input type="checkbox" id="chkPostNxtColorSep" disabled> Enable color separation
+                  <input type="checkbox" id="chkPostNxtColorSep" disabled> Activar separación de color
                 </label>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Denoise Color</span>
+                    <span class="piw-label">Ruido de color</span>
                     <span class="piw-value" id="valPostNxtDenoiseColor">0.95</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostNxtDenoiseColor" min="0" max="1" step="0.05" value="0.95" disabled>
                 </div>
                 <label class="piw-checkbox-row" style="margin-bottom:6px;">
-                  <input type="checkbox" id="chkPostNxtFreqSep" disabled> Enable frequency separation
+                  <input type="checkbox" id="chkPostNxtFreqSep" disabled> Activar separación de frecuencias
                 </label>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">HF/LF Scale</span>
+                    <span class="piw-label">Escala AF/BF</span>
                     <span class="piw-value" id="valPostNxtFreqScale">5.0</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostNxtFreqScale" min="1" max="15" step="0.5" value="5.0" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Denoise LF</span>
+                    <span class="piw-label">Ruido BF</span>
                     <span class="piw-value" id="valPostNxtDenoiseLF">0.60</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostNxtDenoiseLF" min="0" max="1" step="0.05" value="0.60" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Den. LF Color</span>
+                    <span class="piw-label">Ruido de color BF</span>
                     <span class="piw-value" id="valPostNxtDenoiseLFColor">1.00</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostNxtDenoiseLFColor" min="0" max="1" step="0.05" value="1.00" disabled>
@@ -2015,38 +2015,38 @@
             <!-- TGVDenoise Controls -->
             <div id="post-noise-tgv-controls" class="piw-disabled-control" style="display:none;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">TGVDenoise Settings</div>
+                <div class="piw-subcard-header">Ajustes de TGVDenoise</div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Lum. Str.</span>
+                    <span class="piw-label">Fuerza en luminancia</span>
                     <span class="piw-value" id="valPostTgvStrengthL">5.0</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostTgvStrengthL" min="1" max="20" step="0.5" value="5.0" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Chr. Str.</span>
+                    <span class="piw-label">Fuerza en crominancia</span>
                     <span class="piw-value" id="valPostTgvStrengthC">3.0</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostTgvStrengthC" min="0" max="20" step="0.5" value="3.0" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Edge Prot.</span>
+                    <span class="piw-label">Protección de bordes</span>
                     <span class="piw-value" id="valPostTgvEdge">0.0020</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostTgvEdge" min="0.0001" max="0.1" step="0.0005" value="0.002" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Smoothness</span>
+                    <span class="piw-label">Suavizado</span>
                     <span class="piw-value" id="valPostTgvSmooth">2.0</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostTgvSmooth" min="1" max="10" step="0.5" value="2.0" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Iterations</span>
+                    <span class="piw-label">Iteraciones</span>
                     <span class="piw-value" id="valPostTgvIter">500</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostTgvIter" min="100" max="3000" step="50" value="500" disabled>
@@ -2057,33 +2057,33 @@
             <!-- Cosmic Clarity Denoise Controls -->
             <div id="post-noise-cosmic-controls" class="piw-disabled-control" style="display:none;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">Cosmic Clarity Denoise Settings</div>
+                <div class="piw-subcard-header">Ajustes de Cosmic Clarity Denoise</div>
                 <div style="display:flex; gap:6px; margin-bottom: 8px;">
                   <select class="piw-select" id="selPostCcdMode" disabled style="margin-bottom:0; flex:1;">
-                    <option value="full">Full Image</option>
-                    <option value="luma">Luminance Only</option>
+                    <option value="full">Imagen completa</option>
+                    <option value="luma">Solo luminancia</option>
                   </select>
                   <select class="piw-select" id="selPostCcdModel" disabled style="margin-bottom:0; flex:1;">
-                    <option value="walking">Walking Noise</option>
-                    <option value="standard" selected>Standard</option>
+                    <option value="walking">Ruido de arrastre (walking noise)</option>
+                    <option value="standard" selected>Estándar</option>
                   </select>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Den. Luma</span>
+                    <span class="piw-label">Ruido de luminancia</span>
                     <span class="piw-value" id="valPostCcnrLuma">0.50</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostCcnrLuma" min="0" max="1" step="0.05" value="0.50" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Den. Color</span>
+                    <span class="piw-label">Ruido de color</span>
                     <span class="piw-value" id="valPostCcnrColor">0.50</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostCcnrColor" min="0" max="1" step="0.05" value="0.50" disabled>
                 </div>
                 <label class="piw-checkbox-row" style="margin-bottom:0;">
-                  <input type="checkbox" id="chkPostCcnrRemoveAb" disabled> Remove Aberration First
+                  <input type="checkbox" id="chkPostCcnrRemoveAb" disabled> Corregir antes la aberración
                 </label>
               </div>
             </div>
@@ -2101,7 +2101,7 @@
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Batch size</span>
+                    <span class="piw-label">Tamaño de lote</span>
                     <span class="piw-value" id="valPostGraXpertBatchSize">4</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostGraXpertBatchSize" min="1" max="16" step="1" value="4" disabled>
@@ -2112,47 +2112,47 @@
             <!-- Prism Controls -->
             <div id="post-noise-prism-controls" class="piw-disabled-control" style="display:none;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">Prism (SyQon) Settings</div>
+                <div class="piw-subcard-header">Ajustes de Prism (SyQon)</div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Strength</span>
+                    <span class="piw-label">Fuerza</span>
                     <span class="piw-value" id="valPostPrismStrength">0.85</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostPrismStrength" min="0" max="1" step="0.05" value="0.85" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Tile Size</span>
+                    <span class="piw-label">Tamaño de tesela</span>
                     <span class="piw-value" id="valPostPrismTileSize">512</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostPrismTileSize" min="128" max="2048" step="128" value="512" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Overlap</span>
+                    <span class="piw-label">Solape</span>
                     <span class="piw-value" id="valPostPrismOverlap">128</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostPrismOverlap" min="8" max="512" step="8" value="128" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Pad</span>
+                    <span class="piw-label">Margen</span>
                     <span class="piw-value" id="valPostPrismPad">512</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostPrismPad" min="0" max="2048" step="128" value="512" disabled>
                 </div>
                 <label class="piw-checkbox-row" style="margin-bottom:6px;">
-                  <input type="checkbox" id="chkPostPrismUseAMP" disabled checked> Use AMP
+                  <input type="checkbox" id="chkPostPrismUseAMP" disabled checked> Usar AMP
                 </label>
                 <select class="piw-select" id="selPostPrismAMPDType" disabled style="margin-bottom:8px;">
-                  <option value="fp16">AMP Type: fp16</option>
-                  <option value="bf16">AMP Type: bf16</option>
+                  <option value="fp16">Tipo de AMP: fp16</option>
+                  <option value="bf16">Tipo de AMP: bf16</option>
                 </select>
                 <label class="piw-checkbox-row" style="margin-bottom:4px;">
-                  <input type="checkbox" id="chkPostPrismUseCPU" disabled> Force CPU
+                  <input type="checkbox" id="chkPostPrismUseCPU" disabled> Forzar CPU
                 </label>
                 <label class="piw-checkbox-row" style="margin-bottom:0;">
-                  <input type="checkbox" id="chkPostPrismNoDML" disabled> Disable DirectML
+                  <input type="checkbox" id="chkPostPrismNoDML" disabled> Desactivar DirectML
                 </label>
               </div>
             </div>
@@ -2160,10 +2160,10 @@
             <!-- DeepSNR Controls -->
             <div id="post-noise-deepsnr-controls" class="piw-disabled-control" style="display:none;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">DeepSNR Settings</div>
+                <div class="piw-subcard-header">Ajustes de DeepSNR</div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Amount</span>
+                    <span class="piw-label">Cantidad</span>
                     <span class="piw-value" id="valPostDeepSNRAmount">0.75</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostDeepSNRAmount" min="0" max="1" step="0.05" value="0.75" disabled>
@@ -2175,7 +2175,7 @@
               <input type="checkbox" id="chkPostNRUseMask"> Usar máscara activa
             </label>
             <div style="display: flex; gap: 8px;">
-              <button class="piw-btn" id="btnApplyPostNR" disabled style="flex:2;">Preview Noise Reduction</button>
+              <button class="piw-btn" id="btnApplyPostNR" disabled style="flex:2;">Previsualizar reducción de ruido</button>
               <button class="piw-btn" id="btnComparePostNR" disabled style="flex:1;">Comparar</button>
             </div>
           </div>
@@ -2193,10 +2193,10 @@
             <!-- BXT controls -->
             <div id="post-sharp-bxt-controls" class="piw-disabled-control">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">Stars</div>
+                <div class="piw-subcard-header">Estrellas</div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Sharpen</span>
+                    <span class="piw-label">Enfoque</span>
                     <span class="piw-value" id="valPostBxtStars">0.27</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostBxtStars" min="0" max="1" step="0.01" value="0.27" disabled>
@@ -2210,9 +2210,9 @@
                 </div>
               </div>
               <div class="piw-subcard">
-                <div class="piw-subcard-header">Nonstellar</div>
+                <div class="piw-subcard-header">No estelar</div>
                 <label class="piw-checkbox-row" style="margin-bottom:8px;">
-                  <input type="checkbox" id="chkPostBxtAutoPSF" checked disabled> Automatic PSF
+                  <input type="checkbox" id="chkPostBxtAutoPSF" checked disabled> PSF automática
                 </label>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
@@ -2223,19 +2223,19 @@
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Sharpen</span>
+                    <span class="piw-label">Enfoque</span>
                     <span class="piw-value" id="valPostBxtSharpenNonstellar">0.35</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostBxtSharpenNonstellar" min="0" max="1" step="0.01" value="0.35" disabled>
                 </div>
               </div>
               <div class="piw-subcard">
-                <div class="piw-subcard-header">Output</div>
+                <div class="piw-subcard-header">Salida</div>
                 <label class="piw-checkbox-row" style="margin-bottom:4px;">
-                  <input type="checkbox" id="chkPostBxtCorrectOnly" disabled> Correct Only
+                  <input type="checkbox" id="chkPostBxtCorrectOnly" disabled> Solo corregir
                 </label>
                 <label class="piw-checkbox-row" style="margin-bottom:0;">
-                  <input type="checkbox" id="chkPostBxtLuminanceOnly" checked disabled> Luminance Only
+                  <input type="checkbox" id="chkPostBxtLuminanceOnly" checked disabled> Solo luminancia
                 </label>
               </div>
             </div>
@@ -2243,17 +2243,17 @@
             <!-- Unsharp Mask controls -->
             <div id="post-sharp-usm-controls" class="piw-disabled-control" style="display:none;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">Unsharp Mask Settings</div>
+                <div class="piw-subcard-header">Ajustes de Unsharp Mask</div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">StdDev (Sigma)</span>
+                    <span class="piw-label">Desviación típica (sigma)</span>
                     <span class="piw-value" id="valPostUsmSigma">2.00</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostUsmSigma" min="0.1" max="250" step="0.5" value="2.00" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Amount</span>
+                    <span class="piw-label">Cantidad</span>
                     <span class="piw-value" id="valPostUsmAmount">0.65</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostUsmAmount" min="0.01" max="1" step="0.01" value="0.65" disabled>
@@ -2264,26 +2264,26 @@
             <!-- HDR Multiscale controls -->
             <div id="post-sharp-hdr-controls" class="piw-disabled-control" style="display:none;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">HDR Multiscale Settings</div>
+                <div class="piw-subcard-header">Ajustes de HDR Multiscale</div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Layers</span>
+                    <span class="piw-label">Capas</span>
                     <span class="piw-value" id="valPostHdrLayers">5</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostHdrLayers" min="1" max="15" step="1" value="5" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Strength</span>
+                    <span class="piw-label">Fuerza</span>
                     <span class="piw-value" id="valPostHdrOverdrive">0.40</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostHdrOverdrive" min="0" max="1" step="0.05" value="0.40" disabled>
                 </div>
                 <label class="piw-checkbox-row" style="margin-bottom:6px;">
-                  <input type="checkbox" id="chkPostHdrMedian" disabled> Median transform
+                  <input type="checkbox" id="chkPostHdrMedian" disabled> Transformada de mediana
                 </label>
                 <label class="piw-checkbox-row" style="margin-bottom:0;">
-                  <input type="checkbox" id="chkPostHdrLightProt" checked disabled> Lightness mask
+                  <input type="checkbox" id="chkPostHdrLightProt" checked disabled> Máscara de luminosidad
                 </label>
               </div>
             </div>
@@ -2291,23 +2291,23 @@
             <!-- LHE controls -->
             <div id="post-sharp-lhe-controls" class="piw-disabled-control" style="display:none;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">LHE Settings</div>
+                <div class="piw-subcard-header">Ajustes de LHE</div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Kernel rad</span>
+                    <span class="piw-label">Radio del núcleo</span>
                     <span class="piw-value" id="valPostLheRadius">64</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostLheRadius" min="8" max="1024" step="8" value="64" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Amount</span>
+                    <span class="piw-label">Cantidad</span>
                     <span class="piw-value" id="valPostLheAmount">0.35</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostLheAmount" min="0" max="1" step="0.05" value="0.35" disabled>
                 </div>
                 <label class="piw-checkbox-row" style="margin-bottom:0;">
-                  <input type="checkbox" id="chkPostLheCircular" checked disabled> Circular kernel
+                  <input type="checkbox" id="chkPostLheCircular" checked disabled> Núcleo circular
                 </label>
               </div>
             </div>
@@ -2315,10 +2315,10 @@
             <!-- DSE controls -->
             <div id="post-sharp-dse-controls" class="piw-disabled-control" style="display:none;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">DSE Settings</div>
+                <div class="piw-subcard-header">Ajustes de DSE</div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Amount</span>
+                    <span class="piw-label">Cantidad</span>
                     <span class="piw-value" id="valPostDseAmount">0.30</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldPostDseAmount" min="0" max="1" step="0.01" value="0.30" disabled>
@@ -2330,23 +2330,23 @@
               <input type="checkbox" id="chkPostSharpUseMask"> Usar máscara activa
             </label>
             <div style="display: flex; gap: 8px;">
-              <button class="piw-btn" id="btnApplyPostSharp" disabled style="flex:2;">Preview Enfoque</button>
+              <button class="piw-btn" id="btnApplyPostSharp" disabled style="flex:2;">Previsualizar enfoque</button>
               <button class="piw-btn" id="btnComparePostSharp" disabled style="flex:1;">Comparar</button>
             </div>
           </div>
 
           <!-- SECCIÓN 3: Balance de Color - Desactivado -->
           <div class="piw-section collapsed" data-apply="balance">
-            <h2 class="piw-section-title">Color Balance</h2>
-            <label class="piw-live-toggle piw-disabled-control"><input type="checkbox" id="chkPostColorBalanceLive" disabled> Live: preview en tiempo real</label>
-            <div class="piw-readout-lbl" id="lblPostColorBalanceReadout"><b>Mean:</b> -- | <b>Target:</b> -- | <b>Shift:</b> --</div>
+            <h2 class="piw-section-title">Balance de color</h2>
+            <label class="piw-live-toggle piw-disabled-control"><input type="checkbox" id="chkPostColorBalanceLive" disabled> En vivo: vista previa en tiempo real</label>
+            <div class="piw-readout-lbl" id="lblPostColorBalanceReadout"><b>Media:</b> -- | <b>Objetivo:</b> -- | <b>Desv:</b> --</div>
             <div class="piw-colorbalance-wheel-container">
               <canvas id="colorBalanceCanvas" width="150" height="150"></canvas>
             </div>
             
             <div class="piw-control-group piw-disabled-control">
               <div class="piw-label-row">
-                <span class="piw-label">Saturación Tono (Hue sat)</span>
+                <span class="piw-label">Saturación del tono</span>
                 <span class="piw-value" id="valPostColorBalanceSaturation">1.00</span>
               </div>
               <input type="range" class="piw-slider" id="sldPostColorBalanceSaturation" min="0" max="4" step="0.05" value="1.00" disabled>
@@ -2357,24 +2357,24 @@
             </div>
 
             <div class="piw-subcard piw-disabled-control">
-              <div class="piw-subcard-header">Manual Color Multipliers</div>
+              <div class="piw-subcard-header">Multiplicadores de color manuales</div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">R mult</span>
+                  <span class="piw-label">Multiplicador R</span>
                   <span class="piw-value" id="valPostBalanceR">1.000</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldPostBalanceR" min="0" max="2" step="0.01" value="1.00" disabled>
               </div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">G mult</span>
+                  <span class="piw-label">Multiplicador G</span>
                   <span class="piw-value" id="valPostBalanceG">1.000</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldPostBalanceG" min="0" max="2" step="0.01" value="1.00" disabled>
               </div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">B mult</span>
+                  <span class="piw-label">Multiplicador B</span>
                   <span class="piw-value" id="valPostBalanceB">1.000</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldPostBalanceB" min="0" max="2" step="0.01" value="1.00" disabled>
@@ -2387,11 +2387,11 @@
                 <input type="range" class="piw-slider" id="sldPostBalanceSat" min="0" max="2" step="0.05" value="1.00" disabled>
               </div>
               <label class="piw-checkbox-row" style="margin-bottom:8px;">
-                <input type="checkbox" id="chkPostBalanceSCNR" disabled> SCNR green
+                <input type="checkbox" id="chkPostBalanceSCNR" disabled> SCNR verde
               </label>
               <div class="piw-control-group" style="margin-bottom:0;">
                 <div class="piw-label-row">
-                  <span class="piw-label">SCNR amt</span>
+                  <span class="piw-label">Intensidad de SCNR</span>
                   <span class="piw-value" id="valPostBalanceSCNR">0.60</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldPostBalanceSCNR" min="0" max="1" step="0.05" value="0.60" disabled>
@@ -2405,7 +2405,7 @@
 
             <!-- SCNR-SAT-IN-CB-BEGIN -->
             <div class="piw-subcard" style="margin-top: 12px;">
-              <div class="piw-subcard-header">SCNR Green (Ruido Verde)</div>
+              <div class="piw-subcard-header">SCNR verde (ruido verde)</div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
                   <span class="piw-label">Intensidad k</span>
@@ -2413,7 +2413,7 @@
                 </div>
                 <input type="range" class="piw-slider" id="sldScnrInt" min="0" max="1" step="0.05" value="0.90">
               </div>
-              <button class="piw-btn primary" id="btnApplyScnr" disabled>Aplicar SCNR Green</button>
+              <button class="piw-btn primary" id="btnApplyScnr" disabled>Aplicar SCNR verde</button>
             </div>
 
             <div class="piw-subcard">
@@ -2432,14 +2432,14 @@
 
           <!-- SECCIÓN 4: Curvas (Curves) - Desactivado -->
           <div class="piw-section collapsed" data-apply="curves">
-            <h2 class="piw-section-title">Curves (Curvas)</h2>
-            <label class="piw-live-toggle piw-disabled-control"><input type="checkbox" id="chkPostCurvesLive" disabled> Live: preview en tiempo real</label>
+            <h2 class="piw-section-title">Curvas</h2>
+            <label class="piw-live-toggle piw-disabled-control"><input type="checkbox" id="chkPostCurvesLive" disabled> En vivo: vista previa en tiempo real</label>
             <select class="piw-select" id="selPostCurvesChan">
               <option value="K">RGB/K</option>
-              <option value="R">Red</option>
-              <option value="G">Green</option>
-              <option value="B">Blue</option>
-              <option value="S">Saturation</option>
+              <option value="R">Rojo</option>
+              <option value="G">Verde</option>
+              <option value="B">Azul</option>
+              <option value="S">Saturación</option>
             </select>
             
             <div class="piw-subcard piw-disabled-control">
@@ -2496,31 +2496,31 @@
           <!-- SECCIÓN 6: Generador de Máscaras (Activa / Parcial) -->
           <div class="piw-section collapsed" data-apply="mask">
             <h2 class="piw-section-title">Generador de Máscaras</h2>
-            <label class="piw-live-toggle"><input type="checkbox" id="chkMaskLive"> Live: preview en tiempo real</label>
+            <label class="piw-live-toggle"><input type="checkbox" id="chkMaskLive"> En vivo: vista previa en tiempo real</label>
             <select class="piw-select" id="selMaskType">
-              <option value="range">Range Selection (Luminancia)</option>
-              <option value="color">Color Mask (Tono de Color)</option>
+              <option value="range">Selección de rango (luminancia)</option>
+              <option value="color">Máscara de color (tono)</option>
             </select>
 
             <!-- Controles Range Mask - Activo -->
             <div id="mask-range-controls">
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">Low Threshold</span>
+                  <span class="piw-label">Umbral inferior</span>
                   <span class="piw-value" id="valMaskLow">0.10</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldMaskLow" min="0" max="1" step="0.01" value="0.10">
               </div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">High Threshold</span>
+                  <span class="piw-label">Umbral superior</span>
                   <span class="piw-value" id="valMaskHigh">0.90</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldMaskHigh" min="0" max="1" step="0.01" value="0.90">
               </div>
               <div class="piw-control-group">
                 <div class="piw-label-row">
-                  <span class="piw-label">Fuzziness</span>
+                  <span class="piw-label">Difuminado</span>
                   <span class="piw-value" id="valMaskFuzz">0.10</span>
                 </div>
                 <input type="range" class="piw-slider" id="sldMaskFuzz" min="0" max="0.5" step="0.01" value="0.10">
@@ -2551,55 +2551,55 @@
             <!-- Controles FAME - Desactivado -->
             <div id="mask-fame-controls" class="piw-disabled-control" style="display:none;">
               <div class="piw-subcard">
-                <div class="piw-subcard-header">FAME - Manual Drawing</div>
+                <div class="piw-subcard-header">FAME - Dibujo manual</div>
                 <select class="piw-select" id="selFameShape" disabled style="margin-bottom:8px;">
-                  <option value="freehand">Freehand</option>
-                  <option value="brush">Brush</option>
-                  <option value="spray">Spray Can</option>
-                  <option value="ellipse">Ellipse</option>
-                  <option value="rect">Rectangle</option>
+                  <option value="freehand">A mano alzada</option>
+                  <option value="brush">Pincel</option>
+                  <option value="spray">Aerosol</option>
+                  <option value="ellipse">Elipse</option>
+                  <option value="rect">Rectángulo</option>
                 </select>
                 <select class="piw-select" id="selFameMaskMode" disabled style="margin-bottom:8px;">
-                  <option value="binary">Binary</option>
-                  <option value="lightness">Lightness</option>
-                  <option value="chrominance">Chrominance</option>
+                  <option value="binary">Binaria</option>
+                  <option value="lightness">Luminosidad</option>
+                  <option value="chrominance">Crominancia</option>
                   <option value="color">Color</option>
-                  <option value="gradient">Gradient</option>
+                  <option value="gradient">Gradiente</option>
                 </select>
                 <select class="piw-select" id="selFameColor" disabled style="margin-bottom:8px;">
-                  <option value="red">Red</option>
-                  <option value="yellow">Yellow</option>
-                  <option value="green">Green</option>
-                  <option value="cyan">Cyan</option>
-                  <option value="blue">Blue</option>
+                  <option value="red">Rojo</option>
+                  <option value="yellow">Amarillo</option>
+                  <option value="green">Verde</option>
+                  <option value="cyan">Cian</option>
+                  <option value="blue">Azul</option>
                   <option value="magenta">Magenta</option>
                 </select>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Brush rad</span>
+                    <span class="piw-label">Radio del pincel</span>
                     <span class="piw-value" id="valFameBrushRad">20</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldFameBrushRad" min="1" max="200" step="1" value="20" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Density</span>
+                    <span class="piw-label">Densidad</span>
                     <span class="piw-value" id="valFameDensity">0.40</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldFameDensity" min="0" max="1" step="0.05" value="0.40" disabled>
                 </div>
                 <div class="piw-control-group">
                   <div class="piw-label-row">
-                    <span class="piw-label">Blur</span>
+                    <span class="piw-label">Desenfoque</span>
                     <span class="piw-value" id="valFameBlur">5</span>
                   </div>
                   <input type="range" class="piw-slider" id="sldFameBlur" min="0" max="50" step="1" value="5" disabled>
                 </div>
-                <div class="piw-readout-lbl" id="lblPostFameState" style="font-size:0.6rem; margin-bottom:8px;"><b>Shapes:</b> 0  <b>Active:</b> none</div>
+                <div class="piw-readout-lbl" id="lblPostFameState" style="font-size:0.6rem; margin-bottom:8px;"><b>Formas:</b> 0  <b>Activa:</b> ninguna</div>
                 <div style="display:flex; gap:4px;">
                   <button class="piw-btn" id="btnPostFameNext" disabled style="flex:1; font-size:0.65rem; padding: 6px 4px;">Siguiente</button>
                   <button class="piw-btn" id="btnPostFameUndo" disabled style="flex:1; font-size:0.65rem; padding: 6px 4px;">Deshacer</button>
-                  <button class="piw-btn" id="btnPostFameReset" disabled style="flex:1; font-size:0.65rem; padding: 6px 4px;">Reset</button>
+                  <button class="piw-btn" id="btnPostFameReset" disabled style="flex:1; font-size:0.65rem; padding: 6px 4px;">Reiniciar</button>
                 </div>
               </div>
             </div>
@@ -2626,7 +2626,7 @@
             </div>
 
             <label class="piw-checkbox-row" style="margin-top:8px;">
-              <input type="checkbox" id="chkMixPreview"> Ver mezcla (preview en vivo)
+              <input type="checkbox" id="chkMixPreview"> Ver mezcla (vista previa en vivo)
             </label>
             <button class="piw-btn primary" id="btnGenerateBlend" disabled style="width:100%;">Componer y Renderizar Mezcla</button>
           </div>
@@ -2636,9 +2636,9 @@
         <div class="piw-tab-content" id="tab-enhance">
           <!-- COLOR MIXER -->
           <div class="piw-section" data-apply="colormixer">
-            <h2 class="piw-section-title">Color Mixer</h2>
+            <h2 class="piw-section-title">Mezclador de color</h2>
             <span class="piw-eyebrow">COLOR SELECTIVO POR BANDAS DE TONO</span>
-            <label class="piw-live-toggle"><input type="checkbox" id="chkCmLive"> Live: preview en tiempo real</label>
+            <label class="piw-live-toggle"><input type="checkbox" id="chkCmLive"> En vivo: vista previa en tiempo real</label>
             <select class="piw-select" id="selCmBand"></select>
             <div class="piw-control-group">
               <div class="piw-label-row"><span class="piw-label">Luminancia</span><span class="piw-value" id="valCmLum">0</span></div>
@@ -2649,7 +2649,7 @@
               <input type="range" class="piw-slider" id="sldCmSat" min="-100" max="100" step="1" value="0">
             </div>
             <div class="piw-control-group">
-              <div class="piw-label-row"><span class="piw-label">Tono (Hue)</span><span class="piw-value" id="valCmHue">0</span></div>
+              <div class="piw-label-row"><span class="piw-label">Tono</span><span class="piw-value" id="valCmHue">0</span></div>
               <input type="range" class="piw-slider" id="sldCmHue" min="-45" max="45" step="1" value="0">
             </div>
             <div class="piw-control-group">
@@ -2659,23 +2659,23 @@
             <label class="piw-checkbox-row" style="margin-bottom:4px;"><input type="checkbox" id="chkCmProtectStars" checked> Proteger estrellas (altas luces)</label>
             <label class="piw-checkbox-row" style="margin-bottom:4px;"><input type="checkbox" id="chkCmProtectLowSat" checked> Proteger fondo (baja saturación)</label>
             <div style="display:flex; gap:8px;">
-              <button class="piw-btn primary" id="btnApplyColorMixer" disabled style="flex:2;">Preview</button>
-              <button class="piw-btn" id="btnResetColorMixer" style="flex:1;">Reset</button>
+              <button class="piw-btn primary" id="btnApplyColorMixer" disabled style="flex:2;">Previsualizar</button>
+              <button class="piw-btn" id="btnResetColorMixer" style="flex:1;">Reiniciar</button>
             </div>
           </div>
 
           <!-- DETAIL & CONTRAST -->
           <div class="piw-section collapsed" data-apply="detail">
-            <h2 class="piw-section-title">Detail &amp; Contrast</h2>
-            <label class="piw-live-toggle"><input type="checkbox" id="chkDetailLive"> Live: preview en tiempo real</label>
+            <h2 class="piw-section-title">Detalle y contraste</h2>
+            <label class="piw-live-toggle"><input type="checkbox" id="chkDetailLive"> En vivo: vista previa en tiempo real</label>
             <select class="piw-select" id="selDetailAlgo">
-              <option value="localContrast">Local Contrast (Clarity)</option>
-              <option value="multiscale">Multiscale Detail Boost</option>
-              <option value="highPass">High-Pass Sharpen</option>
+              <option value="localContrast">Contraste local (claridad)</option>
+              <option value="multiscale">Realce de detalle multiescala</option>
+              <option value="highPass">Enfoque de paso alto</option>
             </select>
             <div id="detail-lc-controls">
               <div class="piw-control-group">
-                <div class="piw-label-row"><span class="piw-label">Amount</span><span class="piw-value" id="valDetailLcAmount">0.20</span></div>
+                <div class="piw-label-row"><span class="piw-label">Cantidad</span><span class="piw-value" id="valDetailLcAmount">0.20</span></div>
                 <input type="range" class="piw-slider" id="sldDetailLcAmount" min="0" max="1" step="0.02" value="0.20">
               </div>
               <div class="piw-control-group">
@@ -2695,7 +2695,7 @@
             </div>
             <div id="detail-hp-controls" style="display:none;">
               <div class="piw-control-group">
-                <div class="piw-label-row"><span class="piw-label">Amount</span><span class="piw-value" id="valDetailHpAmount">0.50</span></div>
+                <div class="piw-label-row"><span class="piw-label">Cantidad</span><span class="piw-value" id="valDetailHpAmount">0.50</span></div>
                 <input type="range" class="piw-slider" id="sldDetailHpAmount" min="0" max="1" step="0.02" value="0.50">
               </div>
               <div class="piw-control-group">
@@ -2703,7 +2703,7 @@
                 <input type="range" class="piw-slider" id="sldDetailHpRadius" min="1" max="12" step="1" value="3">
               </div>
             </div>
-            <button class="piw-btn primary" id="btnApplyDetail" disabled style="width:100%;">Preview</button>
+            <button class="piw-btn primary" id="btnApplyDetail" disabled style="width:100%;">Previsualizar</button>
           </div>
         </div>
         <!-- Contenido Tab 6: Anotación (catálogo local + WCS del Plate Solving; motor en src/piw/22-anotacion.js) -->
@@ -2712,7 +2712,7 @@
             <h2 class="piw-section-title">Anotación de Objetos</h2>
             <span class="piw-eyebrow">NGC · IC · MESSIER · SHARPLESS · BARNARD</span>
             <div class="piw-annot-status" id="lblAnnotWcs">Sin solución astrométrica.</div>
-            <button class="piw-btn" id="btnAnnotGoSolve" style="width:100%; display:none;">Ir a Plate Solving (pestaña Pre)</button>
+            <button class="piw-btn" id="btnAnnotGoSolve" style="width:100%; display:none;">Ir a Resolución astrométrica (pestaña Pre)</button>
             <div class="piw-annot-chips">
               <label class="piw-annot-chip"><input type="checkbox" id="chkAnnotG" checked><span>🌌 Galaxias</span></label>
               <label class="piw-annot-chip"><input type="checkbox" id="chkAnnotN" checked><span>☁️ Nebulosas</span></label>
@@ -2739,8 +2739,8 @@
         <!-- Almacén de slots temporales de memoria -->
         <div class="piw-slots-container">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="piw-slots-label">Image Memory Slots (A/B Comparison Cockpit)</span>
-            <span class="piw-slots-label" id="lblMemUse" title="RAM estimada ocupada por imágenes (flujo + slots + historial)"></span>
+            <span class="piw-slots-label">Memorias de imagen (comparación A/B)</span>
+            <span class="piw-slots-label" id="lblMemUse" title="RAM estimada ocupada por imágenes (flujo + memorias + historial)"></span>
             <button class="btn-reset-inputs" id="btnClearSlots" style="font-size:0.6rem; padding:2px 6px;">Borrar todo</button>
           </div>
           <div class="piw-slots-grid" id="slotsGrid">
@@ -2755,7 +2755,7 @@
           </div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top: 4px;">
-            <span class="piw-slots-label">Mask Memory Slots</span>
+            <span class="piw-slots-label">Memorias de máscara</span>
           </div>
           <div class="piw-slots-grid" id="maskSlotsGrid">
             <button class="piw-slot-btn" data-mask-slot="1">M1</button>
@@ -2799,10 +2799,10 @@
               <button class="piw-tool-btn active" id="btnToolViewCurrent" title="Ver imagen activa actual">Imagen</button>
               <button class="piw-tool-btn" id="btnToolViewMask" title="Ver máscara activa actual">Máscara</button>
               <button class="piw-tool-btn" id="btnToolViewGradient" style="display:none;" title="Ver modelo de gradiente sustraído">Gradiente</button>
-              <button class="piw-tool-btn" id="btnToolToggleAB" title="Alternar vista entre antes/después (A/B)">Toggle A/B</button>
-              <button class="piw-tool-btn" id="btnToolSplitView" title="Activar cortinilla de comparación A/B">Split A/B</button>
+              <button class="piw-tool-btn" id="btnToolToggleAB" title="Alternar vista entre antes/después (A/B)">Alternar A/B</button>
+              <button class="piw-tool-btn" id="btnToolSplitView" title="Activar cortinilla de comparación A/B">Cortinilla A/B</button>
               <!-- RESET-BTN-BEGIN -->
-              <button class="piw-tool-btn" id="btnToolReset" title="Reiniciar imagen de trabajo y empezar de cero">Reset</button>
+              <button class="piw-tool-btn" id="btnToolReset" title="Reiniciar imagen de trabajo y empezar de cero">Reiniciar</button>
               <!-- RESET-BTN-END -->
               <span style="border-left:1px solid var(--border-color); margin: 0 4px;"></span>
               <button class="piw-tool-btn" id="btnToolZoomFit" title="Ajustar imagen al panel">Ajustar</button>
@@ -2838,9 +2838,9 @@
         <!-- Exportación: PNG = lo que ves (8-bit); TIFF/FITS = los DATOS reales (16/32-bit) -->
         <div style="display:flex; gap:8px; align-items:stretch;">
           <select class="piw-select" id="selExportFormat" style="flex:1.4; margin-bottom:0;" title="PNG exporta la vista actual (8 bits). TIFF y FITS exportan los datos reales para seguir en PixInsight/Photoshop.">
-            <option value="png">PNG 8-bit (vista actual)</option>
-            <option value="tiff16" selected>TIFF 16-bit (datos)</option>
-            <option value="fits">FITS 32-bit (datos)</option>
+            <option value="png">PNG de 8 bits (vista actual)</option>
+            <option value="tiff16" selected>TIFF de 16 bits (datos)</option>
+            <option value="fits">FITS de 32 bits (datos)</option>
           </select>
           <button class="piw-btn primary" id="btnDownloadPNG" disabled style="flex:1; padding: 12px 12px; font-size: 0.8rem;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px; stroke-width: 2.2;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -2886,7 +2886,7 @@
   <script src="imgproc.js?v=20260703m"></script>
   <script src="imgops.js?v=20260703m"></script>
   <!-- A5: bundle minificado por esbuild (tools/build_piw.py desde src/piw/); sourcemap apunta a pi-workflow.js -->
-  <script src="pi-workflow.min.js?v=20261202s"></script>
+  <script src="pi-workflow.min.js?v=20261222a"></script>
   
   
   <script src="atlas/atlas2.js?v=20261220b"></script>

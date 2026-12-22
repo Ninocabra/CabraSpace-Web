@@ -338,7 +338,7 @@
       mask:        { es: "Guardar Máscara",      en: "Save Mask",         noGate: true },
       saturation:  { es: "Aplicar Saturación",   en: "Apply Saturation" },
       saspro:      { es: "Aplicar SASPro",       en: "Apply SASPro" },
-      colormixer:  { es: "Aplicar Color Mixer",  en: "Apply Color Mixer" },
+      colormixer:  { es: "Aplicar mezclador",    en: "Apply Color Mixer" },
       detail:      { es: "Aplicar Detalle",      en: "Apply Detail" }
     };
 
@@ -369,7 +369,7 @@
       newBtn.disabled = !enabled;
       newBtn.style.opacity = enabled ? "" : "0.4";
       newBtn.style.cursor = enabled ? "" : "not-allowed";
-      if (!enabled) newBtn.title = lang === "es" ? "Primero pulsa Probar/Preview para ver el cambio" : "Press Test/Preview first to see the change";
+      if (!enabled) newBtn.title = lang === "es" ? "Primero pulsa Probar o Previsualizar para ver el cambio" : "Press Test/Preview first to see the change";
       btn.parentNode.replaceChild(newBtn, btn);
       newBtn.addEventListener("click", () => { if (!newBtn.disabled) action(); });
     } else {

@@ -116,6 +116,10 @@
     "en": "        <!-- Tabs -->"
   },
   {
+    "es": "          <button class=\"piw-tab-btn\" data-tab=\"tab-stretch\">Estirado</button>",
+    "en": "          <button class=\"piw-tab-btn\" data-tab=\"tab-stretch\">Stretch</button>"
+  },
+  {
     "es": "          <button class=\"piw-tab-btn\" data-tab=\"tab-combine\">Mezcla</button>\n          <button class=\"piw-tab-btn\" data-tab=\"tab-enhance\">Mejora</button>",
     "en": "          <button class=\"piw-tab-btn\" data-tab=\"tab-combine\">Blend</button>\n          <button class=\"piw-tab-btn\" data-tab=\"tab-enhance\">Enhance</button>"
   },
@@ -204,7 +208,7 @@
     "en": "          <!-- SECTION 2: Crop -->"
   },
   {
-    "es": "            <h2 class=\"piw-section-title\">Crop (Recorte)</h2>\n            <div class=\"piw-readout-lbl\" id=\"lblCropStatus\">● Sin selección</div>\n            <div class=\"piw-crop-hint\">Mantén <strong>SHIFT</strong> + arrastra en la imagen para dibujar un rectángulo de recorte. Arrastra los bordes/esquinas para redimensionar.</div>",
+    "es": "            <h2 class=\"piw-section-title\">Recorte</h2>\n            <div class=\"piw-readout-lbl\" id=\"lblCropStatus\">● Sin selección</div>\n            <div class=\"piw-crop-hint\">Mantén <strong>SHIFT</strong> + arrastra en la imagen para dibujar un rectángulo de recorte. Arrastra los bordes/esquinas para redimensionar.</div>",
     "en": "            <h2 class=\"piw-section-title\">Crop</h2>\n            <div class=\"piw-readout-lbl\" id=\"lblCropStatus\">● No selection</div>\n            <div class=\"piw-crop-hint\">Hold <strong>SHIFT</strong> + drag on image to draw a crop rectangle. Drag edges/corners to resize.</div>"
   },
   {
@@ -214,6 +218,10 @@
   {
     "es": "          <!-- SECCIÓN 3: Plate Solving -->",
     "en": "          <!-- SECTION 3: Plate Solving -->"
+  },
+  {
+    "es": "            <h2 class=\"piw-section-title\">Resolución astrométrica</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Plate Solving</h2>"
   },
   {
     "es": "            <div class=\"piw-readout-lbl\" id=\"lblSolveStatus\">● No resuelto</div>",
@@ -228,6 +236,10 @@
     "en": "          <!-- SECTION 4: Gradient Correction -->"
   },
   {
+    "es": "            <h2 class=\"piw-section-title\">Corrección de gradiente</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Gradient Correction</h2>"
+  },
+  {
     "es": "              <option value=\"graxpert_ia\" selected>GraXpert - GraXpert Team (Extracción de fondo IA)</option>",
     "en": "              <option value=\"graxpert_ia\" selected>GraXpert - GraXpert Team (AI Background Extraction)</option>"
   },
@@ -236,15 +248,27 @@
     "en": "            <!-- AutoDBE Controls -->"
   },
   {
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de AutoDBE</div>",
+    "en": "                <div class=\"piw-subcard-header\">AutoDBE Settings</div>"
+  },
+  {
     "es": "                    <span class=\"piw-label\">Densidad de muestreo</span>",
     "en": "                    <span class=\"piw-label\">Sample Density</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Tolerancia</span>",
+    "en": "                    <span class=\"piw-label\">Tolerance</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Suavizado</span>",
+    "en": "                    <span class=\"piw-label\">Smoothness</span>"
   },
   {
     "es": "                    <span class=\"piw-label\">Corrección</span>",
     "en": "                    <span class=\"piw-label\">Correction</span>"
   },
   {
-    "es": "                    <option value=\"subtraction\">Resta (Subtraction)</option>\n                    <option value=\"division\">División (Division)</option>",
+    "es": "                    <option value=\"subtraction\">Resta</option>\n                    <option value=\"division\">División</option>",
     "en": "                    <option value=\"subtraction\">Subtraction</option>\n                    <option value=\"division\">Division</option>"
   },
   {
@@ -252,12 +276,28 @@
     "en": "            <!-- ABE Controls -->"
   },
   {
-    "es": "                  <option value=\"subtraction\">Resta (Subtraction)</option>\n                  <option value=\"division\">División (Division)</option>",
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de ABE</div>",
+    "en": "                <div class=\"piw-subcard-header\">ABE Settings</div>"
+  },
+  {
+    "es": "                  <option value=\"subtraction\">Resta</option>\n                  <option value=\"division\">División</option>",
     "en": "                  <option value=\"subtraction\">Subtraction</option>\n                  <option value=\"division\">Division</option>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Grado</span>",
+    "en": "                    <span class=\"piw-label\">Degree</span>"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkAbeNormalize\" checked> Normalizar",
+    "en": "                  <input type=\"checkbox\" id=\"chkAbeNormalize\" checked> Normalize"
   },
   {
     "es": "            <!-- Controles GraXpert -->",
     "en": "            <!-- GraXpert Controls -->"
+  },
+  {
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de GraXpert</div>",
+    "en": "                <div class=\"piw-subcard-header\">GraXpert Settings</div>"
   },
   {
     "es": "              <button class=\"piw-btn primary\" id=\"btnApplyGradient\" style=\"flex:2;\">Probar Gradiente</button>\n              <button class=\"piw-btn primary\" id=\"btnCompareGradient\" style=\"flex:1;\">Comparar</button>\n              <button class=\"piw-btn primary\" id=\"btnGradientApplyAll\" style=\"flex:1; padding: 10px 0;\" title=\"Aplicar a Todo\">⧉</button>",
@@ -268,6 +308,10 @@
     "en": "          <!-- SECTION 5: Color Calibration (Active / Partial) -->"
   },
   {
+    "es": "            <h2 class=\"piw-section-title\">Calibración de color</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Color Calibration</h2>"
+  },
+  {
     "es": "            <span class=\"piw-eyebrow\">Elige un método</span>",
     "en": "            <span class=\"piw-eyebrow\">CHOOSE A METHOD</span>"
   },
@@ -276,7 +320,7 @@
     "en": "            <!-- SPCC (Photometric) -->"
   },
   {
-    "es": "                <div class=\"piw-action-card-hint\">Calibración fotométrica (Gaia DR3) · requiere Plate Solving</div>",
+    "es": "                <div class=\"piw-action-card-hint\">Calibración fotométrica (Gaia DR3) · requiere resolución astrométrica</div>",
     "en": "                <div class=\"piw-action-card-hint\">Photometric calibration (Gaia DR3) · requires Plate Solving</div>"
   },
   {
@@ -288,6 +332,10 @@
     "en": "                <div class=\"piw-action-card-hint\">Statistical white balance</div>"
   },
   {
+    "es": "                <div class=\"piw-action-card-title\">Transporte óptimo</div>",
+    "en": "                <div class=\"piw-action-card-title\">Optimal Transport</div>"
+  },
+  {
     "es": "                <div class=\"piw-action-card-hint\">Alineación de histograma Wasserstein 1D</div>",
     "en": "                <div class=\"piw-action-card-hint\">1D Wasserstein exact histogram match</div>"
   },
@@ -296,7 +344,7 @@
     "en": "            <!-- Background Neutralization - Active -->"
   },
   {
-    "es": "                <div class=\"piw-action-card-title\">Bkg. Neutralization</div>\n                <div class=\"piw-action-card-hint\">Resta el color del fondo</div>",
+    "es": "                <div class=\"piw-action-card-title\">Neutralización del fondo</div>\n                <div class=\"piw-action-card-hint\">Resta el color del fondo</div>",
     "en": "                <div class=\"piw-action-card-title\">Background Neutralization</div>\n                <div class=\"piw-action-card-hint\">Subtracts background color</div>"
   },
   {
@@ -304,7 +352,7 @@
     "en": "            <button class=\"piw-btn\" id=\"btnCompareColor\" disabled style=\"margin-top: 8px;\">Compare Methods</button>"
   },
   {
-    "es": "              <div class=\"piw-subcard-header\">SCNR Green (Lineal)</div>",
+    "es": "              <div class=\"piw-subcard-header\">SCNR verde (lineal)</div>",
     "en": "              <div class=\"piw-subcard-header\">SCNR Green (Linear)</div>"
   },
   {
@@ -312,7 +360,7 @@
     "en": "                  <span class=\"piw-label\">Amount k</span>\n                  <span class=\"piw-value\" id=\"valScnrIntPre\">0.90</span>"
   },
   {
-    "es": "              <button class=\"piw-btn primary\" id=\"btnApplyScnrPre\" disabled>Aplicar SCNR Green</button>",
+    "es": "              <button class=\"piw-btn primary\" id=\"btnApplyScnrPre\" disabled>Aplicar SCNR verde</button>",
     "en": "              <button class=\"piw-btn primary\" id=\"btnApplyScnrPre\" disabled>Apply SCNR Green</button>"
   },
   {
@@ -326,6 +374,10 @@
   {
     "es": "              <option value=\"rl_auto\" selected>Richardson-Lucy (auto-PSF, rápida)</option>",
     "en": "              <option value=\"rl_auto\" selected>Richardson-Lucy (auto-PSF, fast)</option>"
+  },
+  {
+    "es": "              <option value=\"cs_ia_beta\">Deconvolución CS IA (beta)</option>",
+    "en": "              <option value=\"cs_ia_beta\">CS IA Deconvolution (Beta)</option>"
   },
   {
     "es": "            <!-- Richardson-Lucy clásica (auto-PSF + deringing) -->",
@@ -352,6 +404,10 @@
     "en": "            <!-- CS IA Deconvolution (Beta) — CabraSpace's own AI model (deconv.js) -->"
   },
   {
+    "es": "                <div class=\"piw-subcard-header\">Deconvolución CS IA (beta)</div>",
+    "en": "                <div class=\"piw-subcard-header\">CS IA Deconvolution (Beta)</div>"
+  },
+  {
     "es": "                <div class=\"piw-value\" style=\"margin-bottom:8px;color:var(--piw-gold,#d4af37);\">Modelo de IA propio (Beta). Funciona mejor en imagen lineal.</div>",
     "en": "                <div class=\"piw-value\" style=\"margin-bottom:8px;color:var(--piw-gold,#d4af37);\">CabraSpace's own AI model (Beta). Works best on linear images.</div>"
   },
@@ -364,12 +420,36 @@
     "en": "            <!-- Cosmic Clarity - Active -->"
   },
   {
-    "es": "                  <option value=\"nonstellar\" selected>Non-Stellar Only (rápido, sin halos)</option>",
+    "es": "                <div class=\"piw-subcard-header\">Enfoque con Cosmic Clarity</div>",
+    "en": "                <div class=\"piw-subcard-header\">Cosmic Clarity Sharpening</div>"
+  },
+  {
+    "es": "                  <option value=\"nonstellar\" selected>Solo no estelar (rápido, sin halos)</option>",
     "en": "                  <option value=\"nonstellar\" selected>Non-Stellar Only (fast, no halos)</option>"
   },
   {
-    "es": "                  <option value=\"both\">Both (Estrellas y Fondo)</option>",
+    "es": "                  <option value=\"stellar\">Solo estelar</option>",
+    "en": "                  <option value=\"stellar\">Stellar Only</option>"
+  },
+  {
+    "es": "                  <option value=\"both\">Ambos (estrellas y fondo)</option>",
     "en": "                  <option value=\"both\">Both (Stars & Background)</option>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Intensidad estelar</span>",
+    "en": "                    <span class=\"piw-label\">Stellar Amt</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Tamaño no estelar</span>",
+    "en": "                    <span class=\"piw-label\">Ns. Size</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Intensidad no estelar</span>",
+    "en": "                    <span class=\"piw-label\">Ns. Amt</span>"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkCcRemoveAb\"> Corregir antes la aberración",
+    "en": "                  <input type=\"checkbox\" id=\"chkCcRemoveAb\"> Remove Aberration First"
   },
   {
     "es": "              <button class=\"piw-btn primary\" id=\"btnApplyDecon\" disabled>Probar Deconvolución</button>\n              <button class=\"piw-btn\" id=\"btnCompareDecon\" disabled>Comparar</button>",
@@ -380,11 +460,11 @@
     "en": "        <!-- Tab 1: Stretching -->"
   },
   {
-    "es": "            <h2 class=\"piw-section-title\">Star Split (Separación)</h2>",
+    "es": "            <h2 class=\"piw-section-title\">Separación de estrellas</h2>",
     "en": "            <h2 class=\"piw-section-title\">Star Split (Separation)</h2>"
   },
   {
-    "es": "              <input type=\"checkbox\" id=\"chkStarlessView\"> Trabajar capa sin estrellas (Starless)",
+    "es": "              <input type=\"checkbox\" id=\"chkStarlessView\"> Trabajar en la capa sin estrellas (starless)",
     "en": "              <input type=\"checkbox\" id=\"chkStarlessView\"> Work with starless layer (Starless)"
   },
   {
@@ -412,8 +492,24 @@
     "en": "            <!-- Dynamic STF controls -->"
   },
   {
+    "es": "                  <span class=\"piw-label\">Fondo objetivo</span>",
+    "en": "                  <span class=\"piw-label\">Target Background</span>"
+  },
+  {
+    "es": "                  <span class=\"piw-label\">Sigmas de recorte</span>",
+    "en": "                  <span class=\"piw-label\">Clipping Sigmas</span>"
+  },
+  {
     "es": "            <!-- Controles dinámicos GHS -->",
     "en": "            <!-- Dynamic GHS controls -->"
+  },
+  {
+    "es": "                  <span class=\"piw-label\">Sigmas desde el centro</span>",
+    "en": "                  <span class=\"piw-label\">Sigmas from Center</span>"
+  },
+  {
+    "es": "                  <span class=\"piw-label\">Intensidad (S)</span>",
+    "en": "                  <span class=\"piw-label\">Intensity (S)</span>"
   },
   {
     "es": "                  <span class=\"piw-label\" title=\"Menos iteraciones = estirado más suave (protege el color de las estrellas)\">Iteraciones</span>",
@@ -424,15 +520,19 @@
     "en": "            <!-- Statistical Stretch (SetiAstro, JS) controls -->"
   },
   {
+    "es": "                  <span class=\"piw-label\">Mediana objetivo</span>",
+    "en": "                  <span class=\"piw-label\">Target Median</span>"
+  },
+  {
     "es": "            <!-- Controles dinámicos Stars Stretch -->",
     "en": "            <!-- Dynamic Stars Stretch controls -->"
   },
   {
-    "es": "                  <span class=\"piw-label\" title=\"Estirado hiperbólico de estrellas (3^amount). Más = más brillo de estrellas.\">Stretch Amount</span>",
+    "es": "                  <span class=\"piw-label\" title=\"Estirado hiperbólico de estrellas (3^amount). Más = más brillo de estrellas.\">Cantidad de estirado</span>",
     "en": "                  <span class=\"piw-label\" title=\"Hyperbolic star stretch (3^amount). Higher = brighter stars.\">Stretch Amount</span>"
   },
   {
-    "es": "                  <span class=\"piw-label\" title=\"Realza el color de las estrellas alrededor de su luminancia (1 = sin cambio)\">Color Boost</span>",
+    "es": "                  <span class=\"piw-label\" title=\"Realza el color de las estrellas alrededor de su luminancia (1 = sin cambio)\">Realce de color</span>",
     "en": "                  <span class=\"piw-label\" title=\"Boosts star color around its luminance (1 = no change)\">Color Boost</span>"
   },
   {
@@ -452,7 +552,7 @@
     "en": "                <div class=\"piw-label-row\"><span class=\"piw-label\">Contrast (S)</span><span class=\"piw-value\" id=\"valStretchContrast\">0.00</span></div>"
   },
   {
-    "es": "            <button class=\"piw-btn primary\" id=\"btnApplyStretch\" disabled>Preview Estirado</button>\n            <button class=\"piw-btn\" id=\"btnCompareStretch\" style=\"width:100%; margin-top:6px;\" title=\"Ejecuta todos los algoritmos de estirado y guarda cada resultado en un Slot de memoria para compararlos\">Comparar estirados</button>",
+    "es": "            <button class=\"piw-btn primary\" id=\"btnApplyStretch\" disabled>Previsualizar estirado</button>\n            <button class=\"piw-btn\" id=\"btnCompareStretch\" style=\"width:100%; margin-top:6px;\" title=\"Ejecuta todos los algoritmos de estirado y guarda cada resultado en una memoria para compararlos\">Comparar estirados</button>",
     "en": "            <button class=\"piw-btn primary\" id=\"btnApplyStretch\" disabled>Preview Stretch</button>\n            <button class=\"piw-btn\" id=\"btnCompareStretch\" style=\"width:100%; margin-top:6px;\" title=\"Runs all stretch algorithms and saves each result to a memory Slot for comparison\">Compare stretches</button>"
   },
   {
@@ -472,7 +572,7 @@
     "en": "              <!-- Parameters Statistical / Star Stretch -->"
   },
   {
-    "es": "                  <span class=\"piw-label\">Clipping Sigmas</span>\n                  <span class=\"piw-value\" id=\"valSasproSigma\">2.8</span>",
+    "es": "                  <span class=\"piw-label\">Sigmas de recorte</span>\n                  <span class=\"piw-value\" id=\"valSasproSigma\">2.8</span>",
     "en": "                  <span class=\"piw-label\">Sigma Clip</span>\n                  <span class=\"piw-value\" id=\"valSasproSigma\">2.8</span>"
   },
   {
@@ -504,6 +604,86 @@
     "en": "              <option value=\"graxpert\">GraXpert Denoise - GraXpert Team (slow)</option>"
   },
   {
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de NoiseXTerminator</div>",
+    "en": "                <div class=\"piw-subcard-header\">NoiseXTerminator Settings</div>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Reducción de ruido</span>",
+    "en": "                    <span class=\"piw-label\">Denoise</span>"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostNxtColorSep\" disabled> Activar separación de color",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostNxtColorSep\" disabled> Enable color separation"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Ruido de color</span>\n                    <span class=\"piw-value\" id=\"valPostNxtDenoiseColor\">0.95</span>",
+    "en": "                    <span class=\"piw-label\">Denoise Color</span>\n                    <span class=\"piw-value\" id=\"valPostNxtDenoiseColor\">0.95</span>"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostNxtFreqSep\" disabled> Activar separación de frecuencias",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostNxtFreqSep\" disabled> Enable frequency separation"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Escala AF/BF</span>",
+    "en": "                    <span class=\"piw-label\">HF/LF Scale</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Ruido BF</span>",
+    "en": "                    <span class=\"piw-label\">Denoise LF</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Ruido de color BF</span>",
+    "en": "                    <span class=\"piw-label\">Den. LF Color</span>"
+  },
+  {
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de TGVDenoise</div>",
+    "en": "                <div class=\"piw-subcard-header\">TGVDenoise Settings</div>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Fuerza en luminancia</span>",
+    "en": "                    <span class=\"piw-label\">Lum. Str.</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Fuerza en crominancia</span>",
+    "en": "                    <span class=\"piw-label\">Chr. Str.</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Protección de bordes</span>",
+    "en": "                    <span class=\"piw-label\">Edge Prot.</span>"
+  },
+  {
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de Cosmic Clarity Denoise</div>",
+    "en": "                <div class=\"piw-subcard-header\">Cosmic Clarity Denoise Settings</div>"
+  },
+  {
+    "es": "                    <option value=\"full\">Imagen completa</option>",
+    "en": "                    <option value=\"full\">Full Image</option>"
+  },
+  {
+    "es": "                    <option value=\"luma\">Solo luminancia</option>",
+    "en": "                    <option value=\"luma\">Luminance Only</option>"
+  },
+  {
+    "es": "                    <option value=\"walking\">Ruido de arrastre (walking noise)</option>",
+    "en": "                    <option value=\"walking\">Walking Noise</option>"
+  },
+  {
+    "es": "                    <option value=\"standard\" selected>Estándar</option>",
+    "en": "                    <option value=\"standard\" selected>Standard</option>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Ruido de luminancia</span>",
+    "en": "                    <span class=\"piw-label\">Den. Luma</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Ruido de color</span>\n                    <span class=\"piw-value\" id=\"valPostCcnrColor\">0.50</span>",
+    "en": "                    <span class=\"piw-label\">Den. Color</span>\n                    <span class=\"piw-value\" id=\"valPostCcnrColor\">0.50</span>"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostCcnrRemoveAb\" disabled> Corregir antes la aberración",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostCcnrRemoveAb\" disabled> Remove Aberration First"
+  },
+  {
     "es": "                <div class=\"piw-subcard-header\">Parámetros de GraXpert Denoise</div>",
     "en": "                <div class=\"piw-subcard-header\">GraXpert Denoise Settings</div>"
   },
@@ -512,8 +692,60 @@
     "en": "                    <span class=\"piw-label\">Strength</span>"
   },
   {
+    "es": "                    <span class=\"piw-label\">Tamaño de lote</span>",
+    "en": "                    <span class=\"piw-label\">Batch size</span>"
+  },
+  {
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de Prism (SyQon)</div>",
+    "en": "                <div class=\"piw-subcard-header\">Prism (SyQon) Settings</div>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Tamaño de tesela</span>",
+    "en": "                    <span class=\"piw-label\">Tile Size</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Solape</span>",
+    "en": "                    <span class=\"piw-label\">Overlap</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Margen</span>",
+    "en": "                    <span class=\"piw-label\">Pad</span>"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostPrismUseAMP\" disabled checked> Usar AMP",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostPrismUseAMP\" disabled checked> Use AMP"
+  },
+  {
+    "es": "                  <option value=\"fp16\">Tipo de AMP: fp16</option>",
+    "en": "                  <option value=\"fp16\">AMP Type: fp16</option>"
+  },
+  {
+    "es": "                  <option value=\"bf16\">Tipo de AMP: bf16</option>",
+    "en": "                  <option value=\"bf16\">AMP Type: bf16</option>"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostPrismUseCPU\" disabled> Forzar CPU",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostPrismUseCPU\" disabled> Force CPU"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostPrismNoDML\" disabled> Desactivar DirectML",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostPrismNoDML\" disabled> Disable DirectML"
+  },
+  {
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de DeepSNR</div>",
+    "en": "                <div class=\"piw-subcard-header\">DeepSNR Settings</div>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Cantidad</span>",
+    "en": "                    <span class=\"piw-label\">Amount</span>"
+  },
+  {
     "es": "              <input type=\"checkbox\" id=\"chkPostNRUseMask\"> Usar máscara activa",
     "en": "              <input type=\"checkbox\" id=\"chkPostNRUseMask\"> Use active mask"
+  },
+  {
+    "es": "              <button class=\"piw-btn\" id=\"btnApplyPostNR\" disabled style=\"flex:2;\">Previsualizar reducción de ruido</button>",
+    "en": "              <button class=\"piw-btn\" id=\"btnApplyPostNR\" disabled style=\"flex:2;\">Preview Noise Reduction</button>"
   },
   {
     "es": "              <button class=\"piw-btn\" id=\"btnComparePostNR\" disabled style=\"flex:1;\">Comparar</button>",
@@ -528,11 +760,79 @@
     "en": "            <h2 class=\"piw-section-title\">Sharpening & Detail</h2>"
   },
   {
+    "es": "                <div class=\"piw-subcard-header\">Estrellas</div>",
+    "en": "                <div class=\"piw-subcard-header\">Stars</div>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Enfoque</span>",
+    "en": "                    <span class=\"piw-label\">Sharpen</span>"
+  },
+  {
+    "es": "                <div class=\"piw-subcard-header\">No estelar</div>",
+    "en": "                <div class=\"piw-subcard-header\">Nonstellar</div>"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostBxtAutoPSF\" checked disabled> PSF automática",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostBxtAutoPSF\" checked disabled> Automatic PSF"
+  },
+  {
+    "es": "                <div class=\"piw-subcard-header\">Salida</div>",
+    "en": "                <div class=\"piw-subcard-header\">Output</div>"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostBxtCorrectOnly\" disabled> Solo corregir",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostBxtCorrectOnly\" disabled> Correct Only"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostBxtLuminanceOnly\" checked disabled> Solo luminancia",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostBxtLuminanceOnly\" checked disabled> Luminance Only"
+  },
+  {
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de Unsharp Mask</div>",
+    "en": "                <div class=\"piw-subcard-header\">Unsharp Mask Settings</div>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Desviación típica (sigma)</span>",
+    "en": "                    <span class=\"piw-label\">StdDev (Sigma)</span>"
+  },
+  {
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de HDR Multiscale</div>",
+    "en": "                <div class=\"piw-subcard-header\">HDR Multiscale Settings</div>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Capas</span>",
+    "en": "                    <span class=\"piw-label\">Layers</span>"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostHdrMedian\" disabled> Transformada de mediana",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostHdrMedian\" disabled> Median transform"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostHdrLightProt\" checked disabled> Máscara de luminosidad",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostHdrLightProt\" checked disabled> Lightness mask"
+  },
+  {
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de LHE</div>",
+    "en": "                <div class=\"piw-subcard-header\">LHE Settings</div>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Radio del núcleo</span>",
+    "en": "                    <span class=\"piw-label\">Kernel rad</span>"
+  },
+  {
+    "es": "                  <input type=\"checkbox\" id=\"chkPostLheCircular\" checked disabled> Núcleo circular",
+    "en": "                  <input type=\"checkbox\" id=\"chkPostLheCircular\" checked disabled> Circular kernel"
+  },
+  {
+    "es": "                <div class=\"piw-subcard-header\">Ajustes de DSE</div>",
+    "en": "                <div class=\"piw-subcard-header\">DSE Settings</div>"
+  },
+  {
     "es": "              <input type=\"checkbox\" id=\"chkPostSharpUseMask\"> Usar máscara activa",
     "en": "              <input type=\"checkbox\" id=\"chkPostSharpUseMask\"> Use active mask"
   },
   {
-    "es": "              <button class=\"piw-btn\" id=\"btnApplyPostSharp\" disabled style=\"flex:2;\">Preview Enfoque</button>\n              <button class=\"piw-btn\" id=\"btnComparePostSharp\" disabled style=\"flex:1;\">Comparar</button>",
+    "es": "              <button class=\"piw-btn\" id=\"btnApplyPostSharp\" disabled style=\"flex:2;\">Previsualizar enfoque</button>\n              <button class=\"piw-btn\" id=\"btnComparePostSharp\" disabled style=\"flex:1;\">Comparar</button>",
     "en": "              <button class=\"piw-btn\" id=\"btnApplyPostSharp\" disabled style=\"flex:2;\">Preview Sharpening</button>\n              <button class=\"piw-btn\" id=\"btnComparePostSharp\" disabled style=\"flex:1;\">Compare</button>"
   },
   {
@@ -540,7 +840,19 @@
     "en": "          <!-- SECTION 3: Color Balance - Disabled -->"
   },
   {
-    "es": "                <span class=\"piw-label\">Saturación Tono (Hue sat)</span>",
+    "es": "            <h2 class=\"piw-section-title\">Balance de color</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Color Balance</h2>"
+  },
+  {
+    "es": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostColorBalanceLive\" disabled> En vivo: vista previa en tiempo real</label>",
+    "en": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostColorBalanceLive\" disabled> Live: real-time preview</label>"
+  },
+  {
+    "es": "            <div class=\"piw-readout-lbl\" id=\"lblPostColorBalanceReadout\"><b>Media:</b> -- | <b>Objetivo:</b> -- | <b>Desv:</b> --</div>",
+    "en": "            <div class=\"piw-readout-lbl\" id=\"lblPostColorBalanceReadout\"><b>Mean:</b> -- | <b>Target:</b> -- | <b>Shift:</b> --</div>"
+  },
+  {
+    "es": "                <span class=\"piw-label\">Saturación del tono</span>",
     "en": "                <span class=\"piw-label\">Hue sat</span>"
   },
   {
@@ -548,8 +860,32 @@
     "en": "              <button class=\"piw-btn\" id=\"btnPostColorBalanceReset\" disabled style=\"flex:1; padding: 6px 10px;\">Reset Hue Anchor</button>"
   },
   {
+    "es": "              <div class=\"piw-subcard-header\">Multiplicadores de color manuales</div>",
+    "en": "              <div class=\"piw-subcard-header\">Manual Color Multipliers</div>"
+  },
+  {
+    "es": "                  <span class=\"piw-label\">Multiplicador R</span>",
+    "en": "                  <span class=\"piw-label\">R mult</span>"
+  },
+  {
+    "es": "                  <span class=\"piw-label\">Multiplicador G</span>",
+    "en": "                  <span class=\"piw-label\">G mult</span>"
+  },
+  {
+    "es": "                  <span class=\"piw-label\">Multiplicador B</span>",
+    "en": "                  <span class=\"piw-label\">B mult</span>"
+  },
+  {
     "es": "                  <span class=\"piw-label\">Saturación</span>",
     "en": "                  <span class=\"piw-label\">Saturation</span>"
+  },
+  {
+    "es": "                <input type=\"checkbox\" id=\"chkPostBalanceSCNR\" disabled> SCNR verde",
+    "en": "                <input type=\"checkbox\" id=\"chkPostBalanceSCNR\" disabled> SCNR green"
+  },
+  {
+    "es": "                  <span class=\"piw-label\">Intensidad de SCNR</span>",
+    "en": "                  <span class=\"piw-label\">SCNR amt</span>"
   },
   {
     "es": "              <input type=\"checkbox\" id=\"chkPostColorUseMask\"> Usar máscara activa",
@@ -560,7 +896,7 @@
     "en": "            <button class=\"piw-btn\" id=\"btnApplyPostColor\" disabled>Apply Color Balance</button>"
   },
   {
-    "es": "              <div class=\"piw-subcard-header\">SCNR Green (Ruido Verde)</div>",
+    "es": "              <div class=\"piw-subcard-header\">SCNR verde (ruido verde)</div>",
     "en": "              <div class=\"piw-subcard-header\">SCNR Green (Green Noise)</div>"
   },
   {
@@ -568,7 +904,7 @@
     "en": "                  <span class=\"piw-label\">Intensity k</span>\n                  <span class=\"piw-value\" id=\"valScnrInt\">0.90</span>"
   },
   {
-    "es": "              <button class=\"piw-btn primary\" id=\"btnApplyScnr\" disabled>Aplicar SCNR Green</button>",
+    "es": "              <button class=\"piw-btn primary\" id=\"btnApplyScnr\" disabled>Aplicar SCNR verde</button>",
     "en": "              <button class=\"piw-btn primary\" id=\"btnApplyScnr\" disabled>Apply SCNR Green</button>"
   },
   {
@@ -588,8 +924,28 @@
     "en": "          <!-- SECTION 4: Curves - Disabled -->"
   },
   {
-    "es": "            <h2 class=\"piw-section-title\">Curves (Curvas)</h2>",
+    "es": "            <h2 class=\"piw-section-title\">Curvas</h2>",
     "en": "            <h2 class=\"piw-section-title\">Curves</h2>"
+  },
+  {
+    "es": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostCurvesLive\" disabled> En vivo: vista previa en tiempo real</label>",
+    "en": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostCurvesLive\" disabled> Live: real-time preview</label>"
+  },
+  {
+    "es": "              <option value=\"R\">Rojo</option>",
+    "en": "              <option value=\"R\">Red</option>"
+  },
+  {
+    "es": "              <option value=\"G\">Verde</option>",
+    "en": "              <option value=\"G\">Green</option>"
+  },
+  {
+    "es": "              <option value=\"B\">Azul</option>",
+    "en": "              <option value=\"B\">Blue</option>"
+  },
+  {
+    "es": "              <option value=\"S\">Saturación</option>",
+    "en": "              <option value=\"S\">Saturation</option>"
   },
   {
     "es": "                  <span class=\"piw-label\">Contraste</span>",
@@ -624,12 +980,28 @@
     "en": "            <h2 class=\"piw-section-title\">Mask Generator</h2>"
   },
   {
-    "es": "              <option value=\"range\">Range Selection (Luminancia)</option>\n              <option value=\"color\">Color Mask (Tono de Color)</option>",
+    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkMaskLive\"> En vivo: vista previa en tiempo real</label>",
+    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkMaskLive\"> Live: real-time preview</label>"
+  },
+  {
+    "es": "              <option value=\"range\">Selección de rango (luminancia)</option>\n              <option value=\"color\">Máscara de color (tono)</option>",
     "en": "              <option value=\"range\">Range Selection (Luminance)</option>\n              <option value=\"color\">Color Mask (Color Hue)</option>"
   },
   {
     "es": "            <!-- Controles Range Mask - Activo -->",
     "en": "            <!-- Range Mask controls - Active -->"
+  },
+  {
+    "es": "                  <span class=\"piw-label\">Umbral inferior</span>",
+    "en": "                  <span class=\"piw-label\">Low Threshold</span>"
+  },
+  {
+    "es": "                  <span class=\"piw-label\">Umbral superior</span>",
+    "en": "                  <span class=\"piw-label\">High Threshold</span>"
+  },
+  {
+    "es": "                  <span class=\"piw-label\">Difuminado</span>",
+    "en": "                  <span class=\"piw-label\">Fuzziness</span>"
   },
   {
     "es": "            <!-- Controles Color Mask - Activo -->",
@@ -648,8 +1020,88 @@
     "en": "            <!-- FAME Controls - Disabled -->"
   },
   {
+    "es": "                <div class=\"piw-subcard-header\">FAME - Dibujo manual</div>",
+    "en": "                <div class=\"piw-subcard-header\">FAME - Manual Drawing</div>"
+  },
+  {
+    "es": "                  <option value=\"freehand\">A mano alzada</option>",
+    "en": "                  <option value=\"freehand\">Freehand</option>"
+  },
+  {
+    "es": "                  <option value=\"brush\">Pincel</option>",
+    "en": "                  <option value=\"brush\">Brush</option>"
+  },
+  {
+    "es": "                  <option value=\"spray\">Aerosol</option>",
+    "en": "                  <option value=\"spray\">Spray Can</option>"
+  },
+  {
+    "es": "                  <option value=\"ellipse\">Elipse</option>",
+    "en": "                  <option value=\"ellipse\">Ellipse</option>"
+  },
+  {
+    "es": "                  <option value=\"rect\">Rectángulo</option>",
+    "en": "                  <option value=\"rect\">Rectangle</option>"
+  },
+  {
+    "es": "                  <option value=\"binary\">Binaria</option>",
+    "en": "                  <option value=\"binary\">Binary</option>"
+  },
+  {
+    "es": "                  <option value=\"lightness\">Luminosidad</option>",
+    "en": "                  <option value=\"lightness\">Lightness</option>"
+  },
+  {
+    "es": "                  <option value=\"chrominance\">Crominancia</option>",
+    "en": "                  <option value=\"chrominance\">Chrominance</option>"
+  },
+  {
+    "es": "                  <option value=\"gradient\">Gradiente</option>",
+    "en": "                  <option value=\"gradient\">Gradient</option>"
+  },
+  {
+    "es": "                  <option value=\"red\">Rojo</option>",
+    "en": "                  <option value=\"red\">Red</option>"
+  },
+  {
+    "es": "                  <option value=\"yellow\">Amarillo</option>",
+    "en": "                  <option value=\"yellow\">Yellow</option>"
+  },
+  {
+    "es": "                  <option value=\"green\">Verde</option>",
+    "en": "                  <option value=\"green\">Green</option>"
+  },
+  {
+    "es": "                  <option value=\"cyan\">Cian</option>",
+    "en": "                  <option value=\"cyan\">Cyan</option>"
+  },
+  {
+    "es": "                  <option value=\"blue\">Azul</option>",
+    "en": "                  <option value=\"blue\">Blue</option>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Radio del pincel</span>",
+    "en": "                    <span class=\"piw-label\">Brush rad</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Densidad</span>",
+    "en": "                    <span class=\"piw-label\">Density</span>"
+  },
+  {
+    "es": "                    <span class=\"piw-label\">Desenfoque</span>",
+    "en": "                    <span class=\"piw-label\">Blur</span>"
+  },
+  {
+    "es": "                <div class=\"piw-readout-lbl\" id=\"lblPostFameState\" style=\"font-size:0.6rem; margin-bottom:8px;\"><b>Formas:</b> 0  <b>Activa:</b> ninguna</div>",
+    "en": "                <div class=\"piw-readout-lbl\" id=\"lblPostFameState\" style=\"font-size:0.6rem; margin-bottom:8px;\"><b>Shapes:</b> 0  <b>Active:</b> none</div>"
+  },
+  {
     "es": "                  <button class=\"piw-btn\" id=\"btnPostFameNext\" disabled style=\"flex:1; font-size:0.65rem; padding: 6px 4px;\">Siguiente</button>\n                  <button class=\"piw-btn\" id=\"btnPostFameUndo\" disabled style=\"flex:1; font-size:0.65rem; padding: 6px 4px;\">Deshacer</button>",
     "en": "                  <button class=\"piw-btn\" id=\"btnPostFameNext\" disabled style=\"flex:1; font-size:0.65rem; padding: 6px 4px;\">Next</button>\n                  <button class=\"piw-btn\" id=\"btnPostFameUndo\" disabled style=\"flex:1; font-size:0.65rem; padding: 6px 4px;\">Undo</button>"
+  },
+  {
+    "es": "                  <button class=\"piw-btn\" id=\"btnPostFameReset\" disabled style=\"flex:1; font-size:0.65rem; padding: 6px 4px;\">Reiniciar</button>",
+    "en": "                  <button class=\"piw-btn\" id=\"btnPostFameReset\" disabled style=\"flex:1; font-size:0.65rem; padding: 6px 4px;\">Reset</button>"
   },
   {
     "es": "              <button class=\"piw-btn\" id=\"btnPreviewMask\" disabled style=\"flex:1;\">Previsualizar</button>\n              <button class=\"piw-btn primary\" id=\"btnApplyMask\" disabled style=\"flex:1;\">Guardar Máscara</button>",
@@ -676,7 +1128,7 @@
     "en": "              <div class=\"piw-mix-empty\" id=\"mixStackEmpty\">Drag an image here to start</div>"
   },
   {
-    "es": "              <input type=\"checkbox\" id=\"chkMixPreview\"> Ver mezcla (preview en vivo)",
+    "es": "              <input type=\"checkbox\" id=\"chkMixPreview\"> Ver mezcla (vista previa en vivo)",
     "en": "              <input type=\"checkbox\" id=\"chkMixPreview\"> Preview blend (live)"
   },
   {
@@ -688,16 +1140,24 @@
     "en": "        <!-- Tab 4: Enhance (Image Enhancement — PI Workflow port) -->"
   },
   {
+    "es": "            <h2 class=\"piw-section-title\">Mezclador de color</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Color Mixer</h2>"
+  },
+  {
     "es": "            <span class=\"piw-eyebrow\">COLOR SELECTIVO POR BANDAS DE TONO</span>",
     "en": "            <span class=\"piw-eyebrow\">SELECTIVE COLOR BY HUE BAND</span>"
   },
   {
-    "es": "              <div class=\"piw-label-row\"><span class=\"piw-label\">Tono (Hue)</span><span class=\"piw-value\" id=\"valCmHue\">0</span></div>",
-    "en": "              <div class=\"piw-label-row\"><span class=\"piw-label\">Hue</span><span class=\"piw-value\" id=\"valCmHue\">0</span></div>"
+    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkCmLive\"> En vivo: vista previa en tiempo real</label>",
+    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkCmLive\"> Live: real-time preview</label>"
   },
   {
     "es": "              <div class=\"piw-label-row\"><span class=\"piw-label\">Saturación</span><span class=\"piw-value\" id=\"valCmSat\">0</span></div>",
     "en": "              <div class=\"piw-label-row\"><span class=\"piw-label\">Saturation</span><span class=\"piw-value\" id=\"valCmSat\">0</span></div>"
+  },
+  {
+    "es": "              <div class=\"piw-label-row\"><span class=\"piw-label\">Tono</span><span class=\"piw-value\" id=\"valCmHue\">0</span></div>",
+    "en": "              <div class=\"piw-label-row\"><span class=\"piw-label\">Hue</span><span class=\"piw-value\" id=\"valCmHue\">0</span></div>"
   },
   {
     "es": "              <div class=\"piw-label-row\"><span class=\"piw-label\">Luminancia</span><span class=\"piw-value\" id=\"valCmLum\">0</span></div>",
@@ -712,6 +1172,38 @@
     "en": "            <label class=\"piw-checkbox-row\" style=\"margin-bottom:4px;\"><input type=\"checkbox\" id=\"chkCmProtectStars\" checked> Protect stars (highlights)</label>\n            <label class=\"piw-checkbox-row\" style=\"margin-bottom:4px;\"><input type=\"checkbox\" id=\"chkCmProtectLowSat\" checked> Protect background (low saturation)</label>"
   },
   {
+    "es": "              <button class=\"piw-btn primary\" id=\"btnApplyColorMixer\" disabled style=\"flex:2;\">Previsualizar</button>",
+    "en": "              <button class=\"piw-btn primary\" id=\"btnApplyColorMixer\" disabled style=\"flex:2;\">Preview</button>"
+  },
+  {
+    "es": "              <button class=\"piw-btn\" id=\"btnResetColorMixer\" style=\"flex:1;\">Reiniciar</button>",
+    "en": "              <button class=\"piw-btn\" id=\"btnResetColorMixer\" style=\"flex:1;\">Reset</button>"
+  },
+  {
+    "es": "            <h2 class=\"piw-section-title\">Detalle y contraste</h2>",
+    "en": "            <h2 class=\"piw-section-title\">Detail &amp; Contrast</h2>"
+  },
+  {
+    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkDetailLive\"> En vivo: vista previa en tiempo real</label>",
+    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkDetailLive\"> Live: real-time preview</label>"
+  },
+  {
+    "es": "              <option value=\"localContrast\">Contraste local (claridad)</option>",
+    "en": "              <option value=\"localContrast\">Local Contrast (Clarity)</option>"
+  },
+  {
+    "es": "              <option value=\"multiscale\">Realce de detalle multiescala</option>",
+    "en": "              <option value=\"multiscale\">Multiscale Detail Boost</option>"
+  },
+  {
+    "es": "              <option value=\"highPass\">Enfoque de paso alto</option>",
+    "en": "              <option value=\"highPass\">High-Pass Sharpen</option>"
+  },
+  {
+    "es": "                <div class=\"piw-label-row\"><span class=\"piw-label\">Cantidad</span><span class=\"piw-value\" id=\"valDetailLcAmount\">0.20</span></div>",
+    "en": "                <div class=\"piw-label-row\"><span class=\"piw-label\">Amount</span><span class=\"piw-value\" id=\"valDetailLcAmount\">0.20</span></div>"
+  },
+  {
     "es": "                <div class=\"piw-label-row\"><span class=\"piw-label\">Radio (px)</span><span class=\"piw-value\" id=\"valDetailLcRadius\">80</span></div>",
     "en": "                <div class=\"piw-label-row\"><span class=\"piw-label\">Radius (px)</span><span class=\"piw-value\" id=\"valDetailLcRadius\">80</span></div>"
   },
@@ -724,8 +1216,16 @@
     "en": "                <div class=\"piw-label-row\"><span class=\"piw-label\">Medium detail</span><span class=\"piw-value\" id=\"valDetailMdMedium\">0.20</span></div>"
   },
   {
+    "es": "                <div class=\"piw-label-row\"><span class=\"piw-label\">Cantidad</span><span class=\"piw-value\" id=\"valDetailHpAmount\">0.50</span></div>",
+    "en": "                <div class=\"piw-label-row\"><span class=\"piw-label\">Amount</span><span class=\"piw-value\" id=\"valDetailHpAmount\">0.50</span></div>"
+  },
+  {
     "es": "                <div class=\"piw-label-row\"><span class=\"piw-label\">Radio (px)</span><span class=\"piw-value\" id=\"valDetailHpRadius\">3</span></div>",
     "en": "                <div class=\"piw-label-row\"><span class=\"piw-label\">Radius (px)</span><span class=\"piw-value\" id=\"valDetailHpRadius\">3</span></div>"
+  },
+  {
+    "es": "            <button class=\"piw-btn primary\" id=\"btnApplyDetail\" disabled style=\"width:100%;\">Previsualizar</button>",
+    "en": "            <button class=\"piw-btn primary\" id=\"btnApplyDetail\" disabled style=\"width:100%;\">Preview</button>"
   },
   {
     "es": "\n      <!-- Panel de previsualización central (Shared Preview Pane) -->",
@@ -736,8 +1236,16 @@
     "en": "        <!-- Temporary Memory Slots -->"
   },
   {
-    "es": "            <span class=\"piw-slots-label\" id=\"lblMemUse\" title=\"RAM estimada ocupada por imágenes (flujo + slots + historial)\"></span>\n            <button class=\"btn-reset-inputs\" id=\"btnClearSlots\" style=\"font-size:0.6rem; padding:2px 6px;\">Borrar todo</button>",
+    "es": "            <span class=\"piw-slots-label\">Memorias de imagen (comparación A/B)</span>",
+    "en": "            <span class=\"piw-slots-label\">Image Memory Slots (A/B Comparison Cockpit)</span>"
+  },
+  {
+    "es": "            <span class=\"piw-slots-label\" id=\"lblMemUse\" title=\"RAM estimada ocupada por imágenes (flujo + memorias + historial)\"></span>\n            <button class=\"btn-reset-inputs\" id=\"btnClearSlots\" style=\"font-size:0.6rem; padding:2px 6px;\">Borrar todo</button>",
     "en": "            <span class=\"piw-slots-label\" id=\"lblMemUse\" title=\"Estimated RAM used by images (workflow + slots + history)\"></span>\n            <button class=\"btn-reset-inputs\" id=\"btnClearSlots\" style=\"font-size:0.6rem; padding:2px 6px;\">Clear all</button>"
+  },
+  {
+    "es": "            <span class=\"piw-slots-label\">Memorias de máscara</span>",
+    "en": "            <span class=\"piw-slots-label\">Mask Memory Slots</span>"
   },
   {
     "es": "        <!-- Barra de canales del flujo de trabajo (path buttons) -->",
@@ -760,11 +1268,11 @@
     "en": "              <button class=\"piw-tool-btn piw-tool-disabled\" id=\"btnToolUndo\" disabled title=\"Undo (Ctrl+Z)\">↶</button>\n              <button class=\"piw-tool-btn piw-tool-disabled\" id=\"btnToolRedo\" disabled title=\"Redo (Ctrl+Y / Ctrl+Shift+Z)\">↷</button>"
   },
   {
-    "es": "              <button class=\"piw-tool-btn\" id=\"btnToolAutoSTF\" title=\"Estirado de pantalla AutoSTF (MAD) para imágenes lineales\">AutoSTF</button>\n              <button class=\"piw-tool-btn active\" id=\"btnToolViewCurrent\" title=\"Ver imagen activa actual\">Imagen</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolViewMask\" title=\"Ver máscara activa actual\">Máscara</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolViewGradient\" style=\"display:none;\" title=\"Ver modelo de gradiente sustraído\">Gradiente</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolToggleAB\" title=\"Alternar vista entre antes/después (A/B)\">Toggle A/B</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolSplitView\" title=\"Activar cortinilla de comparación A/B\">Split A/B</button>",
+    "es": "              <button class=\"piw-tool-btn\" id=\"btnToolAutoSTF\" title=\"Estirado de pantalla AutoSTF (MAD) para imágenes lineales\">AutoSTF</button>\n              <button class=\"piw-tool-btn active\" id=\"btnToolViewCurrent\" title=\"Ver imagen activa actual\">Imagen</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolViewMask\" title=\"Ver máscara activa actual\">Máscara</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolViewGradient\" style=\"display:none;\" title=\"Ver modelo de gradiente sustraído\">Gradiente</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolToggleAB\" title=\"Alternar vista entre antes/después (A/B)\">Alternar A/B</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolSplitView\" title=\"Activar cortinilla de comparación A/B\">Cortinilla A/B</button>",
     "en": "              <button class=\"piw-tool-btn\" id=\"btnToolAutoSTF\" title=\"AutoSTF (MAD) screen stretch for linear images\">AutoSTF</button>\n              <button class=\"piw-tool-btn active\" id=\"btnToolViewCurrent\" title=\"View active image\">Image</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolViewMask\" title=\"View active mask\">Mask</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolViewGradient\" style=\"display:none;\" title=\"View subtracted gradient model\">Gradient</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolToggleAB\" title=\"Toggle view between before/after (A/B)\">Toggle A/B</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolSplitView\" title=\"Toggle split view comparison\">Split A/B</button>"
   },
   {
-    "es": "              <button class=\"piw-tool-btn\" id=\"btnToolReset\" title=\"Reiniciar imagen de trabajo y empezar de cero\">Reset</button>",
+    "es": "              <button class=\"piw-tool-btn\" id=\"btnToolReset\" title=\"Reiniciar imagen de trabajo y empezar de cero\">Reiniciar</button>",
     "en": "              <button class=\"piw-tool-btn\" id=\"btnToolReset\" title=\"Reset active image and start from scratch\">Reset</button>"
   },
   {
@@ -780,8 +1288,8 @@
     "en": "        </div>        <!-- Logs Console -->"
   },
   {
-    "es": "  <div class=\"wrap pag-wrap pag-wrap--cockpit\">\n    <div class=\"pag-cab pag-cab--cockpit\">\n      <div class=\"pag-tx\">\n        <a class=\"miga\" href=\"herramientas.html\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H5M11 6l-6 6 6 6\"></path></svg>Herramientas web</a>\n        <p class=\"cartela cartela--l26\">Tabula I <i>·</i> Nº I<span class=\"cartela-l\"> <i>·</i> Procesado</span></p>\n        <h1 class=\"tit-1\">CabraSpace <em class=\"gi\">Web</em></h1>\n        <p class=\"entradilla\">Procesa tus imágenes en el navegador: estirado, máscaras, anotación y separación de estrellas.</p>\n      </div>\n      <div class=\"pag-grab\"><span class=\"grab grab-placa\" aria-hidden=\"true\"></span></div>\n    </div>\n  </div>\n  <div class=\"filete\" aria-hidden=\"true\"></div>",
-    "en": "  <div class=\"wrap pag-wrap pag-wrap--cockpit\">\n    <div class=\"pag-cab pag-cab--cockpit\">\n      <div class=\"pag-tx\">\n        <a class=\"miga\" href=\"herramientas-en.html\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H5M11 6l-6 6 6 6\"></path></svg>Web tools</a>\n        <p class=\"cartela cartela--l26\">Tabula I <i>·</i> Nº I<span class=\"cartela-l\"> <i>·</i> Processing</span></p>\n        <h1 class=\"tit-1\">CabraSpace <em class=\"gi\">Web</em></h1>\n        <p class=\"entradilla\">Process your images in the browser: stretching, masks, annotation and star separation.</p>\n      </div>\n      <div class=\"pag-grab\"><span class=\"grab grab-placa\" aria-hidden=\"true\"></span></div>\n    </div>\n  </div>\n  <div class=\"filete\" aria-hidden=\"true\"></div>"
+    "es": "  <div class=\"wrap pag-wrap pag-wrap--cockpit\">\n    <div class=\"pag-cab pag-cab--cockpit\">\n      <div class=\"pag-tx\">\n        <a class=\"miga\" href=\"herramientas.html\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H5M11 6l-6 6 6 6\"></path></svg>Herramientas web</a>\n        <p class=\"cartela cartela--l26\">Tabula I <i>·</i> Nº II<span class=\"cartela-l\"> <i>·</i> Procesado</span></p>\n        <h1 class=\"tit-1\">CabraSpace <em class=\"gi\">Web</em></h1>\n        <p class=\"entradilla\">Procesa tus imágenes en el navegador: estirado, máscaras, anotación y separación de estrellas.</p>\n      </div>\n      <div class=\"pag-grab\"><span class=\"grab grab-placa\" aria-hidden=\"true\"></span></div>\n    </div>\n  </div>\n  <div class=\"filete\" aria-hidden=\"true\"></div>",
+    "en": "  <div class=\"wrap pag-wrap pag-wrap--cockpit\">\n    <div class=\"pag-cab pag-cab--cockpit\">\n      <div class=\"pag-tx\">\n        <a class=\"miga\" href=\"herramientas-en.html\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 12H5M11 6l-6 6 6 6\"></path></svg>Web tools</a>\n        <p class=\"cartela cartela--l26\">Tabula I <i>·</i> Nº II<span class=\"cartela-l\"> <i>·</i> Processing</span></p>\n        <h1 class=\"tit-1\">CabraSpace <em class=\"gi\">Web</em></h1>\n        <p class=\"entradilla\">Process your images in the browser: stretching, masks, annotation and star separation.</p>\n      </div>\n      <div class=\"pag-grab\"><span class=\"grab grab-placa\" aria-hidden=\"true\"></span></div>\n    </div>\n  </div>\n  <div class=\"filete\" aria-hidden=\"true\"></div>"
   },
   {
     "es": "              <span>Consola de procesado de CabraSpace Web <strong style=\"color:var(--gold-primary); font-size:0.75rem; margin-left:6px; background:rgba(207,171,74,0.12); padding:1px 5px; border-radius:3px; border:1px solid var(--gold-border);\">BETA</strong></span>\n              <button type=\"button\" id=\"btnConsoleClear\" class=\"piw-console-clear\">Limpiar</button>",
@@ -796,7 +1304,7 @@
     "en": "        <!-- Export: PNG = what you see (8-bit); TIFF/FITS = the real DATA (16/32-bit) -->"
   },
   {
-    "es": "          <select class=\"piw-select\" id=\"selExportFormat\" style=\"flex:1.4; margin-bottom:0;\" title=\"PNG exporta la vista actual (8 bits). TIFF y FITS exportan los datos reales para seguir en PixInsight/Photoshop.\">\n            <option value=\"png\">PNG 8-bit (vista actual)</option>\n            <option value=\"tiff16\" selected>TIFF 16-bit (datos)</option>\n            <option value=\"fits\">FITS 32-bit (datos)</option>",
+    "es": "          <select class=\"piw-select\" id=\"selExportFormat\" style=\"flex:1.4; margin-bottom:0;\" title=\"PNG exporta la vista actual (8 bits). TIFF y FITS exportan los datos reales para seguir en PixInsight/Photoshop.\">\n            <option value=\"png\">PNG de 8 bits (vista actual)</option>\n            <option value=\"tiff16\" selected>TIFF de 16 bits (datos)</option>\n            <option value=\"fits\">FITS de 32 bits (datos)</option>",
     "en": "          <select class=\"piw-select\" id=\"selExportFormat\" style=\"flex:1.4; margin-bottom:0;\" title=\"PNG exports the current view (8 bits). TIFF and FITS export the real data to continue in PixInsight/Photoshop.\">\n            <option value=\"png\">PNG 8-bit (current view)</option>\n            <option value=\"tiff16\" selected>TIFF 16-bit (data)</option>\n            <option value=\"fits\">FITS 32-bit (data)</option>"
   },
   {
@@ -812,28 +1320,8 @@
     "en": "  <!-- pyodide.js (CDN) removed: SAS Pro + SPCC + stretches are 100% JS; loadPyodide is never invoked. -->"
   },
   {
-    "es": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostColorBalanceLive\" disabled> Live: preview en tiempo real</label>",
-    "en": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostColorBalanceLive\" disabled> Live: real-time preview</label>"
-  },
-  {
-    "es": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostCurvesLive\" disabled> Live: preview en tiempo real</label>",
-    "en": "            <label class=\"piw-live-toggle piw-disabled-control\"><input type=\"checkbox\" id=\"chkPostCurvesLive\" disabled> Live: real-time preview</label>"
-  },
-  {
-    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkCmLive\"> Live: preview en tiempo real</label>",
-    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkCmLive\"> Live: real-time preview</label>"
-  },
-  {
-    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkDetailLive\"> Live: preview en tiempo real</label>",
-    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkDetailLive\"> Live: real-time preview</label>"
-  },
-  {
     "es": "            <label class=\"piw-checkbox-row\" style=\"margin:2px 0 8px;\" title=\"Aplica la misma transformada a los 3 canales (como el STF enlazado de PixInsight). Desmárcalo solo si quieres re-balancear el fondo canal a canal.\">\n              <input type=\"checkbox\" id=\"chkStretchLinked\" checked> Canales enlazados (conserva el color)\n            </label>",
     "en": "            <label class=\"piw-checkbox-row\" style=\"margin:2px 0 8px;\" title=\"Applies the same transform to all 3 channels (like PixInsight's linked STF). Untick only if you want to re-balance the background channel by channel.\">\n              <input type=\"checkbox\" id=\"chkStretchLinked\" checked> Linked channels (preserves color)\n            </label>"
-  },
-  {
-    "es": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkMaskLive\"> Live: preview en tiempo real</label>",
-    "en": "            <label class=\"piw-live-toggle\"><input type=\"checkbox\" id=\"chkMaskLive\"> Live: real-time preview</label>"
   },
   {
     "es": "          <button class=\"piw-tab-btn\" data-tab=\"tab-annotate\">Anotar</button>",
@@ -852,7 +1340,7 @@
     "en": "            <div class=\"piw-annot-status\" id=\"lblAnnotWcs\">No astrometric solution.</div>"
   },
   {
-    "es": "            <button class=\"piw-btn\" id=\"btnAnnotGoSolve\" style=\"width:100%; display:none;\">Ir a Plate Solving (pestaña Pre)</button>",
+    "es": "            <button class=\"piw-btn\" id=\"btnAnnotGoSolve\" style=\"width:100%; display:none;\">Ir a Resolución astrométrica (pestaña Pre)</button>",
     "en": "            <button class=\"piw-btn\" id=\"btnAnnotGoSolve\" style=\"width:100%; display:none;\">Go to Plate Solving (Pre tab)</button>"
   },
   {

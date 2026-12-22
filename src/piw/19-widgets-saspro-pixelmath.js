@@ -153,7 +153,7 @@
           state.viewingPrevious = false;
           state.splitViewMode = false;
           state.splitCompareImage = state.stepInputImage;
-          { const bT = el("btnToolToggleAB"); if (bT) { bT.classList.remove("active"); bT.textContent = "Toggle A/B"; } }
+          { const bT = el("btnToolToggleAB"); if (bT) { bT.classList.remove("active"); bT.textContent = esEn("Alternar A/B", "Toggle A/B"); } }
           { const bS = el("btnToolSplitView"); if (bS) bS.classList.remove("active"); }
           { const sl = el("piwSplitSlider"); if (sl) sl.style.display = "none"; }
         } else {

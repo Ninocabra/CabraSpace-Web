@@ -484,7 +484,7 @@
               slotBtn.classList.add("filled");
               slotBtn.title = (lang === "es" ? "Gradiente: " : "Gradient: ") + algos[i].name;
             }
-            logConsole(`Slot ${i + 1} ← ${algos[i].name}`, "info");
+            logConsole(`${esEn("Memoria", "Slot")} ${i + 1} ← ${algos[i].name}`, "info");
           }
           updateMixSourceOptions();
 
@@ -495,7 +495,7 @@
 
           hideLoader();
           logConsole(lang === "es"
-            ? "Comparación lista: 3 algoritmos guardados en Slots 1-3. Pulsa un slot para verlo."
+            ? "Comparación lista: 3 algoritmos guardados en las memorias 1-3. Pulsa una para verla."
             : "Comparison ready: 3 algorithms saved to Slots 1-3. Click a slot to view it.", "ok");
         } catch (e) {
           hideLoader();

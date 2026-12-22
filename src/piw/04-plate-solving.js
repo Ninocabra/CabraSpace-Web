@@ -186,7 +186,7 @@
       return;
     }
 
-    showLoader(lang === "es" ? "Iniciando Plate Solving..." : "Starting Plate Solving...");
+    showLoader(lang === "es" ? "Iniciando la resolución astrométrica..." : "Starting Plate Solving...");
     logConsole(lang === "es" ? "Conectando con Astrometry.net..." : "Connecting to Astrometry.net...", "info");
     
     try {
@@ -253,7 +253,7 @@
       }
     } catch (err) {
       hideLoader();
-      logConsole(lang === "es" ? `Error en Plate Solving: ${err.message}` : `Plate Solving Error: ${err.message}`, "err");
+      logConsole(lang === "es" ? `Error en la resolución astrométrica: ${err.message}` : `Plate Solving Error: ${err.message}`, "err");
       const statusLbl = el("lblSolveStatus");
       if (statusLbl) {
         statusLbl.textContent = lang === "es" ? "● Error al resolver" : "● Solve failed";

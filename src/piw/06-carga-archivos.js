@@ -495,7 +495,7 @@
     const btnToggle = el("btnToolToggleAB");
     if (btnToggle) {
       btnToggle.classList.remove("active");
-      btnToggle.textContent = "Toggle A/B";
+      btnToggle.textContent = esEn("Alternar A/B", "Toggle A/B");
     }
     state.splitViewMode = false;
     const btnSplit = el("btnToolSplitView");
@@ -539,7 +539,7 @@
     const btnToggle = el("btnToolToggleAB");
     if (btnToggle) {
       btnToggle.classList.remove("active");
-      btnToggle.textContent = "Toggle A/B";
+      btnToggle.textContent = esEn("Alternar A/B", "Toggle A/B");
     }
     state.splitViewMode = false;
     const btnSplit = el("btnToolSplitView");

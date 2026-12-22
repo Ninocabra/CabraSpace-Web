@@ -97,6 +97,7 @@ ARROW = ICON["arrow"]
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "atlas2"))
 import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the animated figure, stdlib only here)
 from atlas3 import cielo_pagina  # noqa: E402  (tools/atlas3/cielo_pagina.py: the four entries of a deep-sky plate, and the strip of the home page)
+from atlas3 import herramientas  # noqa: E402  (tools/atlas3/herramientas.py: the tool cards of the home page and of Web tools)
 ATLAS = sys.modules[__name__]    # what cielo_pagina borrows its helpers from
 
 # Atlas II pieces (F3)
@@ -137,7 +138,7 @@ def cartela(num, label=""):
 TOOLS = [  # href, engraving (.grab-*), name, short, long, tag, more (second line on the Web tools page)
     # «more»: texts of the approved prototype (propuestas-estetica/v2/herramientas.html), taken from each tool's own
     # page; the EN from the EN twin of that page where it has one.
-    # TOOLS[0] is the major card (Nº I, with a capture: MAJOR_CAPTURE). CabraPlanes became Nº I on 03-12-2026 (Nino).
+    # CabraPlanes became Nº I on 03-12-2026 (Nino). The cards are written by tools/atlas3/herramientas.py.
     ("cabraplanes/", "transito", "CabraPlanes",
      T("Aviones por delante del Sol y la Luna.", "Aircraft crossing the Sun and the Moon."),
      T("Te avisa minutos antes de que un avión cruce el Sol o la Luna desde donde estás, y te dice a qué horas cruzan las aerovías.",
@@ -550,38 +551,7 @@ def tool_name(n, lang):
     return TOOL_NAME_HTML.get(n, esc(n))
 
 
-# Jury r4 (fix 3, 2-XII-2026): a detail of the viewer at about its real size (M82 and the viewer toolbar), captured from the
-# real page at 2x with obs/m82/full.jpg loaded and AutoSTF off, cropped to 1460 x 828; the whole 1200 px screenshot
-# (atlas/img/cabraspace-web.jpg) shrunk to a 420-730 px card could not be read.
-CSW_ALT = T("Detalle de CabraSpace Web: el visor con una imagen de M82 y su barra de herramientas",
-            "Detail of CabraSpace Web: the viewer with an image of M82 and its toolbar")
-
-# The major card (TOOLS[0]) carries a capture of the tool at about its real size, 1460 x 828 like the CabraSpace Web one.
-# CabraPlanes (Nº I since 03-12-2026): the disc drawing during the Demo, from the real page.
-MAJOR_CAPTURE = ("atlas/img/cabraplanes-detalle.jpg", 1460, 828,
-                 T("Detalle de CabraPlanes: el disco de la Luna a escala con las trayectorias previstas de los aviones y su hora",
-                   "Detail of CabraPlanes: the Moon's disc to scale with the predicted aircraft tracks and their times"))
-
-
-def major_capture(lang):
-    src, w, h, alt = MAJOR_CAPTURE
-    return f'<span class="herr-captura"><img src="{src}" alt="{alt(lang)}" width="{w}" height="{h}"></span>'
-
-
 def build_home(lang, obs):
-    open_ = T("Abrir", "Open")(lang)
-    h, g, n, short, lng, tag, more = TOOLS[0]
-    mayor = (f'<a class="herr herr--mayor" href="{fname(h, lang)}">'
-             f'{major_capture(lang)}'
-             f'<span class="herr-cuerpo"><span class="herr-top"><span class="herr-n">Nº I</span><span class="etq">{tr(tag, lang)}</span></span>'
-             f'<h3 class="herr-t">{TOOL_NAME_HTML[n]}</h3><span class="herr-d">{tr(lng, lang)}</span>'
-             f'<span class="grab grab-{g} herr-lam" aria-hidden="true"></span>'
-             f'<span class="btn">{T("Abrir ", "Open ")(lang)}{n}{ARROW}</span></span></a>')
-    small = "\n          ".join(
-        f'<a class="herr" href="{fname(h, lang)}"><span class="herr-n">Nº {roman(k + 2)}</span>'
-        f'<h3 class="herr-t">{tool_name(n, lang)}</h3><span class="herr-d">{tr(s, lang)}</span>'
-        f'<span class="grab grab-{g} herr-lam" aria-hidden="true"></span><span class="herr-ir">{open_}{ARROW}</span></a>'
-        for k, (h, g, n, s, _, _, _) in enumerate(TOOLS[1:]))
     lams = "\n        ".join(lam_card(o, lang, kind_attr=False) for o in home_picks(obs))
     eclipse = next((o for o in obs if o["kind"] == "eclipse"), None)
     aviso = (f'<a class="aviso" href="{fname(obs_page(eclipse), lang)}">{RET}<span class="aviso-k">{T("Nuevo", "New")(lang)}</span>'
@@ -625,7 +595,7 @@ def build_home(lang, obs):
 {cielo_pagina.franja(ATLAS, obs, lang)}
 <section class="sec sec--1" aria-labelledby="t-herr">
   <div class="wrap">
-    <div class="herr-zona">
+    <div class="herr-zona herr-zona--fi">
       <div class="herr-lado">
         <header class="sec-cab sec-cab--izq">
           {cartela("Tabula I")}
@@ -635,10 +605,7 @@ def build_home(lang, obs):
         <div class="armilar" data-armilar aria-hidden="true"></div>
       </div>
       <div class="herr-main">
-        <div class="bento">
-          {mayor}
-          {small}
-        </div>
+        {herramientas.rejilla(sys.modules[__name__], lang)}
       </div>
     </div>
   </div>
@@ -705,7 +672,8 @@ def build_home(lang, obs):
     desc = T("Astrofotografía de cielo profundo, tránsitos de exoplanetas y el eclipse de 2026 desde AstroCamp, y herramientas web gratuitas para procesar y planificar.",
              "Deep-sky astrophotography, exoplanet transits and the 2026 eclipse from AstroCamp, plus free web tools to process and plan.")(lang)
     franja_head, franja_js = cielo_pagina.franja_recursos(ATLAS, obs)
-    return page(lang, "index.html", title, desc, body, extra_head=franja_head, extra_js=js + franja_js, interior="a2", main_extra=" data-meridiano")
+    head, tag = pieza("herramientas")
+    return page(lang, "index.html", title, desc, body, extra_head=franja_head + head, extra_js=js + franja_js + tag, interior="a2", main_extra=" data-meridiano")
 
 
 SERIE_TEXT = {  # paragraph of the featured series on Observations, by slug (from the page before F3)
@@ -848,15 +816,6 @@ def build_observaciones(lang, obs):
 
 
 def build_herramientas(lang):
-    open_ = T("Abrir", "Open")(lang)
-    h, g, n, short, lng, tag, more = TOOLS[0]
-    rest = "\n      ".join(
-        f'<a class="herr" href="{fname(th, lang)}">'
-        f'<span class="herr-top"><span class="herr-n">Nº {roman(k + 2)}</span><span class="etq">{tr(tg, lang)}</span></span>'
-        f'<h2 class="herr-t">{tool_name(nm, lang)}</h2><span class="herr-d">{tr(lg, lang)}</span>'
-        f'<span class="herr-usos">{tr(mo, lang)}</span>'
-        f'<span class="grab grab-{gr} herr-lam" aria-hidden="true"></span><span class="herr-ir">{open_}{ARROW}</span></a>'
-        for k, (th, gr, nm, _, lg, tg, mo) in enumerate(TOOLS[1:]))
     # R2·3: «Próximamente» reúne los programas (antes la página Programas); al final, una sola línea que remite a la sección
     # Scripts PixInsight (Tabula IV, 13-12-2026): lo publicado para instalar vive allí, no aquí
     pronto = "\n      ".join(
@@ -881,20 +840,7 @@ def build_herramientas(lang):
 <section class="sec" aria-label="{T("Las herramientas", "The tools")(lang)}">
   <div class="wrap">
 
-    <a class="herr herr--mayor herr--ancha" href="{fname(h, lang)}">
-      {major_capture(lang)}
-      <span class="herr-cuerpo">
-        <span class="herr-top"><span class="herr-n">{T("Nº I · la principal", "Nº I · Flagship")(lang)}</span><span class="etq">{tr(tag, lang)}</span></span>
-        <h2 class="herr-t">{TOOL_NAME_HTML[n]}</h2>
-        <span class="herr-d">{tr(lng, lang)}</span>
-        <span class="herr-usos">{tr(more, lang)}</span>
-        <span class="btn">{T("Abrir ", "Open ")(lang)}{n}{ARROW}</span>
-      </span>
-    </a>
-
-    <div class="herr-lista">
-      {rest}
-    </div>
+    {herramientas.rejilla(sys.modules[__name__], lang, larga=True)}
 
     <p class="cierre"><span class="fell">{T("Guías y vídeos sobre contaminación lumínica", "Guides and videos on light pollution")(lang)}</span><a class="lnk" href="{fname("contaminacion.html", lang)}">{T("Guías", "Guides")(lang)}{ARROW}</a></p>
   </div>
@@ -912,10 +858,11 @@ def build_herramientas(lang):
   </div>
 </section>
 """
+    head, tag = pieza("herramientas")
     return page(lang, "herramientas.html", T("Herramientas web · CabraSpace", "Web tools · CabraSpace")(lang),
                 T("Herramientas gratuitas en el navegador para astrofotografía: CabraPlanes, CabraSpace Web, Astro Forecast, AutoGHS, mapa de contaminación lumínica y PixelMath-teca.",
                   "Free in-browser astrophotography tools: CabraPlanes, CabraSpace Web, Astro Forecast, AutoGHS, light pollution map and PixelMath-teca.")(lang),
-                body, interior="a2", main_extra=MERIDIANO_AMBIENTE)
+                body, extra_head=head, extra_js=tag, interior="a2", main_extra=MERIDIANO_AMBIENTE)
 
 
 WORKSHOP = [  # name, description, short subject (home line), subject (card label)

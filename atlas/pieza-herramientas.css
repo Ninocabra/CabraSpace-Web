@@ -1,0 +1,111 @@
+/* Atlas III · fichas de herramientas (portada y Herramientas web). Marcado: tools/atlas3/herramientas.py.
+   Rejilla sin huérfanas: 1, 2 o 3 por fila según el ancho del contenedor; si la última fila no se llena, las que sobran
+   se reparten el ancho entero (3 columnas: 5 = 3+2 · 7 = 3+2+2 · 8 = 3+3+2; 2 columnas: la primera a lo ancho). */
+.herr-zona--fi { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.herr-zona--fi .herr-lado { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.herr-zona--fi .armilar { width: clamp(176px, 16vw, 214px); margin: -26px 2vw 0 0; flex: none; }
+.fichas { container: fichas / inline-size; }
+.fichas-r { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+
+.fi { --lz: var(--tx); position: relative; display: flex; flex-direction: column; min-width: 0; background: var(--s1); border: 1px solid var(--line); }
+body.papel .fi { --lz: var(--bg); }          /* texto claro sobre --mat, que es oscuro también en papel */
+.fi::before, .fi::after { content: ""; position: absolute; z-index: 1; width: 9px; height: 9px; border: 1px solid var(--gold); opacity: 0; pointer-events: none; transition: transform .5s var(--ease), opacity .4s; }
+.fi::before { top: -5px; left: -5px; border-right: 0; border-bottom: 0; }
+.fi::after { bottom: -5px; right: -5px; border-left: 0; border-top: 0; }
+.fi:has(.fi-a:focus-visible)::before { transform: translate(2px, 2px); opacity: 1; }
+.fi:has(.fi-a:focus-visible)::after { transform: translate(-2px, -2px); opacity: 1; }
+@media (hover: hover) {
+  .fi:hover::before { transform: translate(2px, 2px); opacity: 1; }
+  .fi:hover::after { transform: translate(-2px, -2px); opacity: 1; }
+  .fi:not(:has(.fi-mando:hover)):hover .fi-a svg { transform: translateX(4px); }
+}
+.fi-v { position: relative; aspect-ratio: 5 / 3; overflow: hidden; background: var(--mat); border-bottom: 1px solid var(--line); color: var(--lz); }
+.fi-v > img, .fi-v > canvas, .fi-svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fi-c { flex: 1; display: flex; flex-direction: column; padding: 16px 20px 14px; }
+.fi-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fi-t { margin-top: 8px; font-family: var(--f-disp); font-size: 25px; font-weight: 500; line-height: 1.16; }
+/* el único enlace de la ficha: su ::after la cubre entera */
+.fi-a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.fi-a svg { display: inline-block; margin-left: 9px; vertical-align: -.08em; color: var(--gold2); transition: transform .35s var(--ease); }
+.fi-a:focus-visible { outline: none; }
+.fi-a:focus-visible::after { outline: 2px solid var(--gold2); outline-offset: 3px; }
+.fi-d { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--t2); }
+.fi-mas { margin-top: 10px; font-size: 14.5px; line-height: 1.55; color: var(--t3); }
+.fi-dice { margin-top: auto; padding-top: 12px; min-height: 57px; font-size: 14.5px; line-height: 1.5; color: var(--tx); font-variant-numeric: tabular-nums; }
+.fi-nota { margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--t3); }
+.fi-mono { font-family: var(--f-mono); font-size: 13px; }
+
+/* el mando: por encima del enlace, con todo su bloque, para que un toque que falla por poco no navegue */
+.fi-mando { position: relative; z-index: 3; margin: 0 -8px; padding: 0 8px; cursor: default; }
+.fi-r { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: none; cursor: ew-resize; touch-action: pan-y; }
+.fi-r::-webkit-slider-runnable-track { height: 1px; background: var(--gold); }
+.fi-r::-moz-range-track { height: 1px; background: var(--gold); }
+.fi-r::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -11px; border: 1px solid var(--gold); border-radius: 50%; background: var(--s1); box-shadow: inset 0 0 0 5px var(--s1), inset 0 0 0 12px var(--gold); }
+.fi-r::-moz-range-thumb { width: 20px; height: 20px; border: 1px solid var(--gold); border-radius: 50%; background: var(--s1); box-shadow: inset 0 0 0 5px var(--s1), inset 0 0 0 12px var(--gold); }
+.fi-r:disabled { opacity: .35; cursor: default; }
+.fi-bs { display: flex; gap: 6px; margin-bottom: 6px; }
+.fi-b { flex: 1; min-width: 0; min-height: 44px; padding: 0 4px; border: 1px solid var(--line); background: none; color: var(--t2); font-family: var(--f-mono); font-size: 13px; cursor: pointer; }
+.fi-b[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--ink); }
+@media (hover: hover) { .fi-b:not([aria-pressed="true"]):hover { border-color: var(--gold); color: var(--tx); } }
+@media (scripting: none) { .fi-mando { display: none; } .fi--paleta .fi-pm canvas { display: none; } }
+
+/* 10.1 */
+.fi-limbo, .fi-traza, .fi-toque { fill: none; stroke: var(--gold); vector-effect: non-scaling-stroke; }
+.fi-limbo { opacity: .35; }
+.fi-traza { stroke-dasharray: 5 6; stroke-width: 1.2; }
+.fi-toque { stroke-width: 1.6; }
+.fi-avion path { fill: var(--mat); stroke: var(--gold); stroke-width: 1.4; paint-order: stroke; vector-effect: non-scaling-stroke; }
+body.papel .fi-limbo, body.papel .fi-traza, body.papel .fi-toque, body.papel .fi-avion path { stroke: var(--lz); }
+body.night-vision .fi-svg image, body.night-vision .fi canvas { filter: url(#cb-noche); opacity: .75; }
+/* 10.2 */
+.fi { --p: 50%; }
+.fi-antes { clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+.fi-corte { position: absolute; top: 0; bottom: 0; left: var(--p); width: 1px; background: var(--lz); }
+.fi-lado { position: absolute; left: 10px; bottom: 10px; padding: 3px 8px; background: var(--mat); font-size: 13px; color: var(--lz); }
+.fi-lado--d { left: auto; right: 10px; }
+/* 10.3 */
+.fi-tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 56%; }
+.fi-tri p { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; padding: 8px 4px 0; text-align: center; font-size: 13px; line-height: 1.25; color: var(--lz); }
+.fi-tri p + p { border-left: 1px solid var(--c2); }
+.fi-tri span { opacity: .82; }
+.fi-tri b { font-family: var(--f-disp); font-size: clamp(24px, 8cqi, 34px); font-weight: 400; line-height: 1.1; white-space: nowrap; }
+.fi-tri b.sin { font-family: var(--f-sans); font-size: 15px; line-height: 2.4; }
+.fi-horas { position: absolute; left: 0; bottom: 0; width: 100%; height: 40%; border-top: 1px solid var(--c2); }
+.fi-horas rect { fill: var(--lz); opacity: .3; }
+.fi-horas rect.on { fill: var(--gold); opacity: 1; }
+.fi-horas .base { opacity: .16; }
+.fi-horas .base.on { opacity: .45; }
+body.papel .fi-horas rect.on { fill: var(--lz); }
+/* 10.5: --l, cuánto resplandor sube del horizonte; las capas de estrellas se apagan de la más débil a la más brillante */
+.fi--bortle { --l: 6%; --gl: var(--gold); }
+body.papel .fi--bortle { --gl: var(--line); }
+.fi--bortle[data-b="6"] { --l: 15%; } .fi--bortle[data-b="7"] { --l: 26%; } .fi--bortle[data-b="8"] { --l: 40%; } .fi--bortle[data-b="9"] { --l: 56%; }
+.fi--bortle .fi-v { background: linear-gradient(to top, color-mix(in srgb, var(--gl) var(--l), var(--mat)), color-mix(in srgb, var(--gl) calc(var(--l) * .42), var(--mat))); }
+.fi-cielo path { fill: none; stroke: var(--lz); stroke-linecap: round; transition: opacity .3s; }
+.fi-cielo .fi-fig { stroke: var(--lz); stroke-width: 1; opacity: .34; vector-effect: non-scaling-stroke; }
+.fi[data-b="6"] .de58, .fi:is([data-b="7"], [data-b="8"], [data-b="9"]) :is(.de58, .de53), .fi:is([data-b="8"], [data-b="9"]) .de48, .fi[data-b="9"] .de43 { opacity: 0; }
+/* 10.6 */
+.fi-pm { position: absolute; inset: 0; display: grid; grid-template: 100% / 3fr 2fr; }
+.fi-pm > canvas { min-height: 0; width: 100%; height: 100%; object-fit: cover; }
+.fi-cans { min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); border-left: 1px solid var(--c2); }
+.fi-can { position: relative; overflow: hidden; }
+.fi-can + .fi-can { border-top: 1px solid var(--c2); }
+.fi-can img { width: 100%; height: 100%; object-fit: cover; }
+.fi-can small { position: absolute; left: 0; bottom: 0; padding: 2px 7px; background: var(--mat); font-family: var(--f-mono); font-size: 13px; color: var(--lz); }
+/* sin muestra: el grabado */
+.fi--lisa .fi-v .grab { position: absolute; inset: 0; margin: auto; width: 50%; --grab: .8; }
+
+@container fichas (min-width: 620px) and (max-width: 939.98px) {
+  .fichas-r { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fichas-r > .fi:first-child:nth-last-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .fichas-r > .fi:first-child:nth-last-child(odd) .fi-v { flex: 0 0 56%; align-self: center; border-bottom: 0; }
+}
+@container fichas (min-width: 940px) {
+  .fichas-r { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 18px; }
+  .fichas-r > .fi { grid-column: span 2; }
+  .fichas-r > .fi:nth-last-child(2):nth-child(3n + 1), .fichas-r > .fi:nth-last-child(2):nth-child(3n + 1) ~ .fi,
+  .fichas-r > .fi:nth-last-child(4):nth-child(3n + 1), .fichas-r > .fi:nth-last-child(4):nth-child(3n + 1) ~ .fi { grid-column: span 3; }
+}
+@container fichas (max-width: 619.98px) { .fi-c { padding: 14px 16px 12px; } .fi--paleta .fi-dice { min-height: 78px; } }
+@media (max-width: 700px) { .herr-zona--fi .armilar { width: 104px; } }
+@media (prefers-reduced-motion: reduce) { .fi *, .fi::before, .fi::after { transition: none !important; } }
