@@ -351,6 +351,8 @@ footer.pie { position: relative; z-index: 1; display: block; margin: 0; padding:
    Iconos del marco: index.css filtra en noche todo <svg> (sepia...); los del marco ya son rojos por color. */
 body.night-vision img, body.night-vision video, body.night-vision iframe, body.night-vision .video-thumbnail-bg { filter: url(#cb-noche) !important; opacity: .75; }
 body.night-vision :is(.cab, .pie, .esq) svg { filter: none !important; opacity: 1; }
+/* lo que las herramientas pintan con su propio color: mandos blancos, bandas y muestras azules o verdes, consola gris */
+body.night-vision :is(.aw-pista input, .pm-slider, .aw-bandas, .aw-marcas, .aw-panel .sw i, .piw-channel-dot, .console-line, .detail-code-line) { filter: url(#cb-noche); }
 /* papel (Atlas III): las fotografias, las curvas de luz (PNG con su propio fondo oscuro) y las capturas, sobre cartulina --mat: el fondo de la curva se
    funde con ella y la foto conserva su contraste. Los grabados, algo mas cargados de tinta: al 30 % sobre papel casi no se veian. */
 body.papel :is(.lam-marco, .herr-captura, .lam-marco img.encaja, .serie .lam-marco img, .lam-natural--foto .lam-marco img) { background: var(--mat); }
