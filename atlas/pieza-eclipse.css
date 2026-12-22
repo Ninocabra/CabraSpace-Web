@@ -1,0 +1,88 @@
+/* CabraSpace · Atlas III — piece «eclipse»: the plate of a total eclipse opens with a scene tied to the scroll (atlas/pieza-eclipse.js).
+   Markup: tools/atlas3/eclipse.py. How it is kept: atlas/leeme-eclipse.md.
+   Without the class html.ecl-on (no JS, reduced motion) or on paper (print) only the head of the plate is seen. */
+
+.ecl-corona, .ecl-sol, .ecl-pie, .ecl-nota { display: none; }
+.ecl .pag-cab { padding-bottom: 0; }
+.ecl-tras { padding-top: 20px; padding-bottom: clamp(32px, 4vw, 52px); }
+.ecl-tras:focus { outline: none; }
+
+/* A still composition instead of the scene: the corona and the phases, one under the other at the same width. */
+@media (prefers-reduced-motion: reduce) {
+  .ecl ~ .sec .lam-natural--foto { max-width: none; }
+  .ecl ~ .sec .fases { margin-top: 18px; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The header stays during the scene, so that it goes dark with the page; the script lets it go with the end of the scene (.ecl-fin). */
+  .ecl-on:not(.ecl-fin) #navbar.cab { position: sticky; top: 0; z-index: 6; background: var(--bg); }
+  .ecl-on #navbar.cab:is(.is-open, :has(:focus-visible)) { opacity: 1 !important; pointer-events: auto !important; }
+  /* the phone's drawer opens over the scene: in the flow it would push the scene down and the eclipse would run back */
+  .ecl-on .cab-cajon:not([hidden]) { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100svh - var(--cab-h)); overflow: auto; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .ecl-on .orla-m { opacity: var(--orla-m, 1); }
+
+  /* 100lvh is what the pinned part takes and 100svh where everything is drawn: the address bar of a phone can come and go without moving
+     anything or letting the next section show underneath. 380svh of travel on top of that. The header (above) overlaps the scene. */
+  .ecl-on .ecl { --r: 0px; --cx: 0px; --cy: 0px; --q: 1; --k: 2.5; position: relative; height: calc(100lvh + 380svh); color: var(--tx); margin-top: calc(-1 * var(--cab-h)); }
+  .ecl-on .ecl-fija { position: sticky; top: 0; height: 100lvh; }
+  .ecl-on .ecl-in { position: relative; height: 100svh; overflow: clip; }
+  .ecl-on .ecl .pag-cab { padding-top: calc(var(--cab-h) + clamp(18px, 4svh, 46px)); }
+  .ecl-on .ecl .pag-tx { max-width: 50%; }
+  .ecl-on .ecl h1 { text-wrap: balance; }
+
+  .ecl-on .ecl-sol { position: absolute; left: 0; top: 0; display: block; width: calc(2 * var(--r)); height: calc(2 * var(--r)); transform: translate(calc(var(--cx) - var(--r)), calc(var(--cy) - var(--r))); }
+  .ecl-on .ecl-sol img { position: absolute; left: 50%; top: 50%; width: calc(var(--k) * var(--r)); max-width: none; height: auto; transform: translate(-50%, -50%); clip-path: circle(var(--r)); }
+  /* the Moon has the colour of the sky, as in the photographs: only what it covers is seen. It is not clipped by the Sun: the limb would show through as a ring */
+  .ecl-on .ecl-sol i { position: absolute; left: 50%; top: 50%; width: calc(2 * var(--q) * var(--r)); height: calc(2 * var(--q) * var(--r)); margin: calc(-1 * var(--q) * var(--r)) 0 0 calc(-1 * var(--q) * var(--r)); border-radius: 50%; background: var(--bg); }
+
+  /* fixed: it fills the window, beyond the sheet and its orla */
+  .ecl-on .ecl-corona { position: fixed; left: 0; top: 0; display: block; width: 100%; height: 100lvh; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; }
+  .ecl-on .ecl-corona img { position: absolute; max-width: none; height: auto; }
+
+  .ecl-on .ecl-pie { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px 24px; padding-bottom: clamp(16px, 4svh, 40px); }
+  .ecl-tx { min-height: 122px; }
+  .ecl-h { display: block; font: 400 15px/1 var(--f-mono); letter-spacing: .08em; color: var(--t2); }
+  .ecl-h b { font: 400 clamp(38px, 4.4vw, 62px)/1.05 var(--f-disp); letter-spacing: -.01em; color: var(--tx); }
+  .ecl-h b i { display: inline-block; width: .6em; font-style: normal; text-align: center; }
+  .ecl-h b i.dp { width: .28em; }
+  .ecl-f { max-width: 380px; min-height: 3.1em; margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--t2); }
+  .ecl-mando { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
+  .ecl-ver { min-width: 158px; border-color: var(--t3); }
+  .ecl-salta { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--gold2); text-decoration: underline; text-decoration-color: var(--c2); text-underline-offset: 4px; }
+  .ecl-mando:has(:focus-visible) { opacity: 1 !important; pointer-events: auto !important; }
+
+  .ecl-foto { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: center; gap: 8px; width: clamp(104px, 11vw, 168px); color: var(--t2); font-size: 16px; line-height: 1.25; text-align: center; }
+  .ecl-foto .fell b { font-weight: 400; white-space: nowrap; }
+  .ecl-marco { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 6px; border: 1px solid var(--line); background: var(--mat); }
+  .ecl-marco img { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); transition: opacity .3s; }
+  .ecl .ecl-marco img:not(.on) { opacity: 0; }
+
+  .ecl-on .ecl-nota { display: block; max-width: 860px; margin: clamp(26px, 3vw, 38px) auto 0; font-size: 14.5px; line-height: 1.6; color: var(--t3); }
+  .ecl-on .ecl-nota + .lam-natural { margin-top: clamp(40px, 5vw, 66px); }
+}
+
+/* taller than wide: the title above, the Sun in the middle, the text below */
+@media screen and (max-aspect-ratio: 1/1) {
+  .ecl-on .ecl .pag-tx { max-width: none; }
+}
+@media screen and (max-width: 700px) {
+  .ecl-on .ecl .pag-cab { padding-top: calc(var(--cab-h) + 14px); }
+  .ecl .pag-tx { gap: 14px; }
+  .ecl-tx { min-height: 0; }
+  .ecl-f { font-size: 15.5px; min-height: 4.5em; margin-top: 4px; }
+  .ecl-on .ecl-pie { gap: 8px 14px; }
+  .ecl-mando { grid-column: 1 / -1; }
+  .ecl-foto { grid-row: 1; width: 96px; gap: 5px; font-size: 14px; }
+}
+@media screen and (max-width: 380px) {
+  .ecl-h b { font-size: 33px; }
+  .ecl-h { font-size: 13px; letter-spacing: 0; }
+  .ecl-ver { min-width: 134px; padding: 0 12px; }
+  .ecl-mando { gap: 4px 16px; }
+}
+/* a phone on its side */
+@media screen and (max-height: 560px) {
+  .ecl-on .ecl .pag-cab { padding-top: calc(var(--cab-h) + 6px); }
+  .ecl-tx { min-height: 0; }
+  .ecl-f { min-height: 0; max-width: 300px; font-size: 15px; }
+}

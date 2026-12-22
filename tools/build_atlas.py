@@ -39,6 +39,7 @@ import sys
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from atlas3 import eclipse as a3_eclipse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://cabraspace.com"
@@ -1994,23 +1995,31 @@ def build_obs_page(o, obs, lang):
     downloads = (f'\n        <span class="caps">{T("Descargas", "Downloads")(lang)}</span>\n        <ul class="cats">\n          {downloads}\n        </ul>'
                  if downloads else "")
     refs = refs_block(story, lang) if paras else ""
-    body = f"""
+    head = f"""{ruta}
+      {cartela(f"Tabula II <i>·</i> {lam}", esc(sub))}
+      <h1 class="tit-1">{title_h1(o, lang)}</h1>"""
+    scene = a3_eclipse.has_scene(o)          # Atlas III: the plate of an eclipse opens with its scene (tools/atlas3/eclipse.py)
+    if scene:                                # the corona is screens below the fold: no hero to pair with its thumbnail, and it loads when near
+        main_fig = main_fig.replace(f' data-vt="{o["slug"]}"', "", 1).replace(' fetchpriority="high"', ' loading="lazy"', 1)
+        opening = a3_eclipse.scene_block(o, lang, head, esc(desc), img_size)
+    else:
+        opening = f"""
 <div class="wrap">
   <div class="pag-cab">
     <div class="pag-tx">
-      {ruta}
-      {cartela(f"Tabula II <i>·</i> {lam}", esc(sub))}
-      <h1 class="tit-1">{title_h1(o, lang)}</h1>
+      {head}
       <p class="entradilla">{esc(desc)}</p>
     </div>
   </div>
-</div>
+</div>"""
+    body = f"""{opening}
 {FILETE}
 
 <section class="sec">
   <div class="wrap">
     {main_fig}
     {phases_block(o, lang)}
+    {a3_eclipse.scene_note(o, lang) if scene else ""}
     <div class="duo det">
       {col_html}<div class="panel">
         <span class="caps">{T("Ficha técnica", "Technical details")(lang)}</span>
@@ -2036,7 +2045,12 @@ def build_obs_page(o, obs, lang):
     if any(p.get("video_s") is not None for p in o.get("phases") or []):      # R2·1 (G5): each phase jumps to its second of the video
         lupa += f'\n  <script src="atlas/fases-video.js?v={A2_ASSET_V}" defer></script>'
     meta = (o.get("meta_description") or {}).get(lang) or desc          # <meta description> <= 160; `description` is also the visible entradilla
-    return page(lang, obs_page(o), f"{title} · CabraSpace", meta, body, og_image=og, extra_js=lupa, interior="a2", main_extra=main_attrs(o))
+    extra_head = ""
+    if scene:                                # its script goes first: it moves the phases above the corona before the lupa reads the page
+        extra_head, scene_js = a3_eclipse.head_and_js(pieza)
+        lupa = scene_js.lstrip("\n") + "\n" + lupa
+    return page(lang, obs_page(o), f"{title} · CabraSpace", meta, body, og_image=og, extra_head=extra_head, extra_js=lupa, interior="a2",
+                main_extra=main_attrs(o))
 
 
 # ---------------------------------------------------------------- 404 (D1 / C4, 2-XII-2026)
