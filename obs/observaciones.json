@@ -577,13 +577,29 @@
     1840
    ],
    "grabado": {
-    "trama": "punteado",
+    "trama": "buril",
     "centro": [
      0.51,
-     0.527
+     0.526
     ],
-    "radio": 400,
-    "borde": 0.12
+    "radio": 380,
+    "borde": 0.12,
+    "suelo": 0.012,
+    "gamma": 1.3,
+    "luz": 0.44,
+    "fondo_px": 60,
+    "contraste": 2.2,
+    "separacion": [
+     5.4,
+     6.4
+    ],
+    "grosor": [
+     0.5,
+     0.88
+    ],
+    "giro": 0.45,
+    "interior": 5,
+    "minimo": 0.02
    }
   },
   "pasos": [

@@ -22,9 +22,9 @@ MAX_ORIG = 8e6              # same limit as publish_from_inbox.py
 
 def abrir(path):
     """RGB, in sRGB whatever the profile of the file (a 16-bit TIFF is read as 8 bits)."""
-    im = Image.open(path)
-    icc = im.info.get("icc_profile")
-    im.load()
+    with Image.open(path) as im:
+        icc = im.info.get("icc_profile")
+        im = im.copy()
     if im.mode.startswith("I;16") or im.mode in ("I", "F"):
         a = np.asarray(im, float)
         im = Image.fromarray(np.clip(a / (65535 if a.max() > 255 else 255 if a.max() > 1 else 1) * 255, 0, 255).astype("uint8"))

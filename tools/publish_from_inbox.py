@@ -6,6 +6,7 @@ Un paquete es una carpeta  inbox/<slug>/  con:
                  con los ficheros nombrados sin ruta ("curva.png", no "obs/<slug>/curva.png").
                  Opcional: "_publicador": {"reemplazar": true} para sustituir una
                  observación que ya está en la web (sin eso, un slug repetido se rechaza).
+                 Cielo profundo: además "modo" (grabado, vuelo, relato u hoja), que elige Nino. Ver abajo.
   - los ficheros que nombra la ficha (imágenes, vídeo).
 
 Uso, desde la raíz del repo:
@@ -16,11 +17,16 @@ Uso, desde la raíz del repo:
 Qué hace con cada paquete:
   - válido     -> copia a obs/<slug>/, entra en observaciones.json, el paquete va a inbox/_publicados/
   - no válido  -> no toca la web; el paquete va a inbox/_rechazados/ con MOTIVO.txt
+  - cielo profundo sin "modo", o con uno que no admite -> lo pregunta en la terminal; si no hay terminal, sale con código 3 y un
+                   texto «PREGUNTAR A NINO: …». El paquete se queda en inbox/ (no es un rechazo) y los demás siguen su curso.
+Antes de preguntar prepara lo que falte (grabado, cielo, pasos) con tools/preparar_dso.py. Al reemplazar una lámina con la MISMA foto
+se conservan sus derivados, sus pasos y su modo; si la foto cambia, se rehacen.
 Después ejecuta los tres comandos de siempre (build_atlas, sync_nav, seo_inject), comprueba que
 cada página nueva existe, y enseña qué ha cambiado. NUNCA sube solo: eso es --subir.
 """
 import argparse
 import datetime
+import filecmp
 import html
 import json
 import os
@@ -33,11 +39,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INBOX = os.path.join(ROOT, "inbox")
 OBS_DIR = os.path.join(ROOT, "obs")
 OBS_JSON = os.path.join(OBS_DIR, "observaciones.json")
+sys.path.insert(0, os.path.join(ROOT, "tools", "atlas3"))
+import dso_modos  # noqa: E402
+
+PREGUNTAR = 3            # exit code: a package waits for Nino to choose its mode
 BUILD = ["tools/build_atlas.py", "tools/sync_nav.py", "tools/seo_inject.py"]
 
 KINDS = ("deep-sky", "transit", "eclipse")
 MEDIA_TYPES = ("image", "plot", "video")
-MAX_BYTES = {".jpg": 8e6, ".jpeg": 8e6, ".png": 8e6, ".webp": 8e6, ".mp4": 30e6}
+MAX_BYTES = {".jpg": 8e6, ".jpeg": 8e6, ".png": 8e6, ".webp": 8e6, ".mp4": 30e6, ".json": 1e6}
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,60}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # Only these paths may change in a publication; --subir refuses anything else.
@@ -116,6 +126,11 @@ def validate(pkg_dir, ficha, known_slugs, published=()):
             e.append(f"'{name}' pesa {os.path.getsize(p) / 1e6:.1f} MB (máximo {MAX_BYTES[ext] / 1e6:.0f} MB)")
         elif os.path.getsize(p) == 0:
             e.append(f"'{name}' está vacío")
+    if ficha.get("modo") is not None and (ficha.get("kind") != "deep-sky" or ficha["modo"] not in dso_modos.MODOS):
+        e.append(f"'modo' es solo de cielo profundo y debe ser uno de {dso_modos.MODOS}")
+    for k in ("grabado", "cielo"):
+        if ficha.get(k) is not None and ficha[k] not in files:
+            e.append(f"'{k}' = {ficha[k]!r} no está en 'files'")
     listed = set(files)
     extra = sorted(set(os.listdir(pkg_dir)) - listed - {"ficha.json"})
     if extra:
@@ -131,6 +146,7 @@ def validate(pkg_dir, ficha, known_slugs, published=()):
             e.append(f"media[{i}]: 'type' debe ser uno de {MEDIA_TYPES}")
             continue
         refs.append((f"media[{i}].src", m.get("src")))
+        refs += [(f"media[{i}].{k}", m[k]) for k in ("full", "orig") if m.get(k)]
         if m["type"] == "video":
             refs.append((f"media[{i}].poster", m.get("poster")))
         else:
@@ -161,12 +177,126 @@ def to_site_paths(ficha):
     o = {k: v for k, v in ficha.items() if not k.startswith("_")}
     o["files"] = [f"{slug}/{n}" for n in ficha["files"]]
     web = lambda n: f"obs/{slug}/{n}"
-    for k in ("thumb", "og"):
+    for k in ("thumb", "og", "grabado", "cielo"):
         if o.get(k):
             o[k] = web(o[k])
-    o["media"] = [dict(m, src=web(m["src"]), **({"poster": web(m["poster"])} if m.get("poster") else {}))
-                  for m in ficha["media"]]
+    o["media"] = [{k: web(v) if k in ("src", "poster", "full", "orig") and v else v for k, v in m.items()} for m in ficha["media"]]
     return o
+
+
+# ---------------------------------------------------------------- deep sky: derived files and the mode
+def write_ficha(pkg, ficha):
+    tmp = os.path.join(pkg, "ficha.json.tmp")
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+        f.write(dump(ficha))
+    os.replace(tmp, os.path.join(pkg, "ficha.json"))
+
+
+def first_photo(o):
+    return next((m for m in o.get("media") or [] if m.get("type") == "image"), {})
+
+
+def same_file(a, b):
+    try:
+        return filecmp.cmp(a, b, shallow=False)
+    except OSError:
+        return False
+
+
+def inherit(pkg, ficha, old):
+    """Replacing a plate: what the package does not bring and is still true comes from the published one. True if anything was taken."""
+    before = dump(ficha)
+    new, was = first_photo(ficha), first_photo(old)
+    in_pkg, on_site = (lambda n: os.path.join(pkg, n)), (lambda p: os.path.join(ROOT, p))
+    same_story = all(dso_modos.relato_plano(ficha.get("story"), l) == dso_modos.relato_plano(old.get("story"), l) for l in ("es", "en"))
+    same_photo = bool(was.get("src")) and same_file(in_pkg(new.get("src") or ""), on_site(was["src"]))
+    same_field = same_photo and bool(was.get("full")) and same_file(in_pkg(new.get("full") or ""), on_site(was["full"]))
+
+    def take(owner, key, path):
+        name = os.path.basename(path)
+        if owner.get(key) or not os.path.isfile(on_site(path)) or os.path.exists(in_pkg(name)):
+            return
+        shutil.copy2(on_site(path), in_pkg(name))
+        owner[key] = name
+        if name not in ficha["files"]:
+            ficha["files"].append(name)
+    if not ficha.get("modo") and old.get("modo"):
+        ficha["modo"] = old["modo"]                 # Nino already chose for this object
+    if not ficha.get("pasos") and old.get("pasos") and same_story:
+        ficha["pasos"] = old["pasos"]
+        if not same_photo:
+            print(f"  AVISO {ficha['slug']}: la foto cambia; revisa que el foco y las marcas de los pasos sigan en su sitio")
+    if not ficha.get("ajustes") and old.get("ajustes"):
+        ficha["ajustes"] = {k: v for k, v in old["ajustes"].items() if k != "recorte" or same_field}
+    if same_photo and old.get("grabado"):
+        take(ficha, "grabado", old["grabado"])
+    if same_field:
+        if old.get("cielo") and ficha.get("coords") == old.get("coords"):
+            take(ficha, "cielo", old["cielo"])
+        if was.get("orig"):
+            take(new, "orig", was["orig"])
+    return dump(ficha) != before
+
+
+def prepare(pkg, ficha):
+    """Makes with preparar_dso.py the derived data the package still lacks. What cannot be made only closes its mode."""
+    parts = [p for p in ("grabado", "cielo", "pasos") if not ficha.get(p)]
+    if not parts:
+        return
+    print(f"{ficha['slug']}: preparo {', '.join(parts)}")
+    try:
+        import preparar_dso
+    except ImportError as ex:
+        print(f"  no se puede preparar aquí ({ex})")
+        return
+    preparar_dso.preparar(preparar_dso.Objeto(ficha, pkg, False), partes=parts)
+
+
+def ask_mode(ficha, texto, posibles, rec):
+    """The mode typed in the terminal, or None if there is nobody to ask."""
+    if not posibles or not (sys.stdin and sys.stdin.isatty()):
+        return None
+    print("\n" + texto)
+    num = {"1": "grabado", "2": "vuelo", "5": "relato", "6": "hoja"}
+    while True:
+        try:
+            r = input(f"  Modo ({', '.join(posibles)}; Intro = {rec}): ").strip().lower()
+        except EOFError:                            # NUL counts as a terminal on Windows, but nobody answers
+            return None
+        r = num.get(r, r) or rec
+        if r in posibles:
+            return r
+        print("  Ese no vale.")
+
+
+def settle_mode(pkg, ficha, data, check_only):
+    """None if the deep-sky package has a mode it admits; else the text of the question."""
+    find = lambda n: os.path.join(pkg, n)
+    old = next((o for o in data if o["slug"] == ficha["slug"]), None)
+    if check_only and old and old.get("modo") and not ficha.get("modo"):
+        print(f"{ficha['slug']}: al publicar se queda con el modo que tiene, «{old['modo']}»")
+        return None
+    if not check_only:
+        if old and old.get("kind") == "deep-sky":
+            inherit(pkg, ficha, old)
+        prepare(pkg, ficha)
+        write_ficha(pkg, ficha)
+    texto, posibles, rec = dso_modos.pregunta(ficha, data, find)
+    if ficha.get("modo") in posibles:
+        return None
+    if ficha.get("modo"):
+        texto = f"Pide el modo «{ficha['modo']}», pero {dso_modos.admite(ficha, find)[ficha['modo']]}.\n{texto}"
+    r = None if check_only else ask_mode(ficha, texto, posibles, rec)
+    if r is None:
+        return texto + (f"\n  Con su respuesta:  python tools/preparar_dso.py inbox/{ficha['slug']} --solo pasos --modo <modo>   y vuelve a publicar.")
+    items = [(k, v) for k, v in ficha.items() if k != "modo"]
+    ficha.clear()
+    for k, v in items:
+        ficha[k] = v
+        if k == "kind":
+            ficha["modo"] = r
+    write_ficha(pkg, ficha)
+    return None
 
 
 def read_obs():
@@ -223,7 +353,7 @@ def publish(check_only):
     data = read_obs()
     known = {o["slug"] for o in data}
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    ok, bad = [], []
+    ok, bad, wait = [], [], []
     for pkg in pkgs:
         try:
             ficha = json.load(open(os.path.join(pkg, "ficha.json"), encoding="utf-8"))
@@ -239,18 +369,29 @@ def publish(check_only):
                 dest = move_package(pkg, "_rechazados", stamp)
                 open(os.path.join(dest, "MOTIVO.txt"), "w", encoding="utf-8").write("\n".join(errors) + "\n")
             continue
+        if ficha["kind"] == "deep-sky":
+            texto = settle_mode(pkg, ficha, data + [f for _, f in ok if f["slug"] not in known], check_only)
+            if texto:
+                wait.append((name, texto))
+                continue
+            errors = validate(pkg, ficha, known, data)          # what was prepared or inherited is checked like the rest
+            if errors:
+                wait.append((name, "Lo preparado no pasa la validación: " + "; ".join(errors)))
+                continue
         ok.append((pkg, ficha))
 
     for name, errors in bad:
         print(f"RECHAZADO  {name}")
         for x in errors:
             print(f"    - {x}")
+    for name, texto in wait:
+        print(f"EN ESPERA  {name}  (sigue en inbox/)\nPREGUNTAR A NINO: {texto}")
     for pkg, ficha in ok:
         print(f"{'ACTUALIZA' if ficha['slug'] in known else 'NUEVA    '}  {ficha['slug']}")
     if check_only or not ok:
         if not check_only and bad:
             print("\nLos rechazados están en inbox/_rechazados/ con su MOTIVO.txt.")
-        return 1 if bad else 0
+        return PREGUNTAR if wait else 1 if bad else 0
 
     for pkg, ficha in ok:
         slug = ficha["slug"]
@@ -267,6 +408,10 @@ def publish(check_only):
             data.append(entry)
     open(OBS_JSON, "w", encoding="utf-8", newline="\n").write(dump(data))
 
+    for _, ficha in ok:                     # light copies (-m.webp, .webp, -800.jpg): the folder is new, so they are made again
+        r = subprocess.run([sys.executable, "-X", "utf8", "tools/miniaturas.py", "--solo", ficha["slug"]], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        if r.returncode:
+            print(f"AVISO: sin copias ligeras de {ficha['slug']} (la web usa los originales): {(r.stderr or r.stdout).strip()}")
     for script in BUILD:
         r = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         if r.returncode:
@@ -296,7 +441,7 @@ def publish(check_only):
         print(f"  {p}")
     print("\nRevisa en local (páginas de arriba). Si está bien:  python tools/publish_from_inbox.py --subir")
     print("Si no:  git checkout -- . && git clean -fd -- obs *.html   (el paquete sigue en inbox/_publicados/)")
-    return 0
+    return PREGUNTAR if wait else 0
 
 
 def upload():

@@ -62,8 +62,9 @@ def _num(v, lo, hi):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and lo <= v <= hi
 
 
-def errores_pasos(o):
-    """Problems of o['pasos'] (empty list = right). The joined steps must BE the story, character by character."""
+def errores_pasos(o, borrador=False):
+    """Problems of o['pasos'] (empty list = right). The joined steps must BE the story, character by character.
+    borrador: the titles may still be empty (the plate does not open in «relato» mode)."""
     pasos, e = o.get("pasos"), []
     if not isinstance(pasos, list) or not pasos:
         return ["no hay 'pasos'"]
@@ -78,7 +79,7 @@ def errores_pasos(o):
             d = p.get(lang)
             if not isinstance(d, dict) or not isinstance(d.get("p"), str) or not d["p"].strip():
                 e.append(f"paso {i}: falta el texto en '{lang}'")
-            elif not isinstance(d.get("t"), str) or not d["t"].strip():
+            elif not borrador and (not isinstance(d.get("t"), str) or not d["t"].strip()):
                 e.append(f"paso {i}: falta el título en '{lang}'")
         m = p.get("marca")
         if m is not None:

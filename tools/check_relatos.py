@@ -9,6 +9,8 @@ Por cada lámina que tiene relato en RELATOS.md comprueba, en la página ES gene
   4. cada llamada apunta a una referencia que existe; si hay [inf.], la nota que lo explica está en la página.
 Y en la página EN: mismo número de párrafos, mismas llamadas y mismos enlaces que la ES (el texto inglés no se compara:
 es traducción; ver propuestas-estetica/d4-investigacion/RELATOS-EN.md).
+Además, en obs/observaciones.json, por cada objeto de cielo profundo con «pasos»: unidos con un espacio son EXACTAMENTE su relato, en ES y
+en EN (ni una palabra perdida ni repetida), con foco y marca dentro de la foto; si la lámina abre en modo «relato», todos con título.
 
 Uso (desde la raíz del repo):
     python tools/check_relatos.py [--relatos <RELATOS.md>] [--dir <carpeta con las páginas>]
@@ -22,6 +24,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools", "atlas3"))
+import dso_modos  # noqa: E402
 RELATOS_DEFAULT = os.path.normpath(os.path.join(ROOT, "..", "propuestas-estetica", "d4-investigacion", "RELATOS.md"))
 CALL = re.compile(r"\s*\[((?:\d+|inf\.)(?:,\s*(?:\d+|inf\.))*)\]")
 URL = re.compile(r"https?://[^\s`]+")
@@ -124,6 +128,16 @@ def check(rel, pages_dir, obs):
     return fails
 
 
+def check_pasos(obs):
+    """[(slug, problem)] of the steps of the deep-sky plates, and how many plates were checked."""
+    fails, n = [], 0
+    for o in obs:
+        if o.get("kind") == "deep-sky" and (o.get("pasos") or o.get("modo") == "relato"):
+            n += 1
+            fails += [(o["slug"], e) for e in dso_modos.errores_pasos(o, borrador=o.get("modo") != "relato")]
+    return fails, n
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--relatos", default=RELATOS_DEFAULT)
@@ -146,7 +160,11 @@ def main():
     for slug, msg in fails:
         print(f"  - {slug}: {msg}")
     print(f"check_relatos: {len(rel) - len(bad)}/{len(rel)} láminas fieles a RELATOS.md" + (f", {len(fails)} diferencias" if fails else ""))
-    return 1 if fails else 0
+    pasos, n = check_pasos(obs)
+    for slug, msg in pasos:
+        print(f"  - pasos de {slug}: {msg}")
+    print(f"pasos: {n - len({s for s, _ in pasos})}/{n} láminas de cielo profundo con los pasos iguales a su relato")
+    return 1 if fails or pasos else 0
 
 
 if __name__ == "__main__":

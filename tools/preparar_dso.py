@@ -66,6 +66,14 @@ class Objeto:
         return m
 
 
+def leer(path):
+    """The photo in memory and the file closed: on Windows an open file would keep the package from being moved."""
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    with Image.open(path) as im:
+        return im.convert("RGB")
+
+
 def poner_tras(o, clave, valor, tras):
     """Sets o[clave]; if it is new, right after `tras`, so that the diff of the JSON stays readable."""
     if clave in o or tras not in o:
@@ -78,8 +86,6 @@ def poner_tras(o, clave, valor, tras):
 
 
 def hacer_fotos(ob, original, log):
-    from PIL import Image
-
     import dso_fotos as F
     m = ob.foto()
     aj = ob.o.get("ajustes") or {}
@@ -98,7 +104,7 @@ def hacer_fotos(ob, original, log):
         if rec[0] < 0 or rec[1] < 0 or rec[0] + rec[2] > im.width + 1 or rec[1] + rec[3] > im.height + 1:
             raise ValueError(f"'ajustes.recorte' {rec} se sale de la foto de {im.width}x{im.height}")
     elif viejo and os.path.isfile(viejo):
-        rec, dif = F.buscar_recorte(im, Image.open(viejo))
+        rec, dif = F.buscar_recorte(im, leer(viejo))
         if dif > 6:
             raise ValueError(f"el recorte publicado no se encuentra dentro del original (diferencia media {dif:.1f} de 255): ¿es la misma foto?")
         log(f"  fotos: el recorte que había está en {rec} del original (diferencia media {dif:.2f} de 255)")
@@ -124,11 +130,9 @@ def hacer_fotos(ob, original, log):
 
 
 def hacer_grabado(ob, log):
-    from PIL import Image
-
     import dso_grabado as D
     aj = (ob.o.get("ajustes") or {}).get("grabado")
-    ink = D.tinta(Image.open(ob.ruta(ob.foto()["src"])), aj)
+    ink = D.tinta(leer(ob.ruta(ob.foto()["src"])), aj)
     b = D.guardar(ink, os.path.join(ob.carpeta, "grabado.webp"))
     poner_tras(ob.o, "grabado", ob.valor("grabado.webp"), "media")
     ob.anotar("grabado.webp")
@@ -136,8 +140,6 @@ def hacer_grabado(ob, log):
 
 
 def hacer_cielo(ob, log):
-    from PIL import Image
-
     import dso_cielo as C
     import dso_fotos as F
     path = os.path.join(ob.carpeta, "cielo.json")
@@ -145,14 +147,14 @@ def hacer_cielo(ob, log):
         if not ob.o.get("coords"):
             raise C.SinSolucion("la ficha no tiene 'coords'")
         m = ob.foto()
-        full = Image.open(ob.ruta(m["full"]))
+        full = leer(ob.ruta(m["full"]))
         sol = C.resolver(full, *C.grados(ob.o["coords"]), log=log)
         rec = (ob.o.get("ajustes") or {}).get("recorte")
         if rec and m.get("orig"):
-            k = full.width / Image.open(ob.ruta(m["orig"])).width
+            k = full.width / leer(ob.ruta(m["orig"])).width
             crop = [v * k for v in rec]
         else:
-            crop, dif = F.buscar_recorte(full, Image.open(ob.ruta(m["src"])))
+            crop, dif = F.buscar_recorte(full, leer(ob.ruta(m["src"])))
             if dif > 6:
                 raise C.SinSolucion("el recorte no se encuentra dentro de la foto entera")
         c = C.cielo_json(sol, crop)

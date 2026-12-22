@@ -41,13 +41,13 @@ def grados(coords):
 
 
 def gaia(ra, dec, r, gmax, top):
-    """Brightest `top` stars of the cone: array (ra, dec, G), propagated by nobody (epoch 2016.0)."""
+    """Brightest `top` stars of the cone: array (ra, dec, G), epoch 2016.0 (no proper motion applied)."""
     q = (f"SELECT TOP {top} ra,dec,phot_g_mean_mag FROM gaiadr3.gaia_source WHERE phot_g_mean_mag<{gmax:g} AND "
          f"1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',{ra:.4f},{dec:.4f},{r:.4f})) ORDER BY phot_g_mean_mag")
     path = os.path.join(CACHE, "gaia-" + hashlib.sha1(q.encode()).hexdigest()[:16] + ".csv")
     if not os.path.isfile(path):
         data = urllib.parse.urlencode({"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q}).encode()
-        for espera in (5, 20, 60, 0):                        # the archive answers 503 now and then
+        for espera in (5, 20, 0):                        # the archive answers 503 now and then
             try:
                 with urllib.request.urlopen(urllib.request.Request(TAP, data), timeout=75) as f:
                     txt = f.read().decode("utf-8")
@@ -98,20 +98,24 @@ def detectar(im, n=1500, con_flujo=False):
     yy, xx = np.mgrid[-B:B + 1, -B:B + 1]
     rr = np.hypot(yy, xx)
     pad = np.pad(d, B, mode="reflect")
-    tallas = [(rr < 7, (rr > 11) & (rr < 14), rr < 11), (rr < 16, (rr > 23) & (rr < 28), rr < 22)]         # normal star, big saturated one
+    tallas = [(rr < 7, (rr > 11) & (rr < 14), rr < 11, (rr > 6) & (rr < 8), 180, 0),
+              (rr < 16, (rr > 23) & (rr < 28), rr < 22, (rr > 14) & (rr < 17), 700, 120)]         # normal star, big saturated one
     out = []
     for y, x in P:
         w = pad[y:y + 2 * B + 1, x:x + 2 * B + 1]
         top = np.median(w[rr < 1.6])
-        for nucleo, anillo, todo in tallas:
+        for nucleo, anillo, todo, cerca, area, minimo in tallas:
             ring = w[anillo]
-            if np.percentile(ring, 75) > 0.3 * top:         # sits on something bright: not an isolated star
+            # sits on something bright, or is a knot of a ridge (bright on two sides): not an isolated star
+            if top < minimo or np.percentile(ring, 75) > 0.3 * top or np.percentile(w[cerca], 88) > 0.5 * top:
                 continue
             q = np.clip(w - np.median(ring), 0, None)
             f = q[nucleo].sum()
             cx, cy = (q * xx)[nucleo].sum() / f, (q * yy)[nucleo].sum() / f
-            if np.hypot(cx, cy) < 3:
-                out.append((x + cx, y + cy, q[todo].sum()))
+            total = q[todo].sum()
+            # a star keeps its light together: on PK 164 the real ones spread over < 100 px, the knots of the shell over > 250
+            if np.hypot(cx, cy) < 3 and total < area * max(top - np.median(ring), 1):
+                out.append((x + cx, y + cy, total))
             break
     out = np.array(sorted(out, key=lambda t: -t[2])).reshape(-1, 3)
     return out[:n] if con_flujo else out[:n, :2]
@@ -181,6 +185,8 @@ def resolver(im, ra0, dec0, paridad=0, log=print):
         cat = gaia(ra0, dec0, r, g, 500)
         if len(cat) < 80:
             cat = gaia(ra0, dec0, r, g + 2, 500)
+        if len(cat) < MIN_CASADAS:
+            continue
         P = tangente(cat[:, 0], cat[:, 1], ra0, dec0)
         for nd_, nc in ((40, 60), (40, 120), (40, 250), (80, 250), (80, 500), (150, 500)):
             if nc > 60 and nc / 2 >= len(P):
@@ -192,7 +198,11 @@ def resolver(im, ra0, dec0, paridad=0, log=print):
             break
     if best[0] < 6:
         raise SinSolucion(f"ningún encaje con Gaia pasa de {best[0]} estrellas")
-    return refinar(det, best[1], ra0, dec0, W, H, log)
+    sol = refinar(det, best[1], ra0, dec0, W, H, log)
+    x, y = a_pixel(sol, ra0, dec0)[0]
+    if not (0 <= x <= W and 0 <= y <= H):
+        raise SinSolucion(f"la foto casa con el cielo, pero 'coords' cae fuera de ella ({x:.0f}, {y:.0f} px): ¿son las de este objeto?")
+    return sol
 
 
 def refinar(det, X, ra0, dec0, W, H, log=print):
@@ -228,7 +238,7 @@ def refinar(det, X, ra0, dec0, W, H, log=print):
     k = (dd < 3) & (cKDTree(q).query(det)[1][j] == np.arange(len(P)))
     J = X[:2].T
     cd = np.linalg.inv(J)
-    # the contract fixes the origin at the centre of the photo: X[2] is there up to a thousandth of px
+    # the contract fixes the origin at the centre of the photo; `descentre` says how far X[2] stayed from it, in px
     s = np.linalg.svd(cd)[1]
     esc = float(np.sqrt(abs(np.linalg.det(cd))) * 3600)
     dentro = (q[:, 0] > 0) & (q[:, 1] > 0) & (q[:, 0] < W) & (q[:, 1] < H)
