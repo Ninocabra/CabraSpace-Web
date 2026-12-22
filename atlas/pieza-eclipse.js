@@ -49,12 +49,16 @@
   [].forEach.call(D.styleSheets, function (sh) {
     var rules; try { rules = sh.cssRules; } catch (e) { return; }      // web fonts, another domain
     [].forEach.call(rules, function (r) {
-      var m = TOK[r.selectorText]; if (!m) return;
-      ALL.forEach(function (k) { var v = r.style.getPropertyValue(k); if (v) m[k] = rgba(v); });
+      // one of a list counts too: «:root, body.papel :is(…)» is where atlas2-marco.css writes the carbon colours
+      (r.selectorText || '').split(',').forEach(function (one) {
+        var m = TOK[one.trim()]; if (!m) return;
+        ALL.forEach(function (k) { var v = r.style.getPropertyValue(k); if (v) m[k] = rgba(v); });
+      });
     });
   });
   function mode(name) { var o = {}; ALL.forEach(function (k) { o[k] = (TOK[name] || {})[k] || TOK[':root'][k]; }); return o; }
   var PAPER = mode('body.papel'), CARBON = mode(':root'), NIGHT = mode('body.night-vision');
+  if (ALL.some(function (k) { return !CARBON[k]; })) { R.classList.remove('ecl-on'); return; }      // a colour is missing: the plain plate, never half a scene
   function lum(c) { var f = function (v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }
   function blend(a, b, t) { return a.map(function (v, i) { return mix(v, b[i], t); }); }
   function css(c) { var n = c.slice(0, 3).map(Math.round); return c[3] < 1 ? 'rgba(' + n + ',' + c[3].toFixed(3) + ')' : 'rgb(' + n + ')'; }

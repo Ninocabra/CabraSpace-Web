@@ -47,7 +47,7 @@
   .ecl-h b i.dp { width: .28em; }
   .ecl-f { max-width: 380px; min-height: 3.1em; margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--tx); }
   .ecl-mando { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
-  .ecl-ver { min-width: 158px; border-color: var(--t3); }
+  .ecl-ver { min-width: 158px; border-color: var(--t2); color: var(--tx); }
   .ecl-salta { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: var(--tx); text-decoration: underline; text-decoration-color: var(--c2); text-underline-offset: 4px; }
   .ecl-mando:has(:focus-visible) { opacity: 1 !important; pointer-events: auto !important; }
 

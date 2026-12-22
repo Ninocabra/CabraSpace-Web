@@ -10,8 +10,8 @@
 .gab { --gab-luz: var(--gold2); }
 .gab[hidden] { display: none; }
 .gab-cruce { --gab-luz: var(--gold2); }
-/* en papel la estrella va sobre la cartulina oscura (--mat), con la luz del propio papel */
-body.papel :is(.gab, .gab-cruce) { --gab-luz: color-mix(in srgb, var(--ink) 84%, var(--gold)); }
+/* dentro del marco el oro es siempre el claro (la isla de carbon de atlas2-marco.css), tambien en papel: la estrella brilla igual en los dos */
+.gab-s { --gab-luz: var(--gold2); }
 
 /* ---------------------------------------------------------------- 1. cabecera, mandos y leyenda */
 .gab-cab { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px clamp(28px, 4vw, 56px); align-items: end; }

@@ -42,7 +42,7 @@
    cupulas y semaforos estan calibrados sobre negro). El segundo selector devuelve a esos contenedores los colores de :root; los colores se
    escriben una sola vez. Panel de Astro Forecast · CabraSpace Web · las dos tarjetas de AutoGHS · el simulador de PixelMath-teca · la lupa · y lo
    que va escrito encima de una foto o de un video. Un sitio nuevo se anade a la lista (sale tres veces en esta hoja). */
-:root, body.papel :is(.aw-panel, .piw-container, .piw-toast, .simulator-card, aside.library-card, .lupa, .lam-marco > *, .fd-anim-bt, .yt, .play-icon-overlay) {
+:root, body.papel :is(.aw-panel, .piw-container, .piw-toast, .simulator-card, aside.library-card, .lupa, .lam-marco > *, .gab-s, .fd-anim-bt, .yt, .play-icon-overlay) {
   --bg: #110d09; --s1: #1b140e; --s2: #281d14; --line: #3d2e1f;
   --tx: #fbf2e0; --t2: #d0c1a5; --t3: #a3957b;
   --gold: #e5b53f; --gold2: #f3d27e; --ver: #e0603f; --ink: #1a1204;
@@ -110,7 +110,7 @@ body.papel {
   --pozo: var(--s1); --sombra: rgba(67, 50, 31, .2); --claro: var(--tx);   /* fondos casi negros, sombras, texto claro */
   --verde: #2c6233; --azul: #1f557c; --rojo: var(--ver);
 }
-body.papel :is(.aw-panel, .piw-container, .piw-toast, .simulator-card, aside.library-card, .lupa, .lam-marco > *, .fd-anim-bt, .yt, .play-icon-overlay) {
+body.papel :is(.aw-panel, .piw-container, .piw-toast, .simulator-card, aside.library-card, .lupa, .lam-marco > *, .gab-s, .fd-anim-bt, .yt, .play-icon-overlay) {
   color-scheme: normal;
   --oro-rgb: initial; --velo-rgb: initial; --pozo: initial; --sombra: initial; --claro: initial; --verde: initial; --azul: initial; --rojo: initial;
 }
@@ -132,7 +132,7 @@ body.papel :is(.aw-panel, .piw-container, .piw-toast, .simulator-card, aside.lib
    - EFECTO DE NOCHE EN LAS HERRAMIENTAS: index.css:1306-1325 tenia --text-muted #660000 (1,6:1, ilegible) y
      --text-secondary #b30000 (2,9:1); ahora siguen a --t3/--t2 de la penumbra (3,2 y 3,5:1). De dia, nada cambia.
    Cuando ninguna pagina ni herramienta use ya un nombre viejo, se borra su linea (F6). */
-:root, body.papel :is(.aw-panel, .piw-container, .piw-toast, .simulator-card, aside.library-card, .lupa, .lam-marco > *, .fd-anim-bt, .yt, .play-icon-overlay) {
+:root, body.papel :is(.aw-panel, .piw-container, .piw-toast, .simulator-card, aside.library-card, .lupa, .lam-marco > *, .gab-s, .fd-anim-bt, .yt, .play-icon-overlay) {
   --glow: rgba(196, 110, 42, .26);
   --bg-color: var(--bg); --bg-card: var(--s1); --bg-card-hover: var(--s2);
   --gold-primary: var(--gold); --gold-secondary: #c9982a; --gold-light: var(--gold2); --gold-dark: #2a1f0c;
