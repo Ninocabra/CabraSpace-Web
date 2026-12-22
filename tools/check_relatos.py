@@ -63,6 +63,8 @@ def page_of(o, lang):
 def parse_page(path):
     t = open(path, encoding="utf-8").read()
     m = re.search(r'<div class="prosa relato">(.*?)</div>', t, re.S)
+    steps = None if m else re.search(r'<ol class="prosa relato rel-pasos">(.*?)</ol>', t, re.S)      # mode «relato» (Atlas III): the story, split in steps
+    m = m or steps
     paras = re.findall(r"<p>(.*?)</p>", m.group(1), re.S) if m else []
     text, calls = [], []
     for p in paras:
@@ -70,12 +72,14 @@ def parse_page(path):
             calls.append([html.unescape(norm(re.sub(r"<[^>]+>", "", a))) for a in re.findall(r"<a\b[^>]*>.*?</a>", sup, re.S)])
         plain = re.sub(r'<sup class="cita">.*?</sup>', "", p, flags=re.S)
         text.append(norm(html.unescape(re.sub(r"<[^>]+>", "", plain))))
+    if steps:
+        text = [norm(" ".join(text))]
     refs = {}
     sec = re.search(r'<section class="refs".*?</section>', t, re.S)
     if sec:
         for li in re.finditer(r'<li id="ref-(\d+)">(.*?)</li>', sec.group(0), re.S):
             refs[int(li.group(1))] = [html.unescape(h) for h in re.findall(r'<a href="([^"]+)"', li.group(2))]
-    return {"text": text, "calls": calls, "refs": refs, "has_inf_note": 'id="nota-inf"' in t, "found": bool(m)}
+    return {"text": text, "calls": calls, "refs": refs, "has_inf_note": 'id="nota-inf"' in t, "found": bool(m), "steps": bool(steps)}
 
 
 def check(rel, pages_dir, obs):
@@ -94,7 +98,9 @@ def check(rel, pages_dir, obs):
         if not es["found"]:
             fails.append((slug, "la página ES no lleva relato"))
             continue
-        # 1. text
+        # 1. text (a plate in steps has other paragraph breaks: the whole story is compared as one)
+        if es["steps"]:
+            r = dict(r, text=[norm(" ".join(r["text"]))])
         if len(es["text"]) != len(r["text"]):
             fails.append((slug, f"{len(es['text'])} párrafos en la página, {len(r['text'])} en RELATOS"))
         for i, (a, b) in enumerate(zip(es["text"], r["text"]), 1):

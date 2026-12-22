@@ -1,0 +1,36 @@
+/* CabraSpace · Atlas III — the story beside the photo (mode «relato»). Markup: tools/atlas3/cielo_pagina.py; pieza-cielo-relato.js moves
+   the framing and turns on the mark of the step being read. The photo stays by CSS (sticky), so it also stays without JavaScript.
+   Marks are drawn ON the photograph, which is dark in the three modes: --sobre is the light colour of each one. */
+.rel { --sobre: var(--gold2); --rel-h: 44svh; position: relative; }
+body.papel .rel { --sobre: var(--ink); }
+.cielo .rel-f { position: sticky; top: 0; z-index: 2; margin: 0 calc(-1 * var(--gx)) 48svh; background: var(--bg); border-bottom: 1px solid var(--line); }
+.cielo .rel-f .lam-marco { position: relative; display: block; height: var(--rel-h); padding: 0; border: 0; overflow: hidden; background: var(--mat); }
+.cielo .rel-f .lam-marco img { width: 100%; height: 100%; object-fit: cover; outline: 0; }
+.rel-mv { position: absolute; inset: 0; display: block; transform-origin: 0 0; }
+.rel-mv svg { display: none; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--sobre); }
+.rel-mv svg * { stroke-width: calc(2px / var(--z, 1)); stroke-dasharray: calc(7px / var(--z, 1)) calc(6px / var(--z, 1)); vector-effect: non-scaling-stroke; }
+.rel-mv svg path { stroke-dasharray: none; }
+.rel.is-rel .rel-mv { inset: auto; left: 0; top: 0; transition: transform 1.1s var(--ease); }
+.rel.is-rel .rel-mv svg { display: block; }
+.rel-mv g { opacity: 0; transition: opacity .5s .25s; }
+.rel-mv g.on { opacity: 1; }
+.rel-f .fig-pie { display: none; }
+/* The photo lets go 48svh before the end of the box: the last step is never slid under it. The steps take that margin back. */
+.cielo .rel-pasos { max-width: 38em; margin: -48svh auto 0; }
+.rel-pasos li { padding: 26px 0; }
+.rel-pasos li + li { border-top: 1px dotted var(--pt); }
+.rel-pasos h2 { margin-bottom: 10px; font: 400 clamp(24px, 2vw, 34px)/1.15 var(--f-disp); color: var(--tx); transition: color .4s; }
+.rel-pasos p { transition: color .4s; }
+.rel.is-rel .rel-pasos li:not(.on) :is(h2, p) { color: var(--t3); }
+.rel.is-rel .rel-pasos li.on p { color: var(--tx); }
+
+@media (min-width: 1000px) {
+  .rel { --rel-h: min(82svh, 900px); display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); gap: 0 clamp(36px, 4vw, 72px); }
+  .cielo .rel-f { top: max(16px, calc((100svh - var(--rel-h)) / 2)); align-self: start; margin: 0; padding: 0; max-width: none; border: 0; background: none; }
+  .cielo .rel-pasos { margin: 0; }
+  .rel-pasos li { display: flex; flex-direction: column; justify-content: center; min-height: 58svh; }
+  .rel-pasos li:first-child { min-height: var(--rel-h); }
+  .rel-pasos li:last-child { min-height: var(--rel-h); }
+  .rel-pasos li + li { border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .rel.is-rel .rel-mv, .rel-mv g, .rel-pasos :is(h2, p) { transition: none; } }
