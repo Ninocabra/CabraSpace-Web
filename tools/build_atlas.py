@@ -43,6 +43,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atlas3 import transitos  # noqa: E402  (the cabinet of transits: obs/<slug>/curva.json)
 
 from atlas3 import bitacora as bit  # noqa: E402
+from atlas3 import eclipse as a3_eclipse  # noqa: E402  (the plate of an eclipse opens with its scene)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://cabraspace.com"
@@ -1769,23 +1770,31 @@ def build_obs_page(o, obs, lang):
                  if downloads else "")
     refs = refs_block(story, lang) if paras else ""
     cruce = transitos.cruce(ROOT, o, lang)          # Atlas III: the transit to scale, over its ficha (only with a curva.json)
-    body = f"""
+    head = f"""{ruta}
+      {cartela(f"Tabula II <i>·</i> {lam}", esc(sub))}
+      <h1 class="tit-1">{title_h1(o, lang)}</h1>"""
+    scene = a3_eclipse.has_scene(o)          # Atlas III: the plate of an eclipse opens with its scene (tools/atlas3/eclipse.py)
+    if scene:                                # the corona is screens below the fold: no hero to pair with its thumbnail, and it loads when near
+        main_fig = main_fig.replace(f' data-vt="{o["slug"]}"', "", 1).replace(' fetchpriority="high"', ' loading="lazy"', 1)
+        opening = a3_eclipse.scene_block(o, lang, head, esc(desc), img_size)
+    else:
+        opening = f"""
 <div class="wrap">
   <div class="pag-cab">
     <div class="pag-tx">
-      {ruta}
-      {cartela(f"Tabula II <i>·</i> {lam}", esc(sub))}
-      <h1 class="tit-1">{title_h1(o, lang)}</h1>
+      {head}
       <p class="entradilla">{esc(desc)}</p>
     </div>
   </div>
-</div>
+</div>"""
+    body = f"""{opening}
 {FILETE}
 
 <section class="sec">
   <div class="wrap">
     {main_fig}
     {phases_block(o, lang)}
+    {a3_eclipse.scene_note(o, lang) if scene else ""}
     <div class="duo det">
       {col_html}<div class="panel">
         {cruce}<span class="caps">{T("Ficha técnica", "Technical details")(lang)}</span>
@@ -1818,6 +1827,9 @@ def build_obs_page(o, obs, lang):
     if modo:
         head, modo_js = cielo_pagina.recursos(ATLAS, modo)
         lupa, attrs = lupa + modo_js, f' class="cielo cielo--{modo}"' + attrs
+    if scene:                                # its script goes first: it moves the phases above the corona before the lupa reads the page
+        head, scene_js = a3_eclipse.head_and_js(pieza)
+        lupa = scene_js.lstrip("\n") + "\n" + lupa
     return page(lang, obs_page(o), f"{title} · CabraSpace", meta, body, og_image=og, extra_head=head, extra_js=lupa, interior="a2", main_extra=attrs)
 
 

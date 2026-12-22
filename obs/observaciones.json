@@ -2880,6 +2880,84 @@
     "video_s": 47.5
    }
   ],
+  "scene": {
+   "contacts": {
+    "c1": "17:36:40",
+    "c2": "18:30:31",
+    "c3": "18:32:11",
+    "c4": "19:22:45"
+   },
+   "contacts_source": {
+    "c1": "IGN, tabla por municipios (https://eclipses.ign.es/eclipse-total-sol-de-12-de-agosto-2026.html, consultada el 22-12-2026): «Inicio eclipse» 19:36:41 en Fortanete y 19:36:39 en Villarroya de los Pinares, hora peninsular",
+    "c2_c3": "Los de facts_display «Totalidad» (IGN). La tabla del IGN consultada el 22-12-2026 da 20:30:38 y 20:32:18 en los dos municipios: 7 s más tarde, la misma duración",
+    "c4": "CALCULADO, no observable: tools/atlas3/contactos_eclipse.py --lat 40.505 --lon -0.522 --height 1350. El Sol se pone antes (IGN: 21:03:52 en Fortanete), por eso la tabla del IGN no lo da"
+   },
+   "start": "17:37:38",
+   "end": "18:51:00",
+   "moon": {
+    "ratio": 1.033,
+    "contact_deg": [
+     337.3,
+     343.3,
+     152.8,
+     160.3
+    ],
+    "source": "tools/atlas3/contactos_eclipse.py (mismos parámetros): grados en sentido antihorario desde la derecha, con el cenit arriba, en C1, C2, C3 y C4. Contraste con fase-2..13.jpg ajustando dos círculos: la Luna está a 339-342 grados antes y a 159-162 después, a 1,48 radios solares a las 17:52 (cálculo: 1,475)"
+   },
+   "disc": {
+    "src": "obs/eclipse-2026/fase-1.jpg",
+    "r": 0.4
+   },
+   "corona": {
+    "src": "obs/eclipse-2026/corona.jpg",
+    "large": "obs/eclipse-2026/corona-4k.jpg",
+    "cx": 0.4829,
+    "cy": 0.6289,
+    "r": 0.0668,
+    "source": "centro y radio de la Luna en corona.jpg, medidos sobre el fichero, en fracción del ancho (cx, r) y del alto (cy)"
+   },
+   "lines": [
+    {
+     "t": "17:36",
+     "es": "Primer contacto. La Vespera hace su primera fotografía a las 17:37:38.",
+     "en": "First contact. The Vespera takes its first photograph at 17:37:38."
+    },
+    {
+     "t": "17:41",
+     "es": "La Luna entra por abajo a la derecha. {n} % del Sol cubierto.",
+     "en": "The Moon comes in from the lower right. {n}% of the Sun covered."
+    },
+    {
+     "t": "18:25",
+     "es": "Queda un hilo de Sol, a la izquierda. {n} % cubierto.",
+     "en": "A thread of Sun is left, on the left. {n}% covered."
+    },
+    {
+     "t": "18:30:31",
+     "es": "Totalidad: 1 min 40 s, con el Sol a 5° sobre el horizonte.",
+     "en": "Totality: 1 min 40 s, with the Sun 5° above the horizon."
+    },
+    {
+     "t": "18:32:11",
+     "es": "El creciente reaparece por el otro lado. {n} % cubierto.",
+     "en": "The crescent comes back on the other side. {n}% covered."
+    },
+    {
+     "t": "18:44",
+     "es": "El Sol baja hacia el horizonte. {n} % cubierto.",
+     "en": "The Sun sinks towards the horizon. {n}% covered."
+    },
+    {
+     "t": "18:50",
+     "es": "El Sol se pone hacia las 18:51, todavía eclipsado.",
+     "en": "The Sun sets at about 18:51, still eclipsed."
+    }
+   ],
+   "note": {
+    "es": "En la escena, el disco del Sol es mi primera fotografía (17:37:38 UTC) y la corona, la foto de la Fig. 1. La Luna está dibujada a escala y su posición entre contactos es una interpolación: primer contacto a las 17:36:40 y totalidad de 18:30:31 a 18:32:11 UTC (IGN); cuarto contacto, calculado, a las 19:22:45, con el Sol ya puesto. El porcentaje cubierto sale de esa geometría. El tiempo no avanza a ritmo constante: la totalidad se recorre más despacio.",
+    "en": "In the scene, the Sun's disc is my first photograph (17:37:38 UTC) and the corona is the one in Fig. 1. The Moon is drawn to scale and its position between contacts is an interpolation: first contact at 17:36:40 and totality from 18:30:31 to 18:32:11 UTC (IGN); fourth contact, computed, at 19:22:45, with the Sun already down. The covered percentage comes from that geometry. Time does not run at a constant rate: totality is crossed more slowly."
+   }
+  },
   "facts_display": {
    "es": [
     [
