@@ -83,6 +83,21 @@ body.night-vision {
   --pt: rgba(180, 36, 27, .34);
 }
 
+/* Modo PAPEL (Atlas III, 22-XII-2026): tinta sobre papel, para leer de dia. Mismos tokens, otros valores; quien lo pone y cuando,
+   atlas/tema.js. Los tres modos son body.papel · (nada) = carbon · body.night-vision = noche; nunca dos a la vez.
+   --mat es la cartulina oscura donde se montan las FOTOGRAFIAS en cualquier modo (sobre papel claro una foto del cielo pierde). */
+:root { --mat: #17110b; }
+body.night-vision { --mat: var(--bg); }
+body.papel {
+  color-scheme: light;
+  --bg: #f1e7d0; --s1: #e9dcc0; --s2: #dfcfae; --line: #b9a27a;
+  --tx: #21160c; --t2: #43321f; --t3: #65513a;
+  --gold: #7a4d06; --gold2: #643e03; --ver: #a5331a; --ink: #fff8e8;
+  --bg-rgb: 241, 231, 208;
+  --c: rgba(122, 77, 6, .55); --cb: rgba(122, 77, 6, .4); --c2: rgba(122, 77, 6, .28);
+  --pt: rgba(101, 81, 58, .4);
+}
+
 /* ---------------------------------------------------------------- 2. variables heredadas
    Las herramientas (astroweather.css, autoghs, pixelmath, cabraspace-imaging-workflow, tools.css) y los
    style="" de las paginas generadas por tools/build_atlas.py usan los nombres de index.css / Atlas I.
@@ -117,6 +132,14 @@ body.night-vision {
   --gold-glow: rgba(196, 33, 22, .15); --gold-border: rgba(196, 33, 22, .25); --gold-border-muted: rgba(196, 33, 22, .10);
   --text-primary: var(--tx); --text-secondary: var(--t2); --text-muted: var(--t3);
   --border-color: var(--line); --border-hover: #3a0808;
+}
+body.papel {
+  --glow: rgba(196, 110, 42, .16);
+  --bg-color: var(--bg); --bg-card: var(--s1); --bg-card-hover: var(--s2);
+  --gold-primary: var(--gold); --gold-secondary: #8a5a0c; --gold-light: var(--gold2); --gold-dark: #e2d2ab;
+  --gold-glow: rgba(122, 77, 6, .12); --gold-border: rgba(122, 77, 6, .3); --gold-border-muted: rgba(122, 77, 6, .14);
+  --text-primary: var(--tx); --text-secondary: var(--t2); --text-muted: var(--t3);
+  --border-color: var(--line); --border-hover: #94794c;
 }
 
 /* ---------------------------------------------------------------- 3. hoja y orla

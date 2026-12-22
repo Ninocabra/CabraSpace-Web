@@ -97,6 +97,7 @@ import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the 
 A2_ASSET_V = "20261204e"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
 NOTAS_V = "20261203c"            # ?v= of atlas/notas.js (G9; its styles are atlas2.css §20: sync_nav VERSION)
 LUPA_V = "20261213a"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
+A3_V = "20261222a"              # ?v= of the Atlas III pieces (atlas/pieza-*.css / .js), linked only by the pages that use them
 A2_FONTS = ('\n  <link rel="preconnect" href="https://fonts.googleapis.com">'
             '\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;'
@@ -237,6 +238,14 @@ def page(lang, base, title, desc, body, og_image=None, extra_head="", extra_js="
 </body>
 </html>
 """
+
+
+def pieza(name, css=True, js=True):
+    """(extra_head, extra_js) of an Atlas III piece: atlas/pieza-<name>.css and .js, only on the pages that ask for it. The sheet goes
+    after atlas2.css (page() writes extra_head there) and the script is deferred. ?v= is A3_V for every piece."""
+    head = f'\n  <link rel="stylesheet" href="atlas/pieza-{name}.css?v={A3_V}">' if css else ""
+    tag = f'\n  <script src="atlas/pieza-{name}.js?v={A3_V}" defer></script>' if js else ""
+    return head, tag
 
 
 # ---------------------------------------------------------------- media sizes (stdlib: width/height attributes)
