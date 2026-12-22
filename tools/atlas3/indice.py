@@ -15,6 +15,8 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 
+from atlas3 import bitacora
+
 JS_STR = r"'((?:[^'\\]|\\.)*)'"
 FORMULA_RE = re.compile(r"^\s*\{ id: '([^']+)', name: " + JS_STR + r", category: " + JS_STR + r", description: " + JS_STR, re.M)
 VIDEO_RE = re.compile(r'<div class="feature-card clean-video-card">.*?<a href="(https://[^"]+)".*?<span class="card-category"[^>]*>(.*?)</span>'
@@ -115,7 +117,7 @@ def topics(b, D, lang, n=8):
     for d in D:
         add(d["s"], d["t"], d["x"])
     for sec, name in (("eq", "equipamiento.json"), ("so", "novedades.json"), ("cu", "youtube_courses.json")):
-        for x in b.load_json_list(name):
+        for x in bitacora.load(name):
             add(sec, x.get("title_" + lang) or "", x.get("summary_" + lang) or "")
             tags.update(fold(g).strip() for g in x.get("tags") or [])
     with open(os.path.join(b.ROOT, "fragments_data.json"), encoding="utf-8") as f:
