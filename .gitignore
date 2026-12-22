@@ -31,3 +31,7 @@ Rediseño análisis astronómico/
 
 # Publicador: buzón de paquetes (no se sube; lo lee tools/publish_from_inbox.py)
 inbox/
+
+# Borradores para elegir, y la carpeta de originales de cada maquina
+borrador-*
+tools/atlas3/fichas.local.json

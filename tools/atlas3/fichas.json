@@ -1,0 +1,72 @@
+{
+  "_como_se_usa": [
+    "Qué imagen va en cada ficha de herramienta (portada y Herramientas web).",
+    "Para cambiar una: pon otra letra en «elegida» y ejecuta  python tools/atlas3/fichas.py  y luego la cadena de siempre (build_atlas, sync_nav, seo_inject).",
+    "Para añadir una candidata: otra letra con su ruta, su encuadre y su texto alternativo.",
+    "encuadre = [centro x, centro y, ancho], en fracción de la imagen (0 a 1). El alto sale de la proporción de la ficha.",
+    "Rutas: relativas a la web, o «nerpio:…», que cuelga de la carpeta de originales escrita en tools/atlas3/fichas.local.json (no se sube): {\"nerpio\": \"X:\\\\...\"}."
+  ],
+  "10.1": {
+    "herramienta": "CabraPlanes", "sitio": "imagen", "tipo": "disco", "elegida": "a",
+    "candidatas": {
+      "a": {"nombre": "El Sol, casi entero, con manchas (fase 1 del eclipse)", "ruta": "obs/eclipse-2026/fase-1.jpg", "encuadre": [0.5, 0.5, 1], "disco": [0.5, 0.5, 0.404],
+            "alt": {"es": "El Sol con varias manchas, fotografiado el 12 de agosto de 2026", "en": "The Sun with several sunspots, photographed on 12 August 2026"}},
+      "b": {"nombre": "El Sol mordido (fase 3)", "ruta": "obs/eclipse-2026/fase-3.jpg", "encuadre": [0.5, 0.5, 1], "disco": [0.5, 0.5, 0.404],
+            "alt": {"es": "El Sol parcialmente eclipsado, el 12 de agosto de 2026", "en": "The partially eclipsed Sun on 12 August 2026"}},
+      "c": {"nombre": "El Sol en creciente (fase 5)", "ruta": "obs/eclipse-2026/fase-5.jpg", "encuadre": [0.5, 0.5, 1], "disco": [0.5, 0.5, 0.404],
+            "alt": {"es": "El Sol en creciente fino durante el eclipse del 12 de agosto de 2026", "en": "The Sun as a thin crescent during the eclipse of 12 August 2026"}},
+      "d": {"nombre": "La totalidad (fase 7)", "ruta": "obs/eclipse-2026/fase-7.jpg", "encuadre": [0.5, 0.5, 1], "disco": [0.503, 0.503, 0.302],
+            "alt": {"es": "La Luna delante del Sol en la totalidad del 12 de agosto de 2026", "en": "The Moon in front of the Sun at totality, 12 August 2026"}}
+    }
+  },
+  "10.2": {
+    "herramienta": "CabraSpace Web", "sitio": "antes y después", "tipo": "par", "elegida": "a",
+    "candidatas": {
+      "a": {"nombre": "Abell 39 en SHO", "objeto": "Abell 39", "ruta": "nerpio:Abell 39/WBPP/master/masterLight_BIN-1_6248x4176_EXPOSURE-180.00s_FILTER-{}_mono_autocrop.xisf", "canales": ["S", "H", "O"], "encuadre": [0.478, 0.5, 0.3], "receta": {"grado": 3, "iters": 8},
+            "alt": {"es": "La nebulosa Abell 39 recién apilada y ya procesada en CabraSpace Web", "en": "The nebula Abell 39 freshly stacked and after processing in CabraSpace Web"}},
+      "b": {"nombre": "PK 164+31.1 en SHO", "objeto": "PK 164+31.1", "ruta": "nerpio:PK 164+31.1/WBPP2/master/masterLight_BIN-1_6248x4176_EXPOSURE-180.00s_FILTER-{}_mono_autocrop.xisf", "canales": ["S", "H", "O"], "encuadre": [0.467, 0.545, 0.34], "receta": {"grado": 3, "iters": 10},
+            "alt": {"es": "La nebulosa PK 164+31.1 recién apilada y ya procesada en CabraSpace Web", "en": "The nebula PK 164+31.1 freshly stacked and after processing in CabraSpace Web"}},
+      "c": {"nombre": "M82 en color", "objeto": "M82", "ruta": "nerpio:M82/WBPP2/master/masterLight_BIN-1_6248x4176_EXPOSURE-60.00s_FILTER-{}_mono.xisf", "canales": ["R", "G", "B"], "encuadre": [0.53, 0.635, 0.5], "receta": {"grado": 2, "iters": 8},
+            "alt": {"es": "La galaxia M82 recién apilada y ya procesada en CabraSpace Web", "en": "The galaxy M82 freshly stacked and after processing in CabraSpace Web"}},
+      "d": {"nombre": "Abell 39 en color natural", "objeto": "Abell 39", "ruta": "nerpio:Abell 39/WBPP/master/masterLight_BIN-1_6248x4176_EXPOSURE-30.00s_FILTER-{}_mono_autocrop.xisf", "canales": ["R", "G", "B"], "encuadre": [0.478, 0.5, 0.3], "receta": {"grado": 3, "iters": 8},
+            "alt": {"es": "La nebulosa Abell 39 recién apilada y ya procesada en CabraSpace Web", "en": "The nebula Abell 39 freshly stacked and after processing in CabraSpace Web"}}
+    }
+  },
+  "10.4": {
+    "herramienta": "AutoGHS", "sitio": "máster lineal", "tipo": "lineal", "elegida": "a",
+    "candidatas": {
+      "a": {"nombre": "M82, máster lineal en color", "objeto": "M82", "ruta": "nerpio:M82/WBPP2/master/masterLight_BIN-1_6248x4176_EXPOSURE-60.00s_FILTER-{}_mono.xisf", "canales": ["R", "G", "B"], "encuadre": [0.53, 0.625, 0.36],
+            "alt": {"es": "La galaxia M82, del máster lineal a la imagen", "en": "The galaxy M82, from the linear master to the image"}},
+      "b": {"nombre": "M82 con el hidrógeno en rojo (H, G, B)", "objeto": "M82", "ruta": "nerpio:M82/WBPP2/master/masterLight_BIN-1_6248x4176_EXPOSURE-{}_mono.xisf", "canales": ["180.00s_FILTER-H", "60.00s_FILTER-G", "60.00s_FILTER-B"], "encuadre": [0.53, 0.625, 0.36],
+            "alt": {"es": "La galaxia M82 con el hidrógeno en rojo, del máster lineal a la imagen", "en": "The galaxy M82 with hydrogen in red, from the linear master to the image"}},
+      "c": {"nombre": "PK 164+31.1 (H, O, O)", "objeto": "PK 164+31.1", "ruta": "nerpio:PK 164+31.1/WBPP2/master/masterLight_BIN-1_6248x4176_EXPOSURE-180.00s_FILTER-{}_mono_autocrop.xisf", "canales": ["H", "O", "O"], "encuadre": [0.467, 0.545, 0.3],
+            "alt": {"es": "La nebulosa PK 164+31.1, del máster lineal a la imagen", "en": "The nebula PK 164+31.1, from the linear master to the image"}},
+      "d": {"nombre": "Abell 39 en color natural", "objeto": "Abell 39", "ruta": "nerpio:Abell 39/WBPP/master/masterLight_BIN-1_6248x4176_EXPOSURE-30.00s_FILTER-{}_mono_autocrop.xisf", "canales": ["R", "G", "B"], "encuadre": [0.478, 0.5, 0.26],
+            "alt": {"es": "La nebulosa Abell 39, del máster lineal a la imagen", "en": "The nebula Abell 39, from the linear master to the image"}}
+    }
+  },
+  "10.5": {
+    "herramienta": "Contaminación lumínica", "sitio": "zona del cielo", "tipo": "cielo", "elegida": "a",
+    "candidatas": {
+      "a": {"nombre": "La Osa Mayor", "centro": [178, 54], "ancho": 74, "zona": {"es": "la Osa Mayor", "en": "the Great Bear"},
+            "lineas": [["Eta UMa", "Zet UMa", "Eps UMa", "Del UMa", "Alp UMa", "Bet UMa", "Gam UMa", "Del UMa"]]},
+      "b": {"nombre": "Orión", "centro": [84, 2], "ancho": 70, "zona": {"es": "Orión", "en": "Orion"},
+            "lineas": [["Alp Ori", "Gam Ori", "Del Ori", "Eps Ori", "Zet Ori", "Alp Ori"], ["Del Ori", "Bet Ori", "Kap Ori", "Zet Ori"]]},
+      "c": {"nombre": "El Cisne y la Lira", "centro": [300, 38], "ancho": 70, "zona": {"es": "el Cisne y la Lira", "en": "the Swan and the Lyre"},
+            "lineas": [["Alp Cyg", "Gam Cyg", "Bet1Cyg"], ["Del Cyg", "Gam Cyg", "Eps Cyg", "Zet Cyg"]]}
+    }
+  },
+  "10.6": {
+    "herramienta": "PixelMath-teca", "sitio": "canales SII, Ha y OIII", "tipo": "canales", "elegida": "a",
+    "candidatas": {
+      "a": {"nombre": "PK 164+31.1", "objeto": "PK 164+31.1", "ruta": "nerpio:PK 164+31.1/PM2/PiMagic-PK_164_31_1-2026-04-24-14-54-53/PiMagic/Previews/Final_Preview_PK_164_31_1_{}.jpg", "canales": ["SII", "Ha", "OIII"], "encuadre": [0.467, 0.542, 0.2],
+            "alt": {"es": "La nebulosa PK 164+31.1", "en": "The nebula PK 164+31.1"}},
+      "b": {"nombre": "PK 164+31.1 sin estrellas", "objeto": "PK 164+31.1", "ruta": "nerpio:PK 164+31.1/PM2/PiMagic-PK_164_31_1-2026-04-24-14-54-53/PiMagic/Images/Starless_PK_164_31_1_{}.tif", "canales": ["SII", "Ha", "OIII"], "encuadre": [0.467, 0.542, 0.18],
+            "alt": {"es": "La nebulosa PK 164+31.1, sin estrellas", "en": "The nebula PK 164+31.1, without stars"}},
+      "c": {"nombre": "M82 sin estrellas", "objeto": "M82", "ruta": "nerpio:M82/WBPP2/Images/{}_Nebulae.tif", "canales": ["SII", "HA", "OIII"], "encuadre": [0.5, 0.59, 0.32],
+            "alt": {"es": "La galaxia M82, sin estrellas", "en": "The galaxy M82, without stars"}},
+      "d": {"nombre": "M82", "objeto": "M82", "ruta": "nerpio:M82/WBPP2/PIMagic/PiMagic-M82-2026-01-31-08-11-03/PiMagic/Final_M82_{}_mono.tif", "canales": ["Sulfur", "Hydrogen", "Oxygen"], "encuadre": [0.53, 0.625, 0.2],
+            "alt": {"es": "La galaxia M82", "en": "The galaxy M82"}}
+    }
+  }
+}
