@@ -369,7 +369,8 @@ class Publicador(unittest.TestCase):
 class Indice(unittest.TestCase):
     def test_lo_que_ya_esta_en_el_indice_cuenta(self):
         d = tempfile.mkdtemp(prefix="git-")
-        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        # git leaves its objects read-only, and Windows does not delete those as they are
+        self.addCleanup(shutil.rmtree, d, onexc=lambda f, q, _: (os.chmod(q, 0o600), f(q)))
         g = lambda *a: subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@x", *a], cwd=d, check=True, capture_output=True)
         g("init", "-q")
         open(os.path.join(d, "a.txt"), "w").write("1")
