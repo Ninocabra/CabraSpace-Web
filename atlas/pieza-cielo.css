@@ -50,8 +50,9 @@
   .cielo--vuelo .cielo-lam .det .prosa { max-width: 44em; }
 
   /* ---- relato: the photo stays for the whole story */
-  .cielo--relato .cielo-lam { grid-template: "foto cab" auto "foto pasos" auto "foto ficha" auto "foto refs" 1fr / minmax(0, 58fr) minmax(0, 42fr); }
-  .cielo--relato .cielo-lam .rel-f { --rel-h: 100%; margin: 0; }
+  .cielo--relato { --alto: clamp(620px, 100svh, 1600px); }
+  .cielo--relato .cielo-lam { grid-template: "foto cab" auto "foto pasos" auto "foto rel" auto "foto ficha" auto "foto refs" 1fr / minmax(0, 58fr) minmax(0, 42fr); }
+  .cielo--relato .cielo-lam .rel-f { --rel-h: 100%; top: 0; margin: 0; border-right: 1px solid var(--c2); background: var(--mat); }
   .cielo--relato .rel-pasos { grid-area: pasos; padding-top: 12px; }
   .cielo--relato .rel-pasos li:is(:first-child, li, :last-child) { min-height: 44svh; }
   .cielo--relato .rel-pasos li:first-child { min-height: 34svh; }
@@ -73,6 +74,6 @@
   .cielo--grabado .cielo-lam .lam-natural { border-left: 1px solid var(--c2); }
   .cielo--grabado .cielo-lam .col { padding-top: 44px; }
 
-  .cielo--relato .cielo-lam { grid-template: "foto cab ficha" auto "foto pasos refs" 1fr / minmax(0, 60fr) minmax(0, 24fr) minmax(0, 16fr); }
+  .cielo--relato .cielo-lam { grid-template: "foto cab ficha" auto "foto pasos refs" auto "foto rel refs" 1fr / minmax(0, 60fr) minmax(0, 24fr) minmax(0, 16fr); }
   .cielo--relato .cielo-lam .det > .panel { margin-top: 44px; }
 }

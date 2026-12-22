@@ -11,7 +11,7 @@
   var $ = function (s) { return fig.querySelector(s); }, d = fig.dataset, EN = D.documentElement.lang === 'en';
   var esc = $('.vuelo-esc'), cv = $('.vuelo-cv'), x = cv.getContext('2d'), foto = $('.vuelo-foto'), et = $('.vuelo-et'), z = $('.vuelo-z input'), va = $('.vuelo-va'), fin = $('.vuelo-fin');
   var RAD = Math.PI / 180, MOON = 31.1, quiet = matchMedia('(prefers-reduced-motion: reduce)');  // MOON: mean apparent diameter of the full Moon, arcmin
-  var B, C, W = 0, H = 0, S0, S1, ink = {}, stage = -1, raf = 0, T0 = 0, P0 = 0, U, M, upU, upM, axis, arc, twist, box;
+  var B, C, W = 0, H = 0, S0, S1, ink = {}, stage = -1, raf = 0, T0 = 0, P0 = 0, seen = true, U, M, upU, upM, axis, arc, twist, box;
 
   // ---- vectors
   function vec(ra, de) { var c = Math.cos(de * RAD); return [c * Math.cos(ra * RAD), c * Math.sin(ra * RAD), Math.sin(de * RAD)]; }
@@ -84,6 +84,7 @@
   function label(s, a, b) { x.lineWidth = 5; x.lineJoin = 'round'; x.strokeStyle = ink.s1; x.strokeText(s, a, b); x.fillText(s, a, b); }  // with a halo of the ground
   function inside(p, m) { return p && p[0] > -m && p[1] > -m && p[0] < W + m && p[1] < H + m; }
   function draw() {
+    if (!S1) return;
     var t = z.value / 1000, w = view(t), P = w.p, s = w.s, K = clamp(Math.min(W, H) / 640, 0.85, 1.6), o = P(M), fw = C.aw / 60 * s;
     var chart = 1 - step(s / S0, 2.5, 9), photo = step(fw, 26, 150), r, i;
     x.clearRect(0, 0, W, H);
@@ -95,7 +96,7 @@
         x.strokeStyle = mine ? ink.gold2 : ink.c; x.lineWidth = mine ? 1.6 * K : 1; x.beginPath(); c.l.forEach(function (l) { path(P, l); }); x.stroke();
       });
     }
-  // the faintest star drawn goes down as the field closes: from the naked eye to the last of Gaia
+    // the faintest star drawn goes down as the field closes: from the naked eye to the last of Gaia
     var lim = 6.3 + (C.g - 6.3) * t;
     x.fillStyle = ink.tx; x.globalAlpha = 1;
     dots(B.s, 1); if (t > 0.12) dots(C.s, step(t, 0.12, 0.4));
@@ -128,7 +129,7 @@
       x.globalAlpha = 1;
     }
     var half = place(P, photo, t);
-  // the full Moon at the same scale, beside the photo, while the caption compares them
+    // the full Moon at the same scale, beside the photo, while the caption compares them
     var mr = MOON / 120 * s, moon = step(fw, 90, 170) * (1 - step(t, 0.9, 0.97));
     if (moon > 0) {  // to the right of the photo; if it does not fit, to its left, or above it
       var mx = W / 2 + half[0] + mr + 14, my = H / 2; if (mx + mr > W - 8) mx = W - mx; if (mx - mr < 8) { mx = W / 2; my = H / 2 - half[1] - mr - 10; }
@@ -142,9 +143,9 @@
   /* The photo, put with three points of its own solution; over one degree of sky an affine map and the true one differ by far less than a pixel */
   function place(P, a, t) {
     var o = P(pixel(C.w / 2, C.h / 2)), q = 200, h = P(pixel(C.w / 2 + q, C.h / 2)), v = P(pixel(C.w / 2, C.h / 2 + q));
-    foto.style.visibility = a > 0 && o ? 'visible' : 'hidden'; foto.style.opacity = a;
+    foto.style.visibility = a > 0 && o && h && v ? 'visible' : 'hidden'; foto.style.opacity = a;
     foto.classList.toggle('on', t >= 0.985); foto.tabIndex = t >= 0.985 ? 0 : -1;
-    if (!o) return [0, 0];
+    if (!o || !h || !v) return [0, 0];
     var m = [(h[0] - o[0]) / q, (h[1] - o[1]) / q, (v[0] - o[0]) / q, (v[1] - o[1]) / q];
     foto.style.transform = 'matrix(' + m.map(function (n) { return n.toFixed(6); }).join() + ',' + (o[0] - m[0] * C.w / 2 - m[2] * C.h / 2).toFixed(2) + ',' + (o[1] - m[1] * C.w / 2 - m[3] * C.h / 2).toFixed(2) + ')';
     return [Math.abs(o[0] - W / 2) + (Math.abs(m[0]) * C.w + Math.abs(m[2]) * C.h) / 2, Math.abs(o[1] - H / 2) + (Math.abs(m[1]) * C.w + Math.abs(m[3]) * C.h) / 2];  // half its box, from the centre
@@ -168,7 +169,7 @@
     W = esc.clientWidth; H = esc.clientHeight; if (!W || !H) return;
     var k = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * k); cv.height = Math.round(H * k); x.setTransform(k, 0, 0, k, 0, 0);
     S0 = Math.min(W, H) * 0.94 / box;
-  // the end: the short side of the photo a little over the short side of the window, never more than one screen pixel per pixel of the file
+    // the end: the short side of the photo a little over the short side of the window, never more than one screen pixel per pixel of the file
     var px = Math.min(Math.hypot(C.cd[0][0], C.cd[1][0]), Math.hypot(C.cd[0][1], C.cd[1][1]));
     S1 = Math.max(S0 * 1.5, Math.min(1.12 * Math.min(W, H) / Math.min(C.aw, C.ah) * 60, 1 / px));
     draw();
@@ -178,8 +179,8 @@
   function stop() { cancelAnimationFrame(raf); raf = 0; va.textContent = va.dataset.va; }
   function fly() {
     if (raf) return stop();
+    if (quiet.matches || !seen) { z.value = z.value >= 999 ? 0 : 1000; return draw(); }  // no trip: from one end to the other
     if (z.value >= 999) z.value = 0;
-    if (quiet.matches) { z.value = 1000; return draw(); }
     P0 = inv(z.value / 1000); T0 = 0; va.textContent = va.dataset.para;
     raf = requestAnimationFrame(function tick(now) {
       T0 = T0 || now;
@@ -203,6 +204,6 @@
     D.addEventListener('cabra:tema', re); new MutationObserver(re).observe(D.body, { attributes: true, attributeFilter: ['class'] });
     if (D.fonts && D.fonts.ready) D.fonts.ready.then(draw);
     D.addEventListener('visibilitychange', function () { if (D.hidden && raf) stop(); });
-    new IntersectionObserver(function (es) { if (raf && !es[es.length - 1].isIntersecting) stop(); }).observe(esc);
+    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (raf && !seen) stop(); }).observe(esc);
   }
 })();

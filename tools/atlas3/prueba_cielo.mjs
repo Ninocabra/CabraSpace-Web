@@ -153,7 +153,7 @@ async function vuelo() {
     await p.s('Page.addScriptToEvaluateOnNewDocument', { source: `const F=fetch;window.fetch=async u=>{const r=await F(u);if(!/cielo\\.json/.test(u))return r;const c=await r.json();c.centro=[${ra},${de}];c.estrellas=c.estrellas.map((s,i)=>[(${ra}+i*7)%360,Math.max(-90,Math.min(90,${de}+(i%9-4)/9)),s[2]]);return new Response(JSON.stringify(c))};
       document.addEventListener('DOMContentLoaded',()=>{const d=document.querySelector('.vuelo').dataset;d.ra=${ra};d.dec=${de};d.const='${con}';d.obj='Prueba'})` });
     await p.go(page('vuelo'), 2200);
-    const r = await p.ev(`(()=>{const f=document.querySelector('.vuelo'),z=f.querySelector('input'),a=f.querySelector('.vuelo-foto'),e=f.querySelector('.vuelo-esc'),W=e.clientWidth,H=e.clientHeight,w=+a.style.width.slice(0,-2),h=+a.style.height.slice(0,-2);let ok=f.classList.contains('is-vuelo'),jump=0,out=0,last=null;
+    const r = await p.ev(`(()=>{const f=document.querySelector('.vuelo'),z=f.querySelector('input'),a=f.querySelector('.vuelo-foto'),e=f.querySelector('.vuelo-esc'),W=e.clientWidth,H=e.clientHeight,w=+a.style.width.slice(0,-2),h=+a.style.height.slice(0,-2);z.value=0;z.dispatchEvent(new Event('input'));z.value=400;z.dispatchEvent(new Event('input'));let ok=f.classList.contains('is-vuelo')&&/^matrix\\(/.test(a.style.transform)&&/Prueba/.test(f.querySelector('.vuelo-et').textContent),jump=0,out=0,last=null;
       for(let t=0;t<=1000;t+=5){z.value=t;z.dispatchEvent(new Event('input'));const m=new DOMMatrix(a.style.transform);if(![m.a,m.b,m.c,m.d,m.e,m.f].every(Number.isFinite)||!m.a&&!m.b)ok=false;
         const c=m.transformPoint(new DOMPoint(w/2,h/2)),an=Math.atan2(m.b,m.a);out=Math.max(out,Math.abs(c.x-W/2)/W*2,Math.abs(c.y-H/2)/H*2);
         if(last!==null){let d=Math.abs(an-last);d=Math.min(d,2*Math.PI-d);jump=Math.max(jump,d*180/Math.PI)}last=an}
@@ -195,10 +195,11 @@ async function hoja() {
   const p = await open(3414, 1271), v = {};
   await p.go(`cielo-${SLUG}.html`); const norm = !await p.ev(`document.querySelector('main').classList.contains('cielo')`); v.hoy = await p.ev(share);
   await p.go(page('hoja')); v.hoja = await p.ev(share);
+  const els = await p.ev(`['.relato p','.refs li','.ficha dd'].map(s=>document.querySelectorAll('.cielo-lam '+s).length)`);
   const low = await p.ev(`Math.round(Math.max(...[...document.querySelectorAll('.cielo-lam .relato p,.cielo-lam .refs li,.cielo-lam .refs-inf,.cielo-lam .ficha dd')].map(e=>e.getBoundingClientRect().bottom)))`);
   console.log(`      ${norm ? 'lámina sin modo' : 'la lámina publicada ya lleva modo: este «hoy» no es el de antes'}`);
   check('hoja 3414 × 1271: la foto crece', v.hoja > 45, `${v.hoy.toFixed(1)} % -> ${v.hoja.toFixed(1)} % de la primera pantalla`);
-  check('hoja 3414 × 1271: relato, notas y ficha caben en ella', low <= 1271, `lo más bajo acaba en ${low} px`);
+  check('hoja 3414 × 1271: relato, notas y ficha caben en ella', low <= 1271 && els.every(n => n > 0), `${els.join(' + ')} bloques; lo más bajo acaba en ${low} px`);
   await p.done('hoja');
 }
 async function anchos() {

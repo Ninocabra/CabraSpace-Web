@@ -55,6 +55,8 @@ def falta(b, o, modo):
         story, pasos = o.get("story") or {}, o.get("pasos") or []
         if not pasos:
             return "faltan los pasos"
+        if not b.img_size(m["src"]):
+            return "falta la foto"
         for lang in b.LANGS:         # the steps ARE the story: same words, same calls, same order
             if _norm(" ".join(p[lang]["p"] for p in pasos)) != _norm(" ".join(story.get(lang) or [])):
                 return f"los pasos ({lang}) no son exactamente el relato"

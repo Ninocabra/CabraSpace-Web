@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var D = document, quiet = matchMedia('(prefers-reduced-motion: reduce)');
-  var R = 0.085, NEED = 0.4, GX = 48, GY = 36, MAXP = 1200;         // brush radius (of the width), share that opens it, coverage grid
+  var R = 0.085, NEED = 0.4, GX = 48, GY = 36, MAXP = 800;         // brush radius (of the width), share that opens it, coverage grid; after MAXP points only those that uncover something new are kept
   [].forEach.call(D.querySelectorAll('.grab-f'), start);
 
   function start(fig) {
@@ -19,7 +19,7 @@
     function save() { clearTimeout(saveT); saveT = 0; if (!replay && !opening && pts.length && read() !== '1') write(pts.join(' ')); }
 
     if (fig.classList.contains('is-velo')) {
-      pts = read().split(' ').filter(function (p) { return /^\d+,\d+$/.test(p); }).slice(0, MAXP);
+      pts = read().split(' ').filter(function (p) { return /^\d+,\d+$/.test(p); }).slice(0, MAXP + GX * GY);
       near(load);
     }
 
@@ -49,6 +49,7 @@
 
     // ---- the plate: ground, engraving and the trail so far
     function paint() {
+      if (!box.clientWidth || !box.clientHeight) return;             // not laid out yet: the observer calls again
       var css = getComputedStyle(fig), w = cv.width = width(), h = cv.height = Math.round(w * box.clientHeight / box.clientWidth), t = D.createElement('canvas'), q = t.getContext('2d');
       t.width = w; t.height = h;
       q.imageSmoothingQuality = 'high'; q.drawImage(art, 0, 0, w, h);
@@ -61,13 +62,14 @@
       var w = cv.width, h = cv.height, r = R * w, g = x.createRadialGradient(u * w, v * h, 0, u * w, v * h, r);
       g.addColorStop(0, 'rgb(0 0 0)'); g.addColorStop(0.62, 'rgb(0 0 0)'); g.addColorStop(1, 'rgb(0 0 0 / 0)');        // only its alpha counts: it erases
       x.globalCompositeOperation = 'destination-out'; x.fillStyle = g; x.fillRect(u * w - r, v * h - r, 2 * r, 2 * r);
-      var k = R * 0.8, ky = k * w / h;
+      var k = R * 0.8, ky = k * w / h, fresh = false;
       for (var j = Math.max(0, Math.floor((v - ky) * GY)); j < Math.min(GY, (v + ky) * GY); j++) {
         for (var i = Math.max(0, Math.floor((u - k) * GX)); i < Math.min(GX, (u + k) * GX); i++) {
           var dx = ((i + 0.5) / GX - u) / k, dy = ((j + 0.5) / GY - v) / ky;
-          if (dx * dx + dy * dy <= 1) grid[j * GX + i] = 1;
+          if (dx * dx + dy * dy <= 1 && !grid[j * GX + i]) { grid[j * GX + i] = 1; fresh = true; }
         }
       }
+      return fresh;
     }
     function share() {                                   // of what the frame lets see (on the home page it crops the plate)
       var f = a.getBoundingClientRect(), b = box.getBoundingClientRect(), n = 0, on = 0;
@@ -80,21 +82,20 @@
     }
     function spot(e) { var b = box.getBoundingClientRect(); return [(e.clientX - b.left) / b.width, (e.clientY - b.top) / b.height]; }
     function rub(e) {
-      if (!cv || opening || !fig.classList.contains('is-velo')) return;
+      if (!cv || !grid || !e.isPrimary || opening || !fig.classList.contains('is-velo')) return;
       var p = spot(e), from = last || p, d = Math.hypot(p[0] - from[0], p[1] - from[1]);
       if (last && d < 0.02) return;
       for (var n = Math.max(1, Math.ceil(d / 0.03)), i = last ? 1 : n; i <= n; i++) {          // no gaps in a quick stroke
         var u = from[0] + (p[0] - from[0]) * i / n, v = from[1] + (p[1] - from[1]) * i / n;
         if (u < 0 || v < 0 || u > 1 || v > 1) continue;
-        dab(u, v);
-        if (pts.length < MAXP) pts.push(Math.round(u * 1000) + ',' + Math.round(v * 1000));
+        if (dab(u, v) || pts.length < MAXP) pts.push(Math.round(u * 1000) + ',' + Math.round(v * 1000));
       }
       last = p;
       if (share() >= NEED) open(p); else if (!saveT) saveT = setTimeout(save, 400);
     }
     a.addEventListener('pointermove', rub);
     a.addEventListener('pointerleave', function () { last = null; save(); });
-    a.addEventListener('pointercancel', function () { last = null; });
+    a.addEventListener('pointercancel', function () { last = null; save(); });
     addEventListener('pagehide', save);
 
     // ---- opening it for good
