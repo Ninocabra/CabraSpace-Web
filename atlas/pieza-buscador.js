@@ -20,7 +20,7 @@
       n: function (n, s) { return n + (n === 1 ? ' result' : ' results') + (s ? ' in ' + s : ''); }, e: 'opens in another tab',
       l: function (n) { return n === 1 ? 'See it in the list' : 'See the ' + n + ' in the list'; }, a: function (n) { return 'See all (' + n + ')'; } }
   };
-  var campo = D.querySelector('input[data-indice]'), armado = true;
+  var campo = D.querySelector('input[data-indice]');
   var L, T, M, I, dlg, inp, tag, est, res, sec = '', cur = -1, movido = false, vuelve = null, motorP, datosP, faltan = 0, R = null;
 
   function lista(s, q) { return BASE + PAG[s] + (L === 'en' ? '-en' : '') + '.html#q=' + encodeURIComponent(q); }
@@ -68,7 +68,6 @@
     dlg.addEventListener('close', function () {
       var o = vuelve; vuelve = null;
       if (o && o.isConnected) o.focus({ preventScroll: true });
-      armado = D.activeElement !== campo;
     });
     res.addEventListener('mousemove', function (e) { var o = e.target.closest('[role=option]'); if (o && !o.classList.contains('is-on')) marca(ops().indexOf(o), true); });
     res.addEventListener('click', function (e) {
@@ -95,7 +94,6 @@
   function abre(o) {
     if (dlg && dlg.open) return;
     if (!dlg) { lengua(); monta(); }
-    armado = false;   // giving the focus back to the field must not open it again
     vuelve = o.vuelve || D.activeElement; sec = o.sec || '';
     if (o.q != null) inp.value = o.q;
     etiqueta(); dlg.showModal(); if (dlg.mide) dlg.mide();
@@ -174,8 +172,6 @@
     var entra = function (e, mas) { if (campo.readOnly) abre({ sec: campo.dataset.indice, q: campo.value + (mas || ''), vuelve: campo, fin: !!mas }); };
     campo.readOnly = 'showModal' in D.createElement('dialog');   // read only = opens the index
     campo.setAttribute('aria-haspopup', 'dialog');
-    campo.addEventListener('focus', function (e) { if (armado) entra(e); });
-    campo.addEventListener('blur', function () { if (D.activeElement !== campo && !(dlg && dlg.open)) armado = true; });   // not when the whole window loses the focus
     campo.addEventListener('click', function (e) { entra(e); });
     campo.addEventListener('keydown', function (e) {
       if (!campo.readOnly || e.ctrlKey || e.metaKey || e.altKey || e.key === '/') return;

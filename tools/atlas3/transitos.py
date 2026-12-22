@@ -213,11 +213,11 @@ def grafica(doc, H, pie, factores, lang, w, ident):
     Y = lambda f: (1 + techo - f) / (techo + pie) * ALTO
     paso = _paso(pie * 100, 4)
     lineas, rotulos = f"M0 {n1(Y(1))}H{W}", ""
-    k = 1
+    k, ejes = 1, []
     while k * paso < pie * 100 * 0.99:
         y = Y(1 - k * paso / 100)
         lineas += f"M0 {n1(y)}H{W}"
-        rotulos += f'<text x="6" y="{n1(y - 5)}">−{num(k * paso, 0 if paso >= 1 else 1, lang)} %</text>'
+        ejes.append((y, f'−{num(k * paso, 0 if paso >= 1 else 1, lang)} %'))
         k += 1
     th = next(p for p in (_paso(2 * H, n) for n in (5, 8, 12)) if p <= 0.86 * H)       # the labels fit inside
     ticks = (-th, 0, th)
@@ -227,6 +227,10 @@ def grafica(doc, H, pie, factores, lang, w, ident):
         rotulos += f'<text x="{n1(X(t) / W * 100)}%" y="{ALTO + 18}" text-anchor="middle">{t_txt}</text>'
     todos = [p for p in doc["puntos"] if abs(p[0]) <= H]
     pts = [p for p in todos if 0 <= Y(p[1]) <= ALTO]
+    # the labels of the drop go at the left edge, or at the right one if they would hide fewer points there
+    tapa = lambda lado: sum(lado * h > 0.72 * H and y - 21 <= Y(f) <= y - 1 for h, f, s in pts for y, _ in ejes)
+    borde = 'x="100%" dx="-6" text-anchor="end"' if tapa(1) < tapa(-1) else 'x="6"'
+    rotulos += "".join(f'<text {borde} y="{n1(y - 5)}">{txt}</text>' for y, txt in ejes)
     # a point beyond the plot is not dropped in silence: a short bar on the edge it left by
     fuera = "".join(f"M{n1(X(h))} {0 if Y(f) < 0 else ALTO}v{7 if Y(f) < 0 else -7}" for h, f, s in todos if (h, f, s) not in {tuple(p) for p in pts})
     fuera = f'<path class="gab-fuera" d="{fuera}"/>' if fuera else ""

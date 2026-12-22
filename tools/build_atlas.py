@@ -104,7 +104,7 @@ ATLAS = sys.modules[__name__]    # what cielo_pagina borrows its helpers from
 A2_ASSET_V = "20261204e"      # ?v= of the scripts this file links (armilar.js, capricornus2.js); atlas2.css: sync_nav VERSION
 NOTAS_V = "20261203c"            # ?v= of atlas/notas.js (G9; its styles are atlas2.css §20: sync_nav VERSION)
 LUPA_V = "20261222a"            # ?v= of atlas/lupa.js (atlas2.css, which carries its styles: sync_nav VERSION)
-A3_V = "20261222a"              # ?v= of the Atlas III pieces (atlas/pieza-*.css / .js), linked only by the pages that use them
+A3_V = "20261223a"              # ?v= of the Atlas III pieces (atlas/pieza-*.css / .js), linked only by the pages that use them
 A2_FONTS = ('\n  <link rel="preconnect" href="https://fonts.googleapis.com">'
             '\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
             '\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;'
@@ -175,8 +175,8 @@ TOOLS = [  # href, engraving (.grab-*), name, short, long, tag, more (second lin
        "Find the darkest skies near you before you pack the car, with DarkSkySites (VIIRS map and APEX simulator) or Light Pollution Map (Bortle scale with decimals).")),
     ("pixelmath.html", "pizarra", "PixelMath-teca",
      T("Fórmulas listas para copiar.", "Formulas ready to copy."),
-     T("Más de 100 fórmulas PixelMath agrupadas, con un simulador en tiempo real para SHO y RGB.",
-       "Over 100 grouped PixelMath formulas, with a live simulator for SHO and RGB."),
+     T("80 fórmulas PixelMath agrupadas, con un simulador en tiempo real para SHO y RGB.",
+       "80 grouped PixelMath formulas, with a live simulator for SHO and RGB."),
      T("Consulta", "Reference"),
      T("Prueba las mezclas en el simulador con tus propias imágenes y copia las ecuaciones directamente a PixInsight.",
        "Try the blends in the simulator with your own images and copy the equations straight into PixInsight.")),
