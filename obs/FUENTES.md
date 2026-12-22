@@ -87,3 +87,13 @@ la carpeta `obs/` de este repositorio.
 - Sitio AstroCamp (para la hora sideral de la portada, `atlas/atlas2.js` §7): MPC, codigo de observatorio I79 «AstroCamp, Nerpio»,
   longitud 357,6733° E (= −2,3267°); la latitud sale de sus constantes de paralaje (38,166°) y no interviene en la hora sideral.
   Fuente: https://minorplanetcenter.net/iau/lists/ObsCodes.html (consultada el 2-XII-2026).
+
+## Curvas de luz de los tránsitos (obs/<slug>/curva.json, 22-12-2026)
+
+Las escribe `tools/atlas3/curva_web.py` con el código de CabraTransit (`transitlab/curva_web.py`) a partir del `_ajuste.json` y el
+`_curva_de_luz.csv` de la noche, o del `.json` y el `_curva.csv` de la combinación: los nombres exactos van en `fuente.ficheros` de cada
+fichero. Las siete láminas tienen sus puntos en disco y sus cifras son las de la ficha. Dos noches se movieron de carpeta después de
+publicarse (el guion las encuentra por su nombre):
+
+- Qatar-1 b, 2026-09-22 -> `Imagenes\Qatar 1-b Combinado\2026-09-22\analisis\`
+- WASP-52 b, 2026-09-07 (y 2026-09-21) -> `Imagenes\WASP-52b_combinado\2026-09-07\analisis\`

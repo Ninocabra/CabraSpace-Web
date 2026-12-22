@@ -39,6 +39,7 @@ import sys
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from atlas3 import transitos  # noqa: E402  (the cabinet of transits: obs/<slug>/curva.json)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://cabraspace.com"
@@ -876,8 +877,16 @@ def build_observaciones(lang, obs):
                 + ('<div class="laminas">\n      ' + "\n      ".join(lam_card(o, lang, "lam lam--m") for o in photos) + '\n    </div>\n' if photos else "")
                 + '   </div>')
     meds = [o for o in obs if FAMILY[o["kind"]] == "med"]
-    med = (f'<div class="grupo" data-grupo="med">\n    <h2 class="grupo-t">{groups["med"](lang)}</h2>\n    <div class="laminas laminas--4">\n      '
-           + "\n      ".join(lam_card(o, lang) for o in meds) + '\n    </div>\n   </div>') if meds else ""
+    # the transits with a curva.json go to their cabinet (Atlas III, tools/atlas3/transitos.py); anything else, to the grid of always
+    transits = [o for o in meds if o["kind"] == "transit"]
+    gab = transitos.gabinete(ROOT, transits, lang, {
+        "href": lambda o: fname(obs_page(o), lang), "fecha": lambda iso: short_date(iso, lang), "ret": RET,
+        "tarjeta": lambda o: lam_card(o, lang, kind_attr=False)}) if transits else None
+    resto = [o for o in meds if not gab or o["kind"] != "transit"]
+    med = (f'<div class="grupo" data-grupo="med">\n    <h2 class="grupo-t">{groups["med"](lang)}</h2>\n    ' + (gab or "")
+           + ('<div class="laminas laminas--4">\n      ' + "\n      ".join(lam_card(o, lang) for o in resto) + '\n    </div>' if resto else "")
+           + '\n   </div>') if meds else ""
+    gab_head, gab_js = pieza("transitos") if gab else ("", "")
     body = f"""
 <div class="wrap">
   <div class="pag-cab pag-cab--obs">
@@ -945,7 +954,7 @@ def build_observaciones(lang, obs):
     return page(lang, "observaciones.html", T("Observaciones · CabraSpace", "Observations · CabraSpace")(lang),
                 T("Imágenes de cielo profundo, tránsitos de exoplanetas y el eclipse de 2026 desde el observatorio AstroCamp.",
                   "Deep-sky images, exoplanet transits and the 2026 eclipse from the AstroCamp observatory.")(lang),
-                body, extra_js=js, interior="a2", main_extra=MERIDIANO_AMBIENTE)
+                body, extra_head=gab_head, extra_js=js + gab_js, interior="a2", main_extra=MERIDIANO_AMBIENTE)
 
 
 def build_herramientas(lang):
@@ -1994,6 +2003,7 @@ def build_obs_page(o, obs, lang):
     downloads = (f'\n        <span class="caps">{T("Descargas", "Downloads")(lang)}</span>\n        <ul class="cats">\n          {downloads}\n        </ul>'
                  if downloads else "")
     refs = refs_block(story, lang) if paras else ""
+    cruce = transitos.cruce(ROOT, o, lang)          # Atlas III: the transit to scale, over its ficha (only with a curva.json)
     body = f"""
 <div class="wrap">
   <div class="pag-cab">
@@ -2013,7 +2023,7 @@ def build_obs_page(o, obs, lang):
     {phases_block(o, lang)}
     <div class="duo det">
       {col_html}<div class="panel">
-        <span class="caps">{T("Ficha técnica", "Technical details")(lang)}</span>
+        {cruce}<span class="caps">{T("Ficha técnica", "Technical details")(lang)}</span>
         <dl class="ficha">
           {ficha}
         </dl>{downloads}
@@ -2036,7 +2046,8 @@ def build_obs_page(o, obs, lang):
     if any(p.get("video_s") is not None for p in o.get("phases") or []):      # R2·1 (G5): each phase jumps to its second of the video
         lupa += f'\n  <script src="atlas/fases-video.js?v={A2_ASSET_V}" defer></script>'
     meta = (o.get("meta_description") or {}).get(lang) or desc          # <meta description> <= 160; `description` is also the visible entradilla
-    return page(lang, obs_page(o), f"{title} · CabraSpace", meta, body, og_image=og, extra_js=lupa, interior="a2", main_extra=main_attrs(o))
+    return page(lang, obs_page(o), f"{title} · CabraSpace", meta, body, og_image=og, extra_head=pieza("transitos", js=False)[0] if cruce else "",
+                extra_js=lupa, interior="a2", main_extra=main_attrs(o))
 
 
 # ---------------------------------------------------------------- 404 (D1 / C4, 2-XII-2026)
