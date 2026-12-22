@@ -146,7 +146,7 @@
   }
   function tecla(e) {
     var n = ops().length, k = e.key;
-    e.stopPropagation();   // the shortcuts of the page underneath
+    e.stopPropagation();
     if (e.isComposing) return;
     if ((k === 'ArrowDown' || k === 'ArrowUp') && n) {
       e.preventDefault(); marca(k === 'ArrowDown' ? (cur + 1) % n : (cur <= 0 ? n : cur) - 1, true);
@@ -172,7 +172,7 @@
   });
   if (campo) {
     var entra = function (e, mas) { if (campo.readOnly) abre({ sec: campo.dataset.indice, q: campo.value + (mas || ''), vuelve: campo, fin: !!mas }); };
-    campo.readOnly = 'showModal' in D.createElement('dialog');   // read only = it opens the index; if not, it filters by itself
+    campo.readOnly = 'showModal' in D.createElement('dialog');   // read only = opens the index
     campo.setAttribute('aria-haspopup', 'dialog');
     campo.addEventListener('focus', function (e) { if (armado) entra(e); });
     campo.addEventListener('blur', function () { if (D.activeElement !== campo && !(dlg && dlg.open)) armado = true; });   // not when the whole window loses the focus
