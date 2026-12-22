@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Gabinete de tránsitos (Atlas III, propuesta 4). Marcado: tools/atlas3/transitos.py; movimiento: pieza-transitos.js.
+   Se carga después de atlas2.css, en Observaciones y (solo la figura del cruce, §4) en las láminas de tránsito.
+     1. cabecera, mandos y leyenda
+     2. rejilla y casilla
+     3. dibujo: estrella y curva
+     4. el cruce a escala, en la lámina
+   Medido y modelo se distinguen por la FORMA (puntos con su error / línea), no por el color: de noche todo es rojo.
+   ========================================================================== */
+.gab { --gab-luz: var(--gold2); }
+.gab[hidden] { display: none; }
+.gab-cruce { --gab-luz: var(--gold2); }
+/* en papel la estrella va sobre la cartulina oscura (--mat), con la luz del propio papel */
+body.papel :is(.gab, .gab-cruce) { --gab-luz: color-mix(in srgb, var(--ink) 84%, var(--gold)); }
+
+/* ---------------------------------------------------------------- 1. cabecera, mandos y leyenda */
+.gab-cab { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px clamp(28px, 4vw, 56px); align-items: end; }
+.gab-cab p { max-width: 40em; font-size: 16.5px; line-height: 1.65; color: var(--t2); }
+.gab-mandos { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: 136px minmax(0, 1fr) 8.5em; gap: 20px; align-items: center; margin-top: 26px; padding: 9px 0; background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); visibility: hidden; }
+.gab--viva .gab-mandos { visibility: visible; }
+@media (scripting: none) { .gab-mandos { display: none; } }
+.gab-play { min-height: 44px; }
+.gab-mandos output { font: 400 15px/1 var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; color: var(--tx); }
+.gab-mandos input { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: none; cursor: pointer; }
+.gab-mandos input::-webkit-slider-runnable-track { height: 1px; background: var(--t3); }
+.gab-mandos input::-moz-range-track { height: 1px; background: var(--t3); }
+.gab-mandos input::-webkit-slider-thumb { -webkit-appearance: none; width: 17px; height: 17px; margin-top: -8px; background: var(--gold); border: 0; transform: rotate(45deg); }
+.gab-mandos input::-moz-range-thumb { width: 15px; height: 15px; background: var(--gold); border: 0; border-radius: 0; transform: rotate(45deg); }
+.gab-mandos input:focus-visible { outline: 2px solid var(--gold2); outline-offset: -2px; }
+.gab-ley { display: flex; flex-wrap: wrap; gap: 4px 26px; margin: 14px 0 22px; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; color: var(--t2); }
+.gab-ley li { display: inline-flex; align-items: center; gap: 10px; }
+.gab-l-med { position: relative; width: 1px; height: 17px; background: var(--t3); }
+.gab-l-med::before { content: ""; position: absolute; left: -2.5px; top: 5.5px; width: 6px; height: 6px; border-radius: 50%; background: var(--tx); }
+.gab-l-med { margin-left: 4px; }
+.gab-l-fuera { width: 3px; height: 8px; background: var(--tx); }
+.gab-l-mod { width: 24px; height: 2px; background: var(--gold); }
+
+/* ---------------------------------------------------------------- 2. rejilla y casilla */
+.gab-r { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 44px 26px; }
+.gab-r--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gab-r--1 { grid-template-columns: minmax(0, 1fr); }
+.gab-c { min-width: 0; }
+.gab-r--1 .gab-c { max-width: 720px; }
+.gab-a { color: var(--tx); }
+.gab-c .lam-img { display: block; overflow: hidden; }
+.gab-c--foto .lam-marco img { height: 340px; }
+.gab-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 14px; font: 400 13px/1.4 var(--f-mono); font-variant-numeric: tabular-nums; color: var(--t2); }
+.gab-meta > :first-child { color: var(--gold); }
+.gab-etq { padding: 1px 9px; border: 1px dashed var(--t3); color: var(--tx); }
+.gab-c h4.lam-t { font-size: 26px; font-weight: 400; }
+.gab-ejes { display: block; margin-top: 6px; font: 400 13px/1.4 var(--f-mono); color: var(--gold2); }
+.gab-dl { margin: 10px 0 0; }
+.gab-dl > div { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; border-bottom: 1px dotted var(--pt); }
+.gab-dl dt { flex: none; font-size: 14px; line-height: 1.5; color: var(--t2); }
+.gab-dl dd { margin: 0; text-align: right; font: 400 14px/1.5 var(--f-mono); font-variant-numeric: tabular-nums; color: var(--tx); }
+.gab-dl small { display: block; font: 400 13px/1.35 var(--f-sans); color: var(--t3); }
+.gab-otras { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--t2); }
+.gab-otras ul { margin: 0; padding: 0; list-style: none; }
+.gab-otras a { display: inline-flex; align-items: center; min-height: 44px; font: 400 13.5px/1.4 var(--f-mono); color: var(--gold2); text-decoration: underline; text-decoration-color: var(--c2); text-underline-offset: 4px; }
+.gab-otras a:focus-visible { text-decoration-color: var(--gold2); }
+@media (hover: hover) { .gab-otras a:hover { text-decoration-color: var(--gold2); } }
+/* muchos planetas: los primeros a la vista y el resto en un <details>, que se abre también sin JavaScript */
+.gab-pl summary { display: flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 40px; border: 1px solid var(--line); font-size: 15.5px; color: var(--gold2); cursor: pointer; list-style: none; }
+.gab-pl summary::-webkit-details-marker { display: none; }
+.gab-pl summary:focus-visible { border-color: var(--gold); }
+@media (hover: hover) { .gab-pl summary:hover { border-color: var(--gold); } }
+.gab-pl[open] summary { margin-bottom: 40px; }
+.gab-pl:not([open]) .gab-cierra, .gab-pl[open] .gab-abre { display: none; }
+
+/* ---------------------------------------------------------------- 3. dibujo */
+.gab-s { display: block; width: 100%; height: auto; background: var(--mat); }
+.gab-s stop { stop-color: var(--gab-luz); }
+.gab-via { fill: none; stroke: var(--gab-luz); stroke-width: 1; stroke-dasharray: 1 7; opacity: .55; }
+.gab-p { fill: var(--mat); stroke: var(--gab-luz); stroke-width: 1.2; }
+.gab-g { display: block; width: 100%; height: 186px; background: var(--s1); border-top: 1px solid var(--line); font: 400 13px/1 var(--f-mono); }
+.gab-g > svg { overflow: hidden; }
+.gab-g path, .gab-g rect { fill: none; vector-effect: non-scaling-stroke; }
+.gab-g text { fill: var(--t2); stroke: var(--s1); stroke-width: 4; paint-order: stroke; stroke-linejoin: round; }
+.gab-g .gab-sin { font: italic 400 16px/1 var(--f-fell); fill: var(--t2); }
+.gab-rej { stroke: var(--line); stroke-width: 1; }
+.gab-err { stroke: var(--t3); stroke-width: 1; opacity: .6; }
+.gab-med { stroke: var(--tx); stroke-width: 5; stroke-linecap: round; }
+.gab-fuera { stroke: var(--tx); stroke-width: 3; }
+.gab-g .gab-velo { fill: var(--s1); opacity: .82; }
+.gab-mod { stroke: var(--gold); stroke-width: 2; stroke-linejoin: round; }
+/* la hora: solo existe cuando hay quien la mueva */
+.gab-hora, .gab-cur { visibility: hidden; }
+.gab--viva :is(.gab-hora, .gab-cur) { visibility: visible; }
+.gab-hora { stroke: var(--gold); stroke-width: 1; opacity: .45; }
+.gab-cur { stroke: var(--gold2); stroke-width: 11; stroke-linecap: round; }
+
+/* ---------------------------------------------------------------- 4. el cruce a escala, en la lámina */
+.gab-cruce { margin: 0 0 26px; }
+/* con la figura el panel es más alto que la ventana: fijo al bajar escondería sus últimas filas */
+.det > .panel:has(.gab-cruce) { position: relative; top: auto; }
+.gab-cruce .gab-s { border: 1px solid var(--line); }
+.gab-c14 { fill: none; stroke: var(--gab-luz); stroke-width: 1; stroke-dasharray: 4 4; opacity: .8; }
+.gab-cruce figcaption { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--t2); }
+.gab-cruce b { font-weight: 600; color: var(--tx); }
+
+@media (max-width: 900px) { .gab-cab { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .gab-dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+  .gab-dl > div { flex-direction: column; justify-content: flex-start; gap: 0; }
+  .gab-dl dd { text-align: left; }
+  .gab-r--2 { grid-template-columns: minmax(0, 1fr); }
+  .gab-mandos { grid-template-columns: 120px minmax(0, 1fr); gap: 0 16px; }
+  .gab-mandos .gab-play { padding: 0 10px; }
+  .gab-mandos output { grid-column: 2; grid-row: 1; align-self: start; padding-top: 3px; font-size: 13px; pointer-events: none; }
+  .gab-mandos input { grid-column: 2; grid-row: 1; margin-top: 10px; }
+}
+/* sin movimiento: el tiempo se mueve a mano, con el deslizador */
+@media (prefers-reduced-motion: reduce) {
+  .gab-play { display: none; }
+  .gab-mandos { grid-template-columns: minmax(0, 1fr) 8.5em; }
+  .gab-mandos :is(output, input) { grid-column: auto; }
+}

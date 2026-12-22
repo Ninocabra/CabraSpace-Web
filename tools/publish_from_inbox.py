@@ -6,7 +6,7 @@ Un paquete es una carpeta  inbox/<slug>/  con:
                  con los ficheros nombrados sin ruta ("curva.png", no "obs/<slug>/curva.png").
                  Opcional: "_publicador": {"reemplazar": true} para sustituir una
                  observación que ya está en la web (sin eso, un slug repetido se rechaza).
-  - los ficheros que nombra la ficha (imágenes, vídeo).
+  - los ficheros que nombra la ficha (imágenes, vídeo y, en un tránsito, curva.json: tools/atlas3/transitos.py).
 
 Uso, desde la raíz del repo:
     python tools/publish_from_inbox.py              valida, copia, regenera y SE PARA
@@ -29,6 +29,9 @@ import shutil
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from atlas3 import transitos  # noqa: E402  (validates curva.json, the data of a transit's light curve)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INBOX = os.path.join(ROOT, "inbox")
 OBS_DIR = os.path.join(ROOT, "obs")
@@ -37,7 +40,8 @@ BUILD = ["tools/build_atlas.py", "tools/sync_nav.py", "tools/seo_inject.py"]
 
 KINDS = ("deep-sky", "transit", "eclipse")
 MEDIA_TYPES = ("image", "plot", "video")
-MAX_BYTES = {".jpg": 8e6, ".jpeg": 8e6, ".png": 8e6, ".webp": 8e6, ".mp4": 30e6}
+MAX_BYTES = {".jpg": 8e6, ".jpeg": 8e6, ".png": 8e6, ".webp": 8e6, ".mp4": 30e6, ".json": 1e6}
+DATA_FILES = {"transit": ("curva.json",)}          # the only .json a package may bring, by kind; each one has its validator
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,60}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # Only these paths may change in a publication; --subir refuses anything else.
@@ -116,6 +120,9 @@ def validate(pkg_dir, ficha, known_slugs, published=()):
             e.append(f"'{name}' pesa {os.path.getsize(p) / 1e6:.1f} MB (máximo {MAX_BYTES[ext] / 1e6:.0f} MB)")
         elif os.path.getsize(p) == 0:
             e.append(f"'{name}' está vacío")
+        if ext == ".json" and name not in DATA_FILES.get(ficha.get("kind"), ()):
+            e.append(f"'{name}': no es un fichero de datos conocido para '{ficha.get('kind')}'")
+    e += transitos.errores_paquete(pkg_dir, ficha)
     listed = set(files)
     extra = sorted(set(os.listdir(pkg_dir)) - listed - {"ficha.json"})
     if extra:

@@ -164,7 +164,7 @@
   // Entre las dos paginas viaja una nota en sessionStorage; sin ella (o sin soporte) queda el fundido de siempre.
   var HERO = 'obs-hero', KEY = 'cabra-vt-hero', lastLink = null;
   function path(u) { return u.pathname.replace(/\/index\.html$/, '/'); }
-  function pic(root) { return root && root.querySelector('.lam-marco img, .lam-img img, video, img'); }
+  function pic(root) { return root && root.querySelector('.lam-marco img, .lam-img img, video, img, .vt-pieza'); }
   function visible(el) { var r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; }
   function links(to) { return [].slice.call(document.querySelectorAll('a[data-vt]')).filter(function (a) { return path(new URL(a.href, location.href)) === path(to); }); }
   function link(to) {                       // the card of this page that leads to `to`: the one just pressed, else the first in view
