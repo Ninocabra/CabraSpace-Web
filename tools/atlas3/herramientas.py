@@ -78,7 +78,7 @@ def m_planes(A, lang, d):
     if lang == "es":
         decir = re.sub(r"(\d)\.(\d)", r"\1,\2", decir)
     v = (f'<svg class="fi-svg" viewBox="0 0 500 300" role="img" aria-label="{e(A.tr(A.T(**d["alt"]), lang))}">'
-         f'<image data-src="{d["img"]}" x="{x:.1f}" y="{y:.1f}" width="{r:.1f}" height="{r:.1f}"></image>'
+         f'<image href="{d["img"]}" x="{x:.1f}" y="{y:.1f}" width="{r:.1f}" height="{r:.1f}"></image>'
          f'<circle class="fi-limbo" cx="{CX}" cy="{CY}" r="{R_DISCO}"></circle>'
          f'<g transform="rotate(-14 {CX} {CY})"><path class="fi-traza" d="M-60 {CY}H560"></path>'
          f'<path class="fi-toque" d="M{CX - R_DISCO} {CY - 9}v18M{CX + R_DISCO} {CY - 9}v18"></path>'
@@ -94,8 +94,8 @@ def m_web(A, lang, d):
     wh = f'width="{d["w"]}" height="{d["h"]}" loading="lazy" decoding="async" draggable="false"'
     v = (f'<img src="{d["despues"]}" alt="{alt}" {wh}><img class="fi-antes" src="{d["antes"]}" alt="" {wh}>'
          f'<i class="fi-corte" aria-hidden="true"></i><span class="fi-lado">{T("Antes", "Before")(lang)}</span><span class="fi-lado fi-lado--d">{T("Después", "After")(lang)}</span>')
-    decir = T(f"{d['objeto']}, recién apilada y ya procesada.",
-              f"{d['objeto']}, freshly stacked and processed.")(lang)
+    obj = A.esc(d["objeto"])
+    decir = T(f"{obj}, recién apilada y ya procesada.", f"{obj}, freshly stacked and processed.")(lang)
     return v, "", decir, rango("", 0, 100, 1, 50, T("CabraSpace Web: cuánto se ve del antes", "CabraSpace Web: how much of the before is shown")(lang), "50 %"), T("Gradiente, fondo y estirado, hechos en la herramienta.", "Gradient, background and stretch, done in the tool.")(lang)
 
 
@@ -105,7 +105,7 @@ def m_noche(A, lang, d):
     v = '<div class="fi-tri">' + "".join(
         f'<p><span>{a(lang)}</span><b data-k="{k}">{"…" if k else ""}</b><span data-n="{k}">{b(lang)}</span></p>' for k, a, b in (
             ("ahora", T("Ahora", "Now"), T("techos abiertos", "roofs open")), ("n0", T("Esta noche", "Tonight"), T("probabilidad de abrir", "chance of opening")),
-            ("n1", T("Mañana", "Tomorrow"), T("probabilidad de abrir", "chance of opening")))) + "</div>" \
+            ("n1", T("La siguiente", "Next night"), T("probabilidad de abrir", "chance of opening")))) + "</div>" \
         '<svg class="fi-horas" viewBox="0 0 500 110" preserveAspectRatio="none" aria-hidden="true"></svg>'
     decir = T("La previsión en vivo de AstroCamp, hora a hora.", "The live AstroCamp forecast, hour by hour.")(lang)
     return v, f' data-sin="{sin}"', decir, rango("", 0, 33, 1, 0, T("Astro Forecast: hora de la noche", "Astro Forecast: hour of the night")(lang), sin).replace("<input", "<input disabled"), T("Hora de Nerpio.", "Nerpio time (CET).")(lang)
@@ -116,7 +116,7 @@ def m_ghs(A, lang, d):
     v = (f'<img src="{d["img"]}" alt="{A.esc(T(**d["alt"])(lang))}" width="{d["w"]}" height="{d["h"]}" loading="lazy" decoding="async" draggable="false">'
          f'<canvas width="{d["w"]}" height="{d["h"]}" aria-hidden="true" hidden></canvas>')
     decir = T("Del dato lineal a la imagen. Pásate y verás cómo se lava.", "From linear data to the image. Overdo it and watch it wash out.")(lang)
-    nota = T(f"Máster lineal de {d['objeto']}, reducido.", f"Linear master of {d['objeto']}, reduced.")(lang)
+    nota = T(f"Máster lineal de {A.esc(d['objeto'])}, reducido.", f"Linear master of {A.esc(d['objeto'])}, reduced.")(lang)
     return v, f' data-k="{d["k"]}" data-x0="{d["x0"]}"', decir, rango("", 0, 14, 1, 10, T("AutoGHS: pasadas de estirado", "AutoGHS: stretch passes")(lang), "10"), nota
 
 
@@ -125,14 +125,14 @@ def m_bortle(A, lang, d):
     zona = d["zona"][lang]
     capas = "".join(f'<path class="de{str(c["desde"]).replace(".", "") if c["desde"] > 3.5 else "s"}" stroke-width="{c["r"]}" d="{c["d"]}"></path>' for c in d["capas"])
     alt = T(f"El cielo de {zona} con las estrellas que se ven a simple vista", f"The sky of {zona} with the stars visible to the naked eye")(lang)
-    v = f'<svg class="fi-svg fi-cielo" viewBox="0 8 640 384" role="img" aria-label="{alt}"><path class="fi-fig" d="{d["lineas"]}"></path>{capas}</svg>'
+    v = f'<svg class="fi-svg fi-cielo" viewBox="0 8 640 384" role="img" aria-label="{A.esc(alt)}"><path class="fi-fig" d="{d["lineas"]}"></path>{capas}</svg>'
 
     def decir(b):
         n, lim = d["n"][b], d["lim"][b]
         return T(f"Bortle {b}: {n} de {d['total']} estrellas de esta zona, hasta magnitud {str(lim).replace('.', ',')}.",
                  f"Bortle {b}: {n} of the {d['total']} stars in this area, down to magnitude {lim}.")(lang)
     todo = A.esc(json.dumps({b: decir(b) for b in d["n"]}, ensure_ascii=False))
-    nota = T(f"{zona[0].upper()}{zona[1:]}. Datos: Bright Star Catalogue.", f"{zona[0].upper()}{zona[1:]}. Data: Bright Star Catalogue.")(lang)
+    nota = A.esc(T(f"{zona[0].upper()}{zona[1:]}. Datos: Bright Star Catalogue.", f"{zona[0].upper()}{zona[1:]}. Data: Bright Star Catalogue.")(lang))
     return v, f' data-b="7" data-decir="{todo}"', decir("7"), rango("", 5, 9, 1, 7, T("Contaminación lumínica: clase de Bortle", "Light pollution: Bortle class")(lang), decir("7")), nota
 
 
@@ -150,7 +150,7 @@ def m_paleta(A, lang, d):
             g = g.replace("0.", "0,")
         return f"R = {p[2]} · G = {g} · B = {p[4]}"
     b = "".join(f'<button type="button" class="fi-b" data-p="{p[0]}" data-f="{A.esc(f(p))}" aria-pressed="{str(i == 0).lower()}">{p[1]}</button>' for i, p in enumerate(PALETAS))
-    return v, "", f'<span class="fi-mono">{A.esc(f(PALETAS[0]))}</span>', f'<div class="fi-bs" role="group" aria-label="{T("PixelMath-teca: paleta", "PixelMath-teca: palette")(lang)}">{b}</div>', T(f"Mis canales de {d['objeto']}.", f"My channels of {d['objeto']}.")(lang)
+    return v, "", f'<span class="fi-mono">{A.esc(f(PALETAS[0]))}</span>', f'<div class="fi-bs" role="group" aria-label="{T("PixelMath-teca: paleta", "PixelMath-teca: palette")(lang)}">{b}</div>', T(f"Mis canales de {A.esc(d['objeto'])}.", f"My channels of {A.esc(d['objeto'])}.")(lang)
 
 
 MUESTRA = {"10.1": ("planes", m_planes), "10.2": ("web", m_web), "10.3": ("noche", m_noche), "10.4": ("ghs", m_ghs), "10.5": ("bortle", m_bortle), "10.6": ("paleta", m_paleta)}
