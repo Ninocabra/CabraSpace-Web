@@ -1,0 +1,69 @@
+/* CabraSpace · Atlas III · índice de materias (atlas/pieza-buscador.js). La enlaza tools/sync_nav.py detrás del marco, en todas las páginas.
+   Solo tokens de atlas2-marco.css §1: los tres modos salen solos. Todo cuelga de dialog.bus, salvo la entrada del cajón y el campo de los
+   catálogos. Los selectores llevan «dialog.bus» delante para ganar a las reglas de elemento de index.css y atlas2.css. */
+
+/* ---- la lupa de la cabecera y del cajón */
+.cab button.cab-cl { width: 100%; background: none; border: 0; border-bottom: 1px dotted var(--pt); border-radius: 0; text-align: left; cursor: pointer; }
+.cab button.cab-cl i svg { width: 20px; height: 20px; vertical-align: -3px; }
+.cab button.cab-cl:focus-visible { outline-offset: -2px; }
+/* 360-430 px: con la lupa no caben cuatro iconos y el nombre; «Herramientas web» es la primera línea del cajón */
+@media (max-width: 430px) { #navbar.cab .cab-hw { display: none; } }
+input[data-indice][readonly] { cursor: pointer; }
+input[data-indice] { scroll-margin-top: 28px; }
+.library-clear { min-height: 44px; margin-top: 8px; padding: 0 16px; border: 1px solid var(--gold); border-radius: 0; background: none; color: var(--gold2); font: 400 15px/1 var(--f-sans); cursor: pointer; }
+.library-clear[hidden] { display: none; }
+
+/* ---- la hoja */
+dialog.bus { box-sizing: border-box; position: fixed; inset: 0; width: min(1480px, 100vw - 2 * var(--hm)); max-width: none; height: fit-content; max-height: min(1000px, 90dvh); margin: 5dvh auto auto; padding: 5px; overflow: hidden; border: 1px solid var(--c); border-radius: 0; background: var(--s1); color: var(--tx); font: 400 16px/1.5 var(--f-sans); text-align: left; }
+dialog.bus:not([open]) { display: none; }
+dialog.bus[open] { display: flex; }
+dialog.bus::backdrop { background: rgba(var(--bg-rgb, 17, 13, 9), .78); }
+dialog.bus *, dialog.bus *::before { box-sizing: border-box; }
+dialog.bus .bus-in { flex: 1; min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--c2); padding: 18px clamp(16px, 2.4vw, 36px) 14px; }
+dialog.bus .bus-cab { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+dialog.bus h2 { margin: 0; padding: 0; font: 400 26px/1.2 var(--f-disp); letter-spacing: 0; text-transform: none; color: var(--tx); }
+dialog.bus h2 em { font-style: italic; color: var(--gold2); background: none; -webkit-text-fill-color: currentColor; }
+dialog.bus button { font: inherit; letter-spacing: 0; text-transform: none; border-radius: 0; box-shadow: none; cursor: pointer; }
+dialog.bus .bus-x { flex: none; width: 44px; height: 44px; margin-right: -11px; padding: 11px; border: 0; background: none; color: var(--t2); }
+dialog.bus .bus-x svg { display: block; width: 22px; height: 22px; }
+dialog.bus .bus-q { display: flex; align-items: center; gap: 16px; border-bottom: 2px solid var(--gold); }
+dialog.bus .bus-q input { flex: 1; min-width: 0; width: 100%; height: 66px; margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; background: none; color: var(--tx); caret-color: var(--gold2); font: italic 400 32px/1.2 var(--f-fell); letter-spacing: 0; }
+dialog.bus .bus-q input::placeholder { color: var(--t3); opacity: 1; }
+dialog.bus .bus-sec { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--gold); background: none; color: var(--gold2); font-size: 15px; white-space: nowrap; }
+dialog.bus .bus-sec span { margin-left: 6px; }
+dialog.bus .bus-est { min-height: 22px; margin: 10px 0 0; font-size: 14.5px; line-height: 22px; color: var(--t3); }
+dialog.bus .bus-res { flex: 1 1 auto; min-height: 0; margin: 8px calc(-1 * clamp(8px, 1.2vw, 16px)) 0; padding: 0 clamp(8px, 1.2vw, 16px) 8px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-color: var(--c) transparent; scrollbar-width: thin; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 26px 40px; align-content: start; }
+dialog.bus .bus-an { grid-column: 1 / -1; }
+dialog.bus h3 { margin: 0; padding: 0 0 8px; border-bottom: 1px solid var(--line); font: 400 21px/1.25 var(--f-disp); letter-spacing: 0; text-transform: none; color: var(--gold2); }
+dialog.bus h3 small { margin-left: 4px; font: 400 15px/1 var(--f-sans); color: var(--t3); }
+dialog.bus .bus-o { display: block; width: calc(100% + 16px); min-height: 44px; margin: 0 -8px; padding: 9px 8px; border: 0; border-bottom: 1px dotted var(--pt); background: none; color: var(--tx); font-size: 15.5px; font-weight: 400; line-height: 1.4; text-align: left; text-decoration: none; overflow-wrap: anywhere; }
+dialog.bus .bus-o small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 1px; font-size: 14px; line-height: 1.4; color: var(--t3); }
+dialog.bus .bus-tt { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+dialog.bus .bus-f { color: var(--t3); }
+dialog.bus mark { padding: 0; background: none; color: var(--gold2); font-weight: 600; }
+dialog.bus .bus-ver { padding-top: 12px; border-bottom: 0; color: var(--gold2); text-decoration: underline; text-decoration-color: var(--c); text-underline-offset: 4px; }
+dialog.bus .is-on { background: var(--s2); box-shadow: inset 2px 0 0 var(--gold); }
+dialog.bus .bus-col { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 40px; align-items: start; }
+dialog.bus .bus-col h3, dialog.bus .bus-col .bus-ver { grid-column: 1 / -1; }
+dialog.bus .bus-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 14px; }
+dialog.bus .bus-c { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: none; color: var(--tx); font-size: 15.5px; }
+dialog.bus .bus-c.is-on { border-color: var(--gold); box-shadow: none; }
+dialog.bus .bus-c small { font-size: 14px; color: var(--t3); }
+dialog.bus .bus-0 { grid-column: 1 / -1; margin: 6px 0 -12px; font-size: 17px; color: var(--t2); }
+dialog.bus .bus-ay { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: var(--t3); }
+dialog.bus kbd { padding: 0; border: 0; background: none; box-shadow: none; font: 13px/1 var(--f-mono); color: var(--t2); }
+dialog.bus .bus-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+dialog.bus .bus-x:focus-visible, dialog.bus .bus-sec:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+@media (hover: hover) { dialog.bus .bus-x:hover { color: var(--gold2); } dialog.bus .bus-sec:hover { background: var(--s2); } }
+@media (hover: none) { dialog.bus .bus-ay { display: none; } }
+
+@media (max-width: 700px) {
+  dialog.bus { top: var(--bus-y, 0px); bottom: auto; width: 100vw; height: var(--bus-h, 100dvh); max-height: none; margin: 0; padding: 0; border: 0; }
+  dialog.bus .bus-in { border: 0; padding: 6px 16px 0; }
+  dialog.bus h2 { font-size: 21px; }
+  dialog.bus .bus-q { flex-wrap: wrap; gap: 0 12px; }
+  dialog.bus .bus-q input { flex: 1 1 200px; height: 54px; font-size: 23px; }
+  dialog.bus .bus-est { margin-top: 6px; }
+  dialog.bus .bus-res { gap: 20px; padding-bottom: 24px; }
+  dialog.bus .bus-ay { display: none; }
+}

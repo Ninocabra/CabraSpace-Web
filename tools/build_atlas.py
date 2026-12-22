@@ -2135,6 +2135,9 @@ def main():
             n += 1
     write("404.html", build_404())
     n += 1
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "atlas3"))
+    import indice                                   # tools/atlas3/indice.py: atlas/indice-es.json and -en.json, the static part of the search
+    indice.escribe(sys.modules[__name__])
     print(f"build_atlas: {n} páginas escritas ({len(obs)} observaciones).")
 
 

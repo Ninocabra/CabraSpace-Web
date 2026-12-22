@@ -444,7 +444,7 @@
         <!-- Search Input -->
         <div class="search-row">
           <div class="search-input-wrapper">
-            <input type="text" class="search-input" id="searchInput" placeholder="Search updates, scripts, processes (press '/' to focus)...">
+            <input type="text" class="search-input" id="searchInput" data-indice="so" placeholder="Search updates, scripts, processes (press '/')...">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <span class="keyboard-hint">/</span>
           </div>
@@ -553,14 +553,6 @@
         searchQuery = searchParam.trim().toLowerCase();
       }
 
-
-      // Keyboard shortcut to focus search ('/')
-      document.addEventListener('keydown', (e) => {
-        if (e.key === '/' && document.activeElement !== searchInput) {
-          e.preventDefault();
-          searchInput.focus();
-        }
-      });
 
       // 3. Category Buttons Click handlers
       const catButtons = document.querySelectorAll('.category-btn');
@@ -704,7 +696,9 @@
         }
 
         // 3. Search query filter
-        if (searchQuery) {
+        if (searchQuery && window.cabraFiltro) {      // came from the subject index: the same match, so the count agrees
+          if (!window.cabraFiltro(searchQuery)(item)) return false;
+        } else if (searchQuery) {
           const tokens = searchQuery.split(/\s+/).filter(Boolean);
           const title = (item.title_en || '').toLowerCase();
           const summary = (item.summary_en || '').toLowerCase();

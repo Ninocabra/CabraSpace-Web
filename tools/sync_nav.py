@@ -18,6 +18,8 @@ Qué hace en cada *.html de la raíz (idempotente: re-ejecutar no cambia nada):
     WITH_FOOTER).
   - Envuelve cabecera · contenido · pie en <div class="hoja" data-marco><div class="hoja-in"> … </div></div>
     (de justo antes de <header id="navbar"> a justo después del pie). El interior no se toca.
+  - Índice de materias (Atlas III, atlas/leeme-buscador.md): la lupa de la cabecera, su línea en el cajón, y su hoja y su script en
+    todas las páginas (atlas/pieza-buscador.css y .js).
   - Cambia <script src="mobile-menu.js"> / atlas/atlas.js / atlas/atlas2.js por UN <script src="atlas/atlas2.js?v=...">.
 
 Salto al contenido (D1, 2-XII-2026): el primer elemento enfocable de cada página es «Saltar al contenido», dentro de la
@@ -79,6 +81,7 @@ SECTION_INDEX = {"herr": "herramientas.html", "obs": "observaciones.html", "bit"
 ICON = {
     "grid": '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg>',
     "moon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>',
+    "lupa": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg>',
     "menu": '<svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>'
             '<svg class="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>',
 }
@@ -93,7 +96,7 @@ TEXT = {
         "home": "index.html", "obs": "Observaciones", "bit": "Bitácora", "scr": "Scripts PixInsight",
         "herr": "Herramientas web", "night": "Modo noche", "open": "Abrir menú", "close": "Cerrar menú",
         "home_label": "CabraSpace, inicio", "main_nav": "Principal", "drawer_nav": "Secciones", "foot_nav": "Pie de página",
-        "lang_nav": "Idioma", "skip": "Saltar al contenido",
+        "lang_nav": "Idioma", "search": "Buscar", "search_label": "Buscar en toda la web", "search_sub": "En toda la web", "skip": "Saltar al contenido",
         # cajón: I Herramientas · II Observaciones · III Bitácora · IV Scripts PixInsight (D2; Programas pasó a «Próximamente» en Herramientas, R2·3)
         "drawer_sub": {"herr": "Úsalas ahora · sin instalar", "obs": "Fotografía · Medidas", "bit": "Novedades",
                        "scr": "Para instalar en PixInsight"},
@@ -103,7 +106,7 @@ TEXT = {
         "home": "en.html", "obs": "Observations", "bit": "Logbook", "scr": "PixInsight scripts",
         "herr": "Web tools", "night": "Night mode", "open": "Open menu", "close": "Close menu",
         "home_label": "CabraSpace, home", "main_nav": "Main", "drawer_nav": "Sections", "foot_nav": "Footer",
-        "lang_nav": "Language", "skip": "Skip to content",
+        "lang_nav": "Language", "search": "Search", "search_label": "Search the whole site", "search_sub": "The whole site", "skip": "Skip to content",
         "drawer_sub": {"herr": "Use them now · nothing to install", "obs": "Photography · Measurements", "bit": "News",
                        "scr": "To install in PixInsight"},
         "youtube": "YouTube · @CabraSpace", "contact": "Contact",
@@ -186,12 +189,14 @@ def header(fname):
         f'      <nav class="cab-nav" aria-label="{t["main_nav"]}">{nav}</nav>\n'
         f'      <div class="cab-r">\n'
         f'        <a href="{L("herramientas.html", lang)}" class="cab-hw" aria-label="{t["herr"]}"{current(fname, "herr")}>{ICON["grid"]}<span>{t["herr"]}</span></a>\n'
+        f'        <button class="ic cab-buscar" type="button" aria-label="{t["search_label"]}" aria-haspopup="dialog" aria-keyshortcuts="/">{ICON["lupa"]}</button>\n'
         f'        <button class="ic cab-noche" type="button" aria-label="{t["night"]}" aria-pressed="false">{ICON["moon"]}</button>\n'
         f'        {ln}\n'
         f'        <button class="ic cab-burger" type="button" aria-label="{t["open"]}" data-open="{t["open"]}" data-close="{t["close"]}" aria-controls="atlas-drawer" aria-expanded="false">{ICON["menu"]}</button>\n'
         f'      </div>\n'
         f'    </div>\n'
         f'    <div class="cab-cajon" id="atlas-drawer" hidden>\n'
+        f'      <button class="cab-cl cab-buscar" type="button" aria-haspopup="dialog"><i>{ICON["lupa"]}</i><b>{t["search"]}</b><small>{t["search_sub"]}</small></button>\n'
         f'      <nav aria-label="{t["drawer_nav"]}">{drawer}</nav>\n'
         f'      <div class="cab-cajon-pie">{ln}</div>\n'
         f'    </div>\n'
@@ -242,8 +247,10 @@ def footer(fname):
 
 
 FONT_LINK = f'<link rel="stylesheet" href="{FONT_HREF}">'
-MARCO_LINK = f'<link rel="stylesheet" href="atlas/atlas2-marco.css?v={VERSION}">'
-JS_TAG = f'<script src="atlas/atlas2.js?v={VERSION}"></script>'
+MARCO_LINK = (f'<link rel="stylesheet" href="atlas/atlas2-marco.css?v={VERSION}">'
+              f'\n  <link rel="stylesheet" href="atlas/pieza-buscador.css?v={VERSION}">')     # Atlas III: the subject index opens from every page
+JS_TAG = (f'<script src="atlas/atlas2.js?v={VERSION}"></script>'
+          f'\n  <script src="atlas/pieza-buscador.js?v={VERSION}" defer></script>')
 HOJA_OPEN = '<div class="hoja" data-marco><div class="hoja-in">'
 HOJA_CLOSE = '</div></div><!-- /hoja -->'
 header_re = re.compile(r'<header id="navbar"[^>]*>.*?</header>', re.S)
@@ -255,8 +262,8 @@ css_re = re.compile(r'[ \t]*<link rel="stylesheet" href="atlas/atlas\.css[^"]*">
 idx_re = re.compile(r'(<link rel="stylesheet" href="index\.css)(?:\?v=[^"]*)?(">)')
 A2_LINK = f'<link rel="stylesheet" href="atlas/atlas2.css?v={VERSION}">'
 a2_re = re.compile(r'<link rel="stylesheet" href="atlas/atlas2\.css[^"]*">')       # interior Atlas II (F3)
-marco_re = re.compile(r'[ \t]*<link rel="stylesheet" href="(?:atlas/atlas2-marco\.css[^"]*|' + re.escape(FONT_HREF) + r')">[ \t]*\r?\n?')
-js_re = re.compile(r'<script src="(?:mobile-menu\.js|atlas/atlas2?\.js)[^"]*"></script>')
+marco_re = re.compile(r'[ \t]*<link rel="stylesheet" href="(?:atlas/atlas2-marco\.css[^"]*|atlas/pieza-buscador\.css[^"]*|' + re.escape(FONT_HREF) + r')">[ \t]*\r?\n?')
+js_re = re.compile(r'<script src="(?:mobile-menu\.js|atlas/atlas2?\.js|atlas/pieza-buscador\.js)[^"]*"(?: defer)?></script>')
 hoja_open_re = re.compile(re.escape(HOJA_OPEN) + r'\s*')
 hoja_close_re = re.compile(r'\s*' + re.escape(HOJA_CLOSE))
 
