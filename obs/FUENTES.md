@@ -8,12 +8,15 @@ la carpeta `obs/` de este repositorio.
 
 - Origen: `E:\ASTRO Sin Procesar\Observatorio Nerpio\Imagenes\M82\WBPP2\Images\M82_Final_4.tif` (5378x3440 RGB)
   -> `m82/full.jpg` (2400 px lado largo), `m82/crop.jpg` (1600x1200, centrado por blur+argmax, verificado visualmente), `m82/thumb.jpg` (800x600)
+- 22-XII-2026: rehechos con `tools/preparar_dso.py` desde el mismo TIFF, con el mismo encuadre y JPEG q94 4:4:4 (la versión anterior se partía en
+  bloques al aclarar las sombras), más `m82/original.jpg` a tamaño completo (JPEG q96), `grabado.webp` y `cielo.json` (Gaia DR3, archivo de la ESA).
 - Nombres de fichero de la carpeta `Images/` (Color_Nebulae.tif, HA_Nebulae.tif, OIII_Nebulae.tif, SII_Nebulae.tif, L_MAS.tif, O_Stars_.tif, RGB_stars_GHS.tif, RGB_stars_SST.tif, M82_Final_1..4.tif) -> campo `facts.filtros_paletas` en `observaciones.json`
 
 ## PK 164+31.1 (obs/pk164/)
 
 - Origen: `E:\ASTRO Sin Procesar\Observatorio Nerpio\Imagenes\PK 164+31.1\PM2\PiMagic-PK_164_31_1-2026-04-24-14-54-53\PiMagic\Previews\Final_Preview_PK_164_31_1_HOO.jpg` (6131x4049 RGB)
   -> `pk164/full.jpg`, `pk164/crop.jpg` (centrado verificado visualmente), `pk164/thumb.jpg`
+- 22-XII-2026: rehechos con `tools/preparar_dso.py` igual que los de M82. `pk164/original.jpg` es el JPEG de origen, byte a byte.
 - Nombres de fichero de la carpeta `Previews/` (Final_Preview_PK_164_31_1_{HOO,Ha,L,OIII,RGB,SHO,SII}.jpg, Annotated_Preview_PK_164_31_1_RGB.jpg) -> campo `facts.filtros_paletas`
 - No se uso el fichero `_RGB.jpg` para el recorte (se eligio HOO como imagen principal); ambos estan mencionados en el encargo.
 

@@ -31,3 +31,6 @@ Rediseño análisis astronómico/
 
 # Publicador: buzón de paquetes (no se sube; lo lee tools/publish_from_inbox.py)
 inbox/
+
+# Atlas III: respuestas de Gaia guardadas por tools/atlas3/dso_cielo.py (se vuelven a pedir)
+tools/atlas3/cache/
