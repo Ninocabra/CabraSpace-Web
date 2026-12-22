@@ -34,7 +34,8 @@
     },
 
     web(f, r) {
-      return () => { f.style.setProperty('--p', r.value + '%'); r.setAttribute('aria-valuetext', r.value + ' %'); };
+      const [a, d] = f.querySelectorAll('.fi-lado');
+      return () => { a.hidden = r.value < 22; d.hidden = r.value > 74; f.style.setProperty('--p', r.value + '%'); r.setAttribute('aria-valuetext', r.value + ' %'); };
     },
 
     bortle(f, r, decir) {

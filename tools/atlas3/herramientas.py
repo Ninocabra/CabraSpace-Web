@@ -84,7 +84,7 @@ def m_planes(A, lang, d):
          f'<path class="fi-toque" d="M{CX - R_DISCO} {CY - 9}v18M{CX + R_DISCO} {CY - 9}v18"></path>'
          f'<g class="fi-avion"><path transform="translate({CX} {CY}) scale({largo / 98:.3f})" d="{SILUETA}"></path></g></g></svg>')
     nota = T(f"Ejemplo a escala: un avión de {AVION['metros']} m a {AVION['kmh']} km/h y {AVION['km']} km de ti.",
-             f"Example to scale: a {AVION['metros']} m aircraft at {AVION['kmh']} km/h, {AVION['km']} km from you.")(lang)
+             f"To scale: a {AVION['metros']} m aircraft at {AVION['kmh']} km/h, {AVION['km']} km away.")(lang)
     return v, f' data-vel="{vel:.1f}" data-dentro="{dentro:.3f}"', decir, rango("", -0.8, 0.8, 0.02, 0, T("CabraPlanes: segundos hasta el cruce", "CabraPlanes: seconds to the crossing")(lang), decir), nota
 
 
