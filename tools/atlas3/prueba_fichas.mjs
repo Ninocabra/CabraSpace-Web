@@ -83,9 +83,10 @@ for (const u of PAG) {
 console.log('\n4 · Astro Forecast');
 const iso = m => new Date(Date.now() - m * 6e4).toISOString();
 const ahora = m => ({ sensores: { leido_utc: iso(m), medido_utc: iso(m), techos_abiertos: 7, techos_total: 18 } });
-const noche = m => ({ generado_utc: iso(m), noches: [0, 1].map(i => ({ probabilidad_de_abrir: .4 + i * .3, modelo_nubes: i ? 'weathernext3' : 'ecmwf', horas: Array.from({ length: 17 }, (_, h) => ({ t_utc: iso(60 - h * 60 - i * 1440), p_utilizable: h / 20 })) })) });
+const noche = (m, de = 0) => ({ generado_utc: iso(m), noches: [0, 1].map(i => ({ probabilidad_de_abrir: .4 + i * .3, modelo_nubes: i ? 'weathernext3' : 'ecmwf', horas: Array.from({ length: 17 }, (_, h) => ({ t_utc: iso(60 - h * 60 - i * 1440 - de * 60), p_utilizable: h / 20 })) })) });
 for (const [caso, A, N, espera] of [
   ['al día', ahora(5), noche(60), t => /7 \/ 18/.test(t) && /40 %/.test(t) && /70 %/.test(t) && !/sin dato/.test(t)],
+  ['la primera noche empieza dentro de 20 h', ahora(5), noche(60, 21), t => /40 %/.test(t) && /La siguiente/.test(t) && !/Esta noche|Mañana/.test(t)],
   ['lectura de hace 3 h', ahora(180), noche(60), t => !/7 \/ 18/.test(t) && /sin dato/.test(t) && /última lectura/.test(t) && /40 %/.test(t)],
   ['previsión de hace 2 días', ahora(5), noche(2880), t => /7 \/ 18/.test(t) && !/40 %|70 %/.test(t) && /no llega/.test(t)],
   ['sin red', null, null, t => !/\d+ ?(%|\/)/.test(t) && (t.match(/sin dato/g) || []).length === 3 && /no llega/.test(t)],
@@ -105,6 +106,20 @@ console.log('\n5 · sin JavaScript');
   const q = async s => (await p.S('DOM.querySelectorAll', { nodeId: root.nodeId, selector: s })).nodeIds;
   let caja = 0; for (const n of await q('.fi-mando')) { try { await p.S('DOM.getBoxModel', { nodeId: n }); caja++; } catch { /* display: none */ } }
   ok((await q('.fi a[href]')).length === 6 && caja === 0, `seis enlaces y ningún mando a la vista (${caja})`);
+  const foto = (await q('.fi--planes image'))[0], at = foto ? (await p.S('DOM.getAttributes', { nodeId: foto })).attributes : [];
+  ok(at.includes('href'), 'el Sol de CabraPlanes tiene su foto');
+  const ancho = async s => (await p.S('DOM.getBoxModel', { nodeId: (await q(s))[0] })).model.width;
+  const [pm, cans] = [await ancho('.fi--paleta .fi-pm'), await ancho('.fi--paleta .fi-cans')];
+  ok(cans > pm - 3, `los tres canales llenan la muestra de PixelMath (${cans} de ${pm})`);
+  await p.cerrar();
+}
+
+console.log('\n6 · un canal de PixelMath no llega');
+{
+  const p = await b.pagina(); await p.S('Network.enable'); await p.S('Network.setBlockedURLs', { urls: ['*10-6*-sii.webp*'] });
+  await p.ir('index.html', 1200); await lista(p);
+  const r = await p.ev(`(()=>{const f=document.querySelector('.fi--paleta'),w=s=>f.querySelector(s).getBoundingClientRect().width;return {vivos:f.querySelectorAll('.fi-b:not([disabled])').length,lienzo:w('canvas'),cans:w('.fi-cans'),pm:w('.fi-pm')}})()`);
+  ok(r.vivos === 0 && r.lienzo === 0 && r.cans > r.pm - 3, `sin botones muertos ni lienzo vacío ${JSON.stringify(r)}`);
   await p.cerrar();
 }
 await b.cerrar();

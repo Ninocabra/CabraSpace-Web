@@ -47,7 +47,8 @@ body.papel .fi { --lz: var(--bg); }          /* texto claro sobre --mat, que es 
 .fi-b { flex: 1; min-width: 0; min-height: 44px; padding: 0 4px; border: 1px solid var(--line); background: none; color: var(--t2); font-family: var(--f-mono); font-size: 13px; cursor: pointer; }
 .fi-b[aria-pressed="true"] { border-color: var(--gold); background: var(--gold); color: var(--ink); }
 @media (hover: hover) { .fi-b:not([aria-pressed="true"]):hover { border-color: var(--gold); color: var(--tx); } }
-@media (scripting: none) { .fi-mando { display: none; } .fi--paleta .fi-pm canvas { display: none; } }
+.fi-b:disabled { opacity: .35; cursor: default; }
+@media (scripting: none) { .fi-mando { display: none; } }
 
 /* 10.1 */
 .fi-limbo, .fi-traza, .fi-toque { fill: none; stroke: var(--gold); vector-effect: non-scaling-stroke; }
@@ -87,6 +88,10 @@ body.papel .fi--bortle { --gl: var(--line); }
 /* 10.6 */
 .fi-pm { position: absolute; inset: 0; display: grid; grid-template: 100% / 3fr 2fr; }
 .fi-pm > canvas { min-height: 0; width: 100%; height: 100%; object-fit: cover; }
+/* without scripts, or if a channel does not arrive, there is no mix: the three channels take the whole sample */
+.fi--rota .fi-pm { grid-template: 100% / 1fr; }
+.fi--rota .fi-pm > canvas { display: none; }
+@media (scripting: none) { .fi-pm { grid-template: 100% / 1fr; } .fi-pm > canvas { display: none; } }
 .fi-cans { min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); border-left: 1px solid var(--c2); }
 .fi-can { position: relative; overflow: hidden; }
 .fi-can + .fi-can { border-top: 1px solid var(--c2); }

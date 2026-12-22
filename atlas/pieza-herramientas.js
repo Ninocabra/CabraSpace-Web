@@ -22,8 +22,7 @@
 
   const MUESTRA = {
     planes(f, r, decir) {
-      const im = f.querySelector('image'), av = f.querySelector('.fi-avion'), vel = +f.dataset.vel, d = +f.dataset.dentro;
-      im.setAttribute('href', im.dataset.src);
+      const av = f.querySelector('.fi-avion'), vel = +f.dataset.vel, d = +f.dataset.dentro;
       return () => {
         const t = +r.value;
         av.setAttribute('transform', `translate(${(t * vel).toFixed(1)} 0)`);
@@ -159,7 +158,10 @@
       const pinta = await m(f, r, decir);
       if (pinta) { if (r) r.addEventListener('input', pinta); pinta(); }
       f.dataset.lista = 1;
-    } catch { if (r) r.disabled = true; f.dataset.lista = 0; }          /* the picture and the link stay */
+    } catch {          /* the pictures and the link stay; a control that would do nothing does not */
+      f.querySelectorAll('.fi-r, .fi-b').forEach(c => { c.disabled = true; });
+      f.classList.add('fi--rota'); f.dataset.lista = 0;
+    }
   }
 
   const fichas = [...document.querySelectorAll('.fi')];
