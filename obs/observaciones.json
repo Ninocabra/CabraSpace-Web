@@ -2,6 +2,7 @@
  {
   "slug": "m82",
   "kind": "deep-sky",
+  "modo": "grabado",
   "object": "M82 (Galaxia del Cigarro)",
   "coords": {
    "ra": "09h55m52.4s",
@@ -14,7 +15,10 @@
   "files": [
    "m82/full.jpg",
    "m82/crop.jpg",
-   "m82/thumb.jpg"
+   "m82/thumb.jpg",
+   "m82/original.jpg",
+   "m82/grabado.webp",
+   "m82/cielo.json"
   ],
   "facts": {
    "filtros_paletas": {
@@ -59,6 +63,7 @@
     "type": "image",
     "src": "obs/m82/crop.jpg",
     "full": "obs/m82/full.jpg",
+    "orig": "obs/m82/original.jpg",
     "height": 560,
     "alt": {
      "es": "La galaxia M82 con sus filamentos rojos de hidrógeno",
@@ -70,6 +75,8 @@
     }
    }
   ],
+  "grabado": "obs/m82/grabado.webp",
+  "cielo": "obs/m82/cielo.json",
   "facts_display": {
    "es": [
     [
@@ -202,13 +209,161 @@
    ]
   },
   "description": {
-   "es": "M82, la galaxia del Cigarro, fotografiada desde el observatorio AstroCamp.",
-   "en": "M82, the Cigar Galaxy, photographed from the AstroCamp observatory."
-  }
+   "es": "Una galaxia con brote estelar en la Osa Mayor. El rojo que sale del disco es hidrógeno arrastrado por el viento que alimentan sus supernovas.",
+   "en": "A starburst galaxy in Ursa Major. The red coming out of its disc is hydrogen dragged along by the wind its supernovae power."
+  },
+  "ajustes": {
+   "recorte": [
+    1622,
+    1223,
+    2151,
+    1613
+   ],
+   "grabado": {
+    "trama": "disco",
+    "centro": [
+     0.4908,
+     0.4986
+    ],
+    "angulo": -27
+   }
+  },
+  "pasos": [
+   {
+    "foco": [
+     0.5,
+     0.5,
+     1
+    ],
+    "es": {
+     "t": "A 11 millones de años luz",
+     "p": "M82 está a unos 3,5 megapársecs, algo más de 11 millones de años luz [1, 2], y es la galaxia prototípica con brote estelar [1]."
+    },
+    "en": {
+     "t": "11 million light years away",
+     "p": "M82 lies at about 3.5 megaparsecs, a little over 11 million light years [1, 2], and is the prototypical starburst galaxy [1]."
+    }
+   },
+   {
+    "foco": [
+     0.491,
+     0.499,
+     1.9
+    ],
+    "marca": {
+     "tipo": "elipse",
+     "cx": 0.491,
+     "cy": 0.499,
+     "rx": 0.195,
+     "ry": 0.047,
+     "ang": -27
+    },
+    "es": {
+     "t": "Dos estallidos",
+     "p": "Su formación de estrellas se disparó en dos episodios, hace unos 10 y 5 millones de años, que se atribuyen a la interacción gravitatoria con su vecina M81 [3]."
+    },
+    "en": {
+     "t": "Two outbursts",
+     "p": "Its star formation surged in two episodes, about 10 and 5 million years ago, which are attributed to the gravitational interaction with its neighbour M81 [3]."
+    }
+   },
+   {
+    "foco": [
+     0.505,
+     0.51,
+     1.5
+    ],
+    "marca": {
+     "tipo": "linea",
+     "puntos": [
+      [
+       0.422,
+       0.305
+      ],
+      [
+       0.585,
+       0.715
+      ]
+     ]
+    },
+    "es": {
+     "t": "Un viento que la vacía",
+     "p": "La energía de sus supernovas y vientos estelares alimenta un viento que saca de la galaxia al menos 30 masas solares de gas al año [1], en dos lóbulos opuestos cuyo gas se aleja a entre 525 y 655 km/s [4]."
+    },
+    "en": {
+     "t": "A wind that empties it",
+     "p": "The energy of its supernovae and stellar winds powers a wind that carries at least 30 solar masses of gas a year out of the galaxy [1], in two opposite lobes whose gas moves away at between 525 and 655 km/s [4]."
+    }
+   },
+   {
+    "foco": [
+     0.447,
+     0.4,
+     2.4
+    ],
+    "marca": {
+     "tipo": "circulo",
+     "cx": 0.447,
+     "cy": 0.4,
+     "r": 0.072
+    },
+    "es": {
+     "t": "Nubes frías en el viento",
+     "p": "El JWST muestra que el hidrógeno alfa marca la superficie de nubes frías arrastradas por ese viento, que sobreviven lejos del brote [5]; parte de ese brillo es luz de la región central dispersada por polvo [6]."
+    },
+    "en": {
+     "t": "Cold clouds in the wind",
+     "p": "JWST shows that hydrogen-alpha marks the surface of cold clouds dragged along by that wind, which survive far from the starburst [5]; part of that glow is light from the central region scattered by dust [6]."
+    }
+   },
+   {
+    "foco": [
+     0.507,
+     0.517,
+     3
+    ],
+    "marca": {
+     "tipo": "circulo",
+     "cx": 0.507,
+     "cy": 0.517,
+     "r": 0.03
+    },
+    "es": {
+     "t": "Qué lo empuja, en discusión",
+     "p": "Qué empuja el viento sigue en discusión: XRISM midió en 2026 gas central a unos 23 millones de grados, concluye que su presión térmica basta y sugiere que no hacen falta rayos cósmicos [1]; un estudio posterior sostiene que la anchura de sus líneas exige movimientos supersónicos y que parte de la energía podría ir a campos magnéticos y rayos cósmicos [7]."
+    },
+    "en": {
+     "t": "What drives it, under discussion",
+     "p": "What drives the wind is still under discussion: in 2026 XRISM measured central gas at about 23 million degrees, concludes that its thermal pressure is enough and suggests that cosmic rays are not needed [1]; a later study argues that the width of its lines requires supersonic motions and that part of the energy could go into magnetic fields and cosmic rays [7]."
+    }
+   },
+   {
+    "foco": [
+     0.535,
+     0.6,
+     2.2
+    ],
+    "marca": {
+     "tipo": "circulo",
+     "cx": 0.535,
+     "cy": 0.6,
+     "r": 0.062
+    },
+    "es": {
+     "t": "El rojo de mi imagen",
+     "p": "Los filamentos rojos que salen del disco en mi imagen son ese hidrógeno del viento [8, inf.]."
+    },
+    "en": {
+     "t": "The red in my image",
+     "p": "The red filaments coming out of the disc in my image are that hydrogen of the wind [8, inf.]."
+    }
+   }
+  ]
  },
  {
   "slug": "pk164",
   "kind": "deep-sky",
+  "modo": "vuelo",
   "object": "PK 164+31.1 (nebulosa planetaria)",
   "coords": {
    "ra": "07h57m51.6s",
@@ -221,7 +376,10 @@
   "files": [
    "pk164/full.jpg",
    "pk164/crop.jpg",
-   "pk164/thumb.jpg"
+   "pk164/thumb.jpg",
+   "pk164/grabado.webp",
+   "pk164/cielo.json",
+   "pk164/original.jpg"
   ],
   "facts": {
    "filtros_paletas": {
@@ -265,6 +423,7 @@
     "type": "image",
     "src": "obs/pk164/crop.jpg",
     "full": "obs/pk164/full.jpg",
+    "orig": "obs/pk164/original.jpg",
     "height": 560,
     "alt": {
      "es": "Nebulosa planetaria PK 164+31.1 en paleta HOO",
@@ -276,6 +435,8 @@
     }
    }
   ],
+  "grabado": "obs/pk164/grabado.webp",
+  "cielo": "obs/pk164/cielo.json",
   "facts_display": {
    "es": [
     [
@@ -405,9 +566,130 @@
    ]
   },
   "description": {
-   "es": "La nebulosa planetaria PK 164+31.1 en paleta HOO, desde el observatorio AstroCamp.",
-   "en": "The planetary nebula PK 164+31.1 in the HOO palette, from the AstroCamp observatory."
-  }
+   "es": "Jones-Emberson 1, un anillo de gas en el Lince con dos condensaciones simétricas y una enana blanca en el centro, a unos 3200 años luz.",
+   "en": "Jones-Emberson 1, a ring of gas in Lynx with two symmetric condensations and a white dwarf at its centre, some 3200 light years away."
+  },
+  "ajustes": {
+   "recorte": [
+    1624,
+    1227,
+    2453,
+    1840
+   ],
+   "grabado": {
+    "trama": "punteado",
+    "centro": [
+     0.51,
+     0.527
+    ],
+    "radio": 400,
+    "borde": 0.12
+   }
+  },
+  "pasos": [
+   {
+    "foco": [
+     0.5,
+     0.5,
+     1
+    ],
+    "es": {
+     "t": "Casi sin literatura",
+     "p": "PK 164+31.1, o Jones-Emberson 1, apenas tiene literatura propia: ningún resumen de arXiv la nombra [1]."
+    },
+    "en": {
+     "t": "Hardly any literature",
+     "p": "PK 164+31.1, or Jones-Emberson 1, has hardly any literature of its own: no arXiv abstract names it [1]."
+    }
+   },
+   {
+    "foco": [
+     0.507,
+     0.527,
+     1.9
+    ],
+    "marca": {
+     "tipo": "elipse",
+     "cx": 0.507,
+     "cy": 0.527,
+     "rx": 0.148,
+     "ry": 0.142,
+     "ang": 0
+    },
+    "es": {
+     "t": "Un anillo y dos condensaciones",
+     "p": "Es un anillo elíptico ancho con dos condensaciones interiores simétricas; las más brillantes parecen expulsadas en sentidos opuestos, quizá en una fase temprana de colimación [2]."
+    },
+    "en": {
+     "t": "A ring and two condensations",
+     "p": "It is a broad elliptical ring with two symmetric inner condensations; the brightest ones seem to have been ejected in opposite directions, perhaps at an early stage of collimation [2]."
+    }
+   },
+   {
+    "foco": [
+     0.51,
+     0.526,
+     4
+    ],
+    "marca": {
+     "tipo": "circulo",
+     "cx": 0.51,
+     "cy": 0.526,
+     "r": 0.012
+    },
+    "es": {
+     "t": "La estrella central",
+     "p": "Su estrella central, una enana blanca de unos 150 000 K [3], no muestra en TESS señales de una compañera cercana [4]."
+    },
+    "en": {
+     "t": "The central star",
+     "p": "Its central star, a white dwarf of about 150,000 K [3], shows no signs in TESS of a close companion [4]."
+    }
+   },
+   {
+    "foco": [
+     0.5,
+     0.5,
+     1
+    ],
+    "es": {
+     "t": "El doble de lejos",
+     "p": "Por su paralaje en Gaia está a unos 985 pársecs, unos 3200 años luz [5, 3]: el doble de los 1600 que repite la divulgación [6]."
+    },
+    "en": {
+     "t": "Twice as far",
+     "p": "From its Gaia parallax it lies at about 985 parsecs, some 3200 light years [5, 3]: twice the 1600 that popular-science sources repeat [6]."
+    }
+   },
+   {
+    "foco": [
+     0.508,
+     0.53,
+     2.2
+    ],
+    "marca": {
+     "tipo": "linea",
+     "puntos": [
+      [
+       0.498,
+       0.425
+      ],
+      [
+       0.521,
+       0.642
+      ]
+     ]
+    },
+    "es": {
+     "t": "Lo que se ve en mi imagen",
+     "p": "En mi imagen HOO se reconocen el anillo y las dos condensaciones [7, inf.]."
+    },
+    "en": {
+     "t": "What my image shows",
+     "p": "In my HOO image the ring and the two condensations can be recognised [7, inf.]."
+    }
+   }
+  ]
  },
  {
   "slug": "tres3b-2026",
