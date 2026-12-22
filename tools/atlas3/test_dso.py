@@ -65,6 +65,12 @@ class Pasos(unittest.TestCase):
                 self.assertTrue(M.errores_pasos(q))          # no titles yet: not good enough for «relato»
 
 
+    def test_la_propuesta_con_dos_espacios(self):
+        o = {"story": {"es": ["Uno.  Dos."], "en": ["One. Two."]}}
+        o["pasos"] = M.proponer_pasos(o["story"])
+        self.assertEqual(M.errores_pasos(o, borrador=True), [])
+
+
 class Recomendar(unittest.TestCase):
     def rec(self, usados, posibles=M.MODOS):
         return M.recomendar("x", [{"slug": f"s{i}", "kind": "deep-sky", "modo": m} for i, m in enumerate(usados)], posibles)
@@ -74,6 +80,7 @@ class Recomendar(unittest.TestCase):
         self.assertEqual(self.rec(["vuelo", "relato", "hoja"]), "grabado")
         self.assertEqual(self.rec(["grabado", "vuelo", "relato", "hoja"]), "grabado")
         self.assertEqual(self.rec(["vuelo", "relato", "hoja", "grabado", "vuelo", "relato", "hoja"], ("hoja", "vuelo")), "vuelo")
+        self.assertEqual(self.rec(["relato", "relato", "hoja", "hoja", "vuelo", "vuelo", "grabado"]), "relato")   # least used, but the last one
         self.assertEqual(self.rec(["hoja"], ("hoja",)), "hoja")
         self.assertIsNone(self.rec(["hoja"], ()))
 
@@ -133,6 +140,22 @@ class Astrometria(unittest.TestCase):
         otro[:, 0], otro[:, 1] = rng.permutation(otro[:, 0]), rng.permutation(otro[:, 1])
         with mock.patch.object(self, "cat", otro), self.assertRaises(C.SinSolucion):
             self.resolver(self.im, self.obj)
+
+    def test_coordenadas_de_otro_objeto(self):
+        """The sky is solved all the same, but the object is not in the photo."""
+        with self.assertRaisesRegex(C.SinSolucion, "cae fuera"):
+            self.resolver(self.im, (150.0, 40.5))
+
+    def test_tres_estrellas_en_fila(self):
+        P = np.array([[0, 0], [1, 0], [5, 0], [3, 90], [70, 20.]])
+        self.assertIsNotNone(C._candidata(P + 100, P, 500, 500, 0))
+
+    def test_un_cielo_encogido_no_cuenta_doble(self):
+        rng = np.random.default_rng(2)
+        cat = rng.random((400, 2)) * 1000
+        t = C._triangulos(cat)[1][0]
+        det = np.r_[(cat[t] - cat[t].mean(0)) * 0.02 + 250, [[20, 20], [480, 30], [30, 470]]]
+        self.assertLessEqual(C._candidata(det, cat, 500, 500, 0)[0], len(det))
 
     def test_grados(self):
         ra, de = C.grados({"ra": "09h55m52.4s", "dec": "−00°40′30″"})
@@ -267,8 +290,96 @@ class Publicador(unittest.TestCase):
         self.assertNotIn("cielo", o)                         # the old solution is not true of this photo
         self.assertFalse(os.path.exists(os.path.join(self.tmp, "obs", "m82", "cielo.json")))
         self.assertNotIn("orig", o["media"][0])
-        self.assertNotIn("recorte", o["ajustes"])
+        self.assertNotIn("ajustes", o)                       # neither the crop nor the centre and angle of the old engraving
         self.assertIn("revisa que el foco", out)
+
+
+    def test_otra_foto_con_el_mismo_encuadre_conserva_los_ajustes(self):
+        d = self.paquete(_publicador={"reemplazar": True})
+        with Image.open(os.path.join(d, "crop.jpg")) as im:
+            im = im.point(lambda v: int(255 * (v / 255) ** .8))
+        im.save(os.path.join(d, "crop.jpg"), quality=90)
+        self.assertEqual(self.publicar()[0], 0)
+        self.assertEqual(self.data["m82"]["ajustes"]["grabado"], M82["ajustes"]["grabado"])
+
+    def test_lote_mixto_y_transito(self):
+        """A plate waits and a transit goes on: published as always, and the exit code still asks."""
+        espera = self.paquete("ngc1")
+        t = copy.deepcopy(next(o for o in OBS if o["kind"] == "transit"))
+        t["slug"], t["page"] = "transito-x", "transito-x.html"
+        t.pop("nights", None)
+        nombre = os.path.basename(t["media"][0]["src"])
+        t["files"], t["thumb"], t["og"] = [nombre], nombre, nombre
+        t["media"] = [{"type": "image", "src": nombre, "alt": {"es": "a", "en": "b"}}]
+        d = os.path.join(self.tmp, "inbox", "transito-x")
+        os.makedirs(d)
+        shutil.copy2(os.path.join(ROOT, "obs", "m82", "thumb.jpg"), os.path.join(d, nombre))
+        json.dump(t, open(os.path.join(d, "ficha.json"), "w", encoding="utf-8"))
+        for p in ("transito-x.html", "transito-x-en.html"):
+            open(os.path.join(self.tmp, p), "w", encoding="utf-8").write(t["title"]["es"] + t["title"]["en"])
+        code, out = self.publicar()
+        self.assertEqual(code, P.PREGUNTAR, out)
+        self.assertTrue(os.path.isdir(espera))
+        self.assertFalse(os.path.isdir(d))
+        self.assertEqual(self.data["transito-x"]["media"][0]["src"], f"obs/transito-x/{nombre}")
+        self.assertNotIn("modo", self.data["transito-x"])
+
+    def test_vuelo_con_solucion(self):
+        c = json.loads(self.leer("obs", "m82", "cielo.json"))
+        self.solver.side_effect = None
+        self.solver.return_value = {}
+        self.paquete("ngc1", modo="vuelo")
+        with mock.patch.object(C, "cielo_json", lambda sol, crop: dict(c, crop=crop)):
+            code, out = self.publicar()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.data["ngc1"]["cielo"], "obs/ngc1/cielo.json")
+        self.assertTrue(os.path.isfile(os.path.join(self.tmp, "obs", "ngc1", "cielo.json")))
+
+    def test_pasos_que_no_son_el_relato_esperan(self):
+        pasos = copy.deepcopy(M82["pasos"])
+        pasos[0]["es"]["p"] += " Sobra."
+        self.paquete("ngc1", modo="grabado", pasos=pasos)
+        code, out = self.publicar()
+        self.assertEqual(code, P.PREGUNTAR)
+        self.assertIn("no son el relato", out)
+
+    def test_un_fallo_al_copiar_deja_la_web_como_estaba(self):
+        self.paquete(_publicador={"reemplazar": True})
+        antes = sorted(os.listdir(os.path.join(self.tmp, "obs", "m82"))), self.leer("obs", "observaciones.json")
+        real = shutil.copy2
+
+        def copia(a, b, **k):
+            if "_copiando" in str(b) and str(b).endswith("thumb.jpg"):
+                raise OSError("disco lleno")
+            return real(a, b, **k)
+        with mock.patch.object(P.shutil, "copy2", copia), self.assertRaises(SystemExit):
+            self.publicar()
+        self.assertEqual((sorted(os.listdir(os.path.join(self.tmp, "obs", "m82"))), self.leer("obs", "observaciones.json")), antes)
+
+    def test_sin_red_no_se_pierde_el_cielo_publicado(self):
+        carpeta = os.path.join(self.tmp, "obs", "m82")
+        for nueva, queda in ((False, True), (True, False)):
+            ob = preparar_dso.Objeto(copy.deepcopy(M82), carpeta, True)
+            ob.foto_nueva = nueva
+            self.solver.side_effect = C.SinRed("503")
+            self.assertIn("cielo", preparar_dso.preparar(ob, partes=("cielo",), log=lambda *_: None))
+            self.assertEqual((os.path.isfile(os.path.join(carpeta, "cielo.json")), "cielo" in ob.o), (queda, queda))
+
+
+class Indice(unittest.TestCase):
+    def test_lo_que_ya_esta_en_el_indice_cuenta(self):
+        d = tempfile.mkdtemp(prefix="git-")
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        g = lambda *a: subprocess.run(["git", "-c", "user.name=x", "-c", "user.email=x@x", *a], cwd=d, check=True, capture_output=True)
+        g("init", "-q")
+        open(os.path.join(d, "a.txt"), "w").write("1")
+        g("add", "a.txt")
+        g("commit", "-q", "-m", "x")
+        open(os.path.join(d, "a.txt"), "w").write("2")
+        g("add", "a.txt")
+        open(os.path.join(d, "año nuevo.txt"), "w").write("2")
+        with mock.patch.object(P, "ROOT", d):
+            self.assertEqual(P.dirty_paths(), ["a.txt", "año nuevo.txt"])
 
 
 class Fotos(unittest.TestCase):
@@ -283,6 +394,16 @@ class Fotos(unittest.TestCase):
 
 # (file, original, broken): every one must turn the suite red
 MUTACIONES = [
+    ("atlas3/dso_cielo.py", "(L[:, 0] + L[:, 1] > 1.01 * L[:, 2])", "True"),
+    ("atlas3/dso_cielo.py", "n = len(np.unique(j[i][dd[i] < 5]))", "n = int(k[i])"),
+    ("atlas3/dso_modos.py", ' or " ".join(fa) != a.strip() or " ".join(fb) != b.strip():', ":"),
+    ("preparar_dso.py", "isinstance(ex, C.SinRed) and not ob.foto_nueva", "False"),
+    ("preparar_dso.py", "and not ob.foto_nueva and", "and"),
+    ("publish_from_inbox.py", "(same_field if k == \"recorte\" else framing)", "k != \"recorte\""),
+    ("publish_from_inbox.py", "[0, 1]) > 0.97", "[0, 1]) > 1.97"),
+    ("publish_from_inbox.py", '"diff", "HEAD",', '"diff",'),
+    ("publish_from_inbox.py", 'errors += dso_modos.errores_pasos(', "dso_modos.errores_pasos("),
+    ("publish_from_inbox.py", "    except OSError as ex:\n        shutil.rmtree(aside", "    except KeyError as ex:\n        shutil.rmtree(aside"),
     ("atlas3/dso_cielo.py", "if not (0 <= x <= W and 0 <= y <= H):", "if False:"),
     ("preparar_dso.py", "    with Image.open(path) as im:\n        return im.convert(\"RGB\")", "    global im\n    im = Image.open(path)\n    return im"),
     ("atlas3/dso_modos.py", "        if a != b:", "        if len(a) > 2 * len(b):"),
@@ -307,36 +428,40 @@ MUTACIONES = [
 ]
 
 
+def una(f, a, b):
+    """(line to print, detected?) of one mutation, in its own copy."""
+    tmp = tempfile.mkdtemp(prefix="mut-")
+    try:
+        shutil.copytree(TOOLS, os.path.join(tmp, "tools"), ignore=shutil.ignore_patterns("__pycache__", "cache", "og", "atlas2", "*.json"))
+        for s in ("m82", "pk164"):
+            shutil.copytree(os.path.join(ROOT, "obs", s), os.path.join(tmp, "obs", s))
+        shutil.copy2(os.path.join(ROOT, "obs", "observaciones.json"), os.path.join(tmp, "obs"))
+        if f:
+            p = os.path.join(tmp, "tools", *f.split("/"))
+            with open(p, encoding="utf-8") as h:
+                s = h.read()
+            if s.count(a) != 1:
+                return f"  ??   {f}: «{a.strip()}» sale {s.count(a)} veces; la mutación ya no vale", False
+            with open(p, "w", encoding="utf-8", newline="\n") as h:
+                h.write(s.replace(a, b))
+        r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(tmp, "tools", "atlas3", "test_dso.py")], capture_output=True, text=True, encoding="utf-8")
+        rojo = r.returncode != 0
+        bien = rojo if f else not rojo
+        cual = sorted({l.split()[1] for l in r.stderr.splitlines() if l.startswith(("FAIL:", "ERROR:"))})
+        return f"  {'ok ' if bien else 'MAL'}  {f or 'sin mutar'}: {' '.join((b or '(borrado)').split()) if f else ''}  -> {', '.join(cual) or 'verde'}", bien
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def mutar():
-    vivos = 0
-    for i, (f, a, b) in enumerate([(None, "", "")] + MUTACIONES):
-        tmp = tempfile.mkdtemp(prefix="mut-")
-        try:
-            shutil.copytree(TOOLS, os.path.join(tmp, "tools"), ignore=shutil.ignore_patterns("__pycache__", "cache", "og", "atlas2", "*.json"))
-            for s in ("m82", "pk164"):
-                shutil.copytree(os.path.join(ROOT, "obs", s), os.path.join(tmp, "obs", s))
-            shutil.copy2(os.path.join(ROOT, "obs", "observaciones.json"), os.path.join(tmp, "obs"))
-            if f:
-                p = os.path.join(tmp, "tools", *f.split("/"))
-                s = open(p, encoding="utf-8").read()
-                if s.count(a) != 1:
-                    print(f"  ?? {f}: «{a.strip()}» sale {s.count(a)} veces; la mutación ya no vale")
-                    vivos += 1
-                    continue
-                with open(p, "w", encoding="utf-8", newline="\n") as h:
-                    h.write(s.replace(a, b))
-            r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(tmp, "tools", "atlas3", "test_dso.py")], capture_output=True, text=True, encoding="utf-8")
-            rojo = r.returncode != 0
-            bien = rojo if f else not rojo
-            vivos += not bien
-            print(f"  {'ok' if bien else 'MAL'}  {'roja' if rojo else 'verde'}  " + (f"{f}: {b.strip() or '(borrado)'}" if f else "sin mutar"), flush=True)
-            if not f and rojo:
-                print(r.stderr[-3000:])
-                return 1
-        finally:
-            shutil.rmtree(tmp, ignore_errors=True)
-    print(f"mutaciones: {len(MUTACIONES)}, {vivos} sin detectar")
-    return 1 if vivos else 0
+    from concurrent.futures import ThreadPoolExecutor
+    mal = 0
+    with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 3)) as ex:
+        for linea, bien in ex.map(lambda m: una(*m), [(None, "", "")] + MUTACIONES):
+            mal += not bien
+            print(linea, flush=True)
+    print(f"mutaciones: {len(MUTACIONES)}, {mal} sin detectar")
+    return 1 if mal else 0
 
 
 if __name__ == "__main__":

@@ -51,7 +51,7 @@ def proponer_pasos(story):
     pasos = []
     for a, b in zip(es, en):
         fa, fb = frases(a), frases(b)
-        if len(fa) != len(fb):
+        if len(fa) != len(fb) or " ".join(fa) != a.strip() or " ".join(fb) != b.strip():      # e.g. two spaces after a full stop
             fa, fb = [a.strip()], [b.strip()]
         for x, y in zip(fa, fb):
             pasos.append({"foco": [0.5, 0.5, 1], "es": {"t": "", "p": x}, "en": {"t": "", "p": y}})

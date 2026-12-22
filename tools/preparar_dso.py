@@ -45,6 +45,7 @@ class Objeto:
 
     def __init__(self, o, carpeta, publicado):
         self.o, self.carpeta, self.publicado = o, carpeta, publicado
+        self.foto_nueva = False          # the photos were remade in this run: a solution from before is no longer good
 
     def ruta(self, valor):
         return os.path.join(ROOT, valor) if self.publicado else os.path.join(self.carpeta, os.path.basename(valor))
@@ -58,6 +59,9 @@ class Objeto:
         files = self.o.setdefault("files", [])
         if v not in files:
             files.append(v)
+
+    def quitar(self, nombre):
+        self.o["files"] = [f for f in self.o.get("files", []) if os.path.basename(f) != nombre]
 
     def foto(self):
         m = next((m for m in self.o.get("media") or [] if m.get("type") == "image"), None)
@@ -111,6 +115,7 @@ def hacer_fotos(ob, original, log):
     else:
         rec = F.recorte_auto(im)
         log(f"  fotos: recorte propuesto {rec}; míralo, y si no convence cambia 'ajustes.recorte'")
+    ob.foto_nueva = True
     pesos = F.escribir(original, ob.carpeta, rec)
     aj["recorte"] = rec
     poner_tras(ob.o, "ajustes", aj, "media")
@@ -119,6 +124,7 @@ def hacer_fotos(ob, original, log):
         poner_tras(m, "orig", ob.valor("original.jpg"), "full")
     else:
         m.pop("orig", None)
+        ob.quitar("original.jpg")
     ob.o["thumb"] = ob.valor("thumb.jpg")
     ob.o.setdefault("og", ob.valor("crop.jpg"))
     for n in pesos:
@@ -160,12 +166,14 @@ def hacer_cielo(ob, log):
         c = C.cielo_json(sol, crop)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(C.texto(c))
-    except Exception:
+    except Exception as ex:
+        if isinstance(ex, C.SinRed) and not ob.foto_nueva and ob.o.get("cielo"):
+            raise C.SinRed(f"{ex}; se queda el cielo.json que había") from ex
         # an old solution must not survive a photo it no longer describes
         if os.path.isfile(path):
             os.remove(path)
         ob.o.pop("cielo", None)
-        ob.o["files"] = [f for f in ob.o.get("files", []) if os.path.basename(f) != "cielo.json"]
+        ob.quitar("cielo.json")
         raise
     poner_tras(ob.o, "cielo", ob.valor("cielo.json"), "grabado" if "grabado" in ob.o else "media")
     ob.anotar("cielo.json")
@@ -195,7 +203,7 @@ def preparar(ob, original=None, partes=PARTES, rehacer=False, log=print):
         try:
             hacer[p]()
         except Exception as ex:                    # each part on its own: said, and on with the next one
-            fallos[p] = f"{ex}" if isinstance(ex, (ValueError, RuntimeError)) or ex.__class__.__name__ == "SinSolucion" else f"{ex.__class__.__name__}: {ex}"
+            fallos[p] = f"{ex}" if isinstance(ex, (ValueError, RuntimeError)) or ex.__class__.__name__ in ("SinSolucion", "SinRed") else f"{ex.__class__.__name__}: {ex}"
             log(f"  {p}: NO SE HA PODIDO: {fallos[p]}")
     return fallos
 

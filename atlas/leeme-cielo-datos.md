@@ -15,7 +15,8 @@ python tools/publish_from_inbox.py
 `ficha.json` necesita `coords` (para el modo vuelo) y `story` en ES y EN (para relato y hoja). Sin `modo`, el publicador lo
 pregunta en la terminal; si no hay terminal sale con código 3 y un texto «PREGUNTAR A NINO: …», y el paquete se queda en `inbox/`.
 Recomienda la manera menos usada en las 8 últimas láminas de cielo profundo y nunca repite la anterior si hay otra.
-Al reemplazar una lámina con la misma foto se conservan sus derivados, sus pasos y su modo; si la foto cambia, se rehacen.
+Al reemplazar una lámina con la misma foto se conservan sus derivados, sus pasos y su modo; si la foto cambia, se rehacen
+(y si además cambia el encuadre, el grabado vuelve a la trama por defecto y hay que revisar foco y marcas de los pasos).
 Con un slug publicado en vez de la carpeta, `preparar_dso.py` trabaja sobre `obs/<slug>/`.
 
 ### Qué se guarda
@@ -43,4 +44,4 @@ La astrometría (`tools/atlas3/dso_cielo.py`) busca escala, giro y paridad contr
 objeto. Exige 20 estrellas casadas y cinco veces más de las que saldrían por azar; si no, no escribe `cielo.json`. El ajuste es
 lineal, como pide el contrato: la distorsión del telescopio deja unos segundos de arco en los bordes.
 
-Pruebas: `python tools/atlas3/test_dso.py`.
+Pruebas: `python tools/atlas3/test_dso.py`; con `--mutar`, el control en rojo.

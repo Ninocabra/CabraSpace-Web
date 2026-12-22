@@ -40,6 +40,10 @@ def grados(coords):
     return ra, -de if coords["dec"].strip()[0] in "-−–" else de
 
 
+class SinRed(SinSolucion):
+    """Gaia does not answer: says nothing about the photo."""
+
+
 def gaia(ra, dec, r, gmax, top):
     """Brightest `top` stars of the cone: array (ra, dec, G), epoch 2016.0 (no proper motion applied)."""
     q = (f"SELECT TOP {top} ra,dec,phot_g_mean_mag FROM gaiadr3.gaia_source WHERE phot_g_mean_mag<{gmax:g} AND "
@@ -54,10 +58,10 @@ def gaia(ra, dec, r, gmax, top):
                 break
             except OSError as ex:
                 if not espera:
-                    raise SinSolucion(f"el archivo de Gaia no responde ({ex})") from ex
+                    raise SinRed(f"el archivo de Gaia no responde ({ex})") from ex
                 time.sleep(espera)
         if not txt.startswith("ra,dec,phot_g_mean_mag"):
-            raise SinSolucion("el archivo de Gaia no devolvió una tabla")
+            raise SinRed("el archivo de Gaia no devolvió una tabla")
         os.makedirs(CACHE, exist_ok=True)
         with open(path + ".tmp", "w", encoding="utf-8", newline="\n") as f:
             f.write(txt)
@@ -131,7 +135,8 @@ def _triangulos(P, vecinos=5):
     L = np.stack([np.hypot(*(v[:, 1] - v[:, 2]).T), np.hypot(*(v[:, 0] - v[:, 2]).T), np.hypot(*(v[:, 0] - v[:, 1]).T)], 1)
     o = np.argsort(L, 1)                                     # vertex opposite to the shortest side first
     L, T = np.take_along_axis(L, o, 1), np.take_along_axis(T, o, 1)
-    ok = L[:, 0] > 0.12 * L[:, 2]
+    # neither needles nor three stars in a row: those do not fix a transform (and a singular matrix stops the whole search)
+    ok = (L[:, 0] > 0.12 * L[:, 2]) & (L[:, 0] + L[:, 1] > 1.01 * L[:, 2])
     return (L[ok, :2] / L[ok, 2:3]), T[ok]
 
 
@@ -165,12 +170,15 @@ def _candidata(det, cat, W, H, paridad):
     for m in np.array_split(M, max(1, len(M) // 400)):
         q = np.einsum("ij,njk->nik", np.c_[cat, np.ones(len(cat))], m)
         dentro = (q[..., 0] > 0) & (q[..., 1] > 0) & (q[..., 0] < W) & (q[..., 1] < H)
-        dd = np.full(dentro.shape, 99.)
-        dd[dentro] = tree.query(q[dentro], distance_upper_bound=6)[0]
+        dd, j = np.full(dentro.shape, 99.), np.zeros(dentro.shape, int)
+        dd[dentro], j[dentro] = tree.query(q[dentro], distance_upper_bound=6)
         k = (dd < 5).sum(1)
-        i = int(k.argmax())
-        if k[i] > best[0]:
-            best = (int(k[i]), m[i])
+        for i in np.argsort(-k):
+            if k[i] <= best[0]:
+                break
+            n = len(np.unique(j[i][dd[i] < 5]))              # a sky shrunk onto one star matches it many times: that is one
+            if n > best[0]:
+                best = (n, m[i])
     return best
 
 

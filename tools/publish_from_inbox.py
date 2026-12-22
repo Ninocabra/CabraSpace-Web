@@ -203,6 +203,20 @@ def same_file(a, b):
         return False
 
 
+def same_framing(a, b):
+    """The same picture processed again, or another framing? Correlation of the two at 160 px: a reprocess gives > 0.99, a 40 px shift 0.90."""
+    try:
+        import numpy as np
+        from PIL import Image
+        v = []
+        for p in (a, b):
+            with Image.open(p) as im:
+                v.append((im.width / im.height, np.log(np.asarray(im.convert("L").resize((160, 120), Image.BOX), float) + 8).ravel()))
+        return abs(v[0][0] / v[1][0] - 1) < 0.01 and float(np.corrcoef(v[0][1], v[1][1])[0, 1]) > 0.97
+    except (ImportError, OSError):
+        return False
+
+
 def inherit(pkg, ficha, old):
     """Replacing a plate: what the package does not bring and is still true comes from the published one. True if anything was taken."""
     before = dump(ficha)
@@ -227,7 +241,13 @@ def inherit(pkg, ficha, old):
         if not same_photo:
             print(f"  AVISO {ficha['slug']}: la foto cambia; revisa que el foco y las marcas de los pasos sigan en su sitio")
     if not ficha.get("ajustes") and old.get("ajustes"):
-        ficha["ajustes"] = {k: v for k, v in old["ajustes"].items() if k != "recorte" or same_field}
+        # centre, angle and radii of the engraving are those of the old framing
+        framing = same_photo or bool(was.get("src")) and same_framing(in_pkg(new.get("src") or ""), on_site(was["src"]))
+        ficha["ajustes"] = {k: v for k, v in old["ajustes"].items() if (same_field if k == "recorte" else framing)}
+        if not framing:
+            print(f"  AVISO {ficha['slug']}: cambia el encuadre; el grabado se hace con la trama por defecto, míralo")
+        if not ficha["ajustes"]:
+            del ficha["ajustes"]
     if same_photo and old.get("grabado"):
         take(ficha, "grabado", old["grabado"])
     if same_field:
@@ -274,7 +294,7 @@ def settle_mode(pkg, ficha, data, check_only):
     find = lambda n: os.path.join(pkg, n)
     old = next((o for o in data if o["slug"] == ficha["slug"]), None)
     if check_only and old and old.get("modo") and not ficha.get("modo"):
-        print(f"{ficha['slug']}: al publicar se queda con el modo que tiene, «{old['modo']}»")
+        print(f"{ficha['slug']}: al publicar se queda con el modo que tiene, «{old['modo']}», si lo sigue admitiendo (se mira entonces)")
         return None
     if not check_only:
         if old and old.get("kind") == "deep-sky":
@@ -327,8 +347,9 @@ def git(*args):
 
 def dirty_paths():
     # --ignore-cr-at-eol is not available for status: diff tells real changes, status adds new files.
-    changed = git("diff", "--ignore-cr-at-eol", "--name-only").split()
-    new = [l[3:] for l in git("status", "--porcelain", "-uall").splitlines() if l.startswith("??")]
+    # Against HEAD: what is already in the index counts too, or --subir would commit it unseen.
+    changed = git("-c", "core.quotepath=off", "diff", "HEAD", "--no-renames", "--ignore-cr-at-eol", "--name-only").splitlines()
+    new = git("-c", "core.quotepath=off", "ls-files", "--others", "--exclude-standard").splitlines()
     return sorted(set(changed + new))
 
 
@@ -362,6 +383,8 @@ def publish(check_only):
             ficha, errors = None, ["falta ficha.json"]
         except json.JSONDecodeError as ex:
             ficha, errors = None, [f"ficha.json no es JSON válido: {ex}"]
+        except (TypeError, AttributeError) as ex:       # a list where a name goes: this package is wrong, the others are not
+            ficha, errors = None, [f"ficha.json tiene un campo de otro tipo: {ex}"]
         name = os.path.basename(pkg)
         if errors:
             bad.append((name, errors))
@@ -374,9 +397,11 @@ def publish(check_only):
             if texto:
                 wait.append((name, texto))
                 continue
-            errors = validate(pkg, ficha, known, data)          # what was prepared or inherited is checked like the rest
-            if errors:
-                wait.append((name, "Lo preparado no pasa la validación: " + "; ".join(errors)))
+            errors = validate(pkg, ficha, known, data)
+            if ficha.get("pasos"):
+                errors += dso_modos.errores_pasos(ficha, borrador=ficha["modo"] != "relato")
+            if errors:                                          # what was prepared or inherited is checked like the rest
+                wait.append((name, "El paquete no pasa la validación: " + "; ".join(errors)))
                 continue
         ok.append((pkg, ficha))
 
@@ -393,27 +418,39 @@ def publish(check_only):
             print("\nLos rechazados están en inbox/_rechazados/ con su MOTIVO.txt.")
         return PREGUNTAR if wait else 1 if bad else 0
 
+    # Everything is copied aside first: a disk full or a file in use stops here, with the site as it was.
+    aside = os.path.join(INBOX, "_copiando")
+    shutil.rmtree(aside, ignore_errors=True)
+    try:
+        for pkg, ficha in ok:
+            os.makedirs(os.path.join(aside, ficha["slug"]))
+            for n in ficha["files"]:
+                shutil.copy2(os.path.join(pkg, n), os.path.join(aside, ficha["slug"], n))
+    except OSError as ex:
+        shutil.rmtree(aside, ignore_errors=True)
+        sys.exit(f"No se pudieron copiar los ficheros; la web sigue como estaba y los paquetes en inbox/: {ex}")
     for pkg, ficha in ok:
         slug = ficha["slug"]
         dest = os.path.join(OBS_DIR, slug)
         if os.path.isdir(dest):
             shutil.rmtree(dest)  # replacing: the package is the whole truth for this observation
-        os.makedirs(dest)
-        for n in ficha["files"]:
-            shutil.copy2(os.path.join(pkg, n), os.path.join(dest, n))
+        shutil.move(os.path.join(aside, slug), dest)
         entry = to_site_paths(ficha)
         if slug in known:   # replace in place: the diff of observaciones.json shows only what changed
             data = [entry if o["slug"] == slug else o for o in data]
         else:
             data.append(entry)
-    open(OBS_JSON, "w", encoding="utf-8", newline="\n").write(dump(data))
+    shutil.rmtree(aside, ignore_errors=True)
+    with open(OBS_JSON + ".tmp", "w", encoding="utf-8", newline="\n") as f:
+        f.write(dump(data))
+    os.replace(OBS_JSON + ".tmp", OBS_JSON)
 
     for _, ficha in ok:                     # light copies (-m.webp, .webp, -800.jpg): the folder is new, so they are made again
         r = subprocess.run([sys.executable, "-X", "utf8", "tools/miniaturas.py", "--solo", ficha["slug"]], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         if r.returncode:
             print(f"AVISO: sin copias ligeras de {ficha['slug']} (la web usa los originales): {(r.stderr or r.stdout).strip()}")
     for script in BUILD:
-        r = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        r = subprocess.run([sys.executable, "-X", "utf8", script], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         if r.returncode:
             sys.exit(f"{script} falló (el buzón sigue intacto; deshaz con 'git checkout -- . && git clean -fd -- obs *.html'):\n"
                      f"{r.stdout}\n{r.stderr}")
