@@ -121,7 +121,7 @@ def otro(i, **cambios):
     return o, d
 
 
-@pytest.mark.parametrize("n", [1, 6, 15, 16, 25, 60])
+@pytest.mark.parametrize("n", [1, 2, 6, 15, 16, 25, 60])
 def test_rejilla_de_n_planetas(monkeypatch, n):
     pares = [otro(i) for i in range(n)]
     fingir(monkeypatch, {o["slug"]: d for o, d in pares})
@@ -163,6 +163,33 @@ def test_orden_de_mas_a_menos_profundo():
     assert caidas == sorted(caidas, reverse=True) and len({g["laminas"][0]["object"] for g in gs}) == len(gs)
 
 
+def test_los_textos_del_json_van_escapados(monkeypatch):
+    o, d = otro(1)
+    d["geometria"]["pub"]["ref"] = d["estrella"] = d["planeta"] = "<img src=x>"
+    fingir(monkeypatch, {o["slug"]: d})
+    assert "<img" not in tr.cruce(ROOT, o, "es") + tr.cruce(ROOT, o, "en")
+    assert "<img" not in tr._casilla({"laminas": [dict(o, _lam="I")], "doc": d}, 3, (0.04, 0.012), (1, 1), "es", lambda es, en: es, WEB)
+
+
+def test_parcial_por_los_dos_lados_y_geometria_publicada():
+    o, d = otro(1)
+    d["geometria"]["origen"] = "publicada"
+    d["cobertura"] = {"ingreso": False, "egreso": False}
+    h = tr._casilla({"laminas": [dict(o, _lam="I")], "doc": d}, 3, (0.04, 0.012), (1, 1), "es", lambda es, en: es, WEB)
+    assert "faltan ingreso y egreso" in h and h.count("sin datos") == 2
+
+
+def test_planeta_enorme_cabe_en_su_figura(monkeypatch):
+    o, d = otro(1)
+    d["rp"], d["geometria"]["b"] = 0.95, 0.1
+    d["t14_min"] = 24 * 60 * d["periodo_d"] / math.pi * math.asin(math.sqrt((1.95 ** 2 - 0.01) / (d["geometria"]["aR"] ** 2 - 0.01)))
+    fingir(monkeypatch, {o["slug"]: d})
+    f = tr.cruce(ROOT, o, "es")
+    x0, _, an, _ = map(float, re.search(r'viewBox="([^"]+)"', f).group(1).split())
+    for r, cx in re.findall(r'gab-c14" r="([\d.]+)" cx="([-\d.]+)"', f):
+        assert x0 <= float(cx) - float(r) and float(cx) + float(r) <= x0 + an
+
+
 # ---------------------------------------------------------------- the publisher
 def paquete(tmp_path, cambia_doc=None, cambia_ficha=None, texto=None):
     o = next(x for x in CON if x["slug"] == "qatar1b-2026-09-22")
@@ -198,8 +225,13 @@ def test_publicador_acepta_el_paquete_con_curva(tmp_path):
     "no son números": dict(cambia_doc=lambda d: d["puntos"][3].__setitem__(1, "0.99")),
     "rutas de un ordenador": dict(cambia_doc=lambda d: d["fuente"].update(ficheros=["E:\\noche\\x.csv"])),
     "falta o sobra algo": dict(cambia_doc=lambda d: d.pop("geometria")),
+    "hay valores que no son números": dict(cambia_doc=lambda d: d["geometria"]["pub"].update(b="<b>0.6</b>")),
     "'formato' debe ser": dict(texto="[]"),
     "no es JSON válido": dict(texto="{"),
+    "NaN no es un número": dict(cambia_doc=lambda d: d["noches"][0].update(tmid_err_min=float("nan"))),
+    "el modelo no cubre el tránsito": dict(cambia_doc=lambda d: d.update(modelo=[[h + 10, f] for h, f in d["modelo"]])),
+    "geometría imposible": dict(cambia_doc=lambda d: d.update(t14_min=-d["t14_min"])),
+    "'estrella'": dict(cambia_doc=lambda d: d.pop("estrella")),
     "máximo 8000": dict(cambia_doc=lambda d: d.update(relleno="x" * 9000)),
     "no es un fichero de datos conocido": dict(cambia_ficha=lambda f: f.update(kind="deep-sky")),
 }.items(), ids=lambda x: x if isinstance(x, str) else "")

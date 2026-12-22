@@ -66,6 +66,7 @@
   });
   gab.querySelectorAll('.gab-c[data-g]').forEach(function (el) { io.observe(el); });
   document.addEventListener('visibilitychange', function () { if (document.hidden && raf) parar(); });
+  addEventListener('pagehide', parar);                    // back from another page (bfcache): stopped, not running by itself
   rango.value = 0;                                        // the browser may restore the slider of the last visit
   gab.classList.add('gab--viva');
 })();

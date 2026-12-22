@@ -34,8 +34,15 @@ def curva(root, o):
     p = os.path.join(root, "obs", o["slug"], NOMBRE)
     if not os.path.isfile(p):
         return None
+    return _leer(p)
+
+
+def _leer(p):
+    """json.load that refuses NaN and Infinity: Python reads them, a browser does not."""
+    def no(x):
+        raise ValueError(f"{x} no es un número de JSON")
     with open(p, encoding="utf-8") as fh:
-        return json.load(fh)
+        return json.load(fh, parse_constant=no)
 
 
 def _num(x):
@@ -68,20 +75,26 @@ def errores(doc, ficha):
     try:
         g = doc["geometria"]
         numeros = [doc[k] for k in ("rp", "rp_err", "rp_sis", "periodo_d", "t14_min", "t12_min", "bin_min", "caida")]
-        numeros += [g["b"], g["aR"], g["inc"], *doc["u"], *(x for p in doc["puntos"] for x in p), *(x for p in doc["modelo"] for x in p)]
+        numeros += [doc["rp_pub"], g["pub"]["b"], g["b"], g["aR"], g["inc"], *doc["u"], *(x for p in doc["puntos"] for x in p), *(x for p in doc["modelo"] for x in p)]
         if not all(map(_num, numeros)):
             return [f"{NOMBRE}: hay valores que no son números"]
-        if not (0 < doc["rp"] < 1 and 0 <= g["b"] < 1 + doc["rp"] and g["aR"] > 1 and doc["periodo_d"] > 0 and len(doc["u"]) == 2):
+        if not (0 < doc["rp"] < 1 and 0 <= g["b"] < 1 + doc["rp"] and g["aR"] > 1 and doc["periodo_d"] > 0 and len(doc["u"]) == 2
+                and doc["t14_min"] > 0 and doc["bin_min"] > 0 and doc["caida"] > 0):
             return [f"{NOMBRE}: geometría imposible"]
         if g["origen"] not in ("ajuste", "publicada") or not isinstance(g["pub"]["ref"], str):
             e.append(f"{NOMBRE}: 'geometria.origen' debe ser 'ajuste' o 'publicada', con la referencia de la publicada")
+        if not isinstance(doc["estrella"], str):
+            e.append(f"{NOMBRE}: 'estrella' debe ser el nombre de la estrella")
         d, suma, _ = contactos(doc)
         if abs(d - suma) > 5e-3:
             e.append(f"{NOMBRE}: la duración no corresponde a la geometría (contacto a {d:.3f} radios, debería ser {suma:.3f})")
         for clave, largo in (("puntos", 3), ("modelo", 2)):
             t = doc[clave]
-            if len(t) < 10 or any(len(p) != largo for p in t) or any(a[0] >= b[0] for a, b in zip(t, t[1:])):
+            if len(t) < 10 or any(len(p) != largo for p in t) or any(a[0] > b[0] for a, b in zip(t, t[1:])):
                 e.append(f"{NOMBRE}: '{clave}' debe tener al menos 10 filas de {largo} números, ordenadas por hora")
+        borde = doc["t14_min"] / 120                 # the model goes from just before the first contact to just after the last
+        if not (0 <= -borde - doc["modelo"][0][0] < 0.5 and 0 <= doc["modelo"][-1][0] - borde < 0.5):
+            e.append(f"{NOMBRE}: el modelo no cubre el tránsito, de contacto a contacto")
         if any(not 0.5 < p[1] < 1.5 or p[2] <= 0 for p in doc["puntos"]):
             e.append(f"{NOMBRE}: hay puntos con un brillo o un error imposibles")
         if abs(1 - min(p[1] for p in doc["modelo"]) - doc["caida"]) > 2e-5 or doc["modelo"][0][1] != 1 or doc["modelo"][-1][1] != 1:
@@ -122,8 +135,7 @@ def errores_paquete(carpeta, ficha):
     if os.path.getsize(p) > MAX_BYTES:
         return [f"{NOMBRE} ocupa {os.path.getsize(p)} bytes (máximo {MAX_BYTES})"]
     try:
-        with open(p, encoding="utf-8") as fh:
-            return errores(json.load(fh), ficha)
+        return errores(_leer(p), ficha)
     except ValueError as ex:
         return [f"{NOMBRE} no es JSON válido: {ex}"]
 
@@ -188,7 +200,8 @@ def estrella(doc, ident, extra=""):
 def caja_estrella(doc):
     """viewBox of the star: fixed, unless the planet is so big or crosses so high that it would stick out."""
     alto = max(1.18, doc["geometria"]["b"] + doc["rp"] + 0.08)
-    return f'-230 {n1(-alto * R)} 460 {n1((alto + 1.18) * R)}'
+    ancho = max(2.3, 1 + 2 * doc["rp"] + 0.08)
+    return f'{n1(-ancho * R)} {n1(-alto * R)} {n1(2 * ancho * R)} {n1((alto + 1.18) * R)}'
 
 
 def grafica(doc, H, pie, factores, lang, w, ident):
@@ -224,8 +237,8 @@ def grafica(doc, H, pie, factores, lang, w, ident):
     linea = "M" + "L".join(f"{n1(X(h))} {Y(f):.2f}".rstrip("0").rstrip(".") for h, f in mod)
     cob = doc["cobertura"]
     if not (cob["ingreso"] and cob["egreso"]) and pts:      # where a partial transit has no data, it says so
-        a, b = (0, X(pts[0][0])) if not cob["ingreso"] else (X(pts[-1][0]), W)
-        rotulos += f'<text class="gab-sin" x="{n1((a + b) / 2 / W * 100)}%" y="{n1(Y(1 - pie * 0.45))}" text-anchor="middle">{w("sin datos", "no data")}</text>'
+        for a, b in [(0, X(pts[0][0]))] * (not cob["ingreso"]) + [(X(pts[-1][0]), W)] * (not cob["egreso"]):
+            rotulos += f'<text class="gab-sin" x="{n1((a + b) / 2 / W * 100)}%" y="{n1(Y(1 - pie * 0.45))}" text-anchor="middle">{w("sin datos", "no data")}</text>'
     alt = w(f'Curva de luz de {doc["planeta"]}: el brillo baja un {num(doc["caida"] * 100, 1, lang)} % durante {num(doc["t14_min"], 0, lang)} minutos',
             f'Light curve of {doc["planeta"]}: the star dims by {num(doc["caida"] * 100, 1, lang)} % for {num(doc["t14_min"], 0, lang)} minutes')
     return (f'<svg class="gab-g vt-pieza" role="img" aria-label="{esc(alt)}"><svg width="100%" height="{ALTO}" viewBox="0 0 {W} {ALTO}" preserveAspectRatio="none">'
@@ -308,11 +321,11 @@ def gabinete(root, obs, lang, web):
     </div>
     <div class="gab-mandos" role="group" aria-label="{w("Mover el tiempo de todos los tránsitos", "Move the time of every transit")}">
       <button class="btn-linea gab-play" type="button" data-pausa="{w("Pausa", "Pause")}">{w("Reproducir", "Play")}</button>
-      <input type="range" min="{-rango:g}" max="{rango:g}" step="0.02" value="0" aria-label="{w("Horas desde el centro del tránsito", "Hours from mid-transit")}">
-      <output>{w("centro", "centre")}</output>
+      <input type="range" min="{-rango:g}" max="{rango:g}" step="0.02" value="0" aria-label="{w("Horas desde el centro del tránsito", "Hours from mid-transit")}" aria-valuetext="{w("centro", "centre")}">
+      <output aria-live="off">{w("centro", "centre")}</output>
     </div>
     <ul class="gab-ley">
-      <li><i class="gab-l-med" aria-hidden="true"></i>{w(f"Medido: promedios de {bins} min con su error, salvo donde hay muy pocas tomas", f"Measured: {bins} min averages with their error, except where there are too few frames")}</li>
+      <li><i class="gab-l-med" aria-hidden="true"></i>{w(f"Medido: promedios de {bins} min con su error; faltan los de más del doble del error habitual", f"Measured: {bins} min averages with their error; those over twice the usual error are left out")}</li>
       <li><i class="gab-l-mod" aria-hidden="true"></i>{w("Modelo ajustado", "Fitted model")}</li>{"""
       <li><i class="gab-l-fuera" aria-hidden="true"></i>""" + w("Medida fuera de la gráfica", "Measurement beyond the plot") + "</li>" if borde else ""}
     </ul>
@@ -350,7 +363,8 @@ def alt_estrella(doc, lang, w):
 def _casilla(g, H, pie, f, lang, w, web):
     o, d = g["laminas"][0], g["doc"]
     s, geo, cob = o["slug"], d["geometria"], d["cobertura"]
-    falta = (w("falta el ingreso", "ingress missing") if not cob["ingreso"] else w("falta el egreso", "egress missing") if not cob["egreso"] else "")
+    falta = (w("faltan ingreso y egreso", "ingress and egress missing") if not (cob["ingreso"] or cob["egreso"]) else
+             w("falta el ingreso", "ingress missing") if not cob["ingreso"] else w("falta el egreso", "egress missing") if not cob["egreso"] else "")
     etq = f'<span class="gab-etq">{falta}</span>' if falta else ""
     cita = _cita(o, lang)
     filas = [(w("Caída de brillo, modelo", "Drop in light, model"), f'{num(d["caida"] * 100, 1, lang)} %', ""),
@@ -380,13 +394,14 @@ def cruce(root, o, lang):
     g, k = d["geometria"], d["rp"]
     aros = "".join(f'<circle class="gab-c14" r="{n1(k * R)}" cx="{n1(x * R)}" cy="{n1(-y * R)}"/>'
                    for x, y in (posicion(d, -d["t14_min"] / 120), posicion(d, d["t14_min"] / 120)))
-    b, bp = num(g["b"], 2, lang), num(g["pub"]["b"], 2, lang)
+    b, bp, ref = num(g["b"], 2, lang), num(g["pub"]["b"], 2, lang), esc(g["pub"]["ref"])
     if g["origen"] == "ajuste":
-        geo = w(f'La altura del cruce, {b} radios de la estrella, sale de mi ajuste, que parte de la publicada ({bp}, {g["pub"]["ref"]}).',
-                f'The height of the crossing, {b} stellar radii, comes from my fit, which starts from the published one ({bp}, {g["pub"]["ref"]}).')
+        geo = w(f'La altura del cruce, {b} radios de la estrella, sale de mi ajuste, que parte de la publicada ({bp}, {ref}).',
+                f'The height of the crossing, {b} stellar radii, comes from my fit, which starts from the published one ({bp}, {ref}).')
     else:
-        geo = w(f'La altura del cruce, {b} radios de la estrella, es en la práctica la publicada ({bp}, {g["pub"]["ref"]}): sin el tránsito entero, mis datos no la fijan.',
-                f'The height of the crossing, {b} stellar radii, is in practice the published one ({bp}, {g["pub"]["ref"]}): without the whole transit, my data do not set it.')
+        entero = all(d["cobertura"].values())
+        geo = w(f'La altura del cruce, {b} radios de la estrella, es en la práctica la publicada ({bp}, {ref}): {"" if entero else "sin el tránsito entero, "}mis datos no la fijan.',
+                f'The height of the crossing, {b} stellar radii, is in practice the published one ({bp}, {ref}): {"" if entero else "without the whole transit, "}my data do not set it.')
     lado = w("La fotometría no distingue si pasa por arriba o por abajo; aquí se dibuja arriba.",
              "Photometry cannot tell whether it passes above or below; here it is drawn above.")
     return (f'<figure class="gab-cruce"><svg class="gab-s" viewBox="{caja_estrella(d)}" role="img" aria-label="{esc(alt_estrella(d, lang, w))}">'
