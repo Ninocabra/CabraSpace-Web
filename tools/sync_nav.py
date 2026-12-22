@@ -20,6 +20,8 @@ Qué hace en cada *.html de la raíz (idempotente: re-ejecutar no cambia nada):
     (de justo antes de <header id="navbar"> a justo después del pie). El interior no se toca.
   - Índice de materias (Atlas III, atlas/leeme-buscador.md): la lupa de la cabecera, su línea en el cajón, y su hoja y su script en
     todas las páginas (atlas/pieza-buscador.css y .js).
+  - Pone <meta name="theme-color"> y atlas/tema.js (papel, carbón, noche) en el <head>, tras el viewport, y quita el script en línea que leía
+    'night-vision' al abrir <body> (Atlas III; ver atlas/leeme-tema.md).
   - Cambia <script src="mobile-menu.js"> / atlas/atlas.js / atlas/atlas2.js por UN <script src="atlas/atlas2.js?v=...">.
 
 Salto al contenido (D1, 2-XII-2026): el primer elemento enfocable de cada página es «Saltar al contenido», dentro de la
@@ -80,8 +82,12 @@ SECTION_INDEX = {"herr": "herramientas.html", "obs": "observaciones.html", "bit"
 
 ICON = {
     "grid": '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg>',
-    "moon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>',
     "lupa": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg>',
+    # the four appearances (atlas/tema.js): Sun on the horizon, Sun, Moon, telescope
+    "auto": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6M8 21h8"></path></svg>',
+    "papel": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg>',
+    "carbon": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>',
+    "noche": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4 16.6 5l2.4 4.2L6.4 16.6ZM16.6 5l1.7-1 2.4 4.2-1.7 1M12 13.6 8.6 21M12 13.6l3.4 7.4M12 13.6V21"></path></svg>',
     "menu": '<svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>'
             '<svg class="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>',
 }
@@ -94,7 +100,7 @@ NIGHT_FILTER = ('<svg class="cab-filtros" width="0" height="0" aria-hidden="true
 TEXT = {
     "es": {
         "home": "index.html", "obs": "Observaciones", "bit": "Bitácora", "scr": "Scripts PixInsight",
-        "herr": "Herramientas web", "night": "Modo noche", "open": "Abrir menú", "close": "Cerrar menú",
+        "herr": "Herramientas web", "tema": "Aspecto de la página", "auto": "Automático", "papel": "Papel", "carbon": "Carbón", "noche": "Noche", "open": "Abrir menú", "close": "Cerrar menú",
         "home_label": "CabraSpace, inicio", "main_nav": "Principal", "drawer_nav": "Secciones", "foot_nav": "Pie de página",
         "lang_nav": "Idioma", "search": "Buscar", "search_label": "Buscar en toda la web", "search_sub": "En toda la web", "skip": "Saltar al contenido",
         # cajón: I Herramientas · II Observaciones · III Bitácora · IV Scripts PixInsight (D2; Programas pasó a «Próximamente» en Herramientas, R2·3)
@@ -104,7 +110,7 @@ TEXT = {
     },
     "en": {
         "home": "en.html", "obs": "Observations", "bit": "Logbook", "scr": "PixInsight scripts",
-        "herr": "Web tools", "night": "Night mode", "open": "Open menu", "close": "Close menu",
+        "herr": "Web tools", "tema": "Page appearance", "auto": "Automatic", "papel": "Paper", "carbon": "Charcoal", "noche": "Night", "open": "Open menu", "close": "Close menu",
         "home_label": "CabraSpace, home", "main_nav": "Main", "drawer_nav": "Sections", "foot_nav": "Footer",
         "lang_nav": "Language", "search": "Search", "search_label": "Search the whole site", "search_sub": "The whole site", "skip": "Skip to content",
         "drawer_sub": {"herr": "Use them now · nothing to install", "obs": "Photography · Measurements", "bit": "News",
@@ -172,6 +178,17 @@ def lang_links(fname):
             f'<a href="{en_file}" lang="en" hreflang="en"{on if lang == "en" else ""}>EN</a></span>')
 
 
+def theme_menu(t):
+    """Appearance switch (Atlas III): the button carries the four icons and CSS shows the one of <html data-tema>; atlas2.js §3 opens the menu
+    and writes the hour of the next change after «Automático». Without JavaScript it is not shown (atlas2-marco.css §10)."""
+    modes = ("auto", "papel", "carbon", "noche")
+    icons = "".join(f'<i class="t-{m}">{ICON[m]}</i>' for m in modes)
+    items = "".join(f'<button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="{m}">{ICON[m]}<b>{t[m]}</b>'
+                    f'{"<small></small>" if m == "auto" else ""}</button>' for m in modes)
+    return (f'<div class="cab-tema"><button class="ic cab-tema-b" type="button" aria-label="{t["tema"]}" aria-haspopup="menu" aria-expanded="false" '
+            f'aria-controls="cab-tema-m">{icons}</button><div class="cab-tema-m" id="cab-tema-m" role="menu" aria-label="{t["tema"]}" hidden>{items}</div></div>')
+
+
 def header(fname):
     lang = lang_of(fname)
     t = TEXT[lang]
@@ -190,7 +207,7 @@ def header(fname):
         f'      <div class="cab-r">\n'
         f'        <a href="{L("herramientas.html", lang)}" class="cab-hw" aria-label="{t["herr"]}"{current(fname, "herr")}>{ICON["grid"]}<span>{t["herr"]}</span></a>\n'
         f'        <button class="ic cab-buscar" type="button" aria-label="{t["search_label"]}" aria-haspopup="dialog" aria-keyshortcuts="/">{ICON["lupa"]}</button>\n'
-        f'        <button class="ic cab-noche" type="button" aria-label="{t["night"]}" aria-pressed="false">{ICON["moon"]}</button>\n'
+        f'        {theme_menu(t)}\n'
         f'        {ln}\n'
         f'        <button class="ic cab-burger" type="button" aria-label="{t["open"]}" data-open="{t["open"]}" data-close="{t["close"]}" aria-controls="atlas-drawer" aria-expanded="false">{ICON["menu"]}</button>\n'
         f'      </div>\n'
@@ -263,6 +280,12 @@ idx_re = re.compile(r'(<link rel="stylesheet" href="index\.css)(?:\?v=[^"]*)?(">
 A2_LINK = f'<link rel="stylesheet" href="atlas/atlas2.css?v={VERSION}">'
 a2_re = re.compile(r'<link rel="stylesheet" href="atlas/atlas2\.css[^"]*">')       # interior Atlas II (F3)
 marco_re = re.compile(r'[ \t]*<link rel="stylesheet" href="(?:atlas/atlas2-marco\.css[^"]*|atlas/pieza-buscador\.css[^"]*|' + re.escape(FONT_HREF) + r')">[ \t]*\r?\n?')
+TEMA_TAG = f'<meta name="theme-color" content="#110d09">\n  <script src="atlas/tema.js?v={VERSION}"></script>'
+# atlas/tema.js goes in <head>, after the viewport and before every style sheet: a script in <body> would let an empty body be painted in the
+# wrong mode while it downloads. tema_re finds it on a re-run; night_re is the inline script it replaces.
+tema_re = re.compile(r'[ \t]*<meta name="theme-color"[^>]*>\s*<script src="/?atlas/tema\.js[^"]*"></script>[ \t]*\r?\n?')
+night_re = re.compile(r"[ \t]*<script>\s*if \(localStorage\.getItem\('night-vision'\) === 'enabled'\) \{\s*document\.body\.classList\.add\('night-vision'\);\s*\}\s*</script>[ \t]*\r?\n?")
+viewport_re = re.compile(r'([ \t]*<meta name="viewport"[^>]*>)')
 js_re = re.compile(r'<script src="(?:mobile-menu\.js|atlas/atlas2?\.js|atlas/pieza-buscador\.js)[^"]*"(?: defer)?></script>')
 hoja_open_re = re.compile(re.escape(HOJA_OPEN) + r'\s*')
 hoja_close_re = re.compile(r'\s*' + re.escape(HOJA_CLOSE))
@@ -332,6 +355,11 @@ def process(fname, txt):
             txt = txt.replace("</head>", tail.lstrip() + "\n</head>", 1)
     # index.css (the legacy interior sheet) takes the same ?v= as the managed sheets, so a change reaches cached visitors
     txt = idx_re.sub(r'\1?v=' + VERSION + r'\2', txt)
+    # appearance: atlas/tema.js in <head>; the inline night script goes away
+    txt = night_re.sub("", tema_re.sub("", txt))
+    txt = viewport_re.sub(lambda m: f"{m.group(1)}\n  {TEMA_TAG}", txt, count=1)
+    if TEMA_TAG not in txt:
+        print(f"  AVISO: {fname}: sin <meta name=viewport>, no se ha podido enlazar atlas/tema.js")
     # header (with its drawer inside)
     txt = drawer_re.sub("", txt)
     txt = overlay_re.sub("", txt)

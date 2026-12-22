@@ -33,8 +33,8 @@ body { font-size: inherit; }
 /* Astro Forecast: nombres de clase de la interfaz que atlas2.css también usa (.rotulo, .refs). El «?» de la fuente es
    .aw-info.refs: atlas2.css le ponía el ancho, el aire y la línea punteada de su lista de referencias. */
 .aw-sem-col .rotulo { margin-bottom: 0; }
-.aw-info.refs { max-width: none; padding-top: 0; border-top: 1px solid rgba(255, 255, 255, 0.22); }
-.aw-info.refs:hover, .aw-info.refs:focus { border-top-color: rgba(207, 171, 74, 0.6); }
+.aw-info.refs { max-width: none; padding-top: 0; border-top: 1px solid rgba(var(--velo-rgb, 255, 255, 255), 0.22); }
+.aw-info.refs:hover, .aw-info.refs:focus { border-top-color: rgba(var(--oro-rgb, 207, 171, 74), 0.6); }
 
 /* ---------- Catálogos (F5b): Equipamiento, Novedades, Cursos YouTube, Coffee Break, Contaminación (guías) ----------
    Las páginas llevan <main class="container cat-main">. Los robots solo tocan sus JSON; el interior no se reescribe. */
@@ -75,6 +75,7 @@ main.cat-main .btn.btn-primary:hover { background: var(--gold-light); border-col
 body.night-vision .video-level-badge { color: var(--gold2); background: rgba(196, 33, 22, .1); border-color: rgba(196, 33, 22, .35); }
 body.night-vision .category-tab.active { background: rgba(196, 33, 22, .1); box-shadow: none; }
 body.night-vision .category-tab.active .category-count { background: rgba(196, 33, 22, .2); }
+body.papel .category-tab.active .category-count { color: var(--tx); }   /* oro sobre oro al 20 %: 3,6:1 en papel */
 body.night-vision canvas, body.night-vision .aw-franja .barra, body.night-vision .aw-timeline .track { filter: url(#cb-noche); }
 
 /* ---------- 6i (14-11-2026): estados semanticos de Astro Forecast en modo noche ----------

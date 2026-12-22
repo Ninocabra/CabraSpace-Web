@@ -233,9 +233,6 @@ def page(lang, base, title, desc, body, og_image=None, extra_head="", extra_js="
   <!-- ATLAS-PAGE: generada por tools/build_atlas.py; editar ahí y re-ejecutar -->{sheets}{extra_head}
 </head>
 <body>
-  <script>
-    if (localStorage.getItem('night-vision') === 'enabled') {{ document.body.classList.add('night-vision'); }}
-  </script>
   <header id="navbar"></header>
 {main_open}
 {body}

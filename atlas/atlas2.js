@@ -5,10 +5,9 @@
         y una estrella en cada esquina.
      2. Filtro SVG de noche #cb-noche: viene en la cabecera (svg.cab-filtros); si una pagina no lo
         trae (prototipo, muestrario), se inyecta aqui.
-     3. Modo noche: body.night-vision, botones .cab-noche, localStorage 'night-vision'
-        ('enabled' / 'disabled'), la misma clave de siempre. Los <script> en linea de cada pagina
-        aplican la clase antes de pintar; aqui solo se sincroniza el boton y se alterna.
-        UN solo manejador por boton: no cargar tambien atlas/atlas.js (se anularian los clics).
+     3. Aspecto de la pagina (papel, carbon, noche): el menu .cab-tema de la cabecera. Quien decide el modo y pone la clase en
+        <body> es atlas/tema.js, en el <head>; aqui no se lee ni se escribe nada (salvo en cabraplanes/, que no lo lleva y
+        conserva el boton .cab-noche con la clave 'night-vision').
      4. Cajon movil: .cab-burger abre y cierra #atlas-drawer (atributo hidden, clase .cab.is-open,
         aria-expanded). Se cierra con Escape y al pasar a escritorio (> 980 px).
      5. Cartelas: el rotulo solo se oculta si no cabe en su columna.
@@ -96,20 +95,66 @@
     f.appendChild(m); svg.appendChild(f); document.body.appendChild(svg);
   }
 
-  // ---- 3. modo noche
-  function nightOn() { return document.body.classList.contains('night-vision'); }
-  var nightBtns = document.querySelectorAll('.cab-noche');
-  function syncNight() {
-    nightBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(nightOn())); });
-  }
-  try { if (localStorage.getItem('night-vision') === 'enabled') document.body.classList.add('night-vision'); } catch (e) {}
-  syncNight();
-  nightBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var on = document.body.classList.toggle('night-vision');
-      try { localStorage.setItem('night-vision', on ? 'enabled' : 'disabled'); } catch (e) {}
-      syncNight();
+  // ---- 3. aspecto de la pagina: papel, carbon y noche (Atlas III)
+  // atlas/tema.js (en <head>) decide el modo y pone la clase; aqui, solo el menu de la cabecera (marcado: tools/sync_nav.py). cabraplanes/ usa este
+  // mismo fichero con su cabecera de antes (boton .cab-noche, sin tema.js): para ella sigue el conmutador de siempre.
+  if (!window.CabraTema) {
+    var nightBtns = document.querySelectorAll('.cab-noche');
+    var syncNight = function () { nightBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(document.body.classList.contains('night-vision'))); }); };
+    try { if (localStorage.getItem('night-vision') === 'enabled') document.body.classList.add('night-vision'); } catch (e) {}
+    syncNight();
+    nightBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = document.body.classList.toggle('night-vision');
+        try { localStorage.setItem('night-vision', on ? 'enabled' : 'disabled'); } catch (e) {}
+        syncNight();
+      });
     });
+  }
+  document.querySelectorAll('.cab-tema').forEach(function (box) {
+    if (!window.CabraTema) return;
+    var btn = box.querySelector('.cab-tema-b'), menu = box.querySelector('.cab-tema-m'), items = [].slice.call(menu.querySelectorAll('[data-tema]'));
+    function sync() {
+      var now = CabraTema.eleccion();
+      items.forEach(function (i) { i.setAttribute('aria-checked', String(i.getAttribute('data-tema') === now)); });
+      if (menu.hidden) return;
+      // «Automatico · carbon a las 17:36»: what changes next and when, in the visitor's own clock; the reason goes in the tooltip
+      var en = /^en/i.test(document.documentElement.lang || ''), n = CabraTema.proximo(), d = n.cuando && new Date(n.cuando), auto = items[0], when = '';
+      if (d) when = d - Date.now() < 864e5 ? (en ? 'at ' : 'a las ') + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2)
+                                           : (en ? 'on ' : 'el ') + d.toLocaleDateString(en ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'short' });
+      auto.querySelector('small').textContent = d ? ' \u00b7 ' + (n.modo === 'papel' ? (en ? 'paper ' : 'papel ') : (en ? 'charcoal ' : 'carb\u00f3n ')) + when : '';
+      auto.title = n.ciudad
+        ? (en ? 'Paper while the Sun is up in ' + n.ciudad + ', charcoal once it sets. The city comes from the time zone of your browser; nothing is sent.'
+              : 'Papel mientras el Sol est\u00e1 sobre el horizonte de ' + n.ciudad + ', carb\u00f3n cuando se pone. La ciudad sale de la zona horaria de tu navegador; no se env\u00eda nada.')
+        : (en ? 'Your browser does not say which city it is in: paper from 7:00 to 20:00 by its clock.'
+              : 'Tu navegador no dice en qu\u00e9 ciudad est\u00e1: papel de 7:00 a 20:00 seg\u00fan su reloj.');
+    }
+    function open(on, focus) {
+      menu.hidden = !on;
+      btn.setAttribute('aria-expanded', String(on));
+      box.closest('.cab').classList.toggle('tema-abierto', on);
+      sync();
+      if (on) (items.filter(function (i) { return i.getAttribute('aria-checked') === 'true'; })[0] || items[0]).focus();
+      else if (focus) btn.focus();
+    }
+    sync();
+    document.addEventListener('cabra:tema', sync);
+    btn.addEventListener('click', function () { open(menu.hidden, true); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); open(true); } });
+    menu.addEventListener('click', function (e) {
+      var i = e.target.closest('[data-tema]');
+      if (!i) return;
+      open(false, true);                          // first closed, so that the cross-fade does not photograph the menu
+      CabraTema.elegir(i.getAttribute('data-tema'));
+      sync();
+    });
+    menu.addEventListener('keydown', function (e) {
+      var k = items.indexOf(document.activeElement), to = { ArrowDown: k + 1, ArrowUp: k - 1, Home: 0, End: items.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); items[(to + items.length) % items.length].focus(); }
+      else if (e.key === 'Escape') { e.stopPropagation(); open(false, true); }
+      else if (e.key === 'Tab') open(false, true);   // focus goes back to the button and the Tab moves on from there
+    });
+    document.addEventListener('pointerdown', function (e) { if (!menu.hidden && !box.contains(e.target)) open(false); });
   });
 
   // ---- 4. cajon movil

@@ -53,11 +53,11 @@
 
     /* Simulator Card (Sticky) */
     .simulator-card {
-      background: #070708;
+      background: var(--pozo, #070708);
       border: 1px solid var(--border-color);
       border-radius: 4px;
       padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 20px 40px var(--sombra, rgba(0, 0, 0, 0.8));
       position: sticky;
       top: 100px;
     }
@@ -66,7 +66,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 1;
-      background: #020202;
+      background: var(--pozo, #020202);
       border: 1px solid var(--border-color);
       border-radius: 4px;
       overflow: hidden;
@@ -100,7 +100,7 @@
     .spinner {
       width: 24px;
       height: 24px;
-      border: 2px solid rgba(207, 171, 74, 0.2);
+      border: 2px solid rgba(var(--oro-rgb, 207, 171, 74), 0.2);
       border-top-color: var(--gold-primary);
       border-radius: 50%;
       animation: spin 1s linear infinite;
@@ -121,7 +121,7 @@
     
     .btn-reset-inputs {
       background: transparent;
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      border: 1px solid rgba(var(--oro-rgb, 212, 175, 55), 0.3);
       color: var(--gold-primary);
       font-size: 0.65rem;
       padding: 3px 8px;
@@ -137,9 +137,9 @@
     }
     
     .btn-reset-inputs:hover {
-      background: rgba(212, 175, 55, 0.1);
+      background: rgba(var(--oro-rgb, 212, 175, 55), 0.1);
       border-color: var(--gold-primary);
-      box-shadow: 0 0 6px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 6px rgba(var(--oro-rgb, 212, 175, 55), 0.2);
     }
     
     .inputs-title {
@@ -174,15 +174,15 @@
     }
 
     .input-box:hover {
-      background: rgba(212, 175, 55, 0.05);
-      border-color: rgba(212, 175, 55, 0.4);
+      background: rgba(var(--oro-rgb, 212, 175, 55), 0.05);
+      border-color: rgba(var(--oro-rgb, 212, 175, 55), 0.4);
       transform: translateY(-2px);
     }
 
     .input-box.drag-over {
-      background: rgba(212, 175, 55, 0.12);
+      background: rgba(var(--oro-rgb, 212, 175, 55), 0.12);
       border-color: var(--gold-primary);
-      box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 12px rgba(var(--oro-rgb, 212, 175, 55), 0.2);
     }
 
     .input-box::after {
@@ -192,7 +192,7 @@
       left: 50%;
       transform: translate(-50%, 10px);
       background: rgba(0, 0, 0, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.5);
+      border: 1px solid rgba(var(--oro-rgb, 212, 175, 55), 0.5);
       color: var(--gold-primary);
       font-size: 0.55rem;
       padding: 2px 6px;
@@ -228,15 +228,15 @@
 
     @keyframes pulse-gold {
       0% {
-        box-shadow: 0 0 0 0px rgba(212, 175, 55, 0.7);
+        box-shadow: 0 0 0 0px rgba(var(--oro-rgb, 212, 175, 55), 0.7);
         border-color: var(--gold-primary);
       }
       70% {
-        box-shadow: 0 0 0 8px rgba(212, 175, 55, 0);
+        box-shadow: 0 0 0 8px rgba(var(--oro-rgb, 212, 175, 55), 0);
         border-color: var(--gold-primary);
       }
       100% {
-        box-shadow: 0 0 0 0px rgba(212, 175, 55, 0);
+        box-shadow: 0 0 0 0px rgba(var(--oro-rgb, 212, 175, 55), 0);
       }
     }
 
@@ -305,13 +305,13 @@
 
     /* PixelMath Console */
     .pm-console {
-      background: #020202;
+      background: var(--pozo, #020202);
       border: 1px solid var(--border-color);
       border-radius: 4px;
       padding: 16px;
       font-family: monospace;
       font-size: 0.78rem;
-      color: #e0e0e0;
+      color: var(--claro, #e0e0e0);
       position: relative;
     }
 
@@ -340,11 +340,11 @@
 
     /* Master-Detail Library Layout */
     .library-card {
-      background: #070708;
+      background: var(--pozo, #070708);
       border: 1px solid var(--border-color);
       border-radius: 4px;
       padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 20px 40px var(--sombra, rgba(0, 0, 0, 0.8));
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -356,7 +356,7 @@
 
     .library-search-wrapper input {
       width: 100%;
-      background: #020202;
+      background: var(--pozo, #020202);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
       padding: 12px 18px 12px 48px;
@@ -368,7 +368,7 @@
 
     .library-search-wrapper input:focus {
       border-color: var(--gold-primary);
-      box-shadow: 0 0 10px rgba(207, 171, 74, 0.05);
+      box-shadow: 0 0 10px rgba(var(--oro-rgb, 207, 171, 74), 0.05);
     }
 
     .library-search-wrapper svg {
@@ -416,7 +416,7 @@
       width: 4px;
     }
     .formula-master-panel::-webkit-scrollbar-track {
-      background: #020202;
+      background: var(--pozo, #020202);
     }
     .formula-master-panel::-webkit-scrollbar-thumb {
       background: var(--border-color);
@@ -445,7 +445,7 @@
     }
 
     .formula-list-item {
-      background: #020202;
+      background: var(--pozo, #020202);
       border: 1px solid var(--border-color);
       padding: 10px 12px;
       border-radius: 4px;
@@ -456,12 +456,12 @@
 
     .formula-list-item:hover {
       border-color: var(--gold-border);
-      background: rgba(207, 171, 74, 0.02);
+      background: rgba(var(--oro-rgb, 207, 171, 74), 0.02);
     }
 
     .formula-list-item.active {
       border-color: var(--gold-primary);
-      background: rgba(207, 171, 74, 0.06);
+      background: rgba(var(--oro-rgb, 207, 171, 74), 0.06);
     }
 
     .formula-list-item-title {
@@ -506,7 +506,7 @@
     .detail-category-badge {
       display: inline-block;
       font-size: 0.65rem;
-      background: rgba(207, 171, 74, 0.05);
+      background: rgba(var(--oro-rgb, 207, 171, 74), 0.05);
       border: 1px solid var(--gold-border);
       color: var(--gold-primary);
       padding: 2px 8px;
@@ -536,7 +536,7 @@
     }
 
     .detail-code-box {
-      background: #020202;
+      background: var(--pozo, #020202);
       border: 1px solid var(--border-color);
       border-radius: 4px;
       padding: 16px;
@@ -556,7 +556,7 @@
 
     .detail-code-line {
       margin-bottom: 6px;
-      color: #e0e0e0;
+      color: var(--claro, #e0e0e0);
       word-break: break-all;
     }
 
@@ -592,12 +592,12 @@
     .btn-action:hover {
       border-color: var(--gold-primary);
       color: var(--gold-primary);
-      background: rgba(207, 171, 74, 0.02);
+      background: rgba(var(--oro-rgb, 207, 171, 74), 0.02);
     }
 
     .btn-action.btn-primary-action {
       border-color: var(--gold-primary);
-      background: rgba(207, 171, 74, 0.05);
+      background: rgba(var(--oro-rgb, 207, 171, 74), 0.05);
       color: var(--gold-primary);
     }
 

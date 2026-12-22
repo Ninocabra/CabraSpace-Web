@@ -38,7 +38,11 @@
    ========================================================================== */
 
 /* ---------------------------------------------------------------- 1. tokens */
-:root {
+/* ISLA DE CARBON (Atlas III): en papel, el interior de estas herramientas sigue en carbon (un visor de imagen pide entorno oscuro, y sus curvas,
+   cupulas y semaforos estan calibrados sobre negro). El segundo selector devuelve a esos contenedores los colores de :root; los colores se
+   escriben una sola vez. Panel de Astro Forecast · CabraSpace Web · las dos tarjetas de AutoGHS · el simulador de PixelMath-teca · la lupa · y lo
+   que va escrito encima de una foto o de un video. Un sitio nuevo se anade a la lista (sale tres veces en esta hoja). */
+:root, body.papel :is(.aw-panel, .piw-container, .piw-toast, .simulator-card, aside.library-card, .lupa, .lam-marco > *, .fd-anim-bt, .yt, .play-icon-overlay) {
   --bg: #110d09; --s1: #1b140e; --s2: #281d14; --line: #3d2e1f;
   --tx: #fbf2e0; --t2: #d0c1a5; --t3: #a3957b;
   --gold: #e5b53f; --gold2: #f3d27e; --ver: #e0603f; --ink: #1a1204;
@@ -47,6 +51,8 @@
   --cb: rgba(229, 181, 63, .46);          /* tramos llenos de la orla */
   --c2: rgba(229, 181, 63, .3);           /* segundo filete, mas tenue */
   --pt: rgba(208, 193, 165, .3);          /* linea de puntos */
+}
+:root {
   --grab: .3;                             /* opacidad de un grabado de fondo */
   --orla-op: .25;                        /* intensidad de la orla graduada (numeros, grados, tramos, estrellas): 1 = como el prototipo */
 
@@ -85,9 +91,13 @@ body.night-vision {
 
 /* Modo PAPEL (Atlas III, 22-XII-2026): tinta sobre papel, para leer de dia. Mismos tokens, otros valores; quien lo pone y cuando,
    atlas/tema.js. Los tres modos son body.papel · (nada) = carbon · body.night-vision = noche; nunca dos a la vez.
-   --mat es la cartulina oscura donde se montan las FOTOGRAFIAS en cualquier modo (sobre papel claro una foto del cielo pierde). */
+   --mat es la cartulina oscura donde se montan las FOTOGRAFIAS en cualquier modo (sobre papel claro una foto del cielo pierde).
+   Tokens que SOLO existen en papel: --oro-rgb, --velo-rgb, --pozo, --sombra, --claro, --verde, --azul, --rojo. Las hojas los usan con su color
+   de siempre de reserva, var(--pozo, #070708): en carbon y en noche no existen y sale el literal, asi que alli no cambia nada. En la isla de
+   carbon se anulan con initial. Contraste medido con tools/atlas3/contraste.mjs. */
 :root { --mat: #17110b; }
 body.night-vision { --mat: var(--bg); }
+body { color-scheme: normal; }   /* tema.js pone claro u oscuro en <html> (barra de desplazamiento); los controles de las herramientas, disenados sin el, siguen igual */
 body.papel {
   color-scheme: light;
   --bg: #f1e7d0; --s1: #e9dcc0; --s2: #dfcfae; --line: #b9a27a;
@@ -96,7 +106,15 @@ body.papel {
   --bg-rgb: 241, 231, 208;
   --c: rgba(122, 77, 6, .55); --cb: rgba(122, 77, 6, .4); --c2: rgba(122, 77, 6, .28);
   --pt: rgba(101, 81, 58, .4);
+  --oro-rgb: 122, 77, 6; --velo-rgb: 67, 50, 31;        /* veladuras de oro y de blanco */
+  --pozo: var(--s1); --sombra: rgba(67, 50, 31, .2); --claro: var(--tx);   /* fondos casi negros, sombras, texto claro */
+  --verde: #2c6233; --azul: #1f557c; --rojo: var(--ver);
 }
+body.papel :is(.aw-panel, .piw-container, .piw-toast, .simulator-card, aside.library-card, .lupa, .lam-marco > *, .fd-anim-bt, .yt, .play-icon-overlay) {
+  color-scheme: normal;
+  --oro-rgb: initial; --velo-rgb: initial; --pozo: initial; --sombra: initial; --claro: initial; --verde: initial; --azul: initial; --rojo: initial;
+}
+:where(body.papel) :where(.aw-panel, .piw-container, .piw-toast, .simulator-card, aside.library-card) { color: var(--tx); }   /* lo heredado de <body> ya venia en tinta */
 
 /* ---------------------------------------------------------------- 2. variables heredadas
    Las herramientas (astroweather.css, autoghs, pixelmath, cabraspace-imaging-workflow, tools.css) y los
@@ -114,14 +132,16 @@ body.papel {
    - EFECTO DE NOCHE EN LAS HERRAMIENTAS: index.css:1306-1325 tenia --text-muted #660000 (1,6:1, ilegible) y
      --text-secondary #b30000 (2,9:1); ahora siguen a --t3/--t2 de la penumbra (3,2 y 3,5:1). De dia, nada cambia.
    Cuando ninguna pagina ni herramienta use ya un nombre viejo, se borra su linea (F6). */
-:root {
+:root, body.papel :is(.aw-panel, .piw-container, .piw-toast, .simulator-card, aside.library-card, .lupa, .lam-marco > *, .fd-anim-bt, .yt, .play-icon-overlay) {
   --glow: rgba(196, 110, 42, .26);
-  --gb: 40px; --gb2: 72px;
   --bg-color: var(--bg); --bg-card: var(--s1); --bg-card-hover: var(--s2);
   --gold-primary: var(--gold); --gold-secondary: #c9982a; --gold-light: var(--gold2); --gold-dark: #2a1f0c;
   --gold-glow: rgba(229, 181, 63, .12); --gold-border: rgba(229, 181, 63, .24); --gold-border-muted: rgba(229, 181, 63, .09);
   --text-primary: var(--tx); --text-secondary: var(--t2); --text-muted: var(--t3);
   --border-color: var(--line); --border-hover: #54402b;
+}
+:root {
+  --gb: 40px; --gb2: 72px;
   --font-sans: var(--f-sans); --font-display: var(--f-disp); --font-mono: var(--f-mono);
   --a-sans: var(--f-sans); --a-disp: var(--f-disp); --a-mono: var(--f-mono);
 }
@@ -331,6 +351,12 @@ footer.pie { position: relative; z-index: 1; display: block; margin: 0; padding:
    Iconos del marco: index.css filtra en noche todo <svg> (sepia...); los del marco ya son rojos por color. */
 body.night-vision img, body.night-vision video, body.night-vision iframe, body.night-vision .video-thumbnail-bg { filter: url(#cb-noche) !important; opacity: .75; }
 body.night-vision :is(.cab, .pie, .esq) svg { filter: none !important; opacity: 1; }
+/* papel (Atlas III): las fotografias, las curvas de luz (PNG con su propio fondo oscuro) y las capturas, sobre cartulina --mat: el fondo de la curva se
+   funde con ella y la foto conserva su contraste. Los grabados, algo mas cargados de tinta: al 30 % sobre papel casi no se veian. */
+body.papel :is(.lam-marco, .herr-captura, .lam-marco img.encaja, .serie .lam-marco img, .lam-natural--foto .lam-marco img) { background: var(--mat); }
+body.papel a.yt:focus-visible { outline-offset: -5px; }   /* el anillo claro de la isla, dentro de la foto: fuera, sobre papel, no se veria */
+body.papel :is(.grab, .herr-lam) { --grab: .5; }
+body.papel .friso { opacity: .78; }
 /* las estrellas de esquina son parte de la orla: misma intensidad que ella tambien de noche */
 body.night-vision .hoja .esq svg { opacity: var(--orla-op) !important; }
 
@@ -431,6 +457,12 @@ body.night-vision .hoja .esq svg { opacity: var(--orla-op) !important; }
      El grupo (no el par vieja/nueva: el fondo bajo un plus-lighter aclara los bordes del texto) lleva el color de fondo de la hoja, igual que lo que hay detras: no se nota en reposo. */
   ::view-transition-group(vt-cab) { background: var(--vt-bg, #110d09); }
   :root:has(body.night-vision) { --vt-bg: #050000; }
+  :root:has(body.papel) { --vt-bg: #f1e7d0; }
+  /* Cambio de aspecto (tema.js: startViewTransition en la misma pagina): una sola foto de todo, sin las piezas del marco por separado. El
+     plus-lighter vale tambien sobre papel: vieja y nueva suman exactamente 1 en cada instante porque llevan la misma curva y duracion. */
+  .vt-tema :is(#navbar.cab, .hoja > *) { view-transition-name: none; }
+  .vt-tema .cab-l[aria-current]::after, .vt-tema .cab-hw[aria-current]::after { view-transition-name: none; }
+  .vt-tema--sol::view-transition-old(root), .vt-tema--sol::view-transition-new(root) { animation-duration: 1.6s; animation-timing-function: ease-in-out; }
   /* la miniatura que crece hasta la imagen principal (y al volver, al reves): la caja anima, la imagen se recorta, no se estira */
   ::view-transition-group(obs-hero) { animation-duration: 450ms; animation-timing-function: var(--ease); overflow: clip; }
   ::view-transition-old(obs-hero), ::view-transition-new(obs-hero) { height: 100%; object-fit: cover; }
@@ -455,3 +487,28 @@ body.night-vision .hoja .esq svg { opacity: var(--orla-op) !important; }
 @keyframes vt-sale { to { opacity: 0; } }
 @keyframes vt-entra { from { opacity: 0; } }
 @keyframes vt-asienta { from { transform: translateY(4px); } }
+
+/* ---------------------------------------------------------------- 10. aspecto de la pagina (Atlas III, 22-XII-2026)
+   Boton y menu de la cabecera (marcado: sync_nav.py theme_menu(); comportamiento: atlas2.js §3; quien decide el modo: tema.js). El boton
+   lleva los cuatro iconos y se ve el de <html data-tema>, que esta puesto antes de pintar. */
+.cab-tema { position: relative; display: inline-flex; }
+html:not([data-tema]) .cab-tema { display: none; }   /* sin JavaScript, o si tema.js no llega */
+.cab .cab-tema-b { color: var(--gold); }
+.cab-tema-b i { display: none; }
+.cab-tema svg { display: block; }
+body.night-vision .cab-tema svg { opacity: 1 !important; }   /* index.css baja a .65 todo svg de las paginas de herramientas */
+[data-tema="auto"] .t-auto, [data-tema="papel"] .t-papel, [data-tema="carbon"] .t-carbon, [data-tema="noche"] .t-noche { display: block; }
+#navbar.cab.tema-abierto { z-index: 60; }   /* abierto, por encima del interior de cualquier herramienta */
+.cab-tema-m { position: absolute; z-index: 20; top: calc(100% + 6px); right: 0; width: max-content; max-width: calc(100vw - 32px); padding: 6px; border: 1px solid var(--gold); background: var(--s1); }
+.cab-tema-m button { position: relative; display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 16px 0 10px; border: 0; background: none; color: var(--tx); font-size: 15px; line-height: 1.2; text-align: left; white-space: nowrap; cursor: pointer; }
+.cab-tema-m svg { flex: none; width: 20px; height: 20px; margin-right: 12px; color: var(--gold); }
+.cab-tema-m b { font-weight: 500; }
+.cab-tema-m small { font-size: 14px; color: var(--t2); white-space: pre; }
+.cab-tema-m [aria-checked="true"] { background: var(--s2); box-shadow: inset 2px 0 var(--gold); }
+.cab-tema-m button:focus-visible { outline-offset: -2px; }
+@media (max-width: 700px) {   /* sobre el boton del menu: a 360 la hoja (overflow: clip) recortaba su borde izquierdo */
+  .cab-tema-m { right: -46px; max-width: calc(100vw - 62px); }
+  .cab-tema-m button { white-space: normal; }
+  .cab-tema-m small { white-space: pre-wrap; }
+}
+@media (hover: hover) { .cab-tema-m button:hover { background: var(--s2); } }
