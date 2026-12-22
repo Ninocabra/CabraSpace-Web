@@ -5,9 +5,11 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#110d09">
+  <script src="atlas/tema.js?v=20261223a"></script>
   <title>Light Pollution Map · CabraSpace</title>
   <meta name="description" content="Find dark skies for astrophotography with DarkSkySites (VIIRS map and APEX simulator) or Light Pollution Map (Bortle scale with decimals).">
-  <link rel="stylesheet" href="index.css?v=20261220b">
+  <link rel="stylesheet" href="index.css?v=20261223a">
   <!-- SEO-AUTO-BEGIN (generado por tools/seo_inject.py; no editar a mano) -->
   <link rel="canonical" href="https://cabraspace.com/contaminacion-mapa-en.html">
   <link rel="alternate" hreflang="es" href="https://cabraspace.com/contaminacion-mapa.html">
@@ -27,17 +29,13 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/contaminacion-mapa-en.html", "name": "Light Pollution Map · CabraSpace", "description": "Find dark skies for astrophotography with DarkSkySites (VIIRS map and APEX simulator) or Light Pollution Map (Bortle scale with decimals).", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomy"}, {"@type": "Thing", "name": "Astrophotography"}, {"@type": "Thing", "name": "Exoplanet transits"}, {"@type": "Thing", "name": "Image processing"}]}}</script>
   <!-- SEO-AUTO-END -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261220b">
-  <link rel="stylesheet" href="atlas/atlas2.css?v=20261220b">
-  <link rel="stylesheet" href="atlas/tools-base.css?v=20261220b">
-  <link rel="stylesheet" href="atlas/tools.css?v=20261220b">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261223a">
+  <link rel="stylesheet" href="atlas/pieza-buscador.css?v=20261223a">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261223a">
+  <link rel="stylesheet" href="atlas/tools-base.css?v=20261223a">
+  <link rel="stylesheet" href="atlas/tools.css?v=20261223a">
 </head>
 <body>
-  <script>
-    if (localStorage.getItem('night-vision') === 'enabled') {
-      document.body.classList.add('night-vision');
-    }
-  </script>
 
 
   <div class="hoja" data-marco><div class="hoja-in">
@@ -50,12 +48,14 @@
       <nav class="cab-nav" aria-label="Main"><a href="observaciones-en.html" class="cab-l">Observations</a><a href="bitacora-en.html" class="cab-l">Logbook</a><a href="cabrascripts-en.html" class="cab-l">PixInsight scripts</a></nav>
       <div class="cab-r">
         <a href="herramientas-en.html" class="cab-hw" aria-label="Web tools" aria-current="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg><span>Web tools</span></a>
-        <button class="ic cab-noche" type="button" aria-label="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+        <button class="ic cab-buscar" type="button" aria-label="Search the whole site" aria-haspopup="dialog" aria-keyshortcuts="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></button>
+        <div class="cab-tema"><button class="ic cab-tema-b" type="button" aria-label="Page appearance" aria-haspopup="menu" aria-expanded="false" aria-controls="cab-tema-m"><i class="t-auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6M8 21h8"></path></svg></i><i class="t-papel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg></i><i class="t-carbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></i><i class="t-noche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4 16.6 5l2.4 4.2L6.4 16.6ZM16.6 5l1.7-1 2.4 4.2-1.7 1M12 13.6 8.6 21M12 13.6l3.4 7.4M12 13.6V21"></path></svg></i></button><div class="cab-tema-m" id="cab-tema-m" role="menu" aria-label="Page appearance" hidden><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6M8 21h8"></path></svg><b>Automatic</b><small></small></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="papel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg><b>Paper</b></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="carbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><b>Charcoal</b></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="noche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4 16.6 5l2.4 4.2L6.4 16.6ZM16.6 5l1.7-1 2.4 4.2-1.7 1M12 13.6 8.6 21M12 13.6l3.4 7.4M12 13.6V21"></path></svg><b>Night</b></button></div></div>
         <span class="cab-lang" role="group" aria-label="Language"><a href="contaminacion-mapa.html" lang="es" hreflang="es">ES</a><span aria-hidden="true">·</span><a href="contaminacion-mapa-en.html" lang="en" hreflang="en" aria-current="true">EN</a></span>
         <button class="ic cab-burger" type="button" aria-label="Open menu" data-open="Open menu" data-close="Close menu" aria-controls="atlas-drawer" aria-expanded="false"><svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
       </div>
     </div>
     <div class="cab-cajon" id="atlas-drawer" hidden>
+      <button class="cab-cl cab-buscar" type="button" aria-haspopup="dialog"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></i><b>Search</b><small>The whole site</small></button>
       <nav aria-label="Sections"><a href="herramientas-en.html" class="cab-cl" aria-current="true"><i>I.</i><b>Web tools</b><small>Use them now · nothing to install</small></a><a href="observaciones-en.html" class="cab-cl"><i>II.</i><b>Observations</b><small>Photography · Measurements</small></a><a href="bitacora-en.html" class="cab-cl"><i>III.</i><b>Logbook</b><small>News</small></a><a href="cabrascripts-en.html" class="cab-cl"><i>IV.</i><b>PixInsight scripts</b><small>To install in PixInsight</small></a></nav>
       <div class="cab-cajon-pie"><span class="cab-lang" role="group" aria-label="Language"><a href="contaminacion-mapa.html" lang="es" hreflang="es">ES</a><span aria-hidden="true">·</span><a href="contaminacion-mapa-en.html" lang="en" hreflang="en" aria-current="true">EN</a></span></div>
     </div>
@@ -106,6 +106,7 @@
     </div>
   </footer>
   </div></div><!-- /hoja -->
-  <script src="atlas/atlas2.js?v=20261220b"></script>
+  <script src="atlas/atlas2.js?v=20261223a"></script>
+  <script src="atlas/pieza-buscador.js?v=20261223a" defer></script>
 </body>
 </html>

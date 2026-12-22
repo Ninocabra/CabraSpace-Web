@@ -4,6 +4,8 @@
   <link rel="icon" href="favicon_cabra.png" type="image/png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#110d09">
+  <script src="atlas/tema.js?v=20261223a"></script>
   <title>Eclipse solar del 12 de agosto · CabraSpace</title>
   <meta name="description" content="El eclipse total del 12 de agosto de 2026 desde el Cabrero (Teruel): la corona en HDR y un timelapse de 2193 fotografías con la Vaonis Vespera Pro.">
   <meta name="cabra:og-image" content="https://cabraspace.com/obs/eclipse-2026/corona.jpg">
@@ -12,8 +14,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261220b">
-  <link rel="stylesheet" href="atlas/atlas2.css?v=20261220b">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261223a">
+  <link rel="stylesheet" href="atlas/pieza-buscador.css?v=20261223a">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261223a">
+  <link rel="stylesheet" href="atlas/pieza-eclipse.css?v=20261223a">
+  <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && window.CSS && CSS.supports('height', '1lvh')) document.documentElement.classList.add('ecl-on');</script>
   <!-- SEO-AUTO-BEGIN (generado por tools/seo_inject.py; no editar a mano) -->
   <link rel="canonical" href="https://cabraspace.com/eclipse-2026.html">
   <link rel="alternate" hreflang="es" href="https://cabraspace.com/eclipse-2026.html">
@@ -34,9 +39,6 @@
   <!-- SEO-AUTO-END -->
 </head>
 <body>
-  <script>
-    if (localStorage.getItem('night-vision') === 'enabled') { document.body.classList.add('night-vision'); }
-  </script>
   <div class="hoja" data-marco><div class="hoja-in">
   <header id="navbar" class="cab">
     <!-- NAV-AUTO: cabecera, cajón y pie generados por tools/sync_nav.py; editar ahí y re-ejecutar -->
@@ -47,12 +49,14 @@
       <nav class="cab-nav" aria-label="Principal"><a href="observaciones.html" class="cab-l" aria-current="true">Observaciones</a><a href="bitacora.html" class="cab-l">Bitácora</a><a href="cabrascripts.html" class="cab-l">Scripts PixInsight</a></nav>
       <div class="cab-r">
         <a href="herramientas.html" class="cab-hw" aria-label="Herramientas web"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg><span>Herramientas web</span></a>
-        <button class="ic cab-noche" type="button" aria-label="Modo noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+        <button class="ic cab-buscar" type="button" aria-label="Buscar en toda la web" aria-haspopup="dialog" aria-keyshortcuts="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></button>
+        <div class="cab-tema"><button class="ic cab-tema-b" type="button" aria-label="Aspecto de la página" aria-haspopup="menu" aria-expanded="false" aria-controls="cab-tema-m"><i class="t-auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6M8 21h8"></path></svg></i><i class="t-papel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg></i><i class="t-carbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></i><i class="t-noche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4 16.6 5l2.4 4.2L6.4 16.6ZM16.6 5l1.7-1 2.4 4.2-1.7 1M12 13.6 8.6 21M12 13.6l3.4 7.4M12 13.6V21"></path></svg></i></button><div class="cab-tema-m" id="cab-tema-m" role="menu" aria-label="Aspecto de la página" hidden><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6M8 21h8"></path></svg><b>Automático</b><small></small></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="papel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg><b>Papel</b></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="carbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><b>Carbón</b></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="noche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4 16.6 5l2.4 4.2L6.4 16.6ZM16.6 5l1.7-1 2.4 4.2-1.7 1M12 13.6 8.6 21M12 13.6l3.4 7.4M12 13.6V21"></path></svg><b>Noche</b></button></div></div>
         <span class="cab-lang" role="group" aria-label="Idioma"><a href="eclipse-2026.html" lang="es" hreflang="es" aria-current="true">ES</a><span aria-hidden="true">·</span><a href="eclipse-2026-en.html" lang="en" hreflang="en">EN</a></span>
         <button class="ic cab-burger" type="button" aria-label="Abrir menú" data-open="Abrir menú" data-close="Cerrar menú" aria-controls="atlas-drawer" aria-expanded="false"><svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
       </div>
     </div>
     <div class="cab-cajon" id="atlas-drawer" hidden>
+      <button class="cab-cl cab-buscar" type="button" aria-haspopup="dialog"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></i><b>Buscar</b><small>En toda la web</small></button>
       <nav aria-label="Secciones"><a href="herramientas.html" class="cab-cl"><i>I.</i><b>Herramientas web</b><small>Úsalas ahora · sin instalar</small></a><a href="observaciones.html" class="cab-cl" aria-current="true"><i>II.</i><b>Observaciones</b><small>Fotografía · Medidas</small></a><a href="bitacora.html" class="cab-cl"><i>III.</i><b>Bitácora</b><small>Novedades</small></a><a href="cabrascripts.html" class="cab-cl"><i>IV.</i><b>Scripts PixInsight</b><small>Para instalar en PixInsight</small></a></nav>
       <div class="cab-cajon-pie"><span class="cab-lang" role="group" aria-label="Idioma"><a href="eclipse-2026.html" lang="es" hreflang="es" aria-current="true">ES</a><span aria-hidden="true">·</span><a href="eclipse-2026-en.html" lang="en" hreflang="en">EN</a></span></div>
     </div>
@@ -60,21 +64,40 @@
   </header>
   <main id="contenido" tabindex="-1" data-meridiano="ambiente">
 
-<div class="wrap">
-  <div class="pag-cab">
-    <div class="pag-tx">
-      <nav class="ruta" aria-label="Ruta"><a class="miga" href="observaciones.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Observaciones</a><span aria-hidden="true">›</span><a class="miga" href="observaciones.html#eclipses">Eclipses</a></nav>
+<section class="ecl" id="escena" data-disco="0.4" aria-label="El eclipse, de principio a fin">
+  <div class="ecl-fija">
+    <div class="ecl-corona" aria-hidden="true"></div>
+    <div class="ecl-in">
+      <div class="ecl-sol" aria-hidden="true"><img src="obs/eclipse-2026/fase-1.jpg" alt="" width="600" height="600" loading="lazy"><i></i></div>
+      <div class="wrap">
+        <div class="pag-cab">
+          <div class="pag-tx">
+            <nav class="ruta" aria-label="Ruta"><a class="miga" href="observaciones.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Observaciones</a><span aria-hidden="true">›</span><a class="miga" href="observaciones.html#eclipses">Eclipses</a></nav>
       <p class="cartela cartela--l26 cartela--larga cartela--l40 cartela--l52 cartela--l64">Tabula II <i>·</i> Lám. III<span class="cartela-l"> <i>·</i> Eclipse total · 12 · VIII · 2026 · Mirador del Cabrero</span></p>
       <h1 class="tit-1">Eclipse solar, <em class="gi">doce de agosto</em></h1>
-      <p class="entradilla">El eclipse total del 12 de agosto de 2026 desde el mirador del Cabrero (Teruel): la corona (Fuji X-T5, HDR con CabraEclipse) y un timelapse de 2193 fotografías con la Vaonis Vespera Pro.</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap ecl-pie">
+        <div class="ecl-tx" aria-hidden="true"><span class="ecl-h"><b></b> UTC</span><p class="ecl-f"></p></div>
+        <div class="ecl-mando">
+          <button type="button" class="btn-linea ecl-ver">Ver el eclipse</button>
+          <a class="ecl-salta" href="#lamina">Saltar la escena</a>
+        </div>
+        <div class="ecl-foto" aria-hidden="true"><span class="ecl-marco"></span><span class="fell">Fotografía · <b></b></span></div>
+      </div>
     </div>
   </div>
+  <script type="application/json" class="ecl-datos">{"contacts":["17:36:40","18:30:31","18:32:11","19:22:45"],"deg":[337.3,343.3,152.8,160.3],"ratio":1.033,"start":"17:37:38","end":"18:51:00","corona":{"src":"obs/eclipse-2026/corona.jpg","large":"obs/eclipse-2026/corona-4k.jpg","cx":0.4829,"cy":0.6289,"r":0.0668,"h":0.6525},"lines":[["17:36","Primer contacto. La Vespera hace su primera fotografía a las 17:37:38."],["17:41","La Luna entra por abajo a la derecha. {n} % del Sol cubierto."],["18:25","Queda un hilo de Sol, a la izquierda. {n} % cubierto."],["18:30:31","Totalidad: 1 min 40 s, con el Sol a 5° sobre el horizonte."],["18:32:11","El creciente reaparece por el otro lado. {n} % cubierto."],["18:44","El Sol baja hacia el horizonte. {n} % cubierto."],["18:50","El Sol se pone hacia las 18:51, todavía eclipsado."]],"photos":[["17:38","obs/eclipse-2026/fase-1.jpg"],["17:52","obs/eclipse-2026/fase-2.jpg"],["18:05","obs/eclipse-2026/fase-3.jpg"],["18:15","obs/eclipse-2026/fase-4.jpg"],["18:22","obs/eclipse-2026/fase-5.jpg"],["18:28","obs/eclipse-2026/fase-6.jpg"],["18:31","obs/eclipse-2026/fase-7.jpg"],["18:35","obs/eclipse-2026/fase-8.jpg"],["18:38","obs/eclipse-2026/fase-9.jpg"],["18:41","obs/eclipse-2026/fase-10.jpg"],["18:44","obs/eclipse-2026/fase-11.jpg"],["18:47","obs/eclipse-2026/fase-12.jpg"],["18:49","obs/eclipse-2026/fase-13.jpg"],["18:51","obs/eclipse-2026/fase-14.jpg"]],"stop":"Parar"}</script>
+</section>
+<div class="wrap ecl-tras" id="lamina" tabindex="-1">
+  <p class="entradilla">El eclipse total del 12 de agosto de 2026 desde el mirador del Cabrero (Teruel): la corona (Fuji X-T5, HDR con CabraEclipse) y un timelapse de 2193 fotografías con la Vaonis Vespera Pro.</p>
 </div>
 <div class="filete" aria-hidden="true"></div>
 <section class="sec">
   <div class="wrap">
-    <figure data-vt="eclipse-2026" class="lam-natural lam-natural--foto">
-      <a class="lam-marco" href="obs/eclipse-2026/corona-4k.jpg" target="_blank" rel="noopener" data-lupa data-w="4000" data-h="2611"><picture><source media="(max-width: 600px)" srcset="obs/eclipse-2026/corona-800.jpg" width="800" height="522"><img src="obs/eclipse-2026/corona.jpg" alt="La corona solar durante la totalidad del eclipse del 12 de agosto de 2026, con una protuberancia roja en el borde izquierdo" width="2000" height="1305" fetchpriority="high"></picture></a>
+    <figure class="lam-natural lam-natural--foto">
+      <a class="lam-marco" href="obs/eclipse-2026/corona-4k.jpg" target="_blank" rel="noopener" data-lupa data-w="4000" data-h="2611"><picture><source media="(max-width: 600px)" srcset="obs/eclipse-2026/corona-800.jpg" width="800" height="522"><img src="obs/eclipse-2026/corona.jpg" alt="La corona solar durante la totalidad del eclipse del 12 de agosto de 2026, con una protuberancia roja en el borde izquierdo" width="2000" height="1305" loading="lazy"></picture></a>
       <figcaption class="fig-pie"><b>Fig. 1.</b> La corona en totalidad: 99 tomas a pulso con una Fuji X-T5 a 300 mm en 25 s, combinadas en HDR con CabraEclipse. A la izquierda, una protuberancia. El dorado es una elección de procesado: la corona interna es blanca.</figcaption>
     </figure>
     <div class="panel fases" data-ver="Ver en el vídeo desde las {t}">
@@ -96,6 +119,7 @@
         <li data-video-s="47.5"><a href="obs/eclipse-2026/fase-14.jpg" target="_blank" rel="noopener" data-lupa data-w="600" data-h="600"><span class="fase"><img src="obs/eclipse-2026/fase-14.jpg" alt="El Sol a las 18:51 UTC" width="600" height="600" loading="lazy"><span class="ret" aria-hidden="true"><i></i></span></span><span class="fell">18:51</span></a></li>
       </ol>
     </div>
+    <p class="ecl-nota">En la escena, el disco del Sol es mi primera fotografía (17:37:38 UTC) y la corona, la foto de la Fig. 1. La Luna está dibujada a escala y su posición entre contactos es una interpolación: primer contacto a las 17:36:40 y totalidad de 18:30:31 a 18:32:11 UTC (IGN); cuarto contacto, calculado, a las 19:22:45, con el Sol ya puesto. El porcentaje cubierto sale de esa geometría. El tiempo no avanza a ritmo constante: la totalidad se recorre más despacio.</p>
     <div class="duo det">
       <div class="col">
         <div class="prosa relato">
@@ -168,9 +192,11 @@
     </div>
   </footer>
   </div></div><!-- /hoja -->
-  <script src="atlas/lupa.js?v=20261213a" defer></script>
+  <script src="atlas/pieza-eclipse.js?v=20261223a" defer onerror="document.documentElement.classList.remove('ecl-on')"></script>
+  <script src="atlas/lupa.js?v=20261222a" defer></script>
   <script src="atlas/notas.js?v=20261203c" defer></script>
   <script src="atlas/fases-video.js?v=20261204e" defer></script>
-  <script src="atlas/atlas2.js?v=20261220b"></script>
+  <script src="atlas/atlas2.js?v=20261223a"></script>
+  <script src="atlas/pieza-buscador.js?v=20261223a" defer></script>
 </body>
 </html>

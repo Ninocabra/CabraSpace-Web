@@ -4,16 +4,21 @@
   <link rel="icon" href="favicon_cabra.png" type="image/png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#110d09">
+  <script src="atlas/tema.js?v=20261223a"></script>
   <title>M82, la galaxia del Cigarro · CabraSpace</title>
-  <meta name="description" content="M82, la galaxia del Cigarro, fotografiada desde el observatorio AstroCamp.">
+  <meta name="description" content="Una galaxia con brote estelar en la Osa Mayor. El rojo que sale del disco es hidrógeno arrastrado por el viento que alimentan sus supernovas.">
   <meta name="cabra:og-image" content="https://cabraspace.com/obs/m82/crop.jpg">
   <!-- ATLAS-PAGE: generada por tools/build_atlas.py; editar ahí y re-ejecutar -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
-  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261220b">
-  <link rel="stylesheet" href="atlas/atlas2.css?v=20261220b">
+  <link rel="stylesheet" href="atlas/atlas2-marco.css?v=20261223a">
+  <link rel="stylesheet" href="atlas/pieza-buscador.css?v=20261223a">
+  <link rel="stylesheet" href="atlas/atlas2.css?v=20261223a">
+  <link rel="stylesheet" href="atlas/pieza-cielo.css?v=20261223a">
+  <link rel="stylesheet" href="atlas/pieza-cielo-grabado.css?v=20261223a">
   <!-- SEO-AUTO-BEGIN (generado por tools/seo_inject.py; no editar a mano) -->
   <link rel="canonical" href="https://cabraspace.com/cielo-m82.html">
   <link rel="alternate" hreflang="es" href="https://cabraspace.com/cielo-m82.html">
@@ -24,19 +29,16 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:url" content="https://cabraspace.com/cielo-m82.html">
   <meta property="og:title" content="M82, la galaxia del Cigarro · CabraSpace">
-  <meta property="og:description" content="M82, la galaxia del Cigarro, fotografiada desde el observatorio AstroCamp.">
+  <meta property="og:description" content="Una galaxia con brote estelar en la Osa Mayor. El rojo que sale del disco es hidrógeno arrastrado por el viento que alimentan sus supernovas.">
   <meta property="og:image" content="https://cabraspace.com/obs/m82/crop.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="M82, la galaxia del Cigarro · CabraSpace">
-  <meta name="twitter:description" content="M82, la galaxia del Cigarro, fotografiada desde el observatorio AstroCamp.">
+  <meta name="twitter:description" content="Una galaxia con brote estelar en la Osa Mayor. El rojo que sale del disco es hidrógeno arrastrado por el viento que alimentan sus supernovas.">
   <meta name="twitter:image" content="https://cabraspace.com/obs/m82/crop.jpg">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/cielo-m82.html", "name": "M82, la galaxia del Cigarro · CabraSpace", "description": "M82, la galaxia del Cigarro, fotografiada desde el observatorio AstroCamp.", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomía"}, {"@type": "Thing", "name": "Astrofotografía"}, {"@type": "Thing", "name": "Tránsitos de exoplanetas"}, {"@type": "Thing", "name": "Procesado de imagen"}]}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://cabraspace.com/cielo-m82.html", "name": "M82, la galaxia del Cigarro · CabraSpace", "description": "Una galaxia con brote estelar en la Osa Mayor. El rojo que sale del disco es hidrógeno arrastrado por el viento que alimentan sus supernovas.", "inLanguage": "es", "isPartOf": {"@type": "WebSite", "@id": "https://cabraspace.com/#website", "name": "CabraSpace", "url": "https://cabraspace.com/", "inLanguage": ["es", "en"], "about": [{"@type": "Thing", "name": "Astronomía"}, {"@type": "Thing", "name": "Astrofotografía"}, {"@type": "Thing", "name": "Tránsitos de exoplanetas"}, {"@type": "Thing", "name": "Procesado de imagen"}]}}</script>
   <!-- SEO-AUTO-END -->
 </head>
 <body>
-  <script>
-    if (localStorage.getItem('night-vision') === 'enabled') { document.body.classList.add('night-vision'); }
-  </script>
   <div class="hoja" data-marco><div class="hoja-in">
   <header id="navbar" class="cab">
     <!-- NAV-AUTO: cabecera, cajón y pie generados por tools/sync_nav.py; editar ahí y re-ejecutar -->
@@ -47,34 +49,38 @@
       <nav class="cab-nav" aria-label="Principal"><a href="observaciones.html" class="cab-l" aria-current="true">Observaciones</a><a href="bitacora.html" class="cab-l">Bitácora</a><a href="cabrascripts.html" class="cab-l">Scripts PixInsight</a></nav>
       <div class="cab-r">
         <a href="herramientas.html" class="cab-hw" aria-label="Herramientas web"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg><span>Herramientas web</span></a>
-        <button class="ic cab-noche" type="button" aria-label="Modo noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+        <button class="ic cab-buscar" type="button" aria-label="Buscar en toda la web" aria-haspopup="dialog" aria-keyshortcuts="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></button>
+        <div class="cab-tema"><button class="ic cab-tema-b" type="button" aria-label="Aspecto de la página" aria-haspopup="menu" aria-expanded="false" aria-controls="cab-tema-m"><i class="t-auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6M8 21h8"></path></svg></i><i class="t-papel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg></i><i class="t-carbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></i><i class="t-noche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4 16.6 5l2.4 4.2L6.4 16.6ZM16.6 5l1.7-1 2.4 4.2-1.7 1M12 13.6 8.6 21M12 13.6l3.4 7.4M12 13.6V21"></path></svg></i></button><div class="cab-tema-m" id="cab-tema-m" role="menu" aria-label="Aspecto de la página" hidden><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6M8 21h8"></path></svg><b>Automático</b><small></small></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="papel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg><b>Papel</b></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="carbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><b>Carbón</b></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="noche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4 16.6 5l2.4 4.2L6.4 16.6ZM16.6 5l1.7-1 2.4 4.2-1.7 1M12 13.6 8.6 21M12 13.6l3.4 7.4M12 13.6V21"></path></svg><b>Noche</b></button></div></div>
         <span class="cab-lang" role="group" aria-label="Idioma"><a href="cielo-m82.html" lang="es" hreflang="es" aria-current="true">ES</a><span aria-hidden="true">·</span><a href="cielo-m82-en.html" lang="en" hreflang="en">EN</a></span>
         <button class="ic cab-burger" type="button" aria-label="Abrir menú" data-open="Abrir menú" data-close="Cerrar menú" aria-controls="atlas-drawer" aria-expanded="false"><svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
       </div>
     </div>
     <div class="cab-cajon" id="atlas-drawer" hidden>
+      <button class="cab-cl cab-buscar" type="button" aria-haspopup="dialog"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></i><b>Buscar</b><small>En toda la web</small></button>
       <nav aria-label="Secciones"><a href="herramientas.html" class="cab-cl"><i>I.</i><b>Herramientas web</b><small>Úsalas ahora · sin instalar</small></a><a href="observaciones.html" class="cab-cl" aria-current="true"><i>II.</i><b>Observaciones</b><small>Fotografía · Medidas</small></a><a href="bitacora.html" class="cab-cl"><i>III.</i><b>Bitácora</b><small>Novedades</small></a><a href="cabrascripts.html" class="cab-cl"><i>IV.</i><b>Scripts PixInsight</b><small>Para instalar en PixInsight</small></a></nav>
       <div class="cab-cajon-pie"><span class="cab-lang" role="group" aria-label="Idioma"><a href="cielo-m82.html" lang="es" hreflang="es" aria-current="true">ES</a><span aria-hidden="true">·</span><a href="cielo-m82-en.html" lang="en" hreflang="en">EN</a></span></div>
     </div>
     <div class="filete" aria-hidden="true"></div>
   </header>
-  <main id="contenido" tabindex="-1" data-obj="M82" data-ra="148.96833" data-dec="69.67972" data-meridiano="ambiente">
+  <main id="contenido" tabindex="-1" class="cielo cielo--grabado" data-obj="M82" data-ra="148.96833" data-dec="69.67972" data-meridiano="ambiente">
 
+<div class="cielo-lam">
 <div class="wrap">
   <div class="pag-cab">
     <div class="pag-tx">
       <nav class="ruta" aria-label="Ruta"><a class="miga" href="observaciones.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Observaciones</a><span aria-hidden="true">›</span><a class="miga" href="observaciones.html#cielo-profundo">Cielo profundo</a></nav>
       <p class="cartela cartela--l26 cartela--larga cartela--l40 cartela--l52">Tabula II <i>·</i> Lám. I<span class="cartela-l"> <i>·</i> Cielo profundo · procesada en enero de 2026</span></p>
       <h1 class="tit-1">M82, la galaxia <em class="gi">del Cigarro</em></h1>
-      <p class="entradilla">M82, la galaxia del Cigarro, fotografiada desde el observatorio AstroCamp.</p>
+      <p class="entradilla">Una galaxia con brote estelar en la Osa Mayor. El rojo que sale del disco es hidrógeno arrastrado por el viento que alimentan sus supernovas.</p>
     </div>
   </div>
 </div>
 <div class="filete" aria-hidden="true"></div>
 <section class="sec">
   <div class="wrap">
-    <figure data-vt="m82" class="lam-natural lam-natural--foto">
-      <a class="lam-marco" href="obs/m82/full.jpg" target="_blank" rel="noopener" data-lupa data-w="2400" data-h="1535" data-det="obs/m82/crop.jpg" data-dw="1600" data-dh="1200"><img src="obs/m82/crop.jpg" alt="La galaxia M82 con sus filamentos rojos de hidrógeno" width="1600" height="1200" fetchpriority="high"></a>
+    <figure data-vt="m82" class="grab-f lam-natural lam-natural--foto" data-slug="m82" data-grabado="obs/m82/grabado.webp"><script>(function(f){var v='';try{v=localStorage.getItem('cabra:desvelado:'+f.dataset.slug)}catch(e){}f.classList.add(v==='1'?'is-visto':'is-velo')})(document.currentScript.parentNode)</script>
+      <a class="lam-marco" draggable="false" href="obs/m82/full.jpg" target="_blank" rel="noopener" data-lupa data-w="2400" data-h="1535" data-det="obs/m82/crop.jpg" data-dw="1600" data-dh="1200" data-orig="obs/m82/original.jpg" data-ow="5378" data-oh="3440"><span class="grab-caja"><img src="obs/m82/crop.jpg" alt="La galaxia M82 con sus filamentos rojos de hidrógeno" width="1600" height="1200" draggable="false" fetchpriority="high"><span class="grab-velo" aria-hidden="true"></span></span></a>
+      <div class="grab-m"><span class="grab-ayuda fell">Pasa el cursor o el dedo: la foto está debajo.</span><button type="button" class="btn-linea grab-abre">Revelar la foto</button><button type="button" class="grab-cierra">Volver a ver el grabado</button></div>
       <figcaption class="fig-pie"><b>Fig. 1.</b> Detalle. Pulsa para ver el campo completo.</figcaption>
     </figure>
     <div class="duo det">
@@ -112,6 +118,7 @@
     </div>
   </div>
 </section>
+</div>
 <section class="sec sec--pegada">
   <div class="wrap">
     <nav class="pasa" aria-label="Láminas vecinas">
@@ -135,8 +142,10 @@
     </div>
   </footer>
   </div></div><!-- /hoja -->
-  <script src="atlas/lupa.js?v=20261213a" defer></script>
+  <script src="atlas/lupa.js?v=20261222a" defer></script>
   <script src="atlas/notas.js?v=20261203c" defer></script>
-  <script src="atlas/atlas2.js?v=20261220b"></script>
+  <script src="atlas/pieza-cielo-grabado.js?v=20261223a" defer></script>
+  <script src="atlas/atlas2.js?v=20261223a"></script>
+  <script src="atlas/pieza-buscador.js?v=20261223a" defer></script>
 </body>
 </html>

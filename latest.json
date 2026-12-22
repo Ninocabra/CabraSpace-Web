@@ -6,7 +6,11 @@
       "category_es": "SOFTWARE",
       "category_en": "SOFTWARE",
       "date": "2026-12-18",
-      "url": "https://www.youtube.com/watch?v=3AJGHisck7c"
+      "url": "https://www.youtube.com/watch?v=3AJGHisck7c",
+      "kinds": [
+        "sw",
+        "hw"
+      ]
     },
     {
       "title_es": "Cómo eliminar motas de polvo en PixInsight sin fotogramas flat",
@@ -14,7 +18,11 @@
       "category_es": "SCRIPTS",
       "category_en": "SCRIPTS",
       "date": "2026-12-18",
-      "url": "https://www.youtube.com/watch?v=U4yjHVJ8w2E"
+      "url": "https://www.youtube.com/watch?v=U4yjHVJ8w2E",
+      "kinds": [
+        "sw",
+        "hw"
+      ]
     },
     {
       "title_es": "Procesamiento de imagen LRGB y Ha de la nebulosa Estrella Flaming en PixInsight",
@@ -22,7 +30,10 @@
       "category_es": "TALLERES",
       "category_en": "WORKSHOPS",
       "date": "2026-12-13",
-      "url": "https://www.youtube.com/watch?v=Na2fHSXlgyI"
+      "url": "https://www.youtube.com/watch?v=Na2fHSXlgyI",
+      "kinds": [
+        "sw"
+      ]
     }
   ],
   "hardware": [
@@ -32,15 +43,10 @@
       "category_es": "TELESCOPIOS",
       "category_en": "TELESCOPES",
       "date": "2026-12-21",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQM25tbUN2QTdFdDV5dDZ0bWxManRqZnhkdS01WVJ2bFdtVlo4em16RzRLUElZaThhSzUya3h1b3cyeTNIMEhWSUdZazFUd016b0dtdXRjRXRxWGk0R2RnOWN2NGo3MUNpekdVYVpESEpKWUtmNDBrdDgtcTB3S0phRTJHSmVsamc?oc=5"
-    },
-    {
-      "title_es": "Análisis a fondo del DWARFLAB Draco",
-      "title_en": "DWARFLAB Draco - Full In-Depth Review",
-      "category_es": "CÁMARAS",
-      "category_en": "CAMERAS",
-      "date": "2026-12-16",
-      "url": "https://www.youtube.com/watch?v=rXQ_m4iDPeI"
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQM25tbUN2QTdFdDV5dDZ0bWxManRqZnhkdS01WVJ2bFdtVlo4em16RzRLUElZaThhSzUya3h1b3cyeTNIMEhWSUdZazFUd016b0dtdXRjRXRxWGk0R2RnOWN2NGo3MUNpekdVYVpESEpKWUtmNDBrdDgtcTB3S0phRTJHSmVsamc?oc=5",
+      "kinds": [
+        "hw"
+      ]
     },
     {
       "title_es": "N.I.N.A.: ¿La secuencia de astrofotografía definitiva?",
@@ -48,7 +54,21 @@
       "category_es": "SOFTWARE",
       "category_en": "SOFTWARE",
       "date": "2026-12-19",
-      "url": "https://www.youtube.com/watch?v=vvw6vlE553I"
+      "url": "https://www.youtube.com/watch?v=vvw6vlE553I",
+      "kinds": [
+        "hw"
+      ]
+    },
+    {
+      "title_es": "Montaje completo de astrofotografía SV580: montaje y desmontaje",
+      "title_en": "SV580 Full Astrophotography Rig Build & Disassembly",
+      "category_es": "ACCESORIOS",
+      "category_en": "ACCESSORIES",
+      "date": "2026-12-19",
+      "url": "https://www.youtube.com/watch?v=18EFW1UaYxo",
+      "kinds": [
+        "hw"
+      ]
     }
   ]
 }
