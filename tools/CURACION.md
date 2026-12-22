@@ -34,6 +34,14 @@ se publicó** y cumple una (`relaxed_reason`):
    editorial («REVIEW:», «Hands-on:», «First look:») sin vocabulario de misión espacial.
 3. **ia** — la IA lo marcó «no relevante» pero el titular cita una marca conocida (o es del canal oficial de la marca).
 
+4. **tipo** — viene del canal oficial de una marca, pero la IA dice que no es una novedad (tutorial, oferta, evento,
+   análisis) o no supo clasificarlo. De lo oficial solo se publican solos `new_product` y `update` (`filtro_equipo.decide`).
+5. **tienda** — producto nuevo en la web oficial de una marca o en un distribuidor (Antlia, iOptron) (`tools/tiendas.py`, marcas en `tools/tiendas_fuentes.json`).
+   Siempre llega al correo: la IA no puede descartarlo y rechazar varios no silencia esa tienda.
+
+En cada correo hay como mucho 3 por fuente mientras queden de otras. Lo ya decidido sobre una URL se recuerda 60 días en
+`tools/vistas_equipo.json` y no se vuelve a preguntar a la IA (un fallo de la IA no se recuerda: se reintenta).
+
 **Nunca** son candidatas: relleno (`is_engagement_noise`), editores/tiendas bloqueados, foros y Reddit (salvo
 «cupo»), duplicados de un modelo ya cubierto, ni nada sin marca ni equipo. Las marcas que son palabras de
 astronomía (Orion, Dwarf, Pier…) no cuentan como señal (`AMBIGUOUS_BRANDS`).
@@ -82,6 +90,9 @@ IMAP se abre en solo lectura y solo si hay algún resumen sin contestar.
 | `tools/procesar_respuestas.py` | lee las respuestas por IMAP y publica en `equipamiento.json` |
 | `.github/workflows/curacion_respuestas.yml` | lo pide cada hora (minuto 41); en la práctica corre cada 4-7 h |
 | `tools/candidatas.json` | candidatas pendientes (con el registro listo para publicar) |
+| `tools/vistas_equipo.json` | decisiones ya tomadas por URL |
+| `tools/tiendas_estado.json` | la «foto» de cada tienda. Borrarla = primera pasada: vuelven los productos de los últimos 45 días |
+| `tools/salud_fuentes_estado.json` | qué fuentes fallan y qué avisos se han enviado |
 | `tools/curacion_digests.json` | por resumen: lista ordenada de ids (número → candidata) y mensajes ya procesados |
 | `tools/decisiones.json` | historial público: fecha, título, url, fuente, aceptada/rechazada (nada personal) |
 | `tools/test_curacion.py` | pruebas: `python -m unittest discover -s tools -p "test_curacion.py" -v` (también corren antes de cada lectura del buzón) |
@@ -95,6 +106,7 @@ Los tres workflows que escriben estos JSON (scraper, resumen diario, respuestas)
 python -m unittest discover -s tools -p "test_curacion.py" -v
 python tools/resumen_diario.py --preview prueba.html --candidatas mis_candidatas.json
 $env:CANDIDATAS_FILE = "$PWD\cand_prueba.json"; python tools/scraper_equipment.py   # sin claves = modo seco: no toca la Bitácora
+# en seco las tiendas no se consultan y la memoria no se escribe, salvo con $env:TIENDAS_FILE y $env:VISTAS_FILE
 ```
 
 ## Límites conocidos

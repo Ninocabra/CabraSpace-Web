@@ -7,12 +7,18 @@ from datetime import datetime
 import re
 import sys
 import ssl
-from sanear import sanitize_db
+import time
+import urllib.error
+from sanear import SAFE_URL, sanitize_db
 import email.utils
 
 # Curación por correo (candidatas): módulo hermano en tools/. Ver tools/CURACION.md.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import curacion
+import filtro_equipo as fe
+import salud_fuentes
+import tiendas
+from filtro_equipo import extract_known_models, is_duplicate_product_introduction
 
 # TLS con verificación de certificado y de nombre de host (A6, 02-12-2026). Antes se desactivaba «por seguridad con
 # los servidores de los fabricantes»; el 02-12-2026 22 de los 24 hosts de las fuentes validaron con el contexto por defecto
@@ -123,12 +129,8 @@ def load_mfg_sources():
 # Canales OFICIALES de fabricantes (preferidos). Se cargan del JSON; añadir uno = editar el JSON.
 MFG_SOURCES = load_mfg_sources()
 
-# Fuentes comunitarias / terceros (foros, agregadores) — NO oficiales.
-COMMUNITY_SOURCES = [
-    {"name": "Stargazers Lounge", "url": "https://stargazerslounge.com/discover/all.xml/", "is_youtube": False, "is_mfg": False},
-    {"name": "Reddit r/astrophotography", "url": "https://www.reddit.com/r/astrophotography/new/.rss", "is_youtube": False, "is_mfg": False},
-    {"name": "Reddit r/telescopes", "url": "https://www.reddit.com/r/telescopes/new/.rss", "is_youtube": False, "is_mfg": False}
-]
+# Fuentes comunitarias (foros): Stargazers Lounge, r/astrophotography y r/telescopes se quitaron el 22-12-2026:
+# 403, 404 o 429 en las 40 ejecuciones de Actions medidas (12 al 22-12), ni un solo item.
 
 # Fallback hardcodeado: solo se usa si fabricantes_fuentes.json falta o está vacío.
 if not MFG_SOURCES:
@@ -184,7 +186,7 @@ PRESS_SOURCES = load_press_sources()
 # PRESS-SOURCES-END
 
 # Composición final. El orden no afecta a la prioridad: main() reordena (oficiales, prensa, resto).
-SOURCES = MFG_SOURCES + PRESS_SOURCES + COMMUNITY_SOURCES + YOUTUBE_SOURCES
+SOURCES = MFG_SOURCES + PRESS_SOURCES + YOUTUBE_SOURCES
 # MFG-SOURCES-JSON-END
 
 
@@ -208,9 +210,12 @@ def _strip_html(text):
     sin gastar presupuesto de tokens en markup."""
     if not text:
         return ""
-    text = re.sub(r'<[^>]+>', ' ', text)
+    text = re.sub(r'<[^<>]+>', ' ', text)
     text = re.sub(r'\s+', ' ', text)
     return text.strip()
+
+MAX_FEED_BYTES = 10 * 1024 * 1024
+FEED_ERRORS = {}      # nombre de la fuente -> error de su última lectura (para tools/salud_fuentes.py)
 
 def fetch_feed_items(source_info):
     """Fetches and parses items from a single RSS or Atom feed (TLS certificate and host are verified)."""
@@ -230,7 +235,9 @@ def fetch_feed_items(source_info):
 
     try:
         with urllib.request.urlopen(req, context=ssl_context, timeout=12) as response:
-            xml_data = response.read()
+            xml_data = response.read(MAX_FEED_BYTES + 1)
+            if len(xml_data) > MAX_FEED_BYTES:
+                raise ValueError("feed demasiado grande")
 
         root = ET.fromstring(xml_data)
         tag_name = root.tag
@@ -251,8 +258,6 @@ def fetch_feed_items(source_info):
                 if link_el is None:
                     link_el = entry.find('atom:link', ns)
                 link = link_el.attrib.get('href', '').strip() if link_el is not None else ""
-                if "stargazerslounge.com/topic/" in link:
-                    link = link.split('?')[0]
 
                 pub_date_el = entry.find('atom:published', ns)
                 if pub_date_el is None:
@@ -271,7 +276,7 @@ def fetch_feed_items(source_info):
                     body_el = entry.find('atom:summary', ns)
                 body_content = _strip_html(body_el.text) if body_el is not None else ""
 
-                if title and link:
+                if title and SAFE_URL.match(link):
                     results.append({
                         "id": link,
                         "title": title,
@@ -291,8 +296,6 @@ def fetch_feed_items(source_info):
                 for item in items:
                     title = item.find('title').text.strip() if item.find('title') is not None and item.find('title').text else ""
                     link = item.find('link').text.strip() if item.find('link') is not None and item.find('link').text else ""
-                    if "stargazerslounge.com/topic/" in link:
-                        link = link.split('?')[0]
                     pub_date_str = item.find('pubDate').text.strip() if item.find('pubDate') is not None and item.find('pubDate').text else ""
 
                     # parsedate_to_datetime acepta «GMT», «+0000», «-0500»... El parser anterior solo
@@ -317,7 +320,7 @@ def fetch_feed_items(source_info):
                         title, publisher = title.rsplit(" - ", 1)
                         title, item_source = title.strip(), publisher.strip()
 
-                    if title and link:
+                    if title and SAFE_URL.match(link):
                         results.append({
                             "id": link,
                             "title": title,
@@ -332,6 +335,7 @@ def fetch_feed_items(source_info):
         return results
     except Exception as e:
         print(f"Error fetching feed '{source_info['name']}': {e}")
+        FEED_ERRORS[source_info['name']] = str(e)
         return []
 
 def fetch_github_release(repo_info):
@@ -433,6 +437,73 @@ def save_database(data):
     except Exception as e:
         print(f"Error saving DB: {e}")
 
+# Mismo encargo para los dos proveedores de tipo chat (DeepSeek y Groq).
+CHAT_SYSTEM_PROMPT = """You are an expert astrophotographer and astrophotography equipment specialist.
+Analyze the provided resource (video, blog post, or forum topic).
+Decide if this resource is directly relevant to astrophotography equipment news, new product announcements, hardware releases, firmware updates, software for capturing (like ASIAIR, N.I.N.A., Pegasus Unity, EKOS/INDI, etc.), or detailed reviews of astrophotography equipment (telescopes, mounts, cameras, filters, focusers, rotators, adapters, observatory gear).
+
+CRITICAL FILTERING AND VALIDATION RULES:
+1. STRICTLY REJECT ALL SELF-REFERENCED FORUM/REDDIT POSTS:
+   - Reject posts/threads where a user is showing off or sharing their personal equipment purchase, acquisition, or unboxing (e.g., "My new AM5 mount has arrived!", "Look at my new telescope setup", "Unboxing my new camera").
+   - Reject posts showcasing user-taken astrophotography images (e.g., "First light with my new camera", "NGC 7000 taken with my new telescope", "Testing my new mount on M31").
+   - Reject posts about custom DIY projects, 3D printing custom parts, custom DIY mounts, or personal telescope modifications unless they are commercialized, mass-produced products being launched.
+   - Reject posts that are general troubleshooting, support requests, or questions on how to use a product (e.g., "Why is my mount not guiding?", "Help with Seestar polar alignment").
+2. ONLY ACCEPT COMMERCIAL RELEASES AND OFFICIAL NEWS:
+   - Only accept posts/threads about official new commercial product releases or announcements by manufacturers (e.g., ZWO, Celestron, Pegasus Astro, Sky-Watcher, Askar, Player One, etc.), legitimate product leaks/rumors of upcoming commercial gear, or professional/detailed reviews of newly released commercial gear.
+   - A thread/post is valid ONLY if it refers to a brand new commercial product that is being released to the market and discussed/referenced by other sources, NOT a single user's personal DIY build or personal purchase.
+3. If the resource violates any rejection rule or does not contain general commercial new product announcement/news/reviews, mark relevant = false.
+
+""" + fe.CONTENT_TYPE_GUIDE + """
+
+You MUST respond ONLY with a JSON object matching this schema:
+{
+  "relevant": boolean,
+  "content_type": "new_product" | "update" | "review" | "tutorial" | "sale" | "event" | "other",
+  "title_es": "A clean, natural Spanish title (translated and adapted, no excessive emojis or YouTube clickbait), in Spanish sentence case: capital letter only on the first word and on proper names and brands",
+  "title_en": "A refined, clean title in English",
+  "summary_es": "A technical summary in Spanish of 2-3 sentences detailing what this equipment, review, or update is about",
+  "summary_en": "A concise technical summary in English of 2-3 sentences",
+  "category_es": "TELESCOPIOS" | "CÁMARAS" | "MONTURAS" | "ACCESORIOS" | "SOFTWARE",
+  "category_en": "TELESCOPES" | "CAMERAS" | "MOUNTS" | "ACCESSORIES" | "SOFTWARE",
+  "tags": ["array of up to 6 specific equipment keywords, including the brand (e.g. ZWO, Pegasus, Sky-Watcher, Celestron) and product type"]
+}
+Do not include any explanation or markdown formatting (like ```json). Respond with the raw JSON object."""
+
+
+def safe_error(e):
+    """Descripción de un fallo de red SIN el texto de la excepción: puede traer la URL de Gemini (con la clave) y
+    los registros de Actions son públicos."""
+    return f"HTTP {e.code}" if isinstance(e, urllib.error.HTTPError) else type(e).__name__
+
+
+def ai_verdict(item, res, provider):
+    """Respuesta de la IA -> registro para la Bitácora (con `content_type`) o {"skipped": True, ...}.
+    Sin un `relevant` válido lanza ValueError: es una respuesta rota (fallo transitorio), no un rechazo."""
+    relevant = res.get('relevant')
+    if isinstance(relevant, str):
+        relevant = {'true': True, 'false': False}.get(relevant.strip().lower())
+    if not isinstance(relevant, bool):
+        raise ValueError("respuesta sin 'relevant'")
+    content_type = fe.normalize_content_type(res.get('content_type'))
+    if not relevant:
+        print(f"Skipping off-topic resource ({provider}): '{item['title']}' is not related to astrophotography equipment.")
+        return {"skipped": True, "content_type": content_type}
+    tags = res.get('tags')
+    return {
+        "id": item['url'],
+        "title_es": res.get('title_es') or res.get('titulo_es') or item['title'],
+        "title_en": res.get('title_en') or item['title'],
+        "summary_es": res.get('summary_es') or res.get('resumen_es') or "",
+        "summary_en": res.get('summary_en') or res.get('resumen_en') or "",
+        "category_es": (res.get('category_es') or res.get('categoria_es') or "ACCESORIOS").upper(),
+        "category_en": (res.get('category_en') or res.get('categoria_en') or "ACCESSORIES").upper(),
+        "date": item['date'],
+        "url": item['url'],
+        "tags": [str(t) for t in tags] if isinstance(tags, list) else [],
+        "content_type": content_type,      # decide si se publica; se guarda para que la dedup sepa qué fue un anuncio
+    }
+
+
 def process_with_gemini(item, api_key):
     """Uses the Gemini 2.5 API with responseSchema to translate, summarize, and filter equipment relevance."""
     url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key={api_key}"
@@ -465,6 +536,8 @@ def process_with_gemini(item, api_key):
        - A thread/post is valid ONLY if it refers to a brand new commercial product that is being released to the market and discussed/referenced by other sources, NOT a single user's personal DIY build or personal purchase.
     3. If the resource violates any rejection rule or does not contain general commercial new product announcement/news/reviews, mark relevant = false.
 
+    {fe.CONTENT_TYPE_GUIDE}
+
     Return the response as a JSON object matching the requested schema.
     """
 
@@ -483,6 +556,7 @@ def process_with_gemini(item, api_key):
                         "type": "BOOLEAN",
                         "description": "True if directly relevant to astrophotography equipment, reviews, firmware/software updates, or hardware news. False otherwise."
                     },
+                    "content_type": {"type": "STRING", "enum": list(fe.CONTENT_TYPES)},
                     "title_es": {
                         "type": "STRING",
                         "description": "Título en español limpio y natural (traducido y adaptado, sin emojis excesivos ni clickbait de YouTube). Mayúscula solo en la primera palabra y en los nombres propios y marcas, como se escribe en español: «ZWO lanza una oferta de vacaciones», no «ZWO Lanza Oferta de Vacaciones»."
@@ -513,7 +587,7 @@ def process_with_gemini(item, api_key):
                         "description": "Lista de hasta 6 palabras clave específicas del equipamiento (incluyendo obligatoriamente la marca como ZWO, Pegasus, Sky-Watcher, Celestron, etc. y el tipo de producto como Refractor, CMOS, EQ, Filtro, ASIAIR)."
                     }
                 },
-                "required": ["relevant", "title_es", "title_en", "summary_es", "summary_en", "category_es", "category_en", "tags"]
+                "required": ["relevant", "content_type", "title_es", "title_en", "summary_es", "summary_en", "category_es", "category_en", "tags"]
             }
         }
     }
@@ -522,36 +596,18 @@ def process_with_gemini(item, api_key):
     data = json.dumps(payload).encode('utf-8')
     req = urllib.request.Request(url, data=data, headers=headers, method='POST')
 
-    import time
     max_retries = 3
     retry_delay = 6.0
 
     for attempt in range(max_retries):
         try:
-            with urllib.request.urlopen(req, context=ssl_context) as response:
+            with urllib.request.urlopen(req, context=ssl_context, timeout=45) as response:
                 res_data = json.loads(response.read().decode('utf-8'))
 
             text_response = res_data['candidates'][0]['content']['parts'][0]['text']
             gemini_result = json.loads(text_response)
 
-            # Check relevance
-            if not gemini_result.get('relevant', False):
-                print(f"Skipping off-topic resource: '{item['title']}' is not related to astrophotography equipment.")
-                return {"skipped": True}
-
-            processed_item = {
-                "id": item['url'],
-                "title_es": gemini_result['title_es'],
-                "title_en": gemini_result['title_en'],
-                "summary_es": gemini_result['summary_es'],
-                "summary_en": gemini_result['summary_en'],
-                "category_es": gemini_result['category_es'],
-                "category_en": gemini_result['category_en'],
-                "date": item['date'],
-                "url": item['url'],
-                "tags": gemini_result['tags']
-            }
-            return processed_item
+            return ai_verdict(item, gemini_result, 'Gemini')
 
         except urllib.error.HTTPError as he:
             if he.code in [429, 503, 504] and attempt < max_retries - 1:
@@ -562,10 +618,10 @@ def process_with_gemini(item, api_key):
                 print(f"Gemini API credencial/modelo inválido (HTTP {he.code}). Revisa GEMINI_API_KEY o el nombre del modelo.")
                 return AUTH_ERROR
             else:
-                print(f"Error calling Gemini API for '{item['title']}': {he}")
+                print(f"Error calling Gemini API for '{item['title']}': {safe_error(he)}")
                 return None
         except Exception as e:
-            print(f"Error calling Gemini API for '{item['title']}': {e}")
+            print(f"Error calling Gemini API for '{item['title']}': {safe_error(e)}")
             return None
 
 def clean_json_text(text):
@@ -585,33 +641,7 @@ def process_with_deepseek(item, api_key):
     """Uses the DeepSeek API to translate, summarize, and filter equipment relevance as fallback."""
     url = "https://api.deepseek.com/chat/completions"
 
-    system_prompt = """You are an expert astrophotographer and astrophotography equipment specialist.
-Analyze the provided resource (video, blog post, or forum topic).
-Decide if this resource is directly relevant to astrophotography equipment news, new product announcements, hardware releases, firmware updates, software for capturing (like ASIAIR, N.I.N.A., Pegasus Unity, EKOS/INDI, etc.), or detailed reviews of astrophotography equipment (telescopes, mounts, cameras, filters, focusers, rotators, adapters, observatory gear).
-
-CRITICAL FILTERING AND VALIDATION RULES:
-1. STRICTLY REJECT ALL SELF-REFERENCED FORUM/REDDIT POSTS:
-   - Reject posts/threads where a user is showing off or sharing their personal equipment purchase, acquisition, or unboxing (e.g., "My new AM5 mount has arrived!", "Look at my new telescope setup", "Unboxing my new camera").
-   - Reject posts showcasing user-taken astrophotography images (e.g., "First light with my new camera", "NGC 7000 taken with my new telescope", "Testing my new mount on M31").
-   - Reject posts about custom DIY projects, 3D printing custom parts, custom DIY mounts, or personal telescope modifications unless they are commercialized, mass-produced products being launched.
-   - Reject posts that are general troubleshooting, support requests, or questions on how to use a product (e.g., "Why is my mount not guiding?", "Help with Seestar polar alignment").
-2. ONLY ACCEPT COMMERCIAL RELEASES AND OFFICIAL NEWS:
-   - Only accept posts/threads about official new commercial product releases or announcements by manufacturers (e.g., ZWO, Celestron, Pegasus Astro, Sky-Watcher, Askar, Player One, etc.), legitimate product leaks/rumors of upcoming commercial gear, or professional/detailed reviews of newly released commercial gear.
-   - A thread/post is valid ONLY if it refers to a brand new commercial product that is being released to the market and discussed/referenced by other sources, NOT a single user's personal DIY build or personal purchase.
-3. If the resource violates any rejection rule or does not contain general commercial new product announcement/news/reviews, mark relevant = false.
-
-You MUST respond ONLY with a JSON object matching this schema:
-{
-  "relevant": boolean,
-  "title_es": "A clean, natural Spanish title (translated and adapted, no excessive emojis or YouTube clickbait), in Spanish sentence case: capital letter only on the first word and on proper names and brands",
-  "title_en": "A refined, clean title in English",
-  "summary_es": "A technical summary in Spanish of 2-3 sentences detailing what this equipment, review, or update is about",
-  "summary_en": "A concise technical summary in English of 2-3 sentences",
-  "category_es": "TELESCOPIOS" | "CÁMARAS" | "MONTURAS" | "ACCESORIOS" | "SOFTWARE",
-  "category_en": "TELESCOPES" | "CAMERAS" | "MOUNTS" | "ACCESSORIES" | "SOFTWARE",
-  "tags": ["array of up to 6 specific equipment keywords, including the brand (e.g. ZWO, Pegasus, Sky-Watcher, Celestron) and product type"]
-}
-Do not include any explanation or markdown formatting (like ```json). Respond with the raw JSON object."""
+    system_prompt = CHAT_SYSTEM_PROMPT
 
     body_content = item.get("body_content", "")
     body_prompt = ""
@@ -656,34 +686,7 @@ URL: {item['url']}
             text_response = clean_json_text(text_response)
             deepseek_result = json.loads(text_response)
 
-            # Extract keys defensively
-            relevant = deepseek_result.get('relevant', False)
-            title_es = deepseek_result.get('title_es') or deepseek_result.get('titulo_es') or item['title']
-            title_en = deepseek_result.get('title_en') or item['title']
-            summary_es = deepseek_result.get('summary_es') or deepseek_result.get('resumen_es') or ""
-            summary_en = deepseek_result.get('summary_en') or deepseek_result.get('resumen_en') or ""
-            category_es = deepseek_result.get('category_es') or deepseek_result.get('categoria_es') or "ACCESORIOS"
-            category_en = deepseek_result.get('category_en') or deepseek_result.get('categoria_en') or "ACCESSORIES"
-            tags = deepseek_result.get('tags') or []
-
-            # Check relevance
-            if not relevant:
-                print(f"Skipping off-topic resource (DeepSeek): '{item['title']}' is not related to astrophotography equipment.")
-                return {"skipped": True}
-
-            processed_item = {
-                "id": item['url'],
-                "title_es": title_es,
-                "title_en": title_en,
-                "summary_es": summary_es,
-                "summary_en": summary_en,
-                "category_es": category_es.upper(),
-                "category_en": category_en.upper(),
-                "date": item['date'],
-                "url": item['url'],
-                "tags": tags
-            }
-            return processed_item
+            return ai_verdict(item, deepseek_result, 'DeepSeek')
 
         except urllib.error.HTTPError as he:
             if he.code in [429, 503, 504] and attempt < max_retries - 1:
@@ -694,10 +697,10 @@ URL: {item['url']}
                 print(f"DeepSeek API credencial/modelo inválido (HTTP {he.code}). Revisa DEEPSEEK_API_KEY.")
                 return AUTH_ERROR
             else:
-                print(f"Error calling DeepSeek API for '{item['title']}': {he}")
+                print(f"Error calling DeepSeek API for '{item['title']}': {safe_error(he)}")
                 return None
         except Exception as e:
-            print(f"Error calling DeepSeek API for '{item['title']}': {e}")
+            print(f"Error calling DeepSeek API for '{item['title']}': {safe_error(e)}")
             return None
 
 
@@ -705,33 +708,7 @@ def process_with_groq(item, api_key):
     """Uses the Groq API (Llama 3.1 8B) to translate, summarize, and filter equipment relevance as fallback."""
     url = "https://api.groq.com/openai/v1/chat/completions"
 
-    system_prompt = """You are an expert astrophotographer and astrophotography equipment specialist.
-Analyze the provided resource (video, blog post, or forum topic).
-Decide if this resource is directly relevant to astrophotography equipment news, new product announcements, hardware releases, firmware updates, software for capturing (like ASIAIR, N.I.N.A., Pegasus Unity, EKOS/INDI, etc.), or detailed reviews of astrophotography equipment (telescopes, mounts, cameras, filters, focusers, rotators, adapters, observatory gear).
-
-CRITICAL FILTERING AND VALIDATION RULES:
-1. STRICTLY REJECT ALL SELF-REFERENCED FORUM/REDDIT POSTS:
-   - Reject posts/threads where a user is showing off or sharing their personal equipment purchase, acquisition, or unboxing (e.g., "My new AM5 mount has arrived!", "Look at my new telescope setup", "Unboxing my new camera").
-   - Reject posts showcasing user-taken astrophotography images (e.g., "First light with my new camera", "NGC 7000 taken with my new telescope", "Testing my new mount on M31").
-   - Reject posts about custom DIY projects, 3D printing custom parts, custom DIY mounts, or personal telescope modifications unless they are commercialized, mass-produced products being launched.
-   - Reject posts that are general troubleshooting, support requests, or questions on how to use a product (e.g., "Why is my mount not guiding?", "Help with Seestar polar alignment").
-2. ONLY ACCEPT COMMERCIAL RELEASES AND OFFICIAL NEWS:
-   - Only accept posts/threads about official new commercial product releases or announcements by manufacturers (e.g., ZWO, Celestron, Pegasus Astro, Sky-Watcher, Askar, Player One, etc.), legitimate product leaks/rumors of upcoming commercial gear, or professional/detailed reviews of newly released commercial gear.
-   - A thread/post is valid ONLY if it refers to a brand new commercial product that is being released to the market and discussed/referenced by other sources, NOT a single user's personal DIY build or personal purchase.
-3. If the resource violates any rejection rule or does not contain general commercial new product announcement/news/reviews, mark relevant = false.
-
-You MUST respond ONLY with a JSON object matching this schema:
-{
-  "relevant": boolean,
-  "title_es": "A clean, natural Spanish title (translated and adapted, no excessive emojis or YouTube clickbait), in Spanish sentence case: capital letter only on the first word and on proper names and brands",
-  "title_en": "A refined, clean title in English",
-  "summary_es": "A technical summary in Spanish of 2-3 sentences detailing what this equipment, review, or update is about",
-  "summary_en": "A concise technical summary in English of 2-3 sentences",
-  "category_es": "TELESCOPIOS" | "CÁMARAS" | "MONTURAS" | "ACCESORIOS" | "SOFTWARE",
-  "category_en": "TELESCOPES" | "CAMERAS" | "MOUNTS" | "ACCESSORIES" | "SOFTWARE",
-  "tags": ["array of up to 6 specific equipment keywords, including the brand (e.g. ZWO, Pegasus, Sky-Watcher, Celestron) and product type"]
-}
-Do not include any explanation or markdown formatting (like ```json). Respond with the raw JSON object."""
+    system_prompt = CHAT_SYSTEM_PROMPT
 
     body_content = item.get("body_content", "")
     body_prompt = ""
@@ -776,34 +753,7 @@ URL: {item['url']}
             text_response = clean_json_text(text_response)
             groq_result = json.loads(text_response)
 
-            # Extract keys defensively
-            relevant = groq_result.get('relevant', False)
-            title_es = groq_result.get('title_es') or groq_result.get('titulo_es') or item['title']
-            title_en = groq_result.get('title_en') or item['title']
-            summary_es = groq_result.get('summary_es') or groq_result.get('resumen_es') or ""
-            summary_en = groq_result.get('summary_en') or groq_result.get('resumen_en') or ""
-            category_es = groq_result.get('category_es') or groq_result.get('categoria_es') or "ACCESORIOS"
-            category_en = groq_result.get('category_en') or groq_result.get('categoria_en') or "ACCESSORIES"
-            tags = groq_result.get('tags') or []
-
-            # Check relevance
-            if not relevant:
-                print(f"Skipping off-topic resource (Groq): '{item['title']}' is not related to astrophotography equipment.")
-                return {"skipped": True}
-
-            processed_item = {
-                "id": item['url'],
-                "title_es": title_es,
-                "title_en": title_en,
-                "summary_es": summary_es,
-                "summary_en": summary_en,
-                "category_es": category_es.upper(),
-                "category_en": category_en.upper(),
-                "date": item['date'],
-                "url": item['url'],
-                "tags": tags
-            }
-            return processed_item
+            return ai_verdict(item, groq_result, 'Groq')
 
         except urllib.error.HTTPError as he:
             if he.code in [429, 503, 504] and attempt < max_retries - 1:
@@ -814,10 +764,10 @@ URL: {item['url']}
                 print(f"Groq API credencial/modelo inválido (HTTP {he.code}). Revisa GROQ_API_KEY (regenérala en console.groq.com).")
                 return AUTH_ERROR
             else:
-                print(f"Error calling Groq API for '{item['title']}': {he}")
+                print(f"Error calling Groq API for '{item['title']}': {safe_error(he)}")
                 return None
         except Exception as e:
-            print(f"Error calling Groq API for '{item['title']}': {e}")
+            print(f"Error calling Groq API for '{item['title']}': {safe_error(e)}")
             return None
 
 
@@ -923,22 +873,14 @@ def check_relevance_fallback(title):
 
     return False
 
-def check_forum_relevance(title):
-    """Strict pre-filter for forum and Reddit posts to focus on new product announcements."""
-    title_lower = title.lower()
+# Marcas que fabricantes.json no trae o trae solo en entradas compuestas («Sharpstar / Askar»): sin esto, la prensa
+# sobre ellas se descartaba siempre (medido el 22-12-2026).
+EXTRA_BRANDS = ["Seestar", "Unistellar", "Vespera", "Askar", "Sharpstar", "Svbony", "PlaneWave", "Lunt", "Atik", "Moravian"]
 
-    # 1. Must contain a product or brand keyword
-    product_keywords = ["telescope", "telescopio", "mount", "montura", "camera", "cámara", "filter", "filtro", "focuser", "enfocador", "rotator", "rotador", "strainwave", "harmonic", "harmónico", "refractor", "eyepiece", "ocular"]
-    brand_keywords = [b.lower() for b in FABRICANTES]
 
-    has_product_or_brand = any(k in title_lower for k in product_keywords) or any(b in title_lower for b in brand_keywords)
-    if not has_product_or_brand:
-        return False
-
-    # 2. Must contain a 'new product' indicating keyword
-    new_keywords = ["new", "nuevo", "nueva", "release", "released", "lanzamiento", "lanzado", "announce", "announced", "anuncio", "anunciado", "unveil", "unveiled", "presenta", "presentado", "leak", "filtración", "filtrado", "rumor", "launch", "launching", "introducing", "introducción", "pre-order", "pre-venta", "preorder"]
-
-    return any(k in title_lower for k in new_keywords)
+def mentions_brand(text_lower, brand):
+    """Marca como palabra completa: por subcadena, «IDAS» casaba con «Gemínidas»."""
+    return re.search(r'\b' + re.escape(brand.lower()) + r'\b', text_lower) is not None
 
 
 def check_press_relevance(title):
@@ -946,9 +888,8 @@ def check_press_relevance(title):
     Sin la marca entran noticias de ciencia (Euclid, telescopios profesionales) que no son equipo."""
     t = re.sub(r'#\w+', ' ', title.lower())
     has_brand = False
-    for brand in list(FABRICANTES) + ["seestar", "dwarf", "unistellar", "vespera"]:
-        b = brand.lower()
-        if (re.search(r'\b' + re.escape(b) + r'\b', t) if len(b) <= 3 else b in t):
+    for brand in list(FABRICANTES) + EXTRA_BRANDS + ["dwarf"]:
+        if mentions_brand(t, brand) and (brand != "Takahashi" or _TAKAHASHI_GEAR_RE.search(title)):
             has_brand = True
             break
     if not has_brand:
@@ -980,12 +921,19 @@ PRESS_BLOCKED_PUBLISHERS = {"motorvsmotor"}
 #                      (p. ej. «REVIEW: Spectrum Optics SkyPilot 127», Astronomy.com) y sin vocabulario de misión espacial.
 #   3. «ia»:        la IA (Gemini/Groq/DeepSeek) lo marcó relevant=false pero el titular cita una marca
 #                   conocida (o viene del canal oficial de la marca). Excluye foros/Reddit.
+#   4. «tipo»:      canal OFICIAL y relevante, pero la IA no lo clasifica como producto nuevo ni actualización
+#                   (tutorial, oferta, evento...), o no hay clasificación (IA caída o respuesta sin tipo).
+# Lo que la IA ya decidió sobre una URL se recuerda (filtro_equipo.SeenMemory) y no se vuelve a preguntar.
 # NUNCA candidata: relleno (is_engagement_noise), tiendas/editores bloqueados, foros/Reddit (salvo «cuota»,
 # que ya pasó el estricto), duplicados de modelo ya cubierto (la repetición de lanzamientos es justo lo
 # que el estricto existe para evitar), y todo lo que no cita marca ni equipo.
+# Ya no se leen (ver arriba); si alguien vuelve a añadir un foro, que no llegue a la IA ni a candidatas.
 FORUM_SOURCES = ("Stargazers Lounge", "Reddit r/astrophotography", "Reddit r/telescopes")
 CAND_MAX_AI = 8   # candidatas que se puntúan con Gemini por pasada (6 s entre llamadas)
 # Marcas cuyo nombre es también una palabra común de la astronomía: no valen como señal «solo marca».
+# Takahashi es también un apellido corriente (tenis de mesa, científicos): hace falta algo de telescopios
+_TAKAHASHI_GEAR_RE = re.compile(r"\b(fsq|toa|tsa|fct?|fs|mewlon|epsilon|em|cca)[- ]?\d|\b(mewlon|epsilon|telescop\w*|"
+                                r"refractor\w*|astrograph\w*|astrógraf\w*|mounts?|montura\w*|eyepieces?|astrophoto\w*)\b", re.I)
 AMBIGUOUS_BRANDS = {"orion", "pier", "pico", "asi", "asa", "fli", "basler", "dwarf", "pro"}
 _GEAR_WORDS = ["telescope", "telescopio", "camera", "cámara", "mount", "montura", "filter", "filtro",
                "refractor", "astrograph", "focuser", "eyepiece", "binocular", "smart", "sensor", "lens",
@@ -1000,11 +948,12 @@ _AMATEUR_CONTEXT = ["astrophotograph", "astrofotograf", "astroimag", "backyard",
 def brand_in_title(title):
     """Marca conocida citada en el titular (sin las ambiguas), o None."""
     t = re.sub(r'#\w+', ' ', title.lower())
-    for brand in list(FABRICANTES) + ["seestar", "unistellar", "vespera"]:
-        b = brand.lower()
-        if b in AMBIGUOUS_BRANDS:
+    for brand in list(FABRICANTES) + EXTRA_BRANDS:
+        if brand == "Takahashi" and not _TAKAHASHI_GEAR_RE.search(title):
             continue
-        if (re.search(r'\b' + re.escape(b) + r'\b', t) if len(b) <= 3 else b in t):
+        if brand.lower() in AMBIGUOUS_BRANDS:
+            continue
+        if mentions_brand(t, brand):
             return brand
     return None
 
@@ -1027,16 +976,20 @@ def strict_prefilter_ok(item):
     if is_press:
         return item['source'].strip().lower() not in PRESS_BLOCKED_PUBLISHERS and check_press_relevance(item['title'])
     if item['source'] in FORUM_SOURCES:
-        return check_forum_relevance(item['title'])
+        return False
     if not is_mfg:
         return check_relevance_fallback(item['title'])
     return True
 
 
-def relaxed_reason(item, via):
+def relaxed_reason(item, via, content_type=None):
     """Motivo (texto para el correo) por el que `item` es candidata, o None si no debe serlo.
-    via: 'cuota' | 'prefiltro' | 'ia'. Para 'cuota' quien llama ya comprobó pre-filtro y dedup."""
+    via: 'cuota' | 'prefiltro' | 'ia' | 'tipo'. Para 'cuota' quien llama ya comprobó pre-filtro y dedup."""
     title = item['title']
+    if via == 'tienda':     # lo primero: las tiendas ya traen su propio filtro (tiendas.is_noise)
+        where = f"de {item['brand']} en {item['via']}" if item.get('via') else f"en la web oficial de {item['brand']}"
+        return (f"Producto nuevo {where}"
+                + (" (la Bitácora ya habla de ese modelo)" if item.get('covered') else ""))
     if is_engagement_noise(title, is_official_youtube=item.get('is_mfg', False) and item.get('is_youtube', False)):
         return None
     if item['source'].strip().lower() in PRESS_BLOCKED_PUBLISHERS:
@@ -1050,6 +1003,8 @@ def relaxed_reason(item, via):
             return None
         brand = brand_in_title(title) or (item['source'] if item.get('is_mfg', False) else None)
         return f"La IA lo descartó como no-novedad, pero cita {brand}" if brand else None
+    if via == 'tipo':
+        return fe.candidate_reason(content_type) if item.get('is_mfg', False) else None
     return None
 
 
@@ -1077,11 +1032,10 @@ def process_candidate_with_gemini(item, reason, decisions, api_key):
     }
     req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), method='POST',
                                  headers={'Content-Type': 'application/json', 'User-Agent': BROWSER_UA})
-    import time
     delay = 6.0
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(req, context=ssl_context) as response:
+            with urllib.request.urlopen(req, context=ssl_context, timeout=45) as response:
                 res = json.loads(response.read().decode('utf-8'))
             out = json.loads(res['candidates'][0]['content']['parts'][0]['text'])
             out['score'] = max(0, min(10, int(out['score'])))
@@ -1109,7 +1063,6 @@ def finish_curation(cand_doc, cand_new, cand_raw, decisions, cand_policy, gemini
     expired = curacion.expire(cand_doc)
     scored = failed = 0
     if gemini_key:
-        import time
         todo = [c for c in cand_doc["candidates"] if c["status"] == "pending" and c["score"] is None and not c.get("digest")]
         todo.sort(key=lambda c: c["date"], reverse=True)
         for c in todo[:CAND_MAX_AI]:
@@ -1127,9 +1080,11 @@ def finish_curation(cand_doc, cand_new, cand_raw, decisions, cand_policy, gemini
                 continue
             failed = 0
             c["score"] = res["score"]
+            if curacion.is_store_source(c["source"]):     # un producto nuevo de tienda SIEMPRE llega al correo
+                c["score"] = max(c["score"], curacion.CAND_MIN_SCORE + 1)
             c["publish"].update({k: res[k] for k in ("title_es", "title_en", "summary_es", "summary_en",
                                                       "category_es", "category_en", "tags")})
-            if res["score"] <= curacion.CAND_MIN_SCORE:
+            if c["score"] <= curacion.CAND_MIN_SCORE:
                 c["status"] = "ia_descartada"      # se conserva como memoria: que no vuelva a entrar
             scored += 1
     pend = [c for c in cand_doc["candidates"] if c["status"] == "pending"]
@@ -1207,155 +1162,6 @@ def process_fallback(item):
         "tags": list(dict.fromkeys(tags))[:6] # Unique elements, limit to 6
     }
 
-def extract_known_models(db, source_type=None):
-    """Extracts unique model names from the database tags, excluding brands and generic words.
-    If source_type is given ("official"/"reviewer"), only counts entries from that origin.
-    Entries without an explicit source_type (legacy) are treated as "reviewer"."""
-    brands = {b.lower() for b in FABRICANTES} | {
-        "touptek", "zwo", "pegasus", "sky-watcher", "skywatcher", "celestron",
-        "william optics", "lunt", "svbony", "qhy", "qhyccd", "player one",
-        "primalucelab", "planewave", "explore scientific", "dwarflab", "askar",
-        "sharpstar", "siril", "stellarium", "phd2", "nina", "indi", "ekos",
-        "kstars", "seestar", "dwarf ii"
-    }
-
-    # Generic keywords and phrases to exclude from being treated as models
-    generic = {
-        # Categories and product types (ES/EN)
-        "telescopio", "telescope", "cámara", "camera", "montura", "mount",
-        "accesorio", "accessory", "accessories", "software", "firmware",
-        "guiding", "filtro", "filter", "focuser", "rotator", "flattener",
-        "reducer", "eyepiece", "ocular", "oculares", "binocular", "binoculares",
-        "binoculars", "prismáticos", "smart telescope", "guide scope",
-        "telescopios", "telescopes", "cámaras", "cameras", "monturas", "mounts",
-        "accesorios", "smart telescopes", "driver", "drivers", "app", "apps",
-        "web app", "web apps", "controller", "controllers", "sensor", "sensors",
-        "optics", "óptica", "ópticas", "optical", "mirror", "mirrors",
-        "adapter", "adapters", "adaptador", "adaptadores", "kit lens", "lens", "lente",
-
-        # General astronomy and astrophotography terms
-        "astrophotography", "astrofotografía", "astronomy", "astronomía",
-        "deep sky", "deep-sky", "cielo profundo", "planetary", "planetaria",
-        "solar", "lunar", "wide-field", "campo amplio", "astroimaging",
-        "astrograph", "astrografo", "refractor", "newtonian", "newtoniano",
-        "dobsonian", "dobson", "schmidt-cassegrain", "sct", "apo", "apochromatic",
-        "apocromático", "triplet", "triplete", "mono", "color", "cooled",
-        "enfriada", "infrarrojo", "infrared", "ir", "light pollution",
-        "contaminación lumínica", "dark sky", "bortle", "seeing", "guia",
-        "guide", "guiado", "autoguiding", "dithering", "polar alignment",
-        "alineación", "alignment", "collimation", "colimación", "focusing",
-        "focus", "focal", "aperture", "apertura", "focal ratio",
-        "vía láctea", "milky way", "moon", "sun", "stars", "star",
-
-        # Action, type of resource and content terms
-        "review", "unboxing", "setup", "tutorial", "guía", "guide", "tips",
-        "tricks", "first look", "first impressions", "primeras impresiones",
-        "test", "testing", "comparativa", "comparison", "overview", "leak",
-        "rumor", "leak/rumor", "news", "noticias", "anuncio", "announcement",
-        "lanzamiento", "launch", "release", "update", "actualización", "diy",
-        "modificación", "modification", "cleaning", "limpieza", "build",
-        "building", "remote control", "control remoto", "automation",
-        "automatización", "observatory", "observatorio", "planning",
-        "scheduler", "secuenciador", "sequencer", "software update",
-        "firmware update", "processing", "procesamiento", "compatibility",
-        "compatibilidad", "troubleshooting", "error", "problem",
-
-        # Target audience and general adjectives
-        "beginner", "beginners", "principiante", "principiantes", "first",
-        "primero", "primer", "best", "mejor", "mejores", "top", "budget",
-        "cheap", "barato", "expensive", "premium", "pro", "professional",
-        "profesional", "affordable", "new", "nuevo", "nueva", "latest",
-        "último", "actual", "modern", "moderno", "portable", "compact",
-        "compacto", "innovación", "innovation", "tech", "technology",
-
-        # Miscellaneous words found in tags
-        "actualización", "astrofotografía ir", "astrografía", "astroimaging software",
-        "astronomy apps", "astronomy camera", "astronomy forecast", "astronómica",
-        "astrophotografía", "astrophotography camera", "astrophotography mount",
-        "astrophotography software", "astrophotography tips", "guiding kit",
-        "mirror cleaning", "monocromática", "montura altazimutal",
-        "observation", "observación", "observación astronómica", "observación solar",
-        "observatory setup", "observatory system", "observing planner",
-        "optical accessories", "outdoor setup", "photometry", "primer telescopio",
-        "radio telescope software", "recommendations", "remote system",
-        "revisión", "revisión equipamiento", "software update", "solar camera",
-        "solar telescope", "telescope accessory", "telescope automation",
-        "telescope control", "telescope enclosure", "telescope mirror",
-        "telescope mount", "telescope review", "telescope selection",
-        "telescope tube", "telescope upgrades", "telescopio apocromático",
-        "telescopio solar", "visual telescope", "weatherproof", "web app",
-        "wide-field astrophotography", "equipment comparison", "equipo",
-        "new product", "novedad", "novedades", "nuevo producto", "reddit",
-        "stargazers lounge", "pixinsight"
-    }
-
-    known_models = set()
-    for entry in db:
-        if source_type is not None and entry.get("source_type", "reviewer") != source_type:
-            continue
-        for tag in entry.get("tags", []):
-            tag_clean = tag.strip().lower()
-            # Exclude brand names, generic words, or tags that are empty/too short
-            if tag_clean and len(tag_clean) > 2 and tag_clean not in brands and tag_clean not in generic:
-                known_models.add(tag_clean)
-
-    return known_models
-
-
-def is_duplicate_product_introduction(title, known_models, require_intro=True):
-    """
-    Checks if a candidate title contains a known model name AND introductory keywords
-    indicating it is a duplicate introduction/unboxing/presentation.
-    """
-    title_lower = title.lower()
-
-    # Normalize a string by removing spaces and non-alphanumeric characters
-    def normalize_str(s):
-        return re.sub(r'[^a-z0-9]', '', s)
-
-    title_normalized = normalize_str(title_lower)
-
-    matched_model = None
-    for model in known_models:
-        model_normalized = normalize_str(model)
-        if not model_normalized:
-            continue
-        # Prensa (require_intro=False): solo modelos con número («s30 plus», «am5»). Etiquetas de
-        # marca/familia como «dwarf» u «origin» bloquearían toda noticia futura de esa marca.
-        if not require_intro and not re.search(r'\d', model_normalized):
-            continue
-        # If the model is a short code (e.g. 3 chars like 'am5'), matching it as a substring of normalized title might be risky
-        # but since 'am5' would be in 'zwoam5mount', it works. Let's make sure it is not too short.
-        if len(model_normalized) <= 3:
-            if re.search(r'\b' + re.escape(model) + r'\b', title_lower):
-                matched_model = model
-                break
-        else:
-            if model_normalized in title_normalized:
-                matched_model = model
-                break
-
-    if not matched_model:
-        return False, None
-
-    # Prensa: cualquier artículo sobre un modelo YA cubierto es repetición (reseñas y «vs» del mismo
-    # lanzamiento), no solo los de presentación.
-    if not require_intro:
-        return True, matched_model
-
-    introductory_keywords = [
-        "presentando", "presentacion", "presentación", "presenta", "presentamos",
-        "introducing", "introduction", "introduces", "unveiling", "first look",
-        "first impression", "primeras impresiones", "unboxing", "lanzamiento", "launch",
-        "anuncio de", "announcing", "anunciando", "new product", "nuevo producto"
-    ]
-
-    for keyword in introductory_keywords:
-        if keyword in title_lower:
-            return True, matched_model
-
-    return False, None
-
 def regenerate_markdown_catalog(db):
     """Regenerates the markdown product catalog from the database entries."""
     catalog_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "catalogo_productos.md")
@@ -1396,8 +1202,6 @@ def regenerate_markdown_catalog(db):
         if k not in brands_lower:
             brands_lower[k] = v
 
-    known_models = extract_known_models(db)
-
     # Group products by manufacturer and category
     grouped = {}
     for entry in db:
@@ -1424,8 +1228,8 @@ def regenerate_markdown_catalog(db):
 
         model = None
         for tag in tags:
-            tag_lower = tag.lower()
-            if tag_lower in known_models:
+            # Se reconoce la etiqueta, no se compara tal cual: las claves van sin espacios («s30pro» / «S30 Pro»).
+            if fe.extract_models(tag, " ".join(tags) + " " + str(entry.get("source") or "")):
                 model = tag
                 break
 
@@ -1502,18 +1306,25 @@ def main():
     except Exception as e:
         print(f"Candidatas desactivadas en este run: {e}")
 
-    def offer(item, via):
-        """Registra `item` como candidata si el criterio relajado lo permite. Nunca afecta al estricto."""
+    # Memoria de decisiones: en seco no se escribe, salvo que VISTAS_FILE la redirija (como CANDIDATAS_FILE).
+    seen = fe.SeenMemory(os.environ.get("VISTAS_FILE") or fe.SEEN_FILE)
+    seen_save = (not is_dry_run) or bool(os.environ.get("VISTAS_FILE"))
+    if seen.error:
+        print(f"AVISO: {seen.error}; este run sigue sin memoria de decisiones y no lo sobrescribe.")
+
+    def offer(item, via, content_type=None, publish=None):
+        """Registra `item` como candidata si el criterio relajado lo permite. Nunca afecta al estricto.
+        `publish`: registro ya redactado por la IA (si no, el heurístico)."""
         if cand_doc is None or item['url'] in cand_raw:
             return
         try:
-            reason = relaxed_reason(item, via)
+            reason = relaxed_reason(item, via, content_type)
             if not reason:
                 return
             if curacion.source_action(cand_policy, item['source']) == 'mute':
                 cand_muted[0] += 1
                 return
-            publish = process_fallback(item)
+            publish = publish or process_fallback(item)
             publish['source_type'] = "official" if item.get('is_mfg') else ("press" if item.get('is_press') else "reviewer")
             publish['source'] = item['source']
             cand_new.append(curacion.make_candidate(item, reason, publish))
@@ -1521,14 +1332,38 @@ def main():
         except Exception as e:
             print(f"Candidata ignorada ({type(e).__name__}).")
 
+    def reject(item, reason, via=None, content_type=None, publish=None):
+        """Decisión FIRME de no publicar: la ofrece como candidata (si `via`) y la anota para no repetirla."""
+        if via:
+            if cand_doc is None:
+                return                      # sin candidatas en este run, recordarla la perdería en silencio
+            offer(item, via, content_type, publish)
+        seen.remember(item, reason)
+
     def wrap_up():
-        if cand_doc is None:
+        curated = cand_doc is None or close_candidates()
+        # La foto de las tiendas avanza SOLO si sus candidatas quedaron guardadas: si no, se perderían para siempre.
+        if stores_state is not None and curated and cand_doc is not None and cand_save:
+            try:
+                tiendas.save_state(stores_path, stores_state)
+            except Exception as e:
+                print(f"AVISO: no se pudo guardar la foto de las tiendas ({type(e).__name__}).")
+        if not (seen_save and curated):     # si las candidatas no se guardaron, tampoco lo decidido con ellas
             return
+        try:
+            if seen.save():
+                print(f"Memoria de decisiones: {len(seen.entries)} URL.")
+        except Exception as e:
+            print(f"AVISO: no se pudo guardar la memoria de decisiones ({type(e).__name__}).")
+
+    def close_candidates():
         try:
             finish_curation(cand_doc, cand_new, cand_raw, decisions_doc, cand_policy, gemini_key, cand_path,
                             cand_save, cand_muted[0])
+            return True
         except Exception as e:
             print(f"Candidatas: error al cerrar ({type(e).__name__}: {e}).")
+            return False
 
     def offer_skipped(item):
         """Item que el run no llegó a evaluar por un cupo: candidata «cuota» si habría pasado el estricto; si el
@@ -1542,20 +1377,55 @@ def main():
         """¿Habría llegado a la IA por el camino estricto? (para las descartadas solo por cupo)"""
         if not strict_prefilter_ok(item):
             return False
-        if item.get('is_press', False):
-            return not is_duplicate_product_introduction(item['title'], known_models, require_intro=False)[0]
-        dedup = known_models_official if item.get('is_mfg', False) else known_models
-        return not is_duplicate_product_introduction(item['title'], dedup)[0]
+        return not repeats_known_product(item)[0]
+
+    def repeats_known_product(item):
+        """Deduplicación por modelo ANTES de la IA, consciente del origen: un anuncio OFICIAL solo se descarta si el
+        modelo ya lo cubre OTRA fuente oficial (así 'rellena' lo que solo tenía un reviewer); uno de terceros o de
+        prensa, si ya lo cubre cualquiera. A la prensa no se le exige verbo de anuncio."""
+        is_mfg = item.get('is_mfg', False)
+        return is_duplicate_product_introduction(
+            item['title'], known_models_official if is_mfg else known_models,
+            require_intro=not item.get('is_press', False), source=item['source'], is_official=is_mfg)
 
     # Gather candidates from all feeds
     source_health = []  # (name, count, is_mfg) -> para el resumen de salud al final
     candidates = []
+    FEED_ERRORS.clear()
     for source in SOURCES:
         print(f"Fetching from: {source['name']}...")
         items = fetch_feed_items(source)
         print(f"Fetched {len(items)} items from {source['name']}.")
         source_health.append((source['name'], len(items), source.get('is_mfg', False)))
         candidates.extend(items)
+
+    # Productos nuevos en las tiendas oficiales -> candidatas. En seco no se consultan, salvo que TIENDAS_FILE lo pida.
+    stores_path = os.environ.get("TIENDAS_FILE") or tiendas.STATE_FILE
+    stores_state = None
+    stores_read = False
+    if cand_doc is not None and (not is_dry_run or os.environ.get("TIENDAS_FILE")):
+        try:
+            store_items, stores_state, store_health = tiendas.collect(tiendas.load_state(stores_path))
+            stores_read = [h[0] for h in store_health] != ["tiendas_fuentes.json"]
+            for name, count, error in store_health:
+                source_health.append((f"{name} (tienda)", count, True))
+                if error:
+                    FEED_ERRORS[f"{name} (tienda)"] = str(error)
+            for item in store_items:
+                # Aunque la Bitácora ya hable de ese modelo, se ofrece: puede ser un accesorio («Atlas Solar Filter») y
+                # la foto no lo volvería a dar nunca. El motivo lo advierte y decide el dueño.
+                models = fe.extract_models(item['title'], item['source'])
+                item['covered'] = bool(models) and models <= known_models
+                offer(item, 'tienda')
+            print(f"Tiendas: {len(store_health)} leídas, {len(store_items)} productos nuevos.")
+        except Exception as e:
+            stores_state = None
+            print(f"AVISO: tiendas no disponibles en este run ({type(e).__name__}: {e}).")
+            source_health.append(("Tiendas (sistema)", 0, True))      # si dura, que llegue al correo
+            FEED_ERRORS["Tiendas (sistema)"] = f"{type(e).__name__}: {e}"
+    elif not is_dry_run:
+        source_health.append(("Tiendas (sistema)", 0, True))
+        FEED_ERRORS["Tiendas (sistema)"] = "candidatas.json ilegible"
 
     # Gather software releases from GitHub
     print("\nFetching software releases from GitHub...")
@@ -1588,6 +1458,14 @@ def main():
             print(f"  >>> {len(dead_mfg)} fuente(s) OFICIAL(es) caida(s): {', '.join(dead_mfg)}")
         print("==================================================\n")
 
+    if not is_dry_run:
+        try:
+            salud_fuentes.save(salud_fuentes.update(
+                salud_fuentes.load(), [(n, c, m, FEED_ERRORS.get(n)) for (n, c, m) in source_health],
+                keep=None if stores_read else curacion.is_store_source))
+        except Exception as e:
+            print(f"AVISO: no se pudo guardar la salud de las fuentes ({type(e).__name__}).")
+
     # Sort all candidates by date (newest first)
     candidates.sort(key=lambda x: x['date'], reverse=True)
 
@@ -1595,8 +1473,13 @@ def main():
     current_date = datetime.now()
     seen_urls_this_run = set()
     new_candidates = []
+    remembered = 0
     for c in candidates:
         if c['url'] in existing_ids or c['url'] in seen_urls_this_run:
+            continue
+        if c['url'] in seen:          # ya decidida en otra pasada: ni IA ni cupo
+            seen_urls_this_run.add(c['url'])
+            remembered += 1
             continue
         try:
             item_date = datetime.strptime(c['date'], "%Y-%m-%d")
@@ -1631,7 +1514,7 @@ def main():
     # del YouTube oficial, que es sobre todo tutoriales y relleno.
     new_candidates = mfg_blogs + new_press_candidates + mfg_youtube + new_other_candidates
 
-    print(f"Total compiled candidates: {len(candidates)}, Unique new candidates: {len(new_candidates)} (Manufacturers/Official: {len(new_mfg_candidates)}, Press: {len(new_press_candidates)}, Others: {len(new_other_candidates)})")
+    print(f"Total compiled candidates: {len(candidates)}, Unique new candidates: {len(new_candidates)} (Manufacturers/Official: {len(new_mfg_candidates)}, Press: {len(new_press_candidates)}, Others: {len(new_other_candidates)}, Already decided: {remembered})")
 
     if not new_candidates:
         print("No new updates. Database is up to date.")
@@ -1658,7 +1541,6 @@ def main():
         # Check if candidate is from a manufacturer feed
         is_mfg = item.get('is_mfg', False)
         is_press = item.get('is_press', False)
-        is_forum = item['source'] in ["Stargazers Lounge", "Reddit r/astrophotography", "Reddit r/telescopes"]
 
         # Descarta contenido de engagement (eventos, webcasts, historias, fechas señaladas) de
         # CUALQUIER fuente, incluidas las OFICIALES: su YouTube publica mucho relleno que no es
@@ -1678,11 +1560,6 @@ def main():
             offer_skipped(item)
             continue
 
-        # Deduplicación consciente del origen: un anuncio OFICIAL solo se descarta si el modelo ya
-        # lo cubre OTRA fuente oficial — no si solo aparecía en un reviewer (así el oficial puede
-        # 'rellenar' ese modelo). Un item de TERCEROS se descarta si el modelo ya lo cubre cualquiera.
-        dedup_set = known_models_official if is_mfg else known_models
-
         # Pre-filter candidates using keyword check to save Gemini API quota and avoid rate limits
         if is_press:
             if item['source'].strip().lower() in PRESS_BLOCKED_PUBLISHERS:
@@ -1692,23 +1569,16 @@ def main():
                 print(f"Skipping off-topic press candidate (pre-filtered): '{item['title']}' from {item['source']}")
                 offer(item, 'prefiltro')
                 continue
-        elif is_forum:
-            if not check_forum_relevance(item['title']):
-                print(f"Skipping off-topic forum candidate (pre-filtered): '{item['title']}' from {item['source']}")
-                continue
         elif not is_mfg:
-            if not check_relevance_fallback(item['title']):
+            if not strict_prefilter_ok(item):
                 print(f"Skipping off-topic candidate (pre-filtered): '{item['title']}' from {item['source']}")
                 continue
 
         # Check if candidate is a duplicate product introduction
-        # Prensa: deduplica contra TODO lo conocido (oficial o reviewer) y sin exigir verbo de anuncio.
-        if is_press:
-            is_dup, matched_m = is_duplicate_product_introduction(item['title'], known_models, require_intro=False)
-        else:
-            is_dup, matched_m = is_duplicate_product_introduction(item['title'], dedup_set)
+        is_dup, matched_m = repeats_known_product(item)
         if is_dup:
             print(f"Skipping duplicate product introduction (pre-filtered): '{item['title']}' matches known model '{matched_m}'")
+            reject(item, 'duplicado')
             continue
 
         print(f"\nProcessing new candidate: '{item['title']}' from {item['source']} ({item['date']})")
@@ -1718,7 +1588,6 @@ def main():
         #    matar Gemini al primer fallo: reintentar en los siguientes items y deshabilitar solo
         #    tras AI_FAIL_LIMIT fallos seguidos (señal de cuota diaria agotada).
         if gemini_key and not gemini_disabled:
-            import time
             time.sleep(6.0)  # respeta el límite de velocidad de Gemini
             processed_item = process_with_gemini(item, gemini_key)
 
@@ -1728,7 +1597,7 @@ def main():
                 processed_item = None
             elif isinstance(processed_item, dict) and processed_item.get("skipped"):
                 print("Gemini classified item as not relevant. Skipping.")
-                offer(item, 'ia')
+                reject(item, 'ia_no_relevante', 'ia')
                 continue
             elif processed_item is None:
                 gemini_fails += 1
@@ -1750,7 +1619,7 @@ def main():
                 processed_item = None
             elif isinstance(processed_item, dict) and processed_item.get("skipped"):
                 print("Groq classified item as not relevant. Skipping.")
-                offer(item, 'ia')
+                reject(item, 'ia_no_relevante', 'ia')
                 continue
             elif processed_item is None:
                 groq_fails += 1
@@ -1771,116 +1640,55 @@ def main():
                 processed_item = None
             elif isinstance(processed_item, dict) and processed_item.get("skipped"):
                 print("DeepSeek classified item as not relevant. Skipping.")
-                offer(item, 'ia')
+                reject(item, 'ia_no_relevante', 'ia')
                 continue
             elif processed_item is None:
                 print("DeepSeek failed as well.")
 
-        # 4. Fallback to local heuristic parsing if all APIs were tried and failed, or none are configured
+        # 4. Sin IA (caída o sin claves): heurístico local. No clasifica, así que de un canal oficial no publica nada
+        #    (salvo releases de software); se ofrece como candidata y NO se recuerda: la próxima pasada reintenta.
+        ai_decided = processed_item is not None
         if processed_item is None:
             processed_item = process_fallback(item)
+        content_type = 'update' if fe.is_software_release(item) else processed_item.get('content_type')
+        if content_type:
+            processed_item['content_type'] = content_type
+        else:
+            processed_item.pop('content_type', None)
+        # Origen, para la deduplicación futura (preferencia oficial sobre reviewer).
+        processed_item['source_type'] = "official" if is_mfg else ("press" if is_press else "reviewer")
+        processed_item['source'] = item['source']
 
-        if processed_item:
-            # Post-filter check: identify candidate model tags and verify if they are a subset of known models
-            candidate_models = set()
-            brands = {b.lower() for b in FABRICANTES} | {
-                "touptek", "zwo", "pegasus", "sky-watcher", "skywatcher", "celestron",
-                "william optics", "lunt", "svbony", "qhy", "qhyccd", "player one",
-                "primalucelab", "planewave", "explore scientific", "dwarflab", "askar",
-                "sharpstar", "siril", "stellarium", "phd2", "nina", "indi", "ekos",
-                "kstars", "seestar", "dwarf ii"
-            }
-            generic = {
-                "telescopio", "telescope", "cámara", "camera", "montura", "mount",
-                "accesorio", "accessory", "accessories", "software", "firmware",
-                "guiding", "filtro", "filter", "focuser", "rotator", "flattener",
-                "reducer", "eyepiece", "ocular", "oculares", "binocular", "binoculares",
-                "binoculars", "prismáticos", "smart telescope", "guide scope",
-                "telescopios", "telescopes", "cámaras", "cameras", "monturas", "mounts",
-                "accesorios", "smart telescopes", "driver", "drivers", "app", "apps",
-                "web app", "web apps", "controller", "controllers", "sensor", "sensors",
-                "optics", "óptica", "ópticas", "optical", "mirror", "mirrors",
-                "adapter", "adapters", "adaptador", "adaptadores", "kit lens", "lens", "lente",
-                "astrophotography", "astrofotografía", "astronomy", "astronomía",
-                "deep sky", "deep-sky", "cielo profundo", "planetary", "planetaria",
-                "solar", "lunar", "wide-field", "campo amplio", "astroimaging",
-                "astrograph", "astrografo", "refractor", "newtonian", "newtoniano",
-                "dobsonian", "dobson", "schmidt-cassegrain", "sct", "apo", "apochromatic",
-                "apocromático", "triplet", "triplete", "mono", "color", "cooled",
-                "enfriada", "infrarrojo", "infrared", "ir", "light pollution",
-                "contaminación lumínica", "dark sky", "bortle", "seeing", "guia",
-                "guide", "guiado", "autoguiding", "dithering", "polar alignment",
-                "alineación", "alignment", "collimation", "colimación", "focusing",
-                "focus", "focal", "aperture", "apertura", "focal ratio",
-                "vía láctea", "milky way", "moon", "sun", "stars", "star",
-                "review", "unboxing", "setup", "tutorial", "guía", "guide", "tips",
-                "tricks", "first look", "first impressions", "primeras impresiones",
-                "test", "testing", "comparativa", "comparison", "overview", "leak",
-                "rumor", "leak/rumor", "news", "noticias", "anuncio", "announcement",
-                "lanzamiento", "launch", "release", "update", "actualización", "diy",
-                "modificación", "modification", "cleaning", "limpieza", "build",
-                "building", "remote control", "control remoto", "automation",
-                "automatización", "observatory", "observatorio", "planning",
-                "scheduler", "secuenciador", "sequencer", "software update",
-                "firmware update", "processing", "procesamiento", "compatibility",
-                "compatibilidad", "troubleshooting", "error", "problem",
-                "beginner", "beginners", "principiante", "principiantes", "first",
-                "primero", "primer", "best", "mejor", "mejores", "top", "budget",
-                "cheap", "barato", "expensive", "premium", "pro", "professional",
-                "profesional", "affordable", "new", "nuevo", "nueva", "latest",
-                "último", "actual", "modern", "moderno", "portable", "compact",
-                "compacto", "innovación", "innovation", "tech", "technology",
-                "actualización", "astrofotografía ir", "astrografía", "astroimaging software",
-                "astronomy apps", "astronomy camera", "astronomy forecast", "astronómica",
-                "astrophotografía", "astrophotography camera", "astrophotography mount",
-                "astrophotography software", "astrophotography tips", "guiding kit",
-                "mirror cleaning", "monocromática", "montura altazimutal",
-                "observation", "observación", "observación astronómica", "observación solar",
-                "observatory setup", "observatory system", "observing planner",
-                "optical accessories", "outdoor setup", "photometry", "primer telescopio",
-                "radio telescope software", "recommendations", "remote system",
-                "revisión", "revisión equipamiento", "software update", "solar camera",
-                "solar telescope", "telescope accessory", "telescope automation",
-                "telescope control", "telescope enclosure", "telescope mirror",
-                "telescope mount", "telescope review", "telescope selection",
-                "telescope tube", "telescope upgrades", "telescopio apocromático",
-                "telescopio solar", "visual telescope", "weatherproof", "web app",
-                "wide-field astrophotography", "equipment comparison", "equipo",
-                "new product", "novedad", "novedades", "nuevo producto", "reddit",
-                "stargazers lounge", "pixinsight"
-            }
+        if fe.decide(item, content_type) == 'candidate':
+            print(f"Official item is not a novelty (type: {content_type}). Offered as candidate: '{item['title']}'")
+            if ai_decided:
+                reject(item, f"candidata_{content_type or 'sin_tipo'}", 'tipo', content_type, processed_item)
+            else:
+                offer(item, 'tipo')
+            continue
 
-            for tag in processed_item.get('tags', []):
-                tag_clean = tag.strip().lower()
-                if tag_clean and len(tag_clean) > 2 and tag_clean not in brands and tag_clean not in generic:
-                    candidate_models.add(tag_clean)
+        # Dedup por modelo DESPUÉS de la IA (con su título y etiquetas): análisis de un producto ya cubierto.
+        is_dup, matched_m = fe.is_duplicate_entry(processed_item, item['title'],
+                                                  known_models_official if is_mfg else known_models, content_type)
+        if is_dup:
+            print(f"Skipping duplicate product entry (post-filtered): '{processed_item['title_en']}' only references known models '{matched_m}'")
+            if ai_decided:
+                reject(item, 'duplicado')
+            continue
 
-            # If the candidate has product model tags, check if they are all already known
-            if candidate_models:
-                if candidate_models.issubset(dedup_set):
-                    # Check if it's a software/firmware update
-                    software_keywords = ["firmware", "software", "driver", "controlador", "update", "actualización", "version", "versión", "release"]
-                    title_lower = processed_item['title_en'].lower()
-                    is_software = processed_item['category_en'] == "SOFTWARE" or any(k in title_lower for k in software_keywords)
-
-                    if not is_software:
-                        print(f"Skipping duplicate product entry (post-filtered): '{processed_item['title_en']}' only references known models {candidate_models}")
-                        continue
-
-            # Marca el origen para la deduplicación futura (preferencia oficial sobre reviewer).
-            processed_item['source_type'] = "official" if is_mfg else ("press" if is_press else "reviewer")
-            processed_item['source'] = item['source']
-            updates_to_add.append(processed_item)
-            processed_count += 1
-            # Dedup dentro del MISMO run: sin esto, cinco medios hablando del mismo lanzamiento
-            # entraban los cinco (known_models solo se calculaba al empezar).
-            known_models.update(candidate_models)
-            if is_mfg:
-                known_models_official.update(candidate_models)
-            if is_press:
-                press_count += 1
-            elif not is_mfg:
-                other_count += 1
+        updates_to_add.append(processed_item)
+        processed_count += 1
+        # Dedup dentro del MISMO run: sin esto, cinco medios hablando del mismo lanzamiento
+        # entraban los cinco (known_models solo se calculaba al empezar).
+        # También los del titular original: la IA a veces quita el modelo al reescribirlo.
+        models = fe.entry_models(processed_item) | fe.extract_models(item['title'], item['source'])
+        known_models |= models
+        if is_mfg and fe.is_announcement(processed_item):
+            known_models_official |= models
+        if is_press:
+            press_count += 1
+        elif not is_mfg:
+            other_count += 1
 
     if updates_to_add:
         # Prepend new updates

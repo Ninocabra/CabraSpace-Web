@@ -1,0 +1,52 @@
+{
+  "_ayuda": [
+    "Añadir una marca = añadir una entrada a 'tiendas'. Lo lee tools/tiendas.py.",
+    "kind: 'shopify' (https://HOST/products.json), 'wordpress' (https://HOST/wp-json/wp/v2/product) o 'sitemap' (https://HOST/sitemap.xml).",
+    "host: el que responde SIN redirigir a otro (dwarflab.com redirige a www.dwarflab.com: va el segundo). Es también la clave del estado.",
+    "min: productos que debe traer como mínimo la PRIMERA foto; si trae menos se da por truncada. Después manda el tamaño de la foto anterior.",
+    "max_new (opcional): tope de novedades por pasada antes de darlo por rediseño de la web. Sin él: 25, o menos en catálogos pequeños.",
+    "Solo sitemap. product: regex sobre la RUTA; el grupo 1 es la identidad del producto (así se unen países/idiomas).",
+    "Solo sitemap. exclude (opcional): regex de rutas que no son producto. prefer (opcional): prefijo de ruta preferido para el enlace.",
+    "path (opcional): ruta del catálogo o sitemap si no es la normal. type (wordpress): tipo de contenido si no es 'product'.",
+    "via (opcional): distribuidor del que sale, para que el correo no lo llame web oficial.",
+    "Solo sitemap. html: true = 'path' es una página de listado y se leen sus enlaces. titles: false = no abrir las fichas (el título sale de la dirección).",
+    "Solo sitemap. title_strip (opcional): regex de lo que sobra en el título de la página."
+  ],
+  "tiendas": [
+    {"brand": "William Optics", "kind": "shopify", "host": "williamoptics.com", "min": 100},
+    {"brand": "Celestron", "kind": "shopify", "host": "www.celestron.com", "min": 700},
+    {"brand": "Sky-Watcher", "kind": "shopify", "host": "www.skywatcherusa.com", "min": 100},
+    {"brand": "Explore Scientific", "kind": "shopify", "host": "explorescientific.com", "min": 180},
+    {"brand": "Lunt", "kind": "shopify", "host": "luntsolarsystems.com", "min": 80},
+    {"brand": "Vaonis", "kind": "shopify", "host": "vaonis.com", "min": 20},
+    {"brand": "Seestar", "kind": "shopify", "host": "www.seestar.com", "min": 5},
+    {"brand": "ZWO", "kind": "wordpress", "host": "www.zwoastro.com", "min": 70},
+    {"brand": "Player One", "kind": "wordpress", "host": "player-one-astronomy.com", "min": 55},
+    {
+      "brand": "ToupTek", "kind": "sitemap", "host": "www.touptek-astro.com", "min": 40,
+      "product": "^/(?![a-z]{2}-[a-z]{2}/)([^/]+/[^/]+)/?$",
+      "exclude": "^/(blog[^/]*|tutorials|privacy|product-select|user-reviews|support|downloads|manuals|firmware|gallery|glossary)/|^/stellavita/(android|ios|changelog|compatibility|faq)/?$",
+      "title_strip": "\\s*\\|.*$"
+    },
+    {
+      "brand": "Askar / Sharpstar", "kind": "sitemap", "host": "www.sharpstar-optics.com", "min": 70,
+      "product": "^/Products_\\d+/([^/]+)\\.html$",
+      "title_strip": "\\s*-?\\s*Jiaxing Sharpstar Optical.*$"
+    },
+    {
+      "brand": "DWARFLAB", "kind": "sitemap", "host": "www.dwarflab.com", "min": 4,
+      "product": "^/[a-z]{2}(?:-[a-z]{2})?/products/([^/]+)/?$",
+      "prefer": "/us/",
+      "title_strip": "\\s*[-|]\\s*DWARFLAB\\s*$"
+    },
+    {"brand": "Takahashi", "kind": "sitemap", "host": "takahashi-europe.com", "min": 30, "product": "^/catalog/(?:[^/]+/)+([^/]+)/?$", "title_strip": "\\s*-\\s*Takahashi Europe\\s*$"},
+    {"brand": "QHYCCD", "kind": "sitemap", "host": "www.qhyccd.com", "path": "/en/sitemap.xml", "min": 80, "product": "^/([^/]+)/?$", "exclude": "^/(tag|author|category|uncategorized|astrophotography-gallery|fr|ja|css|fonts|pdf_download|product|reviews)(/|$)|gallery|black-friday|sale|security-advisory|warranty|notice|review", "title_strip": "\\s*\\|\\s*QHYCCD\\s*$"},
+    {"brand": "Pegasus Astro", "kind": "wordpress", "host": "pegasusastro.com", "type": "products", "min": 35},
+    {"brand": "Rainbow Astro", "kind": "sitemap", "host": "www.rainbowastro.com", "path": "/page-sitemap.xml", "min": 8, "product": "^/(?!ko/)([^/]+)/?$", "exclude": "download|contact|dealer|faq|tutorial|blog|news|software|accessories|about|cart|checkout|account|shop", "title_strip": "\\s*-\\s*Rainbow Astro\\s*$"},
+    {"brand": "Baader Planetarium", "kind": "sitemap", "host": "www.baader-planetarium.com", "path": "/sitemap/bp/en/sitemap.xml", "min": 600, "product": "^/en/([^/]+)\\.html$", "titles": false},
+    {"brand": "Sky-Watcher (global)", "kind": "sitemap", "host": "www.skywatcher.com", "path": "/post/advertisement/", "html": true, "min": 25, "product": "^/post/advertisement/([^/]+)/?$", "titles": false},
+    {"brand": "Optolong", "kind": "sitemap", "host": "www.optolong.com", "path": "/cms/column/index/id/7.html", "html": true, "min": 8, "product": "^/cms/document/detail/id/(\\d+)\\.html$", "title_strip": "-Optolong Optics Co.*$"},
+    {"brand": "Antlia", "kind": "shopify", "host": "khanscope.com", "path": "/collections/antlia-astronomy-filters/products.json", "min": 15, "via": "Khan Scope (distribuidor)"},
+    {"brand": "iOptron", "kind": "shopify", "host": "astronomics.com", "path": "/collections/ioptron/products.json", "min": 100, "via": "Astronomics (distribuidor)"}
+  ]
+}

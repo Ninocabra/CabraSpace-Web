@@ -26,6 +26,7 @@ DECISIONES_FILE = os.path.join(TOOLS_DIR, "decisiones.json")
 
 # ---- constantes de política (cada una con el motivo de su valor) -----------------------------
 MAX_DIGEST_ITEMS = 15      # candidatas por correo: más de 15 deja de ser un correo que se contesta
+MAX_PER_SOURCE = 3         # por fuente y correo mientras haya otras esperando: una marca que publica a diario no copa los 15
 CAND_EXPIRY_DAYS = 14      # una candidata sin respuesta caduca (sin registrar decisión)
 MAX_PENDING = 80           # tope del fichero (se tiran las peor puntuadas)
 CAND_MIN_SCORE = 2         # la IA puntúa 0-10; <= 2 no merece ocupar un número del correo
@@ -62,7 +63,7 @@ def load_json(path, default):
 
 def save_json(path, data):
     tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
+    with open(tmp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
     os.replace(tmp, path)
@@ -78,6 +79,8 @@ def load_digests(path=DIGESTS_FILE):
     doc = load_json(path, {})
     doc.setdefault("digests", {})
     doc.setdefault("processed", [])
+    if not isinstance(doc["digests"], dict) or not isinstance(doc["processed"], list):
+        raise RuntimeError(f"No se pudo leer {os.path.basename(path)}: estructura inesperada")
     return doc
 
 
@@ -115,7 +118,8 @@ def add_candidates(doc, new, blocked_ids):
     pending = [c for c in doc["candidates"] if c["status"] == "pending"]
     if len(pending) > MAX_PENDING:
         # tirar las peor puntuadas sin tocar las ya enviadas en un correo (su número ya está dado)
-        droppable = sorted((c for c in pending if not c.get("digest")),
+        # ni las de tienda: su foto ya las da por vistas y no volverían nunca
+        droppable = sorted((c for c in pending if not c.get("digest") and not is_store_source(c["source"])),
                            key=lambda c: (c["score"] if c["score"] is not None else 5))
         for c in droppable[:len(pending) - MAX_PENDING]:
             doc["candidates"].remove(c)
@@ -171,7 +175,14 @@ def source_policy(decisions, now=None):
     return out
 
 
+def is_store_source(source):
+    return source.endswith(" (tienda)")
+
+
 def source_action(policy, source):
+    # Rechazar cinco accesorios de una tienda no debe silenciar el próximo telescopio de esa marca.
+    if is_store_source(source):
+        return "neutral"
     return policy.get(source, {}).get("action", "neutral")
 
 
@@ -227,14 +238,20 @@ def new_digest_id(now, ids):
 
 
 def select_for_digest(doc, published_ids, policy, limit=MAX_DIGEST_ITEMS):
-    """Pendientes que aún no salieron en ningún correo, mejor puntuadas primero."""
+    """Pendientes que aún no salieron en ningún correo, mejor puntuadas primero. Una fuente no pasa de
+    MAX_PER_SOURCE mientras queden candidatas de otras; los huecos que sobren sí los puede llenar."""
     pool = [c for c in doc["candidates"]
             if c["status"] == "pending" and not c.get("digest") and c["id"] not in published_ids
             and (c["score"] is None or c["score"] > CAND_MIN_SCORE)
             and source_action(policy, c["source"]) != "mute"]
     pool.sort(key=lambda c: c["date"], reverse=True)               # empate: la más reciente primero
     pool.sort(key=lambda c: -rank_value(c, policy))                # orden estable: manda la puntuación
-    return pool[:limit]
+    count, first, extra = {}, [], []
+    for c in pool:
+        count[c["source"]] = count.get(c["source"], 0) + 1
+        (first if count[c["source"]] <= MAX_PER_SOURCE else extra).append(c)
+    chosen = {c["id"] for c in (first + extra)[:limit]}
+    return [c for c in pool if c["id"] in chosen]
 
 
 def register_digest(digests, doc, digest_id, cands, now=None):

@@ -24,29 +24,58 @@ El feed RSS de YouTube **solo** funciona con el ID `UC...`, no con el `@handle`.
 2. `Ctrl+U` (ver código fuente) → busca (`Ctrl+F`) `"channelId"` o `externalId`. El valor `UC...` es el ID.
 3. Pega ese ID en el JSON y comprueba que `https://www.youtube.com/feeds/videos.xml?channel_id=UC...` devuelve XML con vídeos.
 
-## Marcas prioritarias sugeridas (pendientes de añadir)
+## Marcas sin canal oficial vigilado (a 22-12-2026)
 
-Fabricantes relevantes que aún **no** tienen canal oficial vigilado (complétalos con el método de arriba):
+Ya están: iOptron, Baader Planetarium, Bresser y Optolong (YouTube); Askar / Sharpstar (un canal conjunto).
 
-- Vaonis (Vespera / Stellina)
-- Dwarflab (Dwarf 3)
-- iOptron (monturas)
-- Askar (canal propio, además del de Sharpstar)
-- Baader Planetarium
+Pendientes (complétalos con el método de arriba):
+
 - Antlia Filters
-- Optolong Filters
-- Bresser / Omegon
-- Rainbow Astro (monturas strain-wave)
 - Astro-Physics
 - Sky-Watcher Global (además del USA)
+- Vaonis, Dwarflab, Rainbow Astro y Pegasus Astro: su canal conocido no sirve (tabla de abajo).
+
+## Retirado el 22-12-2026
+
+Criterio: el feed está roto o no tiene nada en más de 18 meses. Publicar poco no basta para retirar.
+
+| Fuente | Medida (22-12-2026) |
+|---|---|
+| Pegasus Astro (blog) | 200; última entrada 26-07-2024 |
+| Pegasus Astro (YouTube) | 200; 0 vídeos |
+| Player One (YouTube) | 200; último vídeo 11-09-2023 |
+| William Optics (YouTube) | 200; último vídeo 24-11-2022 |
+| Lunt Solar Systems (YouTube) | 200; último vídeo 06-05-2025 |
+| QHYCCD (blog) | 404 desde el 18-12-2026; la web nueva es estática y no publica RSS |
+| Vaonis (YouTube) | 200; último vídeo 21-02-2012 |
+| Dwarflab (YouTube) | 200; 1 vídeo, de 14-11-2012 |
+| Rainbow Astro (YouTube) | 200; último vídeo 24-04-2023 |
+
+Planewave no se ha retirado: `planewave.com/feed/` redirige a una tienda (HTML) y la empresa publica ahora en
+`https://observable.space/feed/?post_type=news` (mucho contenido corporativo; lo filtra la IA).
+Lunt (blog) se mantiene aunque su única entrada es de 16-04-2025: es la única fuente oficial que queda de la marca.
+QHYCCD (YouTube) se mantiene: último vídeo 08-07-2025; cumple los 18 meses el 08-01-2027.
+
+Probados y **no añadidos** (no son noticias de producto de astrofotografía): Vixen (`global.vixen.co.jp/en/feed/`,
+avisos de mantenimiento; último producto en 2023), Atik (`atik-cameras.com/feed/`, guías de sensores, historia e
+imagen de laboratorio) y Officina Stellare (`officinastellare.com/feed/`, contratos de espacio y defensa).
+
+## Aviso de fuentes caídas (`salud_fuentes.py`)
+
+Si una fuente lleva al menos 3 días y 8 pasadas seguidas sin dar entradas, el resumen diario añade «Fuentes con
+problemas»: un aviso por caída, un recordatorio a los 14 días y un «recuperada». El aviso solo se da por enviado
+si el correo sale. Estado: `tools/salud_fuentes_estado.json`. Pruebas: `python tools/test_salud_fuentes.py`.
 
 ## Prensa especializada y Google News (`prensa_fuentes.json`, desde 13-11-2026)
 
 Los blogs oficiales publican poco (medido 13-11-2026: ≤1 entrada en 14 días en casi todos) y varios
-canales oficiales de YouTube no sirven por RSS (Vaonis y Dwarflab solo devuelven vídeos de 2012; Pegasus, 0).
+canales oficiales de YouTube no sirven por RSS (tabla «Retirado»).
 Los **anuncios de marca** llegan antes y mejor por la prensa que los cubre. Cada entrada es una consulta de
 Google News (`google_news`, con `when:7d`) o un RSS de revista (`rss`). Reglas:
 
+- **Consultas de Google News cortas** (Google corta hacia las 32 palabras; las nuestras quedan en unas 26): lo que sobra se ignora sin
+  avisar, `when:7d` incluido. Medido 22-12-2026 con la consulta de marcas de 55 palabras: 35 resultados desde 2016,
+  1 de la última semana; partida en tres, todos de la última semana. Máximo 5 consultas (Google da 429).
 - Ventana de **7 días**, cupo de **6** por ejecución (`MAX_PRESS_ITEMS`), orden: blogs oficiales → prensa → YouTube oficial → terceros.
 - Filtro (`check_press_relevance`): marca conocida en el titular **y** tipo de equipo o código de modelo (S30, Gen3…).
 - Se descarta todo artículo sobre un **modelo con número ya cubierto** (reseñas y «vs» del mismo lanzamiento).

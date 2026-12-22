@@ -12,6 +12,9 @@ Uso:
 Además lista las CANDIDATAS (lo que el filtro estricto no publicó) numeradas, y el dueño contesta al
 correo «publica 2, 5 y 7»: lo lee tools/procesar_respuestas.py. Ver tools/CURACION.md.
 
+Si alguna fuente de noticias ha dejado de responder, añade la sección «Fuentes con problemas»
+(tools/salud_fuentes.py). --salud e.json usa otro fichero de estado (para probar la vista previa).
+
 Variables de entorno: GMAIL_APP_PASSWORD (obligatoria para enviar), RESUMEN_USER y RESUMEN_TO.
 """
 import os
@@ -27,6 +30,7 @@ from email.mime.text import MIMEText
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import curacion as cu
+import salud_fuentes as sf
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE_FILE = os.path.join(ROOT, "tools", "resumen_enviados.json")
@@ -114,8 +118,8 @@ def render_candidates(cands, digest_id):
         parts.append(
             f'<table role="presentation" style="width:100%;border-collapse:collapse;margin:0 0 14px"><tr>'
             f'<td style="width:44px;vertical-align:top;padding:2px 10px 0 0">'
-            f'<div style="width:34px;height:34px;line-height:34px;text-align:center;border-radius:50%;'
-            f'background:{GOLD};color:#fff;font:bold 16px Arial,sans-serif">{i}</div></td>'
+            f'<div style="width:34px;height:34px;text-align:center;border-radius:50%;'
+            f'background:{GOLD};color:#fff;font:bold 16px/34px Arial,sans-serif">{i}</div></td>'
             f'<td style="vertical-align:top">'
             f'<a href="{e(v["url"])}" style="color:{INK};font-size:16px;text-decoration:none;border-bottom:1px solid {GOLD}">{e(v["title"])}</a>'
             f'<div style="font:12px Arial,sans-serif;color:{MUTED};margin:4px 0">{e(v["meta"])}</div>'
@@ -127,7 +131,15 @@ def render_candidates(cands, digest_id):
     return "".join(parts)
 
 
-def render_text(new, cands, digest_id, today):
+def render_problems(problems):
+    """Sección discreta «Fuentes con problemas» (solo se llama si hay avisos)."""
+    items = "".join(f'<li style="margin:0 0 4px">{html.escape(sf.describe(a))}</li>' for a in problems)
+    return (f'<div style="font:12px/1.5 Arial,sans-serif;color:{MUTED};border-top:1px solid {LINE};'
+            f'margin-top:28px;padding-top:12px"><b>Fuentes con problemas</b>'
+            f'<ul style="margin:6px 0 0;padding-left:18px">{items}</ul></div>')
+
+
+def render_text(new, cands, digest_id, today, problems=None):
     """Versión de texto plano (la que cita tu cliente de correo al contestar)."""
     out = [f"CabraSpace · Bitácora — resumen del {today}", f"{len(new)} entradas nuevas.", ""]
     for r in new:
@@ -139,10 +151,13 @@ def render_text(new, cands, digest_id, today):
             v = cand_view(c)
             out.append(f"{i}. {v['title']} [{v['meta']}] — {v['reason']}")
         out += ["", f"Referencia: {digest_id}"]
+    if problems:
+        # Sin numerar, para que no se confunda con las candidatas.
+        out += ["", "Fuentes con problemas:"] + [f"- {sf.describe(a)}" for a in problems]
     return "\n".join(out)
 
 
-def render(new, today, cands=None, digest_id=None):
+def render(new, today, cands=None, digest_id=None, problems=None):
     e = html.escape
     n = len(new)
     parts = [f'<div style="background:{PAPER};padding:24px 12px;font-family:Georgia,serif;color:{INK}">',
@@ -175,6 +190,8 @@ def render(new, today, cands=None, digest_id=None):
                 f'<div style="font:14px/1.45 Arial,sans-serif;color:#3d3830">{e(summary)}</div></div>')
     if cands:
         parts.append(render_candidates(cands, digest_id))
+    if problems:
+        parts.append(render_problems(problems))
     parts.append(f'<div style="font:12px Arial,sans-serif;color:{MUTED};border-top:1px solid {LINE};'
                  f'margin-top:28px;padding-top:12px">Todo el registro en <a href="{SITE}" style="color:{GOLD}">'
                  f'cabraspace.com/bitacora</a>.</div></div></div>')
@@ -235,8 +252,10 @@ def main():
     cand_path = cu.CANDIDATAS_FILE
     if "--candidatas" in sys.argv:
         cand_path = sys.argv[sys.argv.index("--candidatas") + 1]
-    cands_doc, selected, digest_id = None, [], None
+    cands_doc, digests, selected, digest_id = None, None, [], None
     try:
+        # Antes de enviar: si el registro está roto, la respuesta a este correo no se podría aplicar.
+        digests = cu.load_digests(cu.DIGESTS_FILE)
         cands_doc = cu.load_candidatas(cand_path)
         decisions = cu.load_decisiones(cu.DECISIONES_FILE)["decisions"]
         published_ids = {r["id"] for r in rows}
@@ -250,8 +269,20 @@ def main():
         print(f"AVISO: candidatas no disponibles ({type(ex).__name__}); el resumen sale sin ellas.")
         selected, digest_id = [], None
 
+    # Fuentes caídas. Igual que las candidatas: un fallo aquí NUNCA impide el correo.
+    health_path = sf.STATE_FILE
+    if "--salud" in sys.argv:
+        health_path = sys.argv[sys.argv.index("--salud") + 1]
+    health, problems = None, []
+    try:
+        health = sf.load(health_path)
+        problems = sf.alerts(health)
+    except Exception as ex:
+        print(f"AVISO: salud de fuentes no disponible ({type(ex).__name__}).")
+        problems = []
+
     today = datetime.now(timezone(timedelta(hours=1))).strftime("%d-%m-%Y")
-    body = render(new, today, selected, digest_id)
+    body = render(new, today, selected, digest_id, problems)
     subject = f"Bitácora CabraSpace · {len(new)} novedad{'es' if len(new) != 1 else ''}"
     if selected:
         subject += f" · {len(selected)} candidata{'s' if len(selected) != 1 else ''}"
@@ -273,12 +304,18 @@ def main():
         print("ERROR: faltan GMAIL_APP_PASSWORD o RESUMEN_USER; no se envía.")
         return 1
 
-    send(subject, body, user, to, password, render_text(new, selected, digest_id, today), digest_id)
+    send(subject, body, user, to, password, render_text(new, selected, digest_id, today, problems), digest_id)
     print(f"Correo enviado: «{subject}»")
+
+    # El correo ya ha salido: ahora sí se dan por avisadas. Si send() lanza, no se llega aquí.
+    if problems:
+        try:
+            sf.save(sf.mark_sent(health, problems), health_path)
+        except Exception as ex:
+            print(f"AVISO: no se pudo guardar la salud de fuentes ({type(ex).__name__}); se repetirá el aviso.")
 
     # Candidatas: registrar QUÉ número era cada una en ESTE correo (la respuesta se mapea con esto).
     if digest_id and cands_doc is not None:
-        digests = cu.load_digests(cu.DIGESTS_FILE)
         cu.register_digest(digests, cands_doc, digest_id, selected)
         cu.save_json(cu.DIGESTS_FILE, digests)
         cu.save_json(cand_path, cands_doc)

@@ -1,0 +1,370 @@
+"""Pruebas del filtro de noticias de equipo: dedup por modelo, tipo de contenido y memoria de decisiones.
+Sin red y sin claves reales: la IA se simula en urlopen, así que se ejercita el código de los tres proveedores.
+
+    python -m unittest discover -s tools -p "test_filtro_equipo.py" -v
+"""
+import contextlib
+import copy
+import io
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+import urllib.error
+from datetime import timedelta
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import curacion as cu
+import filtro_equipo as fe
+
+with contextlib.redirect_stdout(io.StringIO()):
+    import scraper_equipment as se
+
+ORIGIN = "Celestron Origin Tutorial: Introducing the Origin Web App with Dr. Sasse"
+DRACO = "DWARFLAB Draco - Full In-Depth Review"
+KEY = "CLAVE-FALSA-123"
+
+
+def day(n=0):
+    return (cu.utcnow() - timedelta(days=n)).strftime("%Y-%m-%d")
+
+
+def item(title, source="Celestron", kind="mfg", url=None, **kw):
+    d = {"title": title, "source": source, "url": url or "https://ex.com/" + re.sub(r"\W+", "-", title.lower()),
+         "date": day(), "is_youtube": False, "is_mfg": kind == "mfg", "is_press": kind == "press", "body_content": ""}
+    d["id"] = d["url"]
+    d.update(kw)
+    return d
+
+
+def entry(title, tags=(), source_type="official", **kw):
+    return {"id": "https://ex.com/db/" + title, "url": "https://ex.com/db/" + title, "title_en": title, "title_es": title,
+            "tags": list(tags), "source_type": source_type, "source": "x", "date": day(9), "category_en": "TELESCOPES", **kw}
+
+
+def answer(content_type="new_product", relevant=True, tags=("ZWO",), **kw):
+    """Lo que contesta la IA. content_type=None: respuesta sin ese campo."""
+    d = {"relevant": relevant, "title_es": "T-ES", "title_en": "T-EN", "summary_es": "s", "summary_en": "s",
+         "category_es": "TELESCOPIOS", "category_en": "TELESCOPES", "tags": list(tags), **kw}
+    if content_type is not None:
+        d["content_type"] = content_type
+    return d
+
+
+def http_error(code):
+    return urllib.error.HTTPError("https://api/x?key=" + KEY, code, "err " + KEY, {}, None)
+
+
+class Pipeline(unittest.TestCase):
+    """Ejecuta main() entera contra ficheros temporales."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.dir, True)
+        self.db_file, self.cands, self.vistas, self.decisions = (
+            os.path.join(self.dir, n) for n in ("eq.json", "cand.json", "vistas.json", "dec.json"))
+        self.write_db([])
+        # main() también consulta las tiendas y anota la salud de las fuentes: aquí, ni red ni ficheros del repo.
+        for patcher in (mock.patch.object(se.tiendas, "collect", lambda state, **k: ([], {}, [])),
+                        mock.patch.object(se.tiendas, "STATE_FILE", os.path.join(self.dir, "tiendas.json")),
+                        mock.patch.object(se.salud_fuentes, "save", lambda state: None)):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def write_db(self, db):
+        with open(self.db_file, "w", encoding="utf-8") as f:
+            json.dump(db, f)
+
+    def run_main(self, items, ai, keys=("GEMINI",), env=None):
+        """ai: función(título, proveedor) -> dict (respuesta), str (texto crudo) o excepción."""
+        self.asked = []
+
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+        def fake_urlopen(req, *a, **k):
+            body = json.loads(req.data.decode())
+            provider = next(p for p in ("generativelanguage", "groq", "deepseek") if p in req.full_url)
+            gemini = provider == "generativelanguage"
+            text = body["contents"][0]["parts"][0]["text"] if gemini else body["messages"][1]["content"]
+            title = re.search(r'Title: "(.*)"', text).group(1)
+            if gemini and "score" in body["generationConfig"]["responseSchema"]["properties"]:
+                out = {**answer(), "score": 6}
+            else:
+                self.asked.append((title, provider))
+                self.last_request = body
+                out = ai(title, provider)
+            if isinstance(out, Exception):
+                raise out
+            out = out if isinstance(out, str) else json.dumps(out)
+            return Resp(json.dumps({"candidates": [{"content": {"parts": [{"text": out}]}}]} if gemini else
+                                   {"choices": [{"message": {"content": out}}]}).encode())
+
+        environ = {f"{p}_API_KEY": KEY if p in keys else "" for p in ("GEMINI", "GROQ", "DEEPSEEK")}
+        environ.update({"CANDIDATAS_FILE": self.cands, "VISTAS_FILE": self.vistas} if env is None else env)
+        buf = io.StringIO()
+        with mock.patch.dict(os.environ, environ), mock.patch.object(se, "DB_FILE", self.db_file), \
+                mock.patch.object(cu, "DECISIONES_FILE", self.decisions), \
+                mock.patch.object(se, "SOURCES", [{"name": "x", "url": "u", "is_youtube": False}]), \
+                mock.patch.object(se, "fetch_feed_items", lambda s: copy.deepcopy(items)), \
+                mock.patch.object(se, "GITHUB_REPOS", []), mock.patch.object(se, "GITLAB_REPOS", []), \
+                mock.patch.object(se, "regenerate_markdown_catalog"), mock.patch("time.sleep"), \
+                mock.patch.object(se.urllib.request, "urlopen", fake_urlopen), contextlib.redirect_stdout(buf):
+            se.main()
+        self.log = buf.getvalue()
+        self.assertNotIn(KEY, self.log)              # los registros de Actions son públicos
+        with open(self.db_file, encoding="utf-8") as f:
+            return [e["url"] for e in json.load(f)]
+
+    def candidates(self):
+        return {c["title"]: c for c in cu.load_candidatas(self.cands)["candidates"]}
+
+    def remembered(self):
+        return {e["url"]: e["reason"] for e in cu.load_json(self.vistas, {"seen": []})["seen"]}
+
+    def assertPublished(self, it, db):
+        self.assertIn(it["url"], db)
+        self.assertNotIn(it["title"], self.candidates())
+
+    def assertCandidateOnly(self, it, db):
+        self.assertNotIn(it["url"], db)
+        self.assertIn(it["title"], self.candidates())
+
+
+class ModelTests(unittest.TestCase):
+    def test_etiquetas_inventadas_no_son_modelos(self):
+        for tag in ("Dr. Sasse", "astrobackyard", "CMOS", "The Space Koala", "Gaia DR4", "2026", "IOAA-jr 2026", "f/3",
+                    "Bortle 8", "102mm telescope", "12 inch", "Versión 1.4.5", "ASIAIR V3.0", "NGC 7000", "M42", "Sh2-155",
+                    "4K camera", "PHD2 Guiding", "IMX571", "telescopio inteligente", "The origin of the Moon", "Draco constellation"):
+            self.assertEqual(fe.extract_models(tag), set(), tag)
+
+    def test_reconoce_modelos_y_sus_variantes(self):
+        for text, want in {"SVBONY SV580: New 80mm f/4.5": {"sv580"}, "Askar SQA70 Pro": {"sqa70pro"}, "SQA70pro": {"sqa70pro"},
+                           "Seestar S30 Plus vs S30 Pro": {"s30plus", "s30pro"}, "ToupTek ATLAS SH20": {"sh20"},
+                           "ZWO ASI 2600MM": {"asi2600mm"}, "Celestron Origin": {"origin"}, "Vaonis Vespera 3": {"vespera3"},
+                           "Vaonis Vespera Pro 2 review": {"vesperapro2"}, "Inspire 100AZ": {"inspire100az"},
+                           "Cat A-51 WIFD": {"a51"}, "SkyPilot 127": {"skypilot127"}, "Dwarf Mini": {"dwarfmini"}}.items():
+            self.assertEqual(fe.extract_models(text), want, text)
+        self.assertEqual(fe.extract_models("Draco review", "Dwarflab (YouTube)"), {"draco"})
+
+    def test_origin_web_app_pasa_la_dedup(self):
+        known = fe.extract_known_models([entry("Celestron unveils Origin", ["Celestron Origin", "Dr. Sasse"])], "official")
+        self.assertIn("origin", known)
+        self.assertFalse(fe.is_duplicate_product_introduction(ORIGIN, known, is_official=True)[0])
+        # sin la palabra «Tutorial» pasa igual: lo que la salva es ser una app, no un relanzamiento
+        self.assertFalse(fe.is_duplicate_product_introduction("Introducing the Celestron Origin Web App", known)[0])
+        self.assertTrue(fe.is_duplicate_product_introduction("Introducing the Celestron Origin", known)[0])
+
+    def test_segundo_anuncio_del_mismo_modelo(self):
+        known = {"sv580", "s30pro"}
+        dup = lambda t, **k: fe.is_duplicate_product_introduction(t, known, **k)[0]
+        self.assertTrue(dup("Introducing the SVBONY SV580"))
+        self.assertTrue(dup("ZWO Seestar S30 Pro: telescopio inteligente por debajo de 700 dólares", require_intro=False))
+        self.assertFalse(dup("Introducing the Seestar S30 Plus"))                             # otra variante
+        self.assertFalse(dup("Introducing Seestar S80, bigger than the S30 Pro"))             # uno nuevo entre conocidos
+        self.assertFalse(dup("New firmware for the Seestar S30 Pro", require_intro=False))
+
+    def test_una_mencion_oficial_no_veta_el_anuncio_posterior(self):
+        first_light = entry("First Light with Svbony SV580 Telescope and SC591CC Camera")
+        self.assertEqual(fe.extract_known_models([first_light], "official"), set())
+        self.assertEqual(fe.extract_known_models([first_light]), {"sv580", "sc591cc"})        # para terceros sí cuenta
+        self.assertEqual(fe.extract_known_models([entry("SV999", content_type="tutorial")], "official"), set())
+        self.assertEqual(fe.extract_known_models([entry("SV999", content_type="new_product")], "official"), {"sv999"})
+
+
+class PublishTests(Pipeline):
+    def test_producto_nuevo_oficial_se_publica_en_los_tres_proveedores(self):
+        for p in ("GEMINI", "GROQ", "DEEPSEEK"):
+            with self.subTest(p):
+                self.write_db([])
+                it = item("Introducing the SVBONY SV999")
+                self.assertPublished(it, self.run_main([it], lambda t, _: answer("new_product"), keys=(p,)))
+                self.assertIn("- new_product: the announcement", json.dumps(self.last_request))    # se le pide el tipo
+                if p == "GEMINI":
+                    schema = self.last_request["generationConfig"]["responseSchema"]
+                    self.assertIn("content_type", schema["required"])
+                    self.assertEqual(schema["properties"]["content_type"]["enum"], list(fe.CONTENT_TYPES))
+
+    def test_oficial_que_no_es_novedad_va_a_candidatas(self):
+        for p in ("GEMINI", "GROQ", "DEEPSEEK"):
+            for kind in ("tutorial", "sale", "review", "event", "other"):
+                with self.subTest(provider=p, kind=kind):
+                    self.setUp()
+                    it = item(f"Celestron {kind} video")
+                    db = self.run_main([it], lambda t, _: answer(kind), keys=(p,))
+                    self.assertCandidateOnly(it, db)
+                    self.assertEqual(self.remembered(), {it["url"]: "candidata_" + kind})
+                    self.assertEqual(self.candidates()[it["title"]]["publish"]["title_es"], "T-ES")   # texto de la IA
+
+    def test_sin_tipo_o_tipo_desconocido(self):
+        for kind in (None, "noticia", 7):
+            with self.subTest(kind):
+                self.setUp()
+                it, ytb = item("Celestron thing"), item("Celestron NexStar thoughts", "Un youtuber", "reviewer")
+                db = self.run_main([it, ytb], lambda t, _: answer(kind))
+                self.assertCandidateOnly(it, db)
+                self.assertPublished(ytb, db)                                     # terceros: como siempre
+        self.assertEqual(fe.normalize_content_type(" New Product "), "new_product")
+
+    def test_terceros_y_releases_de_software_como_hoy(self):
+        ytb = item("Celestron NexStar review", "Un youtuber", "reviewer")
+        press = item("Vaonis telescope tested", "Space", "press")
+        rel = item("INDI Library Release v9", "GitHub Releases (INDI Library)")
+        db = self.run_main([ytb, press, rel], lambda t, _: answer("other" if "INDI" in t else "review"))
+        for it in (ytb, press, rel):
+            self.assertPublished(it, db)
+
+    def test_sin_ia_lo_oficial_no_se_publica(self):
+        it, rel = item("Celestron mount video"), item("INDI Library Release v9", "GitHub Releases (INDI Library)")
+        db = self.run_main([it, rel], lambda t, _: http_error(500))
+        self.assertCandidateOnly(it, db)
+        self.assertPublished(rel, db)
+
+    def test_repeticion_descartada_dentro_de_la_misma_pasada(self):
+        a, b = item("Introducing the SVBONY SV999"), item("SVBONY launches SV999 worldwide", "Svbony (YouTube)", is_youtube=True)
+        db = self.run_main([a, b], lambda t, _: answer("new_product"))
+        self.assertEqual(db, [a["url"]])
+        self.assertEqual(self.remembered(), {b["url"]: "duplicado"})
+
+    def test_comparativa_de_youtuber_con_modelos_conocidos_se_publica(self):
+        self.write_db([entry("ZWO launches Seestar S30 Plus"), entry("Introducing Dwarf Mini")])
+        it = item("Seestar S30 Plus vs Dwarf Mini", "Un youtuber", "reviewer")
+        self.assertIn(it["url"], self.run_main([it], lambda t, _: answer("review")))
+
+
+class MemoryTests(Pipeline):
+    def test_draco_rechazado_no_se_vuelve_a_preguntar(self):
+        self.write_db([entry("Dwarflab unveils Draco", ["Draco"])])
+        before = self.run_main([], None)
+        it = item(DRACO, "The Space Koala", "reviewer", is_youtube=True)
+        self.assertEqual(self.run_main([it], lambda t, _: answer("review", tags=["Dwarflab", "Draco", "CMOS"])), before)
+        self.assertEqual(len(self.asked), 1)
+        self.assertEqual(self.remembered(), {it["url"]: "duplicado"})
+        # otra pasada: la IA contestaría otras etiquetas y otro tipo, y el vídeo ha cambiado de título
+        it["title"] = "Something else entirely about telescopes"
+        self.assertEqual(self.run_main([it], lambda t, _: answer("update", tags=["the space koala", "novedad"])), before)
+        self.assertEqual(self.asked, [])
+
+    def test_etiquetas_raras_no_cuelan_un_duplicado(self):
+        self.write_db([entry("Dwarflab unveils Draco", ["Draco"])])
+        it = item(DRACO, "The Space Koala", "reviewer", is_youtube=True)
+        self.assertNotIn(it["url"], self.run_main([it], lambda t, _: answer("review", tags=["the space koala", "deep-sky imaging"])))
+
+    def test_no_relevante_se_recuerda_y_sigue_de_candidata(self):
+        it = item("Nine SPIDER 5-meter radio telescopes installed", "PrimaLuceLab")
+        no = lambda t, _: answer("event", relevant=False)
+        self.run_main([it], no)
+        self.run_main([it], no)
+        self.assertEqual(self.asked, [])
+        self.assertIn(it["title"], self.candidates())
+        self.assertEqual(self.remembered(), {it["url"]: "ia_no_relevante"})
+
+    def test_fallo_transitorio_se_reintenta(self):
+        it = item("Introducing the SVBONY SV999")
+        for bad in (http_error(429), http_error(500), http_error(403), TimeoutError(KEY), "{no es json", "{}", '{"relevant": null}'):
+            with self.subTest(repr(bad)[:40]):
+                self.setUp()
+                self.assertEqual(self.run_main([it], lambda t, _: bad, keys=("GEMINI", "GROQ", "DEEPSEEK")), [])
+                self.assertEqual({p for _, p in self.asked}, {"generativelanguage", "groq", "deepseek"})
+                self.assertEqual(self.remembered(), {})
+                self.assertEqual(self.run_main([it], lambda t, _: answer("new_product")), [it["url"]])
+
+    def test_descarte_por_cupo_no_se_recuerda(self):
+        items = [item(f"Celestron NexStar thoughts {i}", "Un youtuber", "reviewer") for i in "abc"]
+        with mock.patch.object(se, "MAX_OTHER_ITEMS", 1):
+            self.run_main(items, lambda t, _: answer("review"))
+        self.assertEqual(self.remembered(), {})
+        with mock.patch.object(se, "MAX_ITEMS_TO_PROCESS", 0):
+            self.run_main(items, lambda t, _: answer("review"))
+        self.assertEqual(self.remembered(), {})
+
+    def test_memoria_corrupta_ni_se_pisa_ni_para_el_run(self):
+        for bad in ("{roto", "[]", '{"seen": [{"url": "u"}]}', '{"seen": 3}'):
+            with self.subTest(bad):
+                self.write_db([])
+                with open(self.vistas, "w", encoding="utf-8") as f:
+                    f.write(bad)
+                a, b = item("Introducing the SVBONY SV999"), item("Celestron tutorial video")
+                db = self.run_main([a, b], lambda t, _: answer("tutorial" if "tutorial" in t else "new_product"))
+                self.assertEqual(db, [a["url"]])
+                self.assertIn("AVISO: vistas.json ilegible", self.log)
+                with open(self.vistas, encoding="utf-8") as f:
+                    self.assertEqual(f.read(), bad)
+
+    def test_modo_seco_no_escribe(self):
+        self.write_db([entry("Introducing the SVBONY SV999")])
+        dup = item("SVBONY launches SV999")
+        default = os.path.join(self.dir, "por_defecto.json")
+        with mock.patch.object(fe, "SEEN_FILE", default), mock.patch.object(cu, "CANDIDATAS_FILE", self.cands):
+            self.run_main([dup], None, keys=(), env={"VISTAS_FILE": "", "CANDIDATAS_FILE": ""})
+            self.assertEqual(sorted(os.listdir(self.dir)), ["eq.json"])
+            self.run_main([dup], None, keys=(), env={"VISTAS_FILE": self.vistas, "CANDIDATAS_FILE": ""})
+        self.assertEqual(self.remembered(), {dup["url"]: "duplicado"})            # redirigida: sí
+        self.assertFalse(os.path.exists(default))
+
+    def test_sin_candidatas_no_se_recuerda_lo_que_se_perderia(self):
+        with open(self.cands, "w", encoding="utf-8") as f:
+            f.write("{roto")
+        self.run_main([item("Celestron tutorial video")], lambda t, _: answer("tutorial"))
+        self.assertEqual(self.remembered(), {})
+
+    def test_caducidad_tope_y_escritura(self):
+        self.assertGreater(fe.SEEN_EXPIRY_DAYS, max(se.MFG_BLOG_MAX_AGE_DAYS, se.PRESS_MAX_AGE_DAYS, se.OTHER_MAX_AGE_DAYS))
+        mem = fe.SeenMemory(self.vistas, now=cu.utcnow() - timedelta(days=fe.SEEN_EXPIRY_DAYS + 1))
+        mem.remember(item("vieja"), "duplicado")
+        self.assertTrue(mem.save())
+        mem = fe.SeenMemory(self.vistas, now=cu.utcnow() - timedelta(days=46))
+        self.assertIn(item("vieja")["url"], mem)
+        mem.remember(item("reciente"), "duplicado")
+        mem.save()
+        mem = fe.SeenMemory(self.vistas)
+        self.assertEqual(list(mem.entries), [item("reciente")["url"]])
+        for i in range(5):
+            mem.remember(item(f"n{i}"), "duplicado")
+        with mock.patch.object(fe, "MAX_SEEN", 5):
+            mem.save()
+        self.assertEqual(set(self.remembered()), {item(f"n{i}")["url"] for i in range(5)})    # cae la más antigua
+        self.assertFalse(fe.SeenMemory(self.vistas).save())                       # sin cambios no reescribe: ni commit
+        with mock.patch("os.replace", side_effect=OSError):                       # atómica: un corte no deja el fichero a medias
+            mem.remember(item("otra"), "duplicado")
+            self.assertRaises(OSError, mem.save)
+        self.assertEqual(len(self.remembered()), 5)
+
+
+class CatalogTests(unittest.TestCase):
+    def test_el_catalogo_agrupa_por_modelo_aunque_la_etiqueta_lleve_espacios(self):
+        import scraper_equipment as sc
+        db = [entry("ZWO Seestar S30 Pro", tags=("ZWO", "Autofocus", "S30 Pro"), category_en="TELESCOPES")]
+        with tempfile.TemporaryDirectory() as tmp:
+            os.mkdir(os.path.join(tmp, "tools"))
+            with mock.patch.object(sc, "__file__", os.path.join(tmp, "tools", "scraper_equipment.py")), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                sc.regenerate_markdown_catalog(db)
+            with open(os.path.join(tmp, "catalogo_productos.md"), encoding="utf-8") as f:
+                text = f.read()
+        self.assertIn("**Modelo: S30 Pro**", text)
+        self.assertNotIn("Modelo: Autofocus", text)
+
+
+class DigestTests(unittest.TestCase):
+    def test_una_fuente_no_copa_los_huecos(self):
+        def cand(src, i, score):
+            return {"id": f"{src}{i}", "status": "pending", "score": score, "digest": None, "source": src, "date": day()}
+        filler = [cand("Svbony (YouTube)", i, 9) for i in range(20)]
+        others = [cand(f"F{i}", i, 4) for i in range(5)]
+        sel = cu.select_for_digest({"candidates": filler + others}, set(), {})
+        self.assertEqual(len(sel), cu.MAX_DIGEST_ITEMS)
+        self.assertEqual(sum(c["source"].startswith("F") for c in sel), 5)        # las demás caben todas
+        sel = cu.select_for_digest({"candidates": filler + others}, set(), {}, limit=8)
+        self.assertEqual(sum(c["source"].startswith("Sv") for c in sel), cu.MAX_PER_SOURCE)
+        self.assertEqual([c["score"] for c in sel], sorted((c["score"] for c in sel), reverse=True))
+        self.assertEqual(cu.select_for_digest({"candidates": filler}, set(), {"Svbony (YouTube)": {"action": "mute"}}), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
