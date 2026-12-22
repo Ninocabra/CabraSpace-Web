@@ -32,7 +32,7 @@
     }
 
     .video-card {
-      background: #020203;
+      background: var(--pozo, #020203);
       border: 1px solid var(--border-color);
       border-radius: 4px;
       display: flex;
@@ -44,7 +44,7 @@
 
     .video-card:hover {
       border-color: var(--gold-border);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 10px 20px var(--sombra, rgba(0, 0, 0, 0.4));
       transform: translateY(-2px);
     }
 
@@ -154,19 +154,19 @@
     }
 
     .video-level-badge.principiante {
-      color: #2ecc71;
+      color: var(--verde, #2ecc71);
       background: rgba(46, 204, 113, 0.1);
       border: 1px solid rgba(46, 204, 113, 0.2);
     }
 
     .video-level-badge.medio {
-      color: #3498db;
+      color: var(--azul, #3498db);
       background: rgba(52, 152, 219, 0.1);
       border: 1px solid rgba(52, 152, 219, 0.2);
     }
 
     .video-level-badge.avanzado {
-      color: #e74c3c;
+      color: var(--rojo, #e74c3c);
       background: rgba(231, 76, 60, 0.1);
       border: 1px solid rgba(231, 76, 60, 0.2);
     }
@@ -199,7 +199,7 @@
       display: inline-block;
       width: 30px;
       height: 30px;
-      border: 2px solid rgba(207, 171, 74, 0.1);
+      border: 2px solid rgba(var(--oro-rgb, 207, 171, 74), 0.1);
       border-top-color: var(--gold-primary);
       border-radius: 50%;
       animation: spin 1s linear infinite;
@@ -216,7 +216,7 @@
       color: var(--text-muted);
       border: 1px dashed var(--border-color);
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.01);
+      background: rgba(var(--velo-rgb, 255, 255, 255), 0.01);
     }
 
     .explorer-empty-state p {
@@ -260,28 +260,28 @@
     }
 
     .category-tab.active {
-      background: rgba(207, 171, 74, 0.1);
+      background: rgba(var(--oro-rgb, 207, 171, 74), 0.1);
       border-color: var(--gold-primary);
       color: var(--gold-primary);
-      box-shadow: 0 0 10px rgba(207, 171, 74, 0.05);
+      box-shadow: 0 0 10px rgba(var(--oro-rgb, 207, 171, 74), 0.05);
     }
 
     .category-count {
       font-size: 0.72rem;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(var(--velo-rgb, 255, 255, 255), 0.05);
       border-radius: 10px;
       padding: 2px 8px;
       font-weight: 600;
     }
 
     .category-tab.active .category-count {
-      background: rgba(207, 171, 74, 0.2);
+      background: rgba(var(--oro-rgb, 207, 171, 74), 0.2);
     }
 
     /* Banner de información de búsqueda */
     .search-info-banner {
-      background: rgba(207, 171, 74, 0.04);
-      border: 1px solid rgba(207, 171, 74, 0.12);
+      background: rgba(var(--oro-rgb, 207, 171, 74), 0.04);
+      border: 1px solid rgba(var(--oro-rgb, 207, 171, 74), 0.12);
       border-radius: 6px;
       padding: 12px 16px;
       margin-bottom: 24px;
@@ -311,7 +311,7 @@
 
     .search-input {
       width: 100%;
-      background: #020203;
+      background: var(--pozo, #020203);
       border: 1px solid var(--border-color);
       border-radius: 4px;
       padding: 14px 16px 14px 44px;
@@ -325,7 +325,7 @@
 
     .search-input:focus {
       border-color: var(--gold-primary);
-      box-shadow: 0 0 10px rgba(207, 171, 74, 0.1);
+      box-shadow: 0 0 10px rgba(var(--oro-rgb, 207, 171, 74), 0.1);
     }
 
     .search-icon-svg {
@@ -386,7 +386,7 @@
     .load-more-btn:hover:not(:disabled) {
       border-color: var(--gold-primary);
       color: var(--gold-primary);
-      background: rgba(207, 171, 74, 0.02);
+      background: rgba(var(--oro-rgb, 207, 171, 74), 0.02);
     }
 
     .load-more-btn:disabled {
@@ -576,7 +576,7 @@
           console.error("Error al cargar youtube_courses.json:", err);
           // Intentar fallback si el JSON no se ha generado todavía
           if (explorerLoading) {
-            explorerLoading.innerHTML = `<p style="color: #ff6b6b; padding: 20px 0;">El catálogo se está actualizando. Por favor, vuelve a intentarlo en unos instantes.</p>`;
+            explorerLoading.innerHTML = `<p style="color: var(--rojo, #ff6b6b); padding: 20px 0;">El catálogo se está actualizando. Por favor, vuelve a intentarlo en unos instantes.</p>`;
           }
         });
 

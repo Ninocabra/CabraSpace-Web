@@ -12,12 +12,12 @@
     /* Estilos específicos para la sección de Contaminación Lumínica */
     /* Map Highlight Card */
     .map-highlight-card {
-      background: #070708;
+      background: var(--pozo, #070708);
       border: 1px solid var(--border-color);
       border-radius: 4px;
       padding: 40px;
       margin-bottom: 56px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 20px 40px var(--sombra, rgba(0, 0, 0, 0.8));
       position: relative;
       overflow: hidden;
       display: flex;
@@ -38,7 +38,7 @@
       content: '';
       position: absolute;
       inset: -1px;
-      background: radial-gradient(300px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(207, 171, 74, 0.06), transparent 80%);
+      background: radial-gradient(300px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(var(--oro-rgb, 207, 171, 74), 0.06), transparent 80%);
       z-index: 0;
       border-radius: 4px;
       pointer-events: none;
@@ -217,10 +217,10 @@
         <p>
           Accede a <strong>LightPollutionMap.info</strong>, el mapa interactivo de contaminación lumínica más completo del mundo. Encuentra de forma sencilla zonas de cielo oscuro, calcula la clase Bortle de tu ubicación y planifica tu próxima escapada fotográfica bajo un cielo limpio de estrellas.
         </p>
-        <span class="card-badge" style="border: 1px solid var(--gold-border); color: var(--gold-primary); background: rgba(207, 171, 74, 0.03); padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Recomendado</span>
+        <span class="card-badge" style="border: 1px solid var(--gold-border); color: var(--gold-primary); background: rgba(var(--oro-rgb, 207, 171, 74), 0.03); padding: 4px 10px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase;">Recomendado</span>
       </div>
       <div class="map-card-action">
-        <a href="contaminacion-mapa.html" class="btn btn-primary" style="box-shadow: 0 0 15px rgba(207, 171, 74, 0.1); font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 14px 28px; white-space: nowrap;">Abrir Mapa Interactivo</a>
+        <a href="contaminacion-mapa.html" class="btn btn-primary" style="box-shadow: 0 0 15px rgba(var(--oro-rgb, 207, 171, 74), 0.1); font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; padding: 14px 28px; white-space: nowrap;">Abrir Mapa Interactivo</a>
       </div>
     </section>
 
