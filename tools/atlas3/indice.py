@@ -135,7 +135,7 @@ def topics(b, D, lang, n=8):
     for *_, g in sorted(rank):
         if not any(g[:5] == h[:5] for h in out):
             out.append(g)
-    return [w[:1].upper() + w[1:] for w in (written[g].most_common(1)[0][0] for g in out[:n])]
+    return [w[:1].upper() + w[1:] for w in ((written[g] or written[g + "s"] or written[g + "es"]).most_common(1)[0][0] for g in out[:n])]
 
 
 def escribe(b):

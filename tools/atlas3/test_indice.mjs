@@ -27,7 +27,7 @@ const Q = {
     ['ha rojo', 'fo', /H-alpha al Canal Rojo/], ['Ha rojo', 'fo', /H-alpha al Canal Rojo/], ['h-alfa rojo', 'fo', /H-alpha al Canal Rojo/], ['OIII azul', 'fo', /OIII al Canal Azul/], ['O III azul', 'fo', /OIII al Canal Azul/],
     ['pixeles calientes', 'fo', /Píxeles Calientes/], ['arcsinh', 'fo', /Arcsinh/],
     ['estrelas magentas', 'fo', /Estrellas Magentas/], ['cigaro', 'la', /^M82,/], ['pixelmth', 'he', /^PixelMath-teca$/], ['exoplanteas', 'la', /./],   // one slip
-    ['filtros anticontaminacion', 'gu', /Filtros Anticontaminación/], ['adam block', 'cu', /./], ['vaonis', 'eq', /vaonis/i], ['horizonte cosmologico', 'cb', /horizonte cosmol/i],
+    ['filtros anticontaminacion', 'gu', /Filtros Anticontaminación/], ['adam block', 'cu', /./], ['svbony', 'eq', /svbony/i], ['vaonis', 'la', /eclipse/i], ['horizonte cosmologico', 'cb', /horizonte cosmol/i],
   ],
   en: [
     ['cigar galaxy', 'la', /^M82, the Cigar Galaxy$/], ['M 82', 'la', /^M82,/], ['lynx', 'la', /^PK 164/], ['transit qatar 3', 'la', /Qatar-3 b/],
@@ -69,6 +69,8 @@ function bateria(src, verbose) {
     ok(tit.every((d, i) => !i || tit[i - 1].d >= d.d), L + ': en las noticias, lo reciente va antes');
     const gs = I.busca('eclipse').G; n++;
     ok(gs.findIndex(g => g.s === 'la') < gs.findIndex(g => g.s === 'eq' || g.s === 'so'), L + ': láminas antes que noticias');
+    for (const q of ['constructor', 'valueof', 'hasownproperty']) { n++; let e = ''; try { I.busca(q); I.filtro('eq', q)({ title_es: q }); } catch (x) { e = x.message; } ok(!e, `${L} «${q}»: ${e}`); }
+    for (const q of ['polvo', 'dust', 'vaonis', 'gaia', 'pixinsight', 'filtro']) { const g = I.busca(q).G.map(x => x.s === 'so' || x.s === 'eq'); n++; ok(!g.some((x, i) => x && g.slice(i).includes(false)), `${L} «${q}»: las noticias no van al final`); }
     for (const [a, b] of [['M 31', 'M31'], ['O III', 'OIII'], ['ha', 'Hα'], ['H-alpha', 'Ha'], ['nébula', 'nebula']]) { n++; ok(I.busca(a).total === I.busca(b).total && I.busca(a).total, `${L}: «${a}» y «${b}» no dan lo mismo`); }
     for (const d of I.docs) if (d.t.length !== d.ft.length || d.x.length !== d.fx.length) { ok(false, 'el texto plegado cambia de largo: ' + d.t); break; }
     const nada = I.busca('zzxqwk'); n++;
@@ -103,7 +105,7 @@ if (process.argv.includes('--mutar')) {
     ['noticias sin fecha', '(NEWS[s] ? (B.d > A.d) - (B.d < A.d) : 0)', '0'],
     ['la cuenta incluye la página', "L.filter(function (x) { return !x[1].p; }).length", 'L.length'],
     ['Coffee Break repetido', 'if (!vistos[k])', 'if (true)'],
-    ['noticias primero', "var ORD = ['la', 'he',", "var ORD = ['eq', 'so', 'la', 'he',"],
+    ['noticias mezcladas', '(NEWS[a.s] || 0) - (NEWS[b.s] || 0) || ', ''],
   ];
   if (bateria(SRC).bad.length) { console.log('la batería no está en verde sin mutar: el control no vale'); process.exit(1); }
   let vivos = 0;

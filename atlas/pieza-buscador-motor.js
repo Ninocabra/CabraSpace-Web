@@ -24,7 +24,7 @@
     return u.slice(0, 8);
   }
 
-  var RX = {};
+  var RX = Object.create(null);   // not {}: «constructor» is a word too
   function rx(w) {
     if (RX[w]) return RX[w];
     var S = '[^a-z0-9]{0,2}', b = w, m, pl;
@@ -46,26 +46,26 @@
   }
 
   // ---- documents: {s section, t title, x text shown, z more words, h link, e opens outside, d date, k line under the title, m topics}
-  function listo(d) { d.t = nfc(d.t); d.x = nfc(d.x) + (d.z ? ' · ' + nfc(d.z) : ''); d.ft = pliega(d.t); d.fx = pliega(d.x);
+  function listo(d) { d.t = nfc(d.t); d.x = (d.z ? nfc(d.x).replace(/\.\s*$/, '') : nfc(d.x)) + (d.z ? ' · ' + nfc(d.z) : ''); d.ft = pliega(d.t); d.fx = pliega(d.x);
     d.fm = d.s === 'la' || d.s === 'fo' ? pliega((d.m || []).join(' · ')) : ''; return d; }   // the kind and constellation of a plate, the family of a formula: as good as a title
   function url(u) { u = String(u || '').trim(); return /^https?:\/\/[^\s"<>]+$/i.test(u) ? u : ''; }
   function limpia(s) { return String(s || '').replace(/<\/?(em|strong)>/g, ''); }
   function doc(s, o, en) {                                                  // an entry of a live catalogue -> document
-    var L = en ? '_en' : '_es', v = function (k) { return o[k + L] || o[k + '_es'] || ''; }, tags = o.tags || [], ep;
+    var L = en ? '_en' : '_es', v = function (k) { return o[k + L] || o[k + '_es'] || ''; }, tags = Array.isArray(o.tags) ? o.tags : o.tags ? [o.tags] : [], ep;
     if (s === 'fo') return listo({ s: s, t: o.name, x: o.description, z: o.category });
     if (s === 'cu') return listo({ s: s, t: v('title'), x: v('summary'), z: o.author, k: o.author, h: url(o.url), e: 1, n: +o.views || 0, m: [o.author] });
     if (s === 'cb') {
       ep = String(o.file || '').replace(/^ep0*/, '').replace(/_/g, '-');
       return listo({ s: s, t: limpia(v('label')), x: '', z: [o.speaker, (en ? 'Episode ' : 'Episodio ') + ep, en ? '' : o.grupo || o.category, o.source_query].filter(Boolean).join(' · '),
-        k: o.speaker + ' · ' + (en ? 'Episode ' : 'Episodio ') + ep, h: /^\/[^\/]/.test(v('hyperlink')) ? url('https://cb.awebaos.org' + v('hyperlink')) : '', e: 1, n: parseInt(ep, 10) || 0, m: o.source_query ? [o.source_query] : [] });
+        k: (o.speaker ? o.speaker + ' · ' : '') + (en ? 'Episode ' : 'Episodio ') + ep, h: /^\/[^\/]/.test(v('hyperlink')) ? url('https://cb.awebaos.org' + v('hyperlink')) : '', e: 1, n: parseInt(ep, 10) || 0, m: o.source_query ? [o.source_query] : [] });
     }
     return listo({ s: s, t: v('title'), x: v('summary'), z: [o.source, v('category')].concat(tags).filter(Boolean).join(' · '), d: o.date || '',
       k: o.source || '', h: url(o.url), e: 1, m: tags });
   }
   function fragmentos(j) {                                                  // Coffee Break: the same deduplication as its page
-    var vistos = {}, out = [], G = (j && j.groups) || {};
+    var vistos = Object.create(null), out = [], G = (j && j.groups) || {};
     Object.keys(G).forEach(function (c) {
-      G[c].forEach(function (f) {
+      G[c].filter(Boolean).forEach(function (f) {
         var k = f.file + '_' + f.time + '_' + f.speaker;
         if (!vistos[k]) { vistos[k] = 1; f.grupo = c; out.push(f); }
       });
@@ -97,8 +97,8 @@
   function crea(en) {
     var I = { docs: [] }, voc = null, F = {};
     I.pon = function (L) { I.docs = I.docs.concat(L); voc = null; };
-    I.estatico = function (j) { I.pon(j.docs.map(function (a) { return listo(Object.assign({}, a)); })); };
-    I.vivo = function (s, j) { I.pon((s === 'cb' ? fragmentos(j) : j).map(function (o) { return doc(s, o, en); })); };
+    I.estatico = function (j) { I.sug = j.sug; I.pon(j.docs.map(function (a) { return listo(Object.assign({}, a)); })); };
+    I.vivo = function (s, j) { I.pon((s === 'cb' ? fragmentos(j) : j.filter(Boolean)).map(function (o) { return doc(s, o, en); })); };
     I.vocab = function () {                                                 // folded word -> [times, as written, times in a title]
       if (voc) return voc;
       voc = new Map();
@@ -131,7 +131,8 @@
       if (!out.length && ws.length) {
         b = pares(ws.slice().sort(function (x, y) { return y.length - x.length; })[0]);
         I.vocab().forEach(function (e, v) { var s = e[2] ? dice(b, pares(v)) + Math.min(e[2], 20) / 1000 : 0; if (s > bs) { bs = s; best = [v, e]; } });
-        if (best) out.push([best[1][1].toLowerCase(), escanea([best[0]]).length]);
+        if (bs < .4) (I.sug || []).slice(0, 3).forEach(function (t) { out.push([t.toLowerCase(), escanea(palabras(t)).length]); });   // nothing alike: the first suggested topics
+        else out.push([best[1][1].toLowerCase(), escanea([best[0]]).length]);
       }
       return out.sort(function (x, y) { return x[1] - y[1]; }).slice(0, 3);
     }
@@ -157,7 +158,7 @@
         R.G.push({ s: s, i: i, tit: L[0][0] >= 100, n: L.filter(function (x) { return !x[1].p; }).length, L: L.map(function (x) { return x[1]; }) });
         R.n += L.length;
       });
-      R.G.sort(function (a, b) { return b.tit - a.tit || a.i - b.i; });      // title before text; then own work before the news
+      R.G.sort(function (a, b) { return (NEWS[a.s] || 0) - (NEWS[b.s] || 0) || b.tit - a.tit || a.i - b.i; });   // the news always last; title before text
       if (!R.total) R.otras = parecidas(ws);
       return R;
     };
@@ -169,7 +170,7 @@
       return (F[k] = function (o) { if (!M.has(o)) M.set(o, !!puntua(doc(s, o, en), rs)); return !rs.length || M.get(o); });
     };
     I.materias = function (s, n) {                                          // the topics a section repeats most, only those its own texts use
-      var c = {}, D = I.docs.filter(function (d) { return d.s === s; });
+      var c = Object.create(null), D = I.docs.filter(function (d) { return d.s === s; });
       D.forEach(function (d) {
         (d.m || []).forEach(function (t) {
           var f = pliega(t), e;
@@ -197,7 +198,7 @@
     z.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (a) { if (a[0] < p) return; out += esc(t.slice(p, a[0])) + '<mark>' + esc(t.slice(a[0], a[1])) + '</mark>'; p = a[1]; });
     return out + esc(t.slice(p));
   }
-  function fecha(d, en) { var p = String(d || '').split('-'); return p.length < 3 ? '' : en ? +p[2] + ' ' + MES[1][p[1] - 1] + ' ' + p[0] : +p[2] + ' · ' + MES[0][p[1] - 1] + ' · ' + p[0]; }
+  function fecha(d, en) { var p = String(d || '').slice(0, 10).split('-'); return p.length < 3 || !MES[0][p[1] - 1] ? '' : en ? +p[2] + ' ' + MES[1][p[1] - 1] + ' ' + p[0] : +p[2] + ' · ' + MES[0][p[1] - 1] + ' · ' + p[0]; }
   function debajo(d, rs, en) {                                              // line under the title: the piece of text where the word is, or what the entry is
     var k = nfc(d.k), fk = pliega(k), sin = rs.filter(function (r) { return !halla(r, d.ft) && !halla(r, fk); })[0], h = sin && halla(sin, d.fx), sub, i, a;
     if (h) {
@@ -208,6 +209,10 @@
     return [d.d && (NEWS[d.s] || !h) ? esc(fecha(d.d, en)) : '', sub].filter(Boolean).join(' · ');
   }
 
-  var M = { crea: crea, palabras: palabras, pliega: pliega, rx: rx, halla: halla, marcas: marcas, debajo: debajo };
+  function grupo(id, nombre, n, dentro, cls) {
+    return '<section role="group" aria-labelledby="bus-' + id + '"' + (cls ? ' class="' + cls + '"' : '') + '><h3 role="presentation" id="bus-' + id + '">' + esc(nombre) + (n ? ' <small>' + n + '</small>' : '') + '</h3>' + dentro + '</section>';
+  }
+  function chips(l) { return '<div class="bus-chips" role="presentation">' + l.map(function (c) { return '<button type="button" class="bus-c" role="option" tabindex="-1" data-' + (c.s != null ? 's="' + c.s : 'q="' + esc(c.q)) + '">' + esc(c.t || c.q) + (c.n ? ' <small>' + c.n + '</small>' : '') + '</button>'; }).join('') + '</div>'; }
+  var M = { esc: esc, grupo: grupo, chips: chips, crea: crea, palabras: palabras, pliega: pliega, rx: rx, halla: halla, marcas: marcas, debajo: debajo };
   if (typeof module === 'object' && module.exports) module.exports = M; else g.CabraMotor = M;
 })(typeof self !== 'undefined' ? self : this);

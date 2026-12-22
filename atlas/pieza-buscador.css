@@ -8,6 +8,7 @@
 .cab button.cab-cl:focus-visible { outline-offset: -2px; }
 /* 360-430 px: con la lupa no caben cuatro iconos y el nombre; «Herramientas web» es la primera línea del cajón */
 @media (max-width: 430px) { #navbar.cab .cab-hw { display: none; } }
+@media (min-width: 981px) and (max-width: 1100px) { #navbar.cab .cab-hw { padding: 0 12px; } #navbar.cab .cab-hw svg { display: none; } }   /* the logo must not touch the menu */
 input[data-indice][readonly] { cursor: pointer; }
 input[data-indice] { scroll-margin-top: 28px; }
 .library-clear { min-height: 44px; margin-top: 8px; padding: 0 16px; border: 1px solid var(--gold); border-radius: 0; background: none; color: var(--gold2); font: 400 15px/1 var(--f-sans); cursor: pointer; }
@@ -27,7 +28,7 @@ dialog.bus button { font: inherit; letter-spacing: 0; text-transform: none; bord
 dialog.bus .bus-x { flex: none; width: 44px; height: 44px; margin-right: -11px; padding: 11px; border: 0; background: none; color: var(--t2); }
 dialog.bus .bus-x svg { display: block; width: 22px; height: 22px; }
 dialog.bus .bus-q { display: flex; align-items: center; gap: 16px; border-bottom: 2px solid var(--gold); }
-dialog.bus .bus-q input { flex: 1; min-width: 0; width: 100%; height: 66px; margin: 0; padding: 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; background: none; color: var(--tx); caret-color: var(--gold2); font: italic 400 32px/1.2 var(--f-fell); letter-spacing: 0; }
+dialog.bus .bus-q input { flex: 1; min-width: 0; width: 100%; height: 66px; margin: 0 0 0 -5px; padding: 0 0 0 5px; border: 0; border-radius: 0; outline: 0; box-shadow: none; background: none; color: var(--tx); caret-color: var(--gold2); font: italic 400 32px/1.2 var(--f-fell); letter-spacing: 0; }
 dialog.bus .bus-q input::placeholder { color: var(--t3); opacity: 1; }
 dialog.bus .bus-sec { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--gold); background: none; color: var(--gold2); font-size: 15px; white-space: nowrap; }
 dialog.bus .bus-sec span { margin-left: 6px; }
@@ -49,15 +50,16 @@ dialog.bus .bus-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap
 dialog.bus .bus-c { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: none; color: var(--tx); font-size: 15.5px; }
 dialog.bus .bus-c.is-on { border-color: var(--gold); box-shadow: none; }
 dialog.bus .bus-c small { font-size: 14px; color: var(--t3); }
-dialog.bus .bus-0 { grid-column: 1 / -1; margin: 6px 0 -12px; font-size: 17px; color: var(--t2); }
 dialog.bus .bus-ay { margin: 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: var(--t3); }
 dialog.bus kbd { padding: 0; border: 0; background: none; box-shadow: none; font: 13px/1 var(--f-mono); color: var(--t2); }
 dialog.bus .bus-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+body.night-vision dialog.bus .bus-x { color: var(--gold2); }
+body.night-vision dialog.bus .bus-x svg { filter: none !important; opacity: 1 !important; }   /* index.css dims every svg at night; this one is already red */
 dialog.bus .bus-x:focus-visible, dialog.bus .bus-sec:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
 @media (hover: hover) { dialog.bus .bus-x:hover { color: var(--gold2); } dialog.bus .bus-sec:hover { background: var(--s2); } }
 @media (hover: none) { dialog.bus .bus-ay { display: none; } }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) {   /* phone, also on its side */
   dialog.bus { top: var(--bus-y, 0px); bottom: auto; width: 100vw; height: var(--bus-h, 100dvh); max-height: none; margin: 0; padding: 0; border: 0; }
   dialog.bus .bus-in { border: 0; padding: 6px 16px 0; }
   dialog.bus h2 { font-size: 21px; }

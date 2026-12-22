@@ -10,20 +10,19 @@
     es: { t: 'Índice de <em class="gi">materias</em>', ph: 'Busca un objeto, una técnica, un aparato', lb: 'Buscar en toda la web', x: 'Cerrar',
       s: { la: 'Láminas', he: 'Herramientas', sc: 'Scripts', fo: 'Fórmulas PixelMath', gu: 'Guías', cu: 'Cursos', cb: 'Coffee Break', so: 'Software', eq: 'Equipo' },
       q: 'Quitar: buscar en toda la web', ay: '<kbd>↑</kbd> <kbd>↓</kbd> moverse · <kbd>Intro</kbd> abrir · <kbd>Esc</kbd> cerrar', c: 'Abriendo el índice…', cm: 'cargando más…', f: 'No se ha podido cargar el índice. Inténtalo otra vez dentro de un momento.',
-      m: 'Materias', ul: 'Últimas láminas', u: 'Lo último', v: 'Lo más visto', n0: 'Nada con «$»', en: ' en $', pr: 'Prueba con', w: 'Buscar en toda la web', co: 'Nada con «$». Se busca «#».',
+      m: 'Materias', ul: 'Últimas láminas', u: 'Lo último', v: 'Lo más visto', n0: 'Nada con «$»', en: ' en $', pr: 'Prueba con', co: 'Nada con «$». Se busca «#».',
       n: function (n, s) { return n + (n === 1 ? ' resultado' : ' resultados') + (s ? ' en ' + s : ''); }, e: 'se abre en otra pestaña',
       l: function (n, s) { return n === 1 ? 'Ver en la lista' : 'Ver ' + (s === 'fo' ? 'las ' : 'los ') + n + ' en la lista'; }, a: function (n) { return 'Ver todo (' + n + ')'; } },
     en: { t: 'Subject <em class="gi">index</em>', ph: 'Search for an object, a technique, a device', lb: 'Search the whole site', x: 'Close',
       s: { la: 'Plates', he: 'Tools', sc: 'Scripts', fo: 'PixelMath formulas', gu: 'Guides', cu: 'Courses', cb: 'Coffee Break', so: 'Software', eq: 'Equipment' },
       q: 'Remove: search the whole site', ay: '<kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close', c: 'Opening the index…', cm: 'loading more…', f: 'The index could not be loaded. Please try again in a moment.',
-      m: 'Subjects', ul: 'Latest plates', u: 'Latest', v: 'Most viewed', n0: 'Nothing for “$”', en: ' in $', pr: 'Try', w: 'Search the whole site', co: 'Nothing for “$”. Searching for “#”.',
+      m: 'Subjects', ul: 'Latest plates', u: 'Latest', v: 'Most viewed', n0: 'Nothing for “$”', en: ' in $', pr: 'Try', co: 'Nothing for “$”. Searching for “#”.',
       n: function (n, s) { return n + (n === 1 ? ' result' : ' results') + (s ? ' in ' + s : ''); }, e: 'opens in another tab',
       l: function (n) { return n === 1 ? 'See it in the list' : 'See the ' + n + ' in the list'; }, a: function (n) { return 'See all (' + n + ')'; } }
   };
   var campo = D.querySelector('input[data-indice]'), armado = true;
   var L, T, M, I, dlg, inp, tag, est, res, sec = '', cur = -1, movido = false, vuelve = null, motorP, datosP, faltan = 0, R = null;
 
-  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function lista(s, q) { return BASE + PAG[s] + (L === 'en' ? '-en' : '') + '.html#q=' + encodeURIComponent(q); }
   function lengua() { L = /^en/i.test(D.documentElement.lang) ? 'en' : 'es'; T = TXT[L]; }
 
@@ -39,7 +38,7 @@
   function json(f) { return fetch(BASE + f).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
   function datos() {
     return datosP || (datosP = Promise.all([json('atlas/indice-' + L + '.json'), motor()]).then(function (a) {
-      I.estatico(a[0]); I.sug = a[0].sug;
+      I.estatico(a[0]); if (campo) campo.readOnly = true;
       faltan = 4; pinta();
       Object.keys(VIVO).forEach(function (s) {
         json(VIVO[s]).then(function (j) { I.vivo(s, j); }).catch(function () {}).then(function () {
@@ -67,8 +66,9 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('keydown', tecla);
     dlg.addEventListener('close', function () {
-      var o = vuelve; vuelve = null; armado = false;   // giving the focus back must not open it again
+      var o = vuelve; vuelve = null;
       if (o && o.isConnected) o.focus({ preventScroll: true });
+      armado = D.activeElement !== campo;
     });
     res.addEventListener('mousemove', function (e) { var o = e.target.closest('[role=option]'); if (o && !o.classList.contains('is-on')) marca(ops().indexOf(o), true); });
     res.addEventListener('click', function (e) {
@@ -90,11 +90,12 @@
   function pon(s) { sec = s; etiqueta(); inp.focus(); pinta(); }
   function etiqueta() {
     tag.hidden = !sec;
-    if (sec) { tag.innerHTML = esc(T.s[sec]) + ' <span aria-hidden="true">×</span>'; tag.setAttribute('aria-label', T.s[sec] + '. ' + T.q); }
+    if (sec) { tag.innerHTML = T.s[sec] + ' <span aria-hidden="true">×</span>'; tag.setAttribute('aria-label', T.s[sec] + '. ' + T.q); }
   }
   function abre(o) {
     if (dlg && dlg.open) return;
     if (!dlg) { lengua(); monta(); }
+    armado = false;   // giving the focus back to the field must not open it again
     vuelve = o.vuelve || D.activeElement; sec = o.sec || '';
     if (o.q != null) inp.value = o.q;
     etiqueta(); dlg.showModal(); if (dlg.mide) dlg.mide();
@@ -105,30 +106,26 @@
   // ---- results
   function fila(d, rs) {
     var sub = M.debajo(d, rs, L === 'en'), fuera = d.e && d.h, href = d.h ? (d.e ? d.h : BASE + d.h) : lista(d.s, d.t.slice(0, 100));
-    return '<a class="bus-o" role="option" tabindex="-1" href="' + esc(href) + '"' + (fuera ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="bus-tt">' + M.marcas(d.t, d.ft, rs) +
-      (fuera ? '<span class="bus-f" aria-hidden="true"> ↗</span><span class="bus-sr"> (' + T.e + ')</span>' : '') + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</a>';
+    return '<a class="bus-o" role="option" tabindex="-1" href="' + M.esc(href) + '"' + (fuera ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="bus-tt">' + M.marcas(d.t, d.ft, rs) +
+      (fuera ? '<span class="bus-f" aria-hidden="true">\u00a0↗</span><span class="bus-sr"> (' + T.e + ')</span>' : '') + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</a>';
   }
-  function grupo(id, nombre, n, dentro, cls) {
-    return '<section role="group" aria-labelledby="bus-' + id + '"' + (cls ? ' class="' + cls + '"' : '') + '><h3 role="presentation" id="bus-' + id + '">' + esc(nombre) + (n ? ' <small>' + n + '</small>' : '') + '</h3>' + dentro + '</section>';
-  }
-  function chips(l) { return '<div class="bus-chips" role="presentation">' + l.map(function (c) { return '<button type="button" class="bus-c" role="option" tabindex="-1" data-' + (c.s != null ? 's="' + c.s : 'q="' + esc(c.q)) + '">' + esc(c.t || c.q) + (c.n ? ' <small>' + c.n + '</small>' : '') + '</button>'; }).join('') + '</div>'; }
   function mat(l) { return l.map(function (q) { return { q: q }; }); }
   function pinta(llega) {
     if (!I || !I.sug || !dlg.open) return;
-    var q = inp.value, h = '', antes = llega && movido && ops()[cur], clave = antes && (antes.href || antes.textContent), rs, hay;
+    var q = inp.value, h = '', antes = llega && movido && ops()[cur], clave = antes && (antes.href || antes.textContent), rs, hay, nada = '';
     R = I.busca(q, sec); rs = R.ws.map(M.rx); hay = R.ws.length > 0;
     if (!hay) {
       var m = sec ? I.materias(sec, 8) : I.sug;
-      if (m.length) h += grupo('m', T.m, 0, chips(mat(m)), 'bus-an');
-      h += grupo('u', sec ? T.s[sec] + (/eq|so|cb|la/.test(sec) ? ' · ' + T.u.toLowerCase() : sec === 'cu' ? ' · ' + T.v.toLowerCase() : '') : T.ul, 0, I.ultimas(sec || 'la', sec ? 9 : 6).map(function (d) { return fila(d, []); }).join(''), 'bus-an bus-col');
+      if (m.length) h += M.grupo('m', T.m, 0, M.chips(mat(m)), 'bus-an');
+      h += M.grupo('u', sec ? T.s[sec] + (/eq|so|cb|la/.test(sec) ? ' · ' + T.u.toLowerCase() : sec === 'cu' ? ' · ' + T.v.toLowerCase() : '') : T.ul, 0, I.ultimas(sec || 'la', sec ? 9 : 6).map(function (d) { return fila(d, []); }).join(''), 'bus-an bus-col');
     } else if (!R.n) {
-      var c = R.total ? [{ s: '', t: T.w, n: R.total }] : R.otras.map(function (o) { return { q: o[0], n: o[1] }; });
-      h = '<p class="bus-0">' + esc(T.n0.replace('$', function () { return R.de || R.q; }) + (sec ? T.en.replace('$', T.s[sec]) : '')) + '.' + (c.length && !R.total ? ' ' + T.pr + ':' : '') + '</p>' + chips(c);
+      var c = R.total ? [{ s: '', t: T.lb, n: R.total }] : R.otras.map(function (o) { return { q: o[0], n: o[1] }; });
+      h = M.chips(c); nada = T.n0.replace('$', function () { return R.q; }) + (sec ? T.en.replace('$', T.s[sec]) : '') + '.' + (R.total ? '' : ' ' + T.pr + ':');
     } else R.G.forEach(function (g) {
       var k = sec ? (PAG[g.s] ? 12 : 60) : 4, pie = '';
-      if (PAG[g.s]) { if (g.n) pie = '<a class="bus-o bus-ver" role="option" tabindex="-1" href="' + esc(lista(g.s, R.q)) + '">' + T.l(g.n, g.s) + '</a>'; }
+      if (PAG[g.s]) { if (g.n) pie = '<a class="bus-o bus-ver" role="option" tabindex="-1" href="' + M.esc(lista(g.s, R.q)) + '">' + T.l(g.n, g.s) + '</a>'; }
       else if (g.L.length > k) pie = '<button type="button" class="bus-o bus-ver" role="option" tabindex="-1" data-s="' + g.s + '">' + T.a(g.n) + '</button>';
-      h += grupo(g.s, T.s[g.s], g.n, g.L.slice(0, k).map(function (d) { return fila(d, rs); }).join('') + pie, sec ? 'bus-an bus-col' : '');
+      h += M.grupo(g.s, T.s[g.s], g.n, g.L.slice(0, k).map(function (d) { return fila(d, rs); }).join('') + pie, sec ? 'bus-an bus-col' : '');
     });
     res.innerHTML = h;
     var o = ops(); o.forEach(function (e, i) { e.id = 'bus-o' + i; });
@@ -136,7 +133,7 @@
     if (clave) { var j = o.findIndex(function (e) { return (e.href || e.textContent) === clave; }); if (j >= 0) marca(j, true); }
     if (cur < 0 && hay && o.length) marca(0);
     if (!llega) res.scrollTop = 0;
-    est.textContent = (R.de && R.n ? T.co.replace('$', function () { return R.de; }).replace('#', function () { return R.q; }) + ' ' : '') + (hay ? T.n(R.n, sec && T.s[sec]) : '') + (faltan ? (hay ? ' · ' : '') + T.cm : '');
+    est.textContent = (R.de && R.n ? T.co.replace('$', function () { return R.de; }).replace('#', function () { return R.q; }) + ' ' : '') + (nada || (hay ? T.n(R.n, sec && T.s[sec]) : '')) + (faltan ? (hay ? ' · ' : '') + T.cm : '');
   }
 
   // ---- keyboard
@@ -161,7 +158,7 @@
   // ---- ways in
   function escribiendo(t) {
     if (!t || !t.matches) return false;
-    return t.isContentEditable || (t.matches('textarea, input:not([type=range]):not([type=button]):not([type=submit]):not([type=reset]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file])') && !t.readOnly);
+    return t.isContentEditable || (t.matches('textarea, input') && !/^(range|button|submit|reset|checkbox|radio|color|file)$/.test(t.type) && !t.readOnly);
   }
   D.addEventListener('keydown', function (e) {
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || e.isComposing || escribiendo(e.composedPath()[0]) || D.querySelector('dialog[open]')) return;
@@ -174,20 +171,21 @@
     abre({ vuelve: b });
   });
   if (campo) {
-    var entra = function (e, mas) { abre({ sec: campo.dataset.indice, q: campo.value + (mas || ''), vuelve: campo, fin: !!mas }); };
-    campo.readOnly = true; campo.setAttribute('aria-haspopup', 'dialog');
+    var entra = function (e, mas) { if (campo.readOnly) abre({ sec: campo.dataset.indice, q: campo.value + (mas || ''), vuelve: campo, fin: !!mas }); };
+    campo.readOnly = 'showModal' in D.createElement('dialog');   // read only = it opens the index; if not, it filters by itself
+    campo.setAttribute('aria-haspopup', 'dialog');
     campo.addEventListener('focus', function (e) { if (armado) entra(e); });
-    campo.addEventListener('blur', function () { if (D.activeElement !== campo) armado = true; });   // not when the whole window loses the focus
+    campo.addEventListener('blur', function () { if (D.activeElement !== campo && !(dlg && dlg.open)) armado = true; });   // not when the whole window loses the focus
     campo.addEventListener('click', function (e) { entra(e); });
     campo.addEventListener('keydown', function (e) {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.key === '/') return;
+      if (!campo.readOnly || e.ctrlKey || e.metaKey || e.altKey || e.key === '/') return;
       if (e.key.length === 1 || e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); entra(e, e.key.length === 1 ? e.key : ''); }
     });
     D.addEventListener('click', function (e) {      // the page clears its filter
       if (e.target.closest && e.target.closest('#clearFiltersBtn, #search-clear') && /^#q=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     });
     window.addEventListener('hashchange', aplica);
-    if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', aplica); else aplica();
+    D.addEventListener('DOMContentLoaded', aplica);   // after the page's own, which listens to the field
   }
   function aplica() {   // <catalogue>#q=words -> the filter of its list
     var m = /^#q=(.*)$/.exec(location.hash), q;
@@ -195,8 +193,11 @@
     try { q = decodeURIComponent(m[1]).slice(0, 120); } catch (e) { return; }
     var pon = function () {
       if (window.clearFilters && D.querySelector('.tag-btn.active, .category-btn.active:not(:first-child)')) window.clearFilters();
-      campo.value = q; campo.dispatchEvent(new Event('input', { bubbles: true }));
-      campo.scrollIntoView({ block: 'start' });
+      ['', q].forEach(function (v) { campo.value = v; campo.dispatchEvent(new Event('input', { bubbles: true })); });   // from empty: as a new search
+      // the list arrives after the scroll: no anchoring (it would hold on to the footer), and again twice unless the reader has moved
+      var quieto = true; D.documentElement.style.overflowAnchor = 'none';
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (t) { window.addEventListener(t, function () { quieto = false; }, { once: true, passive: true, capture: true }); });
+      [0, 500, 1500].forEach(function (t) { setTimeout(function () { if (t > 999) D.documentElement.style.overflowAnchor = ''; if (quieto) campo.scrollIntoView({ block: 'start', behavior: 'instant' }); }, t); });
     };
     motor().then(pon, pon);
   }
