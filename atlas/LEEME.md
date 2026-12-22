@@ -1,5 +1,30 @@
 # Estilo Atlas de la web — cómo está hecho y cómo se mantiene
 
+## Atlas III (23-12-2026): ocho piezas, cada una con su nota
+
+Cada pieza son `atlas/pieza-<nombre>.css` / `.js` y su generador en `tools/atlas3/`. `build_atlas.py` las enlaza con `pieza("<nombre>")`,
+solo en las páginas que las usan, con `?v=` de `A3_V`. El buscador y el tema van en todas las páginas: los pone `sync_nav.py` (`VERSION`).
+**Al tocar un CSS o un JS se sube su versión**, o el visitante sigue viendo el viejo.
+
+| Pieza | Qué hace | Nota |
+|---|---|---|
+| Tema | Papel de día, carbón al ponerse el Sol (por la zona horaria del visitante), noche roja solo a mano | [leeme-tema.md](leeme-tema.md) |
+| Buscador | «/» o la lupa: un índice de toda la web; sustituye a los buscadores de los catálogos | [leeme-buscador.md](leeme-buscador.md) |
+| Cielo profundo | Cuatro maneras de abrir una lámina (`modo`), franja de portada, fotos y grabado desde el original | [leeme-cielo-datos.md](leeme-cielo-datos.md) · [leeme-cielo-pagina.md](leeme-cielo-pagina.md) |
+| Eclipse | La página se apaga al bajar, con las horas reales; otro eclipse son solo datos (`scene`) | [leeme-eclipse.md](leeme-eclipse.md) |
+| Tránsitos | Gabinete a escala con las curvas medidas (`obs/<slug>/curva.json`) | [leeme-transitos.md](leeme-transitos.md) |
+| Bitácora | Por semanas, con cada noticia una sola vez aunque esté en dos listas | [leeme-bitacora.md](leeme-bitacora.md) |
+| Herramientas | Fichas que se prueban; qué imagen va en cada una, en `tools/atlas3/fichas.json` | [leeme-herramientas.md](leeme-herramientas.md) |
+
+**Al subir un objeto de cielo profundo hay que preguntar a Nino de cuál de las cuatro maneras se abre** (grabado, vuelo, relato u hoja);
+el publicador se para si falta y recomienda la que toca para alternar.
+
+Un sitio que deba seguir oscuro en papel (un visor, algo escrito sobre una foto) se añade a la lista «ISLA DE CARBON» de
+`atlas2-marco.css`, que sale tres veces. La escena del eclipse lee de esa hoja los colores de los tres modos.
+
+Pruebas de todo, con la web servida en local: `bash tools/atlas3/pruebas.sh http://localhost:<puerto>/` (unos 6 minutos).
+`tools/atlas3/test_transitos.py` es de pytest: ejecutado como un guion normal termina bien sin probar nada.
+
 ## Qué hay aquí
 
 | Fichero | Qué es |
