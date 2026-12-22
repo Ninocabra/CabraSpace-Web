@@ -820,7 +820,7 @@
 
       <!-- Barra de Búsqueda -->
       <div class="search-wrapper">
-        <input type="text" id="explorer-search" class="search-input" placeholder="Buscar fragmentos por término, locutor o tema..." autocomplete="off">
+        <input type="text" id="explorer-search" data-indice="cb" class="search-input" placeholder="Buscar fragmentos por término, locutor o tema..." autocomplete="off">
         <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -970,6 +970,7 @@
         explorerSearch.addEventListener('input', handleSearchInput);
         searchClear.addEventListener('click', clearSearch);
         loadMoreBtn.addEventListener('click', loadMore);
+        if (explorerSearch.value) handleSearchInput({ target: explorerSearch });   // #q= was read before the data arrived
       }
 
       function getAllUniqueFragments() {
@@ -1012,6 +1013,7 @@
         const rawQuery = explorerState.searchQuery.trim();
         if (!rawQuery) return rawFragments.length;
 
+        if (window.cabraFiltro) return rawFragments.filter(f => window.cabraFiltro(rawQuery)({ category: catName, ...f })).length;   // came from the subject index: the same match
         const tokens = rawQuery.split(/\s+/).map(t => normalizeString(t)).filter(Boolean);
         if (tokens.length === 0) return rawFragments.length;
 
@@ -1074,6 +1076,7 @@
         const rawQuery = explorerState.searchQuery.trim();
         if (!rawQuery) return rawFragments;
 
+        if (window.cabraFiltro) return rawFragments.filter(f => window.cabraFiltro(rawQuery)(f));   // came from the subject index: the same match
         const tokens = rawQuery.split(/\s+/).map(t => normalizeString(t)).filter(Boolean);
         if (tokens.length === 0) return rawFragments;
 
@@ -1222,7 +1225,7 @@
         explorerState.currentPage = 1;
         renderActiveFragments();
         renderTabs();
-        explorerSearch.focus();
+        if (!explorerSearch.readOnly) explorerSearch.focus();
       }
 
       function loadMore() {

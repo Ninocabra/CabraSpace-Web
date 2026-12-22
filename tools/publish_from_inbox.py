@@ -55,7 +55,7 @@ DATA_FILES = {"transit": ("curva.json",), "deep-sky": ("cielo.json",)}          
 SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{1,60}$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # Only these paths may change in a publication; --subir refuses anything else.
-PUBLISHABLE = re.compile(r"^(obs/|[a-z0-9-]+\.html$|sitemap\.xml$)")
+PUBLISHABLE = re.compile(r"^(obs/|[a-z0-9-]+\.html$|sitemap\.xml$|atlas/indice-(es|en)\.json$)")
 
 
 # ---------------------------------------------------------------- validation

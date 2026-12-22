@@ -374,8 +374,7 @@
     .library-search-wrapper svg {
       position: absolute;
       left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
+      top: 13px;   /* the clear button makes the box taller */
       color: var(--text-muted);
       width: 18px;
       height: 18px;
@@ -757,7 +756,8 @@
       <section class="library-card">
         <!-- Search bar -->
         <div class="library-search-wrapper">
-          <input type="text" id="librarySearchInput" placeholder="Search over 100 formulas by name or description (press '/' to focus)...">
+          <input type="text" id="librarySearchInput" data-indice="fo" placeholder="Search over 100 formulas by name or description (press '/')...">
+          <button type="button" id="search-clear" class="library-clear" hidden>Clear the filter</button>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </div>
 
@@ -955,16 +955,14 @@
     function initLibrary() {
       const searchInput = document.getElementById('librarySearchInput');
       
-      // Focus search input with '/' key
-      window.addEventListener('keydown', (e) => {
-        if (e.key === '/' && document.activeElement !== searchInput) {
-          e.preventDefault();
-          searchInput.focus();
-        }
-      });
 
       searchInput.addEventListener('input', (e) => {
         filterLibrary(e.target.value);
+        document.getElementById('search-clear').hidden = !e.target.value;
+      });
+      document.getElementById('search-clear').addEventListener('click', () => {
+        searchInput.value = '';
+        searchInput.dispatchEvent(new Event('input'));
       });
 
       // Reset inputs event listener
@@ -1003,6 +1001,20 @@
         const shoClassic = formulasDb.find(f => f.id === 'sho_hub') || formulasDb[0];
         selectFormula(shoClassic.id);
       }
+      if (searchInput.value) searchInput.dispatchEvent(new Event('input'));     // #q= was read before the images arrived
+      openHash();
+      window.addEventListener('hashchange', openHash);
+    }
+
+    // pixelmath.html#f-<id>: the anchor of each formula (the subject index links to it)
+    function openHash() {
+      const m = /^#f-([a-z0-9_]+)$/i.exec(location.hash);
+      if (!m || !formulasDb.some(f => f.id === m[1])) return;
+      if (!filteredFormulas.some(f => f.id === m[1])) document.getElementById('search-clear').click();
+      selectFormula(m[1]);
+      const item = document.getElementById('f-' + m[1]), panel = document.getElementById('formulaMasterPanel');
+      if (item) panel.scrollTop += item.getBoundingClientRect().top - panel.getBoundingClientRect().top - 60;
+      document.querySelector('.library-card').scrollIntoView({ block: 'start' });
     }
 
     let filteredFormulas = [...formulasDb];
@@ -1011,6 +1023,8 @@
       const cleanQuery = query.toLowerCase().trim();
       if (!cleanQuery) {
         filteredFormulas = [...formulasDb];
+      } else if (window.cabraFiltro) {              // came from the subject index: the same match, so the count agrees
+        filteredFormulas = formulasDb.filter(f => window.cabraFiltro(cleanQuery)(f));
       } else {
         filteredFormulas = formulasDb.filter(f => 
           f.name.toLowerCase().includes(cleanQuery) ||
@@ -1076,6 +1090,7 @@
           const button = document.createElement('button');
           button.className = `formula-list-item ${formula.id === activeFormulaId ? 'active' : ''}`;
           button.setAttribute('data-id', formula.id);
+          button.id = 'f-' + formula.id;
           button.innerHTML = `
             <span class="formula-list-item-title">${formula.name}</span>
           `;

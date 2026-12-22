@@ -480,7 +480,7 @@
 
       <!-- Barra de Búsqueda -->
       <div class="search-wrapper">
-        <input type="text" id="courses-search" class="search-input" placeholder="Buscar por herramienta, técnica, autor..." autocomplete="off">
+        <input type="text" id="courses-search" data-indice="cu" class="search-input" placeholder="Buscar por herramienta, técnica, autor..." autocomplete="off">
         <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -590,6 +590,7 @@
         coursesSearch.addEventListener('input', handleSearchInput);
         searchClear.addEventListener('click', clearSearch);
         loadMoreBtn.addEventListener('click', loadMore);
+        if (coursesSearch.value) handleSearchInput({ target: coursesSearch });   // #q= was read before the data arrived
       }
 
       function getMatchingCount(lvl) {
@@ -598,7 +599,8 @@
         const tokens = rawQuery.split(/\s+/).map(t => normalizeString(t)).filter(Boolean);
 
         return explorerState.data.filter(video => {
-          if (video.level !== lvl) return false;
+          if (lvl !== 'TODOS' && video.level !== lvl) return false;
+          if (rawQuery && window.cabraFiltro) return window.cabraFiltro(rawQuery)(video);   // came from the subject index: the same match
           if (tokens.length === 0) return true;
 
           const title = normalizeString(video.title_es || '');
@@ -615,8 +617,10 @@
 
       function renderTabs() {
         levelTabs.innerHTML = '';
-        Object.keys(levelsConfig).forEach(lvl => {
-          const label = levelsConfig[lvl];
+        const levels = Object.keys(levelsConfig);
+        if (explorerState.searchQuery.trim()) levels.unshift('TODOS');      // while searching: every level at once
+        levels.forEach(lvl => {
+          const label = levelsConfig[lvl] || 'Todos';
           const count = getMatchingCount(lvl);
           
           const tab = document.createElement('button');
@@ -646,7 +650,8 @@
         const tokens = rawQuery.split(/\s+/).map(t => normalizeString(t)).filter(Boolean);
 
         return explorerState.data.filter(video => {
-          if (video.level !== explorerState.activeLevel) return false;
+          if (explorerState.activeLevel !== 'TODOS' && video.level !== explorerState.activeLevel) return false;
+          if (rawQuery && window.cabraFiltro) return window.cabraFiltro(rawQuery)(video);
           if (tokens.length === 0) return true;
 
           const title = normalizeString(video.title_es || '');
@@ -692,7 +697,7 @@
         // Actualizar banner de búsqueda
         if (searchInfoBanner) {
           if (explorerState.searchQuery.trim()) {
-            searchInfoBanner.innerHTML = `Se han encontrado <strong>${total}</strong> lecciones en este nivel para la búsqueda "<em>${esc(explorerState.searchQuery)}</em>"`;
+            searchInfoBanner.innerHTML = `Se han encontrado <strong>${total}</strong> lecciones${explorerState.activeLevel === 'TODOS' ? '' : ' en este nivel'} para la búsqueda "<em>${esc(explorerState.searchQuery)}</em>"`;
             searchInfoBanner.style.display = 'block';
           } else {
             searchInfoBanner.style.display = 'none';
@@ -761,6 +766,8 @@
 
       let searchTimeout;
       function handleSearchInput(e) {
+        if (!explorerState.searchQuery.trim() && e.target.value.trim()) explorerState.activeLevel = 'TODOS';
+        else if (!e.target.value.trim() && explorerState.activeLevel === 'TODOS') explorerState.activeLevel = 'PRINCIPIANTE';
         explorerState.searchQuery = e.target.value;
         
         if (explorerState.searchQuery) {
@@ -779,12 +786,13 @@
 
       function clearSearch() {
         coursesSearch.value = '';
+        if (explorerState.activeLevel === 'TODOS') explorerState.activeLevel = 'PRINCIPIANTE';
         explorerState.searchQuery = '';
         searchClear.style.display = 'none';
         explorerState.currentPage = 1;
         renderActiveVideos();
         renderTabs();
-        coursesSearch.focus();
+        if (!coursesSearch.readOnly) coursesSearch.focus();
       }
 
       function loadMore() {
