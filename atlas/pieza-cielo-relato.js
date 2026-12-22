@@ -22,10 +22,11 @@
   }
   function pick() {
     raf = 0;
-    var p = pane.getBoundingClientRect(), top = matchMedia('(min-width: 1000px)').matches ? 0 : Math.max(0, p.bottom), bot = innerHeight, best = 0, val = -Infinity;
-    // the line being read goes down the window as the story goes by, so that the first and the last step get their turn too
+    var p = pane.getBoundingClientRect(), wide = matchMedia('(min-width: 1000px)').matches, top = wide ? 0 : Math.max(0, p.bottom), bot = innerHeight, best = 0, val = -Infinity;
+    // the line being read: the middle beside the photo; on a phone, where several short steps fit under it, it goes down as the story
+    // goes by, so that the first and the last get their turn too
     var A = text[0][0].getBoundingClientRect().top, Z = text[text.length - 1][1].getBoundingClientRect().bottom, done = (top - A) / Math.max(1, Z - A - (bot - top));
-    var mid = top + (bot - top) * (0.15 + 0.7 * Math.min(1, Math.max(0, done)));
+    var mid = top + (bot - top) * (wide ? 0.5 : 0.15 + 0.7 * Math.min(1, Math.max(0, done)));
     text.forEach(function (t, i) {
       var a = t[0].getBoundingClientRect().top, b = t[1].getBoundingClientRect().bottom, seen = Math.min(b, bot) - Math.max(a, top);
       // share of itself it shows, or of the window it fills; the distance to the line only decides between equals

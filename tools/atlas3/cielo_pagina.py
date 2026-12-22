@@ -13,7 +13,6 @@ build_atlas.py calls it with itself as the first argument (`b`): its helpers (T,
 there is no second copy of them and no circular import.
 """
 import json
-import math
 import os
 import re
 import sys
@@ -170,7 +169,7 @@ def entrada(b, o, lang, modo, links=()):
 
 
 def _marca(k, w, h):
-    """The mark of a step as SVG, in pixels of the crop (the JSON gives fractions 0-1 of it)."""
+    """The mark of a step as SVG, in pixels of the crop (the JSON gives fractions of it: y of its height, everything else of its width)."""
     if not k:
         return ""
     n = lambda x: f"{x:.1f}"
@@ -179,14 +178,9 @@ def _marca(k, w, h):
         return f'<circle cx="{n(k["cx"] * w)}" cy="{n(k["cy"] * h)}" r="{n(k["r"] * w)}"></circle>'
     if t == "elipse":
         g = f' transform="rotate({k["ang"]:g} {n(k["cx"] * w)} {n(k["cy"] * h)})"' if k.get("ang") else ""
-        return f'<ellipse cx="{n(k["cx"] * w)}" cy="{n(k["cy"] * h)}" rx="{n(k["rx"] * w)}" ry="{n(k["ry"] * h)}"{g}></ellipse>'
-    if t == "linea":                                       # an arrow: it ends in the last point
-        pts = [(x * w, y * h) for x, y in k["puntos"]]
-        (x1, y1), (x2, y2) = pts[-2:]
-        a, s = math.atan2(y2 - y1, x2 - x1), .018 * w      # head: two strokes, 27 degrees
-        q = [(x2 - s * math.cos(a + d), y2 - s * math.sin(a + d)) for d in (.47, -.47)]
-        line = lambda ps: "M" + "L".join(f"{n(x)} {n(y)}" for x, y in ps)
-        return f'<path d="{line(pts)}{line([q[0], pts[-1], q[1]])}"></path>'
+        return f'<ellipse cx="{n(k["cx"] * w)}" cy="{n(k["cy"] * h)}" rx="{n(k["rx"] * w)}" ry="{n(k["ry"] * w)}"{g}></ellipse>'
+    if t == "linea":
+        return f'<path d="M{"L".join(f"{n(x * w)} {n(y * h)}" for x, y in k["puntos"])}"></path>'
     raise ValueError(f"marca de tipo desconocido: {t}")
 
 

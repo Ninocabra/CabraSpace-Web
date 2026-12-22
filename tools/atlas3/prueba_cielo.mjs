@@ -111,6 +111,7 @@ async function grabado() {
 
 const SLIDE = v => `(()=>{const z=document.querySelector('.vuelo-z input');z.value=${v};z.dispatchEvent(new Event('input'))})()`;
 async function vuelo() {
+  // The solution is linear (contract of cielo.json) and the optics are not: towards the edges a few px are the lens, so they are printed, not judged.
   // End to end: a star measured IN THE PHOTO and carried by the transform the <img> has, against the dot the canvas draws for it
   for (const [w, h] of [[3414, 1271], [1440, 900], [390, 844]]) {
     const p = await open(w, h, w < 700);
@@ -123,16 +124,16 @@ async function vuelo() {
       const blob=(ctx,x,y,s,W,H,lum)=>{x=Math.round(x)-s;y=Math.round(y)-s;if(x<0||y<0||x+2*s>=W||y+2*s>=H)return null;const q=ctx.getImageData(x,y,2*s+1,2*s+1).data;let n=0,X=0,Y=0;
         const v=[];for(let i=0;i<q.length;i+=4)v.push(lum(q,i));const mn=[...v].sort((p,q)=>p-q)[v.length>>1],mx=Math.max(...v);if(mx-mn<60)return null;
         v.forEach((e,i)=>{e=Math.max(0,e-mn-(mx-mn)*.4);n+=e;X+=e*(i%(2*s+1));Y+=e*Math.floor(i/(2*s+1))});return[x+X/n,y+Y/n]};
-      const out=[];
-      for(const[ra,de,G]of C.estrellas.slice().sort((p,q)=>p[2]-q[2])){
-        const dr=ra*R-r0,q=Math.sin(d0)*Math.sin(de*R)+Math.cos(d0)*Math.cos(de*R)*Math.cos(dr);if(q<.9)continue;
-        const xi=Math.cos(de*R)*Math.sin(dr)/q/R,et=(Math.cos(d0)*Math.sin(de*R)-Math.sin(d0)*Math.cos(de*R)*Math.cos(dr))/q/R;
-        const x=(d*xi-b*et)/D+C.w/2,y=(a*et-c*xi)/D+C.h/2;if(x<20||y<20||x>C.w-20||y>C.h-20)continue;
+      const pos=([ra,de])=>{const dr=ra*R-r0,q=Math.sin(d0)*Math.sin(de*R)+Math.cos(d0)*Math.cos(de*R)*Math.cos(dr);if(q<.9)return null;
+        const xi=Math.cos(de*R)*Math.sin(dr)/q/R,et=(Math.cos(d0)*Math.sin(de*R)-Math.sin(d0)*Math.cos(de*R)*Math.cos(dr))/q/R;return[(d*xi-b*et)/D+C.w/2,(a*et-c*xi)/D+C.h/2]};
+      const all=C.estrellas.map(pos),lone=p=>all.filter(q=>q&&Math.hypot(q[0]-p[0],q[1]-p[1])*Math.hypot(m.a,m.b)*k<18).length<2,out=[],mid=[];      // alone: a neighbour inside the window would be measured with it
+      for(const i of all.keys().toArray().sort((p,q)=>C.estrellas[p][2]-C.estrellas[q][2])){
+        const p=all[i];if(!p)continue;const[x,y]=p;if(x<20||y<20||x>C.w-20||y>C.h-20||!lone(p))continue;
         const s=blob(g,x,y,9,C.w,C.h,(q,i)=>q[i]+q[i+1]+q[i+2]);if(!s)continue;
         const t=m.transformPoint(new DOMPoint(s[0]+.5,s[1]+.5)),e=blob(cv.getContext('2d'),t.x*k,t.y*k,8,cv.width,cv.height,(q,i)=>q[i+3]*3);if(!e)continue;
-        out.push(Math.hypot((e[0]+.5)/k-t.x,(e[1]+.5)/k-t.y));if(out.length>=25)break}
-      const s=Math.hypot(m.a,m.b);return{n:out.length,med:[...out].sort((a,b)=>a-b)[out.length>>1],max:Math.max(...out),s,cv:[cv.clientWidth,cv.clientHeight]}})()`);
-    check(`vuelo ${w}: la foto cae sobre las estrellas de Gaia`, r.n >= 3 && r.med < 2 && r.max < 5, `${r.n} estrellas, error mediano ${r.med?.toFixed(2)} px, máximo ${r.max?.toFixed(2)} px; ${r.s.toFixed(2)} px de pantalla por px de foto`);
+        const er=Math.hypot((e[0]+.5)/k-t.x,(e[1]+.5)/k-t.y);out.push(er);if(Math.abs(x/C.w-.5)<.35&&Math.abs(y/C.h-.5)<.35)mid.push(er);if(out.length>=40)break}
+      const s=Math.hypot(m.a,m.b);return{n:out.length,med:[...out].sort((a,b)=>a-b)[out.length>>1],max:Math.max(...out),nm:mid.length,mm:Math.max(...mid),s,cv:[cv.clientWidth,cv.clientHeight]}})()`);
+    check(`vuelo ${w}: la foto cae sobre las estrellas de Gaia`, r.nm >= 3 && r.med < 2 && r.mm < 4, `${r.n} estrellas, error mediano ${r.med?.toFixed(2)} px; máximo ${r.mm?.toFixed(2)} px en el 70 % central (${r.nm}) y ${r.max?.toFixed(2)} px con los bordes; ${r.s.toFixed(2)} px de pantalla por px de foto`);
     if (w === 1440) {
       const y = await p.ev('scrollY');
       await p.ev(SLIDE(0)); await p.ev(`document.querySelector('.vuelo-va').click()`); await sleep(1500);
@@ -175,6 +176,10 @@ async function relato() {
         n++;seen.add(li.indexOf(on));if(px>=20)ok++;else wrong.push(Math.round(y));min=Math.min(min,px)}
       return{n,ok,min,wrong:wrong.slice(0,8),seen:seen.size,li:li.length}})()`);
     check(`relato ${w} × ${h}: el paso activo se lee siempre`, r.ok === r.n && r.n > 10 && r.seen === r.li, `${r.ok} de ${r.n} posiciones, mínimo ${Math.round(r.min)} px de texto entero a la vista, ${r.seen} de ${r.li} pasos llegan a activarse${r.wrong.length ? ' · mal en ' + r.wrong : ''}`);
+    if (w >= 1000) {
+      const off = await p.ev(`(async()=>{const li=[...document.querySelectorAll('.rel-pasos > li')],bad=[];for(const[i,e]of li.entries()){const a=e.querySelector('h2').getBoundingClientRect().top,b=e.querySelector('p').getBoundingClientRect().bottom;scrollBy({top:(a+b)/2-innerHeight/2,behavior:'instant'});await new Promise(r=>setTimeout(r,120));if(!e.classList.contains('on'))bad.push(i+1)}return bad})()`);
+      check(`relato ${w}: el paso centrado es el activo`, !off.length, off.length ? 'no lo son: ' + off : 'todos');
+    }
     if (w === 1440) {
       const c = await p.ev(`(()=>{const a=document.querySelector('.rel-pasos .cita a');a.scrollIntoView({block:'center'});const b=a.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2]})()`); await sleep(300);
       await p.click(...c); await sleep(400);
