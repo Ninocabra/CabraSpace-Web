@@ -6,6 +6,10 @@ itself, so any other consumer (catalogo_productos.md, a future page) gets clean 
 
 Only real tags are removed: '<' and '>' used as text ("RMS < 0.5", "Script > Utilities") are kept.
 `url` and `id` are never rewritten (id == url is the dedup key); an invalid url is blanked.
+
+It also corrects, in the Spanish texts and in the tags, the words that the automatic translation invents (ERRATAS, D6 of 22-12-2026:
+«manquellas de polvo» for dust donuts). Only words that do not exist in Spanish go there: a debatable translation is not corrected here.
+Any other field, «destacada» included, goes through untouched.
 """
 import re
 
@@ -13,6 +17,35 @@ SAFE_URL = re.compile(r'^https?://[^\s"<>]+$', re.I)
 _TAG = re.compile(r'</?[A-Za-z!][^<>]*>')
 _OPEN = re.compile(r'<[/A-Za-z!].*\Z', re.S)   # an unclosed '<tag...' that no '>' ever completes
 _KEEP = ('url', 'id')
+
+# (what comes, what stays). In order: the first one fixes the gender of the article too. The capital of the first letter is kept.
+ERRATAS = [(re.compile(a, re.I), b) for a, b in (
+    (r'\blos molestos manquellas de polvo\b', 'las molestas motas de polvo'),
+    (r'\bmanquellas\b', 'motas'),
+    (r'\bmotes de (polvo)\b', r'motas de \1'),
+    (r'\bastrogr[aá]fo(s?)\b', r'astrógrafo\1'),
+    (r'\btelescopolos\b', 'telescopios'),
+    (r'\bautoc closer\b', 'enfocador automático'),
+    (r'\bautoclosers\b', 'enfocadores automáticos'),
+    (r'\boculares (?:eyecuativo|eyecutivo)s?\b', 'oculares'),
+    (r'\bla eclips\b', 'el eclipse'),
+    (r'\bcámara astrophotography\b', 'cámara de astrofotografía'),
+)]
+
+
+def fix_es(v):
+    """Corrects the invented words of a Spanish text (or of a list of them)."""
+    if isinstance(v, list):
+        return [fix_es(x) for x in v]
+    if not isinstance(v, str):
+        return v
+
+    def put(m, new):
+        t = m.expand(new)
+        return t[:1].upper() + t[1:] if m.group(0)[:1].isupper() else t
+    for rx, new in ERRATAS:
+        v = rx.sub(lambda m: put(m, new), v)
+    return v
 
 
 def _clean(v):
@@ -30,6 +63,9 @@ def _clean(v):
 
 def sanitize_item(item):
     out = {k: (v if k in _KEEP else _clean(v)) for k, v in item.items()}
+    for k in out:
+        if k.endswith('_es') or k == 'tags':
+            out[k] = fix_es(out[k])
     if 'url' in out:
         u = str(out.get('url') or '').strip()
         out['url'] = u if SAFE_URL.match(u) else ''

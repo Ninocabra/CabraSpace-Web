@@ -29,6 +29,7 @@ Las rejillas usan la miniatura ligera <curva>-m.webp si existe (la escribe tools
 La carta animada de la portada sale de tools/atlas2/carta_capricornio.py (figure_for_page) y la mueve
 atlas/capricornus2.js; la lámina del techo corredizo, de tools/atlas2/d3/ (letras en llamadas.json).
 """
+import datetime
 import html
 import json
 import math
@@ -39,6 +40,8 @@ import sys
 import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from atlas3 import bitacora as bit  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://cabraspace.com"
@@ -521,101 +524,9 @@ LAM_WORD = T("láminas", "plates")
 
 # ---------------------------------------------------------------- log rows, pre-rendered (D1 / J-wpo, 2-XII-2026)
 # The robots update latest.json, equipamiento.json, novedades.json and youtube_courses.json WITHOUT regenerating the HTML, so
-# the browser still reads them and repaints the list (the inline scripts of the Bitácora and the home). What this file adds is
-# the first paint: the same rows as of the last build, so the lists, the filter counters and the closing line are already in
-# the HTML. Before, they were empty and filled in after fetch(), and the page jumped (CLS 0,132 measured on the Bitácora).
-# The functions below port, line by line, the JavaScript of build_bitacora() and build_home(): same order, same dates, same
-# label (their output and the script's must stay equal while the data does not change).
-ARR_SVG = ('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" '
-           'stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>')
-LOG_TAG = {"hw": T("Equipo", "Equipment"), "sw": T("Software", "Software"), "yt": T("Curso", "Course")}
-YT_UNIT = {"a": "y", "m": "mo", "d": "d", "sem.": "wk", "h": "h"}
-LOG_PAGE = 25                                            # rows of the first paint (= `shown` of the script)
-
-
-def load_json_list(name):
-    try:
-        with open(os.path.join(ROOT, name), encoding="utf-8") as f:
-            data = json.load(f)
-        return data
-    except (OSError, ValueError):
-        return []
-
-
-def log_cap(s):
-    s = s or ""
-    return s[:1] + s[1:].lower() if s == s.upper() else s
-
-
-def log_rel(s, lang):
-    """«Emitido hace 3 a» / «hace 3 a» -> «hace 3 a» (ES) · «3 y ago» (EN)."""
-    s = re.sub(r"^Emitido\s+", "", s or "")
-    m = lang == "en" and re.match(r"^hace (\d+) (a|m|d|sem\.|h)$", s)
-    return f"{m.group(1)} {YT_UNIT[m.group(2)]} ago" if m else s
-
-
-def log_rows(lang):
-    """Rows of the whole record (hardware, software, courses), newest first, like the script of the Bitácora."""
-    sfx = "en" if lang == "en" else "es"
-    rows = []
-    for x in load_json_list("equipamiento.json"):
-        rows.append({"k": "hw", "date": x.get("date") or "", "t": x.get("title_" + sfx) or "",
-                     "src": x.get("source") or log_cap(x.get("category_" + sfx)), "url": x.get("url") or ""})
-    for x in load_json_list("novedades.json"):
-        rows.append({"k": "sw", "date": x.get("date") or "", "t": x.get("title_" + sfx) or "",
-                     "src": log_cap(x.get("category_" + sfx)), "url": x.get("url") or ""})
-    for x in load_json_list("youtube_courses.json"):
-        rows.append({"k": "yt", "date": "", "rel": x.get("published_relative") or "", "t": x.get("title_" + sfx) or "",
-                     "src": x.get("author") or "", "url": x.get("url") or ""})
-    rows.sort(key=lambda r: r["date"], reverse=True)            # stable, like Array.prototype.sort
-    return rows
-
-
-def safe_url(u):
-    """Only http(s) links reach an href: the JSON of the robots comes from outside (R1, 02-12-2026)."""
-    u = str(u or "").strip()
-    return u if re.match(r"https?://[^\s\"<>]+$", u, re.I) else ""
-
-
-def log_items(rows, lang, home=False):
-    out, prev = [], None
-    for r in rows:
-        dl = short_date(r["date"], lang) if r["date"] else log_rel(r.get("rel"), lang)
-        same = dl == prev
-        prev = dl
-        tag = LOG_TAG[r["k"]](lang)
-        url = safe_url(r["url"])
-
-        def wrap(cls):
-            if url:
-                return f'<a class="{cls}" href="{esc(url)}" target="_blank" rel="noopener noreferrer">', "</a>"
-            return f'<span class="{cls}">', "</span>"
-        if home:
-            op, cl = wrap("bit-f")
-            out.append(f'<li>{op}<span class="bit-d">{dl}</span>'
-                       f'<span class="bit-t">{esc(r["t"])}</span><span class="bit-g">{tag}</span>'
-                       f'<span class="bit-a">{ARR_SVG}</span>{cl}</li>')   # jury r4 fix 5: the same arrow that slides as in the Bitacora
-            continue
-        op, cl = wrap("bit-f" + (" is-mismo" if same else ""))
-        src = f'<span class="bit-s">{esc(r["src"])}</span>' if r["src"] and r["src"].lower() != tag.lower() else ""
-        out.append(f'<li data-k="{r["k"]}">{op}'
-                   f'<span class="bit-d">{esc(dl or "—")}</span><span class="bit-t">{esc(r["t"])}{src}</span>'
-                   f'<span class="bit-g">{tag}</span><span class="bit-a">{ARR_SVG}</span>{cl}</li>')
-    return "".join(out)
-
-
-def log_home_rows(lang):
-    """The 4 most recent entries of latest.json (software and hardware), like the script of the home."""
-    sfx = "en" if lang == "en" else "es"
-    try:
-        with open(os.path.join(ROOT, "latest.json"), encoding="utf-8") as f:
-            j = json.load(f)
-    except (OSError, ValueError):
-        return []
-    rows = [{"k": k, "date": x.get("date") or "", "t": x.get("title_" + sfx) or "", "src": "", "url": x.get("url") or ""}
-            for k, key in (("sw", "software"), ("hw", "hardware")) for x in (j.get(key) or [])]
-    rows.sort(key=lambda r: r["date"], reverse=True)
-    return rows[:4]
+# the first paint is in the HTML and the browser repeats it with the data of the day. Rows, fusion of the repeated entries and the page of
+# the week: tools/atlas3/bitacora.py and its twins atlas/pieza-fusion.js and atlas/pieza-bitacora.js (tools/test_bitacora.py compares them).
+LOG_PAGE = 25                                            # rows of the plain list for readers without JavaScript
 
 
 def home_picks(obs, n=4):
@@ -749,7 +660,7 @@ def build_home(lang, obs):
         <h2 class="tit-2">{T("Bitácora", "Logbook")(lang)}</h2>
         <p class="sub">{T("Equipo, software y cursos, cada día.", "Equipment, software and courses, every day.")(lang)}</p>
       </header>
-      <ol class="bit bit--compacta" id="home-log" data-lang="{lang}">{log_items(log_home_rows(lang), lang, home=True)}</ol>
+      <ol class="bit bit--compacta" id="home-log" data-lang="{lang}">{bit.items(bit.home_rows(lang), lang, home=True)}</ol>
       <a class="lnk" href="{fname("bitacora.html", lang)}">{T("Toda la bitácora", "The whole logbook")(lang)}{ARROW}</a>
     </div>
   </div>
@@ -786,31 +697,7 @@ def build_home(lang, obs):
 """
     js = f"""  <script src="atlas/armilar.js?v={A2_ASSET_V}" defer></script>
   <script src="atlas/capricornus2.js?v={A2_ASSET_V}"></script>
-  <script>
-  (function () {{
-    var box = document.getElementById('home-log'); if (!box) return;
-    var en = box.getAttribute('data-lang') === 'en';
-    var M = en ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-    var TAG = en ? {{ sw: 'Software', hw: 'Equipment' }} : {{ sw: 'Software', hw: 'Equipo' }};
-    var ARR = {json.dumps(ARR_SVG)};   // jury r4 fix 5: the same arrow as the first paint (log_items, home=True)
-    function d(s) {{ var p = (s || '').split('-'); return p.length < 3 ? '' : (en ? (+p[2]) + ' ' + M[+p[1] - 1] : (+p[2]) + ' · ' + M[+p[1] - 1]); }}
-    function esc(s) {{ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }}
-    function link(u) {{ u = String(u || '').trim(); return /^https?:\\/\\/[^\\s"<>]+$/i.test(u) ? u : ''; }}   // only http(s) reaches an href
-    /* The first paint is already in the HTML (build_atlas.py, log_items); this repaints it with the data of the day.
-       If the fetch fails or the file brings nothing, what is painted stays.
-       '<' + 'a' is split on purpose: a static crawler takes a string holding a whole link tag for a real link (404). */
-    fetch('latest.json').then(function (r) {{ return r.json(); }}).then(function (j) {{
-      var all = (j.software || []).map(function (x) {{ x.k = 'sw'; return x; }}).concat((j.hardware || []).map(function (x) {{ x.k = 'hw'; return x; }}));
-      if (!all.length) return;
-      all.sort(function (a, b) {{ return (b.date || '').localeCompare(a.date || ''); }});
-      box.innerHTML = all.slice(0, 4).map(function (x) {{
-        var u = link(x.url);
-        return '<li>' + (u ? '<' + 'a class="bit-f" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' : '<span class="bit-f">') + '<span class="bit-d">' + d(x.date) + '</span>'
-          + '<span class="bit-t">' + esc(en ? x.title_en : x.title_es) + '</span><span class="bit-g">' + TAG[x.k] + '</span><span class="bit-a">' + ARR + '</span>' + (u ? '</a>' : '</span>') + '</li>';
-      }}).join('');
-    }}).catch(function () {{}});
-  }})();
-  </script>"""
+{pieza("fusion", css=False)[1].strip(chr(10))}"""
     title = T("CabraSpace · Fotografía y medidas del cielo", "CabraSpace · Photographing and measuring the sky")(lang)
     desc = T("Astrofotografía de cielo profundo, tránsitos de exoplanetas y el eclipse de 2026 desde AstroCamp, y herramientas web gratuitas para procesar y planificar.",
              "Deep-sky astrophotography, exoplanet transits and the 2026 eclipse from AstroCamp, plus free web tools to process and plan.")(lang)
@@ -1598,17 +1485,12 @@ def build_programas_redirect(lang):
 
 
 def build_bitacora(lang):
-    rows = log_rows(lang)
-    counts = {"all": len(rows), **{k: sum(1 for r in rows if r["k"] == k) for k in ("hw", "sw", "yt")}}
-    n_all = counts["all"]
-    fin = ("—" if not n_all else
-           (f"The {LOG_PAGE} most recent of {n_all}." if lang == "en"
-            else f"Las {LOG_PAGE} más recientes de {n_all}.") if n_all > LOG_PAGE else
-           (f"All {n_all} entries." if lang == "en" else f"Las {n_all} entradas."))
+    rows = bit.all_rows(lang)
+    p = bit.paint(rows, lang, datetime.date.today().isoformat())
     kinds = [("all", T("Todo", "All")), ("hw", T("Equipo", "Equipment")), ("sw", T("Software", "Software")), ("yt", T("Cursos", "Courses"))]
-    chips = "\n          ".join(
-        f'<button class="chip{" is-on" if k == "all" else ""}" type="button" data-k="{k}" aria-pressed="{"true" if k == "all" else "false"}">'
-        f'{l(lang)} <small data-n="{k}">{counts[k]}</small></button>' for k, l in kinds)
+    chips = "\n        ".join(
+        f'<button class="chip{" is-on" if k == "all" else ""}" type="button" data-k="{k}" data-f="chip-{k}" aria-pressed="{"true" if k == "all" else "false"}">'
+        f'{l(lang)} <small>{p["n"][k]}</small></button>' for k, l in kinds)
     more = [("equipamiento.html", T("Catálogo de equipo", "Equipment catalogue")), ("novedades.html", T("Novedades de software", "Software news")),
             ("cursos-youtube.html", T("Cursos de YouTube", "YouTube courses")),
             ("divulgacion-coffeebreak.html", T("Archivo: Coffee Break, señal y ruido", "Archive: Coffee Break podcast"))]
@@ -1620,114 +1502,47 @@ def build_bitacora(lang):
       {cartela("Tabula III", T("Registro", "Record")(lang))}
       <h1 class="tit-1">{T('Bitá<em class="gi">cora</em>', 'Log<em class="gi">book</em>')(lang)}</h1>
     </div>
-    <p class="entradilla">{T("Novedades de equipo y de software y cursos, recopilados cada día. Se consulta, no se anuncia.", "Equipment and software news and courses, collected every day. For browsing, not announcing.")(lang)}</p>
+    <p class="entradilla">{T("Novedades de equipo y de software, recopiladas cada día y ordenadas por semanas. Se consulta, no se anuncia.", "Equipment and software news, collected every day and arranged by weeks. For browsing, not announcing.")(lang)}</p>
   </div>
 </div>
 {friso("archivo", T("Grabado: una estantería de archivo con libros, tomos numerados, ficheros, rollos de cartas, un globo celeste y una esfera armilar", "Engraving: an archive shelf with books, numbered volumes, card files, rolled charts, a celestial globe and an armillary sphere")(lang), "Fig. I", T("El archivo. Tomos, ficheros y cartas enrolladas.", "The archive. Volumes, card files and rolled charts.")(lang))}
 {FILETE}
 
 <section class="sec" aria-labelledby="t-reg">
-  <div class="wrap reg">
-    <aside class="reg-lado" aria-label="{T("Filtros y catálogos", "Filters and catalogues")(lang)}">
-      <div>
-        <span class="caps rotulo">{T("Filtrar", "Filter")(lang)}</span>
-        <div class="chips" role="group" aria-label="{T("Filtrar el registro", "Filter the record")(lang)}">
-          {chips}
-        </div>
+  <div class="wrap alm" id="alm" data-lang="{lang}">
+    <div class="alm-arriba">
+      <div class="chips" role="group" aria-label="{T("Filtrar el registro", "Filter the record")(lang)}">
+        {chips}
       </div>
+      <p class="alm-ley">{T("Una barra por semana: cuantas más entradas, más alta. Pulsa una para ir a ella.", "One bar per week: the more entries, the taller. Press one to go to it.")(lang)}</p>
+    </div>
+    <ol class="alm-tira" id="alm-tira" aria-label="{T("Semanas, de la más reciente a la más antigua", "Weeks, newest to oldest")(lang)}">{p["strip"]}</ol>
+    <p class="alm-aviso" id="alm-aviso" role="status" hidden>{T("No han llegado los datos de las demás semanas. Están también en los catálogos completos, aquí abajo.", "The data of the other weeks did not arrive. They are also in the full catalogues, below.")(lang)}</p>
+    <div class="alm-cab" id="alm-cab">{p["head"]}</div>
+    <div id="alm-plana">{p["plate"]}</div>
+    <noscript>
+      <h2 class="alm-r">{T(f"Las {LOG_PAGE} entradas más recientes", f"The {LOG_PAGE} most recent entries")(lang)}</h2>
+      <ol class="bit bit--reg">{bit.items(rows[:LOG_PAGE], lang)}</ol>
+    </noscript>
+    <div class="alm-bajo">
+      <span class="grab grab-octante" aria-hidden="true"></span>
+      <div class="alm-est" id="alm-est">{p["shelf"]}</div>
       <nav aria-label="{T("Catálogos completos", "Full catalogues")(lang)}">
         <span class="caps rotulo">{T("Catálogos completos", "Full catalogues")(lang)}</span>
         <ul class="cats">
           {cats}
         </ul>
       </nav>
-      <span class="grab grab-octante" aria-hidden="true"></span>
-    </aside>
-    <div>
-      <header class="reg-cab">
-        <h2 id="t-reg">{T("Todo, lo más reciente primero", "Everything, newest first")(lang)}</h2>
-      </header>
-      <ol class="bit bit--reg" id="reg" data-lang="{lang}">{log_items(rows[:LOG_PAGE], lang)}</ol>
-      <p class="reg-fin" id="reg-fin">{fin}</p>
-      <div class="reg-mas" id="reg-mas"{"" if n_all > LOG_PAGE else " hidden"}><button type="button" class="btn-linea" id="more">{T("Cargar más", "Load more")(lang)}</button></div>
     </div>
   </div>
 </section>
 """
-    js = """  <script>
-  /* Registro: lee los tres JSON que actualizan los robots (equipamiento, novedades, cursos), cuenta cada filtro,
-     pinta las 25 entradas más recientes y oculta la fecha repetida de un mismo día. La primera pintura (lista, cifras y
-     línea de cierre) ya viene en el HTML (build_atlas.py, log_items): esto la repinta con los datos del día.
-     '<' + 'a' va partido a propósito: un rastreador estático toma una cadena con la etiqueta de enlace entera por un enlace real (404). */
-  (function () {
-    var list = document.getElementById('reg'); if (!list) return;
-    var en = list.getAttribute('data-lang') === 'en';
-    var M = en ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
-    var LBL = en ? { all: 'Everything, newest first', hw: 'Equipment', sw: 'Software', yt: 'Courses' } : { all: 'Todo, lo más reciente primero', hw: 'Equipo', sw: 'Software', yt: 'Cursos' };
-    var TAG = en ? { hw: 'Equipment', sw: 'Software', yt: 'Course' } : { hw: 'Equipo', sw: 'Software', yt: 'Curso' };
-    var UNIT = { a: 'y', m: 'mo', d: 'd', 'sem.': 'wk', h: 'h' };
-    var ARR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>';
-    var head = document.getElementById('t-reg'), fin = document.getElementById('reg-fin'), mas = document.getElementById('reg-mas');
-    function d(s) { var p = (s || '').split('-'); return p.length < 3 ? '' : (en ? (+p[2]) + ' ' + M[+p[1] - 1] : (+p[2]) + ' · ' + M[+p[1] - 1]); }
-    function rel(s) {   // «Emitido hace 3 a» / «hace 3 a» (YouTube, in Spanish) -> «hace 3 a» · «3 y ago»
-      s = (s || '').replace(/^Emitido\\s+/, '');
-      var m = en && s.match(/^hace (\\d+) (a|m|d|sem\\.|h)$/);
-      return m ? m[1] + ' ' + UNIT[m[2]] + ' ago' : s;
-    }
-    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
-    function link(u) { u = String(u || '').trim(); return /^https?:\\/\\/[^\\s"<>]+$/i.test(u) ? u : ''; }   // only http(s) reaches an href
-    var rows = [], k = 'all', shown = 25, ready = false, failed = false;
-    // null = that file did not come: the painted list stays (R3); it is only repainted when the three arrive.
-    function get(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return Array.isArray(j) ? j : null; }).catch(function () { return null; }); }
-    Promise.all([get('equipamiento.json'), get('novedades.json'), get('youtube_courses.json')]).then(function (a) {
-      if (!a[0] || !a[1] || !a[2]) { failed = true; mas.hidden = true; return; }
-      function cap(s) { s = s || ''; return s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s; }
-      a[0].forEach(function (x) { rows.push({ k: 'hw', date: x.date, t: en ? x.title_en : x.title_es, src: x.source || cap(en ? x.category_en : x.category_es), url: x.url }); });
-      a[1].forEach(function (x) { rows.push({ k: 'sw', date: x.date, t: en ? x.title_en : x.title_es, src: cap(en ? x.category_en : x.category_es), url: x.url }); });
-      a[2].forEach(function (x) { rows.push({ k: 'yt', date: '', rel: x.published_relative, t: en ? x.title_en : x.title_es, src: x.author, url: x.url }); });
-      rows.sort(function (p, q) { return (q.date || '').localeCompare(p.date || ''); });
-      ['all', 'hw', 'sw', 'yt'].forEach(function (key) {
-        var n = key === 'all' ? rows.length : rows.filter(function (r) { return r.k === key; }).length;
-        var el = document.querySelector('[data-n="' + key + '"]'); if (el) el.textContent = n;
-      });
-      ready = true;
-      render();
-    });
-    function render() {
-      if (failed) {   // no data: the 25 already painted are filtered by kind, nothing is rebuilt
-        list.querySelectorAll('li').forEach(function (li) { li.hidden = !(k === 'all' || li.getAttribute('data-k') === k); });
-        fin.textContent = k === 'all' ? fin0 : '';
-        return;
-      }
-      if (!ready) return;   // the data has not come yet: the painted list stays and this repaints it when they arrive
-      var all = rows.filter(function (r) { return k === 'all' || r.k === k; }), prev = null;
-      list.innerHTML = all.slice(0, shown).map(function (r) {
-        var dl = r.date ? d(r.date) : rel(r.rel), same = dl === prev, u = link(r.url);
-        prev = dl;
-        var src = r.src && r.src.toLowerCase() !== TAG[r.k].toLowerCase() ? '<span class="bit-s">' + esc(r.src) + '</span>' : '';
-        return '<li data-k="' + r.k + '">' + (u ? '<' + 'a class="bit-f' + (same ? ' is-mismo' : '') + '" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' : '<span class="bit-f' + (same ? ' is-mismo' : '') + '">')
-          + '<span class="bit-d">' + esc(dl || '—') + '</span><span class="bit-t">' + esc(r.t) + src + '</span>'
-          + '<span class="bit-g">' + TAG[r.k] + '</span><span class="bit-a">' + ARR + '</span>' + (u ? '</a>' : '</span>') + '</li>';
-      }).join('');
-      var n = all.length, m = Math.min(shown, n);
-      fin.textContent = !n ? '—' : m < n
-        ? (en ? 'The ' + m + ' most recent of ' + n + '.' : 'Las ' + m + ' más recientes de ' + n + '.')
-        : (en ? 'All ' + n + ' entries.' : 'Las ' + n + ' entradas.');
-      mas.hidden = !(n > shown);
-    }
-    var fin0 = fin.textContent;
-    document.querySelectorAll('.chip[data-k]').forEach(function (b) { b.addEventListener('click', function () {
-      k = b.getAttribute('data-k'); shown = 25;
-      document.querySelectorAll('.chip[data-k]').forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
-      head.textContent = LBL[k]; render();
-    }); });
-    document.getElementById('more').addEventListener('click', function () { shown += 25; render(); });
-  })();
-  </script>"""
+    css, js = pieza("bitacora")
+    nojs = "\n  <noscript><style>.alm-arriba, .alm-tira, .alm-sig, .alm-est .lnk { display: none } .alm .alm-nv { visibility: hidden }</style></noscript>"
     return page(lang, "bitacora.html", T("Bitácora · CabraSpace", "Logbook · CabraSpace")(lang),
                 T("Novedades de equipo y software de astrofotografía y cursos de PixInsight, recopilados cada día.",
                   "Astrophotography equipment and software news and PixInsight courses, collected every day.")(lang),
-                body, extra_js=js, interior="a2", main_extra=MERIDIANO_AMBIENTE)
+                body, extra_head=css + nojs, extra_js=pieza("fusion", css=False)[1] + js, interior="a2", main_extra=MERIDIANO_AMBIENTE)
 
 
 # ---------------------------------------------------------------- per-observation pages (F4, 12-11-2026)
