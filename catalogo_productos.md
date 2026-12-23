@@ -26,6 +26,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: SQA70pro**
   - [Askar presenta el telescopio refractor SQA70pro](https://www.youtube.com/watch?v=T5Qhe64C5r8) (2026-11-11)
 - **Modelo: UF300**
+  - [Video Demostrativo del Askar UF300](https://www.youtube.com/watch?v=RjtidgEFNek) (2026-12-22)
   - [Askar presenta un video promocional del telescopio UF300](https://www.youtube.com/watch?v=P8wc6obT6yE) (2026-12-16)
 
 ## Baader
@@ -341,6 +342,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: AE676M**
   - [ToupTek AE676M: Capturando la Luna con un Zoom Impresionante](https://www.youtube.com/shorts/s6878VBcidk) (2026-10-20)
   - [Nuevo Kit de Imagen Mono Versátil ToupTek Astro: AE676M y AFW-mini](https://www.youtube.com/watch?v=mehD122BGW4) (2026-09-10)
+- **Modelo: G3M**
+  - [Nuevas Cámaras G3M / GPM de ToupTek](https://www.touptek-astro.com/cameras/g3m-gpm/) (2026-12-23)
 - **Actualizaciones Generales / Revisiones:**
   - [Cámara ToupTek Astro: Herramienta Esencial para la Fotografía del Universo](https://www.youtube.com/shorts/YywiILPX9fs) (2026-09-20)
   - [Comparativa de cámaras ToupTek para diferentes objetivos astronómicos](https://www.youtube.com/shorts/wzLoYet_pzk) (2026-09-19)
@@ -391,6 +394,10 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [Análisis del Vaonis Vespera Pro 2: un telescopio inteligente y costoso con sensor Sony cuadrado dirigido a astrofotógrafos que buscan algo único](https://news.google.com/rss/articles/CBMihwFBVV95cUxQM25tbUN2QTdFdDV5dDZ0bWxManRqZnhkdS01WVJ2bFdtVlo4em16RzRLUElZaThhSzUya3h1b3cyeTNIMEhWSUdZazFUd016b0dtdXRjRXRxWGk0R2RnOWN2NGo3MUNpekdVYVpESEpKWUtmNDBrdDgtcTB3S0phRTJHSmVsamc?oc=5) (2026-12-21)
 
 ## William Optics
+
+### ACCESSORIES
+- **Modelo: Zenith Core X-100**
+  - [William Optics presenta el nuevo trípode Zenith Core X-100 para viajes](https://williamoptics.com/products/zenith-core-x-100) (2026-11-23)
 
 ### TELESCOPES
 - **Modelo: Cat A-51 WIFD**
