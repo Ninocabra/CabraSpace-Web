@@ -8,7 +8,7 @@ brightest part of the Sun and painted with one warm palette. The Vespera saves t
 different colour (warm and grey); painting the luminance with a single palette keeps the series
 uniform, which is why none comes out green any more.
 
-Totality is not in the Vespera frames (18:30:30-18:32:30 only noise comes through the solar filter),
+Totality is not in the Vespera frames (18:30:42-18:32:26 only noise comes through the solar filter),
 so its disc is cut from the CabraEclipse corona (Fuji X-T5) around the Moon.
 
     python tools/fases_eclipse.py          (set CABRA_ECLIPSE_CORONA to use another corona file)

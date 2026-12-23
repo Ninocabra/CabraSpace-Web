@@ -42,7 +42,9 @@ RECETA_V = 1                      # bump it when the processing below changes: e
 ANCHO, ALTO = 800, 480            # par
 LIN = (800, 480)                  # lineal: what the page stretches (384 000 px)
 CAN = 480                         # canales: side
-# Naked-eye limit by Bortle class: middle of the range of each class (5: 5.6-6.0 · 6: 5.1-5.5 · 7: 4.6-5.0 · 8: 4.1-4.5 · 9: 4.0)
+# Naked-eye limit by Bortle class: middle of the range of each class (5: 5.6-6.0 · 6: 5.1-5.5 · 7: 4.6-5.0 · 8: 4.1-4.5 · 9: 4.0).
+# Checked on 23-12-2026: the ranges are those of the usual table (en.wikipedia.org/wiki/Bortle_scale). Bortle himself (Sky & Telescope, February
+# 2001; quoted in go-astronomy.com/bortle-scale.htm) gives one figure from class 6 on, the top of each range: 5.5, 5.0, 4.5 and 4.0 or less.
 BORTLE = {5: 5.8, 6: 5.3, 7: 4.8, 8: 4.3, 9: 4.0}
 
 

@@ -1,5 +1,5 @@
 // Prueba del índice de materias en Chrome sin cabeza (Node >= 22, sin dependencias), sobre un servidor ya encendido.
-//   node tools/atlas3/probar_buscador.mjs --base http://localhost:8812/ [--captures carpeta] [--solo interaccion|paginas|capturas]
+//   node tools/atlas3/probar_buscador.mjs --base http://localhost:8812/ [--captures carpeta] [--solo interaccion|paginas|capturas] [--parte 1/4: one share of the pages]
 // Mira: «/» en todas las páginas, no en un campo de texto, sí en un deslizador; Escape devuelve el foco; 0 KB de índice antes de abrir;
 // la sección puesta en cada catálogo; «Ver los N en la lista» deja N en la lista; anclas de las fórmulas; milisegundos por tecla.
 import { spawn } from 'node:child_process';
@@ -64,7 +64,8 @@ const DATOS = /indice-|motor|equipamiento\.json|novedades\.json|youtube_courses|
 
 try {
   if (!SOLO || SOLO === 'paginas') {
-    const pages = readdirSync(ROOT).filter(f => f.endsWith('.html') && readFileSync(join(ROOT, f), 'utf8').includes('id="navbar"'));
+    const pages = readdirSync(ROOT).filter(f => f.endsWith('.html') && readFileSync(join(ROOT, f), 'utf8').includes('id="navbar"'))
+      .filter((f, i) => { const [k, de] = (arg('parte') || '1/1').split('/').map(Number); return i % de === k - 1; });
     for (const f of pages) {
       const p = await tab(f), en = /^en/.test(await p.ev('document.documentElement.lang')), propio = /^(equipamiento|novedades|cursos|divulgacion|bitacora)/.test(f);
       ok(!p.reqs.some(u => /indice-|motor/.test(u) || (!propio && DATOS.test(u))), f + ': descarga algo del índice antes de abrirlo');
@@ -158,8 +159,10 @@ try {
     await p.S('Network.setBlockedURLs', { urls: [] }); ok(!(await p.ev(OPEN)), 'sin red, escribir en el campo vuelve a abrir la hoja'); await p.click('.cab-r .cab-buscar'); ok(await p.until("document.querySelectorAll('.bus-c').length>5"), 'al volver la red no carga'); await p.close();
     // a level chosen on top of a search does not cut the next search
     p = await tab('cursos-youtube.html#q=pixinsight'); await p.until("document.querySelectorAll('.video-card').length>0"); await sleep(700); await p.ev("[...document.querySelectorAll('button')].find(b=>/^avanzado/i.test(b.textContent.trim())).click()"); await sleep(300);
-    await p.key('/'); await p.until(TODO); await p.ev("document.querySelector('.bus input').value='adam block',document.querySelector('.bus input').dispatchEvent(new Event('input'))"); await p.click('.bus-ver'); await sleep(900);
-    ok(await p.ev("(()=>{const m=document.querySelector('#load-more-btn');for(let i=0;i<50&&m.parentNode.style.display==='block';i++)m.click();return document.querySelectorAll('.video-card').length})()") === 22, 'cursos: el nivel elegido recorta la búsqueda siguiente'); await p.close();
+    await p.key('/'); await p.until(TODO); await p.ev("document.querySelector('.bus input').value='adam block',document.querySelector('.bus input').dispatchEvent(new Event('input'))"); await sleep(300);
+    const anuncia = +((await p.ev("document.querySelector('.bus-ver').textContent")).match(/\d+/) || [0])[0];      // the robot adds and removes courses: the number is the one the sheet says
+    await p.click('.bus-ver'); await sleep(900);
+    const salen = await p.ev("(()=>{const m=document.querySelector('#load-more-btn');for(let i=0;i<50&&m.parentNode.style.display==='block';i++)m.click();return document.querySelectorAll('.video-card').length})()"); ok(anuncia > 0 && salen === anuncia, `cursos: el nivel elegido recorta la búsqueda siguiente (${salen} de ${anuncia})`); await p.close();
     // no <dialog>: the field is a filter
     p = await tab('bitacora.html'); await p.S('Page.addScriptToEvaluateOnNewDocument', { source: 'delete HTMLDialogElement.prototype.showModal' }); await p.go('novedades.html'); await p.until("document.querySelectorAll('.news-card').length>0"); await p.click('#searchInput'); await p.type('gaia'); await sleep(500);
     ok(await p.ev("searchInput.value==='gaia'&&document.querySelectorAll('.news-card').length<100"), 'sin <dialog> el campo no filtra'); await p.close();

@@ -49,7 +49,7 @@ def docs(b, lang):
     # plates, newest first (load_obs order)
     for o in b.load_obs():
         con = b.CONST.get((o.get("coords") or {}).get("const"))
-        facts = " · ".join(f"{k}: {v}" for k, v in (o.get("facts_display") or {}).get(lang, []))
+        facts = " · ".join(f"{k}: {b.coma(v, lang)}" for k, v in (o.get("facts_display") or {}).get(lang, []))
         story = " ".join(b.CALL_RE.sub("", p) for p in (o.get("story") or {}).get(lang, []))
         story = re.sub(r"\]\([^)]*\)", "", story).replace("[", "")
         lam = b.T(f"Lám. {o['_lam']}", f"Pl. {o['_lam']}")(lang)

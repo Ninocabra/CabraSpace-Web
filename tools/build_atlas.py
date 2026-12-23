@@ -75,6 +75,11 @@ def fname(base, lang):
     return page[:-5] + "-en.html" + ("#" + anchor if anchor else "")
 
 
+def coma(v, lang):
+    """Decimal comma in the Spanish fichas: the data and CabraTransit write «0.1251». Names keep their point (C9.25, PK 164+31.1, v3.45.0)."""
+    return re.sub(r"(?<![\w.])(?<!\d\+)(\d+)\.(\d+)(?!\.?\w)", r"\1,\2", v) if lang == "es" else v
+
+
 def esc(s):
     return html.escape(str(s), quote=True)
 
@@ -1763,7 +1768,7 @@ def build_obs_page(o, obs, lang):
         star = o["kind"] == "transit"           # a transit's coordinates are its host star's
         facts.insert(1, (T("Coordenadas J2000 de la estrella", "Host star coordinates J2000")(lang) if star
                          else T("Coordenadas J2000", "Coordinates J2000")(lang), coord_line(o)))
-    ficha = "\n          ".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in facts if v)
+    ficha = "\n          ".join(f"<div><dt>{esc(k)}</dt><dd>{esc(coma(v, lang))}</dd></div>" for k, v in facts if v)
     downloads = "\n          ".join(
         f'<li><a href="{d["src"]}" download>{esc(d["label"][lang])}<span>{esc(d["fmt"])} ↓</span></a></li>' for d in o.get("downloads", []))
     downloads = (f'\n        <span class="caps">{T("Descargas", "Downloads")(lang)}</span>\n        <ul class="cats">\n          {downloads}\n        </ul>'

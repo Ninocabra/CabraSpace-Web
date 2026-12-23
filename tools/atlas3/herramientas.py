@@ -132,8 +132,9 @@ def m_bortle(A, lang, d):
         return T(f"Bortle {b}: {n} de {d['total']} estrellas de esta zona, hasta magnitud {str(lim).replace('.', ',')}.",
                  f"Bortle {b}: {n} of the {d['total']} stars in this area, down to magnitude {lim}.")(lang)
     todo = A.esc(json.dumps({b: decir(b) for b in d["n"]}, ensure_ascii=False))
+    criterio = A.esc(T("Magnitud límite: el centro de cada clase; en la 9, el tope.", "Limiting magnitude: the middle of each class; for 9, its top.")(lang))      # on the slider: the link covers the note
     nota = A.esc(T(f"{zona[0].upper()}{zona[1:]}. Datos: Bright Star Catalogue.", f"{zona[0].upper()}{zona[1:]}. Data: Bright Star Catalogue.")(lang))
-    return v, f' data-b="7" data-decir="{todo}"', decir("7"), rango("", 5, 9, 1, 7, T("Contaminación lumínica: clase de Bortle", "Light pollution: Bortle class")(lang), decir("7")), nota
+    return v, f' data-b="7" data-decir="{todo}"', decir("7"), rango("", 5, 9, 1, 7, T("Contaminación lumínica: clase de Bortle", "Light pollution: Bortle class")(lang), decir("7")).replace("<input", f'<input title="{criterio}"'), nota
 
 
 def m_paleta(A, lang, d):

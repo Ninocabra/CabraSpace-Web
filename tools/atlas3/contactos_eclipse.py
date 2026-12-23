@@ -10,6 +10,7 @@ alt-azimuth mount or a level camera photographs, so check it against the phase p
 Ephemeris: astropy's built-in one (ERFA, no download). Expect a few seconds against the IGN tables (lunar limb, radius of the Moon):
 in 2026, Fortanete gives C1 17:36:32, C2 18:30:27, C3 18:32:09; the IGN table says 17:36:41, 18:30:38, 18:32:18. So: use the times of an
 official table where there is one, and this for what the table does not give (the fourth contact when the Sun sets before it, the angles).
+Its Moon runs about 10 s early: for the times that no table gives, contactos_nasa.py (within 1 s of the IGN) is better; this one is for the angles.
 Needs astropy and numpy; the web build does not import this file.
 """
 import argparse

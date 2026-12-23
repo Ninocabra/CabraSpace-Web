@@ -2691,8 +2691,8 @@
     "source": "E:\\ASTRO Sin Procesar\\Vespera PRO\\Imagenes\\Eclipse Agosto 2026\\video\\LEEME.md"
    },
    "totalidad": {
-    "value": "18:30:30-18:32:30 UTC en el reloj de la Vespera",
-    "source": "Medido el 25-09-2026 en 02-observation/01-images: el maximo de brillo (reduccion x8) cae a 16-19 DN entre 18:31:01 y 18:32:30 y el fotograma estirado es solo ruido desde 18:30:31; antes, 18:30:01 = 30 DN con creciente; despues, 18:33:00 = 30 DN"
+    "value": "18:30:42-18:32:26 UTC sin luz del Sol, en el reloj de la Vespera",
+    "source": "Medido el 23-12-2026 en 02-observation/01-images, sobre el arco del limbo y con control fuera de él: último hilo de luz a las 18:30:39; nada en los fotogramas de 18:30:42 a 18:32:26; la luz vuelve a las 18:32:28. Corrige la medida del 25-09, que daba ruido desde 18:30:31"
    },
    "fase_frames": {
     "value": {
@@ -2847,14 +2847,14 @@
   "scene": {
    "contacts": {
     "c1": "17:36:40",
-    "c2": "18:30:31",
-    "c3": "18:32:11",
-    "c4": "19:22:45"
+    "c2": "18:30:38",
+    "c3": "18:32:18",
+    "c4": "19:22:55"
    },
    "contacts_source": {
     "c1": "IGN, tabla por municipios (https://eclipses.ign.es/eclipse-total-sol-de-12-de-agosto-2026.html, consultada el 22-12-2026): «Inicio eclipse» 19:36:41 en Fortanete y 19:36:39 en Villarroya de los Pinares, hora peninsular",
-    "c2_c3": "Los de facts_display «Totalidad» (IGN). La tabla del IGN consultada el 22-12-2026 da 20:30:38 y 20:32:18 en los dos municipios: 7 s más tarde, la misma duración",
-    "c4": "CALCULADO, no observable: tools/atlas3/contactos_eclipse.py --lat 40.505 --lon -0.522 --height 1350. El Sol se pone antes (IGN: 21:03:52 en Fortanete), por eso la tabla del IGN no lo da"
+    "c2_c3": "IGN, tabla por municipios, consultada el 23-12-2026 (página modificada el 03-12-2026): 20:30:38 y 20:32:18 en Fortanete y en Villarroya de los Pinares. Hasta octubre la misma tabla daba 20:30:31 y 20:32:11 (archive.org, 12-08, 20-08 y 05-10-2026). La nueva concuerda con el cálculo de tools/atlas3/contactos_nasa.py (18:30:37 y 18:32:17) y con la Vespera, que aún ve luz del Sol a las 18:30:39",
+    "c4": "CALCULADO, no observable: tools/atlas3/contactos_nasa.py (elementos besselianos de F. Espenak, NASA/GSFC). El Sol se pone antes (IGN: 21:03:52 en Fortanete), por eso la tabla del IGN no lo da"
    },
    "start": "17:37:38",
    "end": "18:51:00",
@@ -2897,12 +2897,12 @@
      "en": "A thread of Sun is left, on the left. {n}% covered."
     },
     {
-     "t": "18:30:31",
+     "t": "18:30:38",
      "es": "Totalidad: 1 min 40 s, con el Sol a 5° sobre el horizonte.",
      "en": "Totality: 1 min 40 s, with the Sun 5° above the horizon."
     },
     {
-     "t": "18:32:11",
+     "t": "18:32:18",
      "es": "El creciente reaparece por el otro lado. {n} % cubierto.",
      "en": "The crescent comes back on the other side. {n}% covered."
     },
@@ -2918,8 +2918,8 @@
     }
    ],
    "note": {
-    "es": "En la escena, el disco del Sol es mi primera fotografía (17:37:38 UTC) y la corona, la foto de la Fig. 1. La Luna está dibujada a escala y su posición entre contactos es una interpolación: primer contacto a las 17:36:40 y totalidad de 18:30:31 a 18:32:11 UTC (IGN); cuarto contacto, calculado, a las 19:22:45, con el Sol ya puesto. El porcentaje cubierto sale de esa geometría. El tiempo no avanza a ritmo constante: la totalidad se recorre más despacio.",
-    "en": "In the scene, the Sun's disc is my first photograph (17:37:38 UTC) and the corona is the one in Fig. 1. The Moon is drawn to scale and its position between contacts is an interpolation: first contact at 17:36:40 and totality from 18:30:31 to 18:32:11 UTC (IGN); fourth contact, computed, at 19:22:45, with the Sun already down. The covered percentage comes from that geometry. Time does not run at a constant rate: totality is crossed more slowly."
+    "es": "En la escena, el disco del Sol es mi primera fotografía (17:37:38 UTC) y la corona, la foto de la Fig. 1. La Luna está dibujada a escala y su posición entre contactos es una interpolación: primer contacto a las 17:36:40 y totalidad de 18:30:38 a 18:32:18 UTC (IGN); cuarto contacto, calculado, a las 19:22:55, con el Sol ya puesto. El porcentaje cubierto sale de esa geometría. El tiempo no avanza a ritmo constante: la totalidad se recorre más despacio.",
+    "en": "In the scene, the Sun's disc is my first photograph (17:37:38 UTC) and the corona is the one in Fig. 1. The Moon is drawn to scale and its position between contacts is an interpolation: first contact at 17:36:40 and totality from 18:30:38 to 18:32:18 UTC (IGN); fourth contact, computed, at 19:22:55, with the Sun already down. The covered percentage comes from that geometry. Time does not run at a constant rate: totality is crossed more slowly."
    }
   },
   "facts_display": {
@@ -2938,7 +2938,7 @@
     ],
     [
      "Totalidad",
-     "18:30:31 – 18:32:11 UTC · 1 min 40 s (IGN)"
+     "18:30:38 – 18:32:18 UTC · 1 min 40 s (IGN)"
     ],
     [
      "Timelapse",
@@ -2976,7 +2976,7 @@
     ],
     [
      "Totality",
-     "18:30:31 – 18:32:11 UTC · 1 min 40 s (IGN)"
+     "18:30:38 – 18:32:18 UTC · 1 min 40 s (IGN)"
     ],
     [
      "Timelapse",
@@ -3001,18 +3001,16 @@
    ]
   },
   "notes": {
-   "es": "<p>Desde el mirador del Cabrero, entre Fortanete y Villarroya de los Pinares (Teruel), con dos equipos en el mismo sitio. La Vaonis Vespera Pro fotografió el paso de la Luna por delante del Sol cada 2 s aproximadamente, del primer contacto a la puesta. Durante la totalidad, entre las 18:30:30 y las 18:32:30 UTC, su filtro solar solo deja pasar ruido; después el creciente reaparece por el otro lado y el Sol se pone, todavía eclipsado, hacia las 18:51.</p><p>La corona (Fig. 1 y el disco de las 18:31 en la serie de fases) es de la otra cámara: una Fuji X-T5 a pulso, a 300 mm de focal. Son 99 tomas de exposiciones distintas en 25 s, combinadas en una sola imagen de alto rango dinámico con CabraEclipse, para que se vean a la vez la corona exterior, muy débil, y el borde de la Luna.</p><p>Todos los discos de fase se han recortado igual, centrados en el Sol, y pintados con el mismo color para que la serie se lea de un vistazo.</p>",
-   "en": "<p>From the Cabrero viewpoint, between Fortanete and Villarroya de los Pinares (Teruel, Spain), with two instruments at the same spot. The Vaonis Vespera Pro photographed the Moon crossing the Sun roughly every 2 s, from first contact until sunset. During totality, between 18:30:30 and 18:32:30 UTC, its solar filter lets only noise through; then the crescent reappears on the other side and the Sun sets, still eclipsed, at about 18:51.</p><p>The corona (Fig. 1, and the 18:31 disc in the phase series) comes from the other camera: a handheld Fuji X-T5 at 300 mm focal length. It is 99 frames at different exposures over 25 s, merged into a single high-dynamic-range image with CabraEclipse, so that the faint outer corona and the edge of the Moon show at the same time.</p><p>All the phase discs are cut the same way, centred on the Sun, and painted in the same colour so the series reads at a glance.</p>"
+   "es": "<p>Desde el mirador del Cabrero, entre Fortanete y Villarroya de los Pinares (Teruel), con dos equipos en el mismo sitio. La Vaonis Vespera Pro fotografió el paso de la Luna por delante del Sol cada 2 s aproximadamente, del primer contacto a la puesta. En torno a la totalidad, entre las 18:30:42 y las 18:32:26 UTC, su filtro solar solo deja pasar ruido; después el creciente reaparece por el otro lado y el Sol se pone, todavía eclipsado, hacia las 18:51.</p><p>La corona (Fig. 1 y el disco de las 18:31 en la serie de fases) es de la otra cámara: una Fuji X-T5 a pulso, a 300 mm de focal. Son 99 tomas de exposiciones distintas en 25 s, combinadas en una sola imagen de alto rango dinámico con CabraEclipse, para que se vean a la vez la corona exterior, muy débil, y el borde de la Luna.</p><p>Todos los discos de fase se han recortado igual, centrados en el Sol, y pintados con el mismo color para que la serie se lea de un vistazo.</p>",
+   "en": "<p>From the Cabrero viewpoint, between Fortanete and Villarroya de los Pinares (Teruel, Spain), with two instruments at the same spot. The Vaonis Vespera Pro photographed the Moon crossing the Sun roughly every 2 s, from first contact until sunset. Around totality, between 18:30:42 and 18:32:26 UTC, its solar filter lets only noise through; then the crescent reappears on the other side and the Sun sets, still eclipsed, at about 18:51.</p><p>The corona (Fig. 1, and the 18:31 disc in the phase series) comes from the other camera: a handheld Fuji X-T5 at 300 mm focal length. It is 99 frames at different exposures over 25 s, merged into a single high-dynamic-range image with CabraEclipse, so that the faint outer corona and the edge of the Moon show at the same time.</p><p>All the phase discs are cut the same way, centred on the Sun, and painted in the same colour so the series reads at a glance.</p>"
   },
   "story": {
    "source": "propuestas-estetica/d4-investigacion/RELATOS.md (12-11-2026, decisiones R1-R5)",
    "es": [
-    "El 12 de agosto de 2026, al atardecer, la sombra de la Luna cruzó la península de oeste a este [1]: fue el primer eclipse total visible desde la península Ibérica en más de un siglo [2]. Para Fortanete y Villarroya de los Pinares, entre los que está el mirador del Cabrero [7], el IGN calculó la totalidad entre las 20:30:31 y las 20:32:11 hora peninsular, 1 min 40 s, con el Sol a 5° sobre el horizonte [1]. El ciclo solar ya había pasado su máximo: la media suavizada de manchas tocó techo en octubre de 2024, con 160,9, y la media de agosto de 2026 fue 76,0, aún provisional [3]. Predictive Science publicó una predicción de la corona [4] con un modelo que asimila casi en tiempo real el campo magnético solar, ya contrastado en el eclipse de 2024 [5]. Según la prensa, el modelo del Raman Research Institute acertó las grandes serpentinas y falló una más fina, cerca del polo sur [6]. Aún no hay un estudio revisado [4].",
-    "Mi Vespera solo registró ruido entre las 18:30:30 y las 18:32:30 UTC [7]."
+    "El 12 de agosto de 2026, al atardecer, la sombra de la Luna cruzó la península de oeste a este [1]: fue el primer eclipse total visible desde la península Ibérica en más de un siglo [2]. Para Fortanete y Villarroya de los Pinares, entre los que está el mirador del Cabrero [7], el IGN calculó la totalidad entre las 20:30:38 y las 20:32:18 hora peninsular, 1 min 40 s, con el Sol a 5° sobre el horizonte [1]. El ciclo solar ya había pasado su máximo: la media suavizada de manchas tocó techo en octubre de 2024, con 160,9, y la media de agosto de 2026 fue 76,0, aún provisional [3]. Predictive Science publicó una predicción de la corona [4] con un modelo que asimila casi en tiempo real el campo magnético solar, ya contrastado en el eclipse de 2024 [5]. Según la prensa, el modelo del Raman Research Institute acertó las grandes serpentinas y falló una más fina, cerca del polo sur [6]. Aún no hay un estudio revisado [4]."
    ],
    "en": [
-    "On 12 August 2026, at dusk, the Moon's shadow crossed the peninsula from west to east [1]: it was the first total eclipse visible from the Iberian Peninsula in more than a century [2]. For Fortanete and Villarroya de los Pinares, between which lies the Cabrero viewpoint [7], the IGN calculated totality between 20:30:31 and 20:32:11 peninsular time, 1 min 40 s, with the Sun 5° above the horizon [1]. The solar cycle had already passed its maximum: the smoothed sunspot average peaked in October 2024, at 160.9, and the August 2026 average was 76.0, still provisional [3]. Predictive Science published a prediction of the corona [4] with a model that assimilates the solar magnetic field in near real time, already tested at the 2024 eclipse [5]. According to the press, the Raman Research Institute's model got the large streamers right and missed a finer one, near the south pole [6]. There is no peer-reviewed study yet [4].",
-    "My Vespera recorded only noise between 18:30:30 and 18:32:30 UTC [7]."
+    "On 12 August 2026, at dusk, the Moon's shadow crossed the peninsula from west to east [1]: it was the first total eclipse visible from the Iberian Peninsula in more than a century [2]. For Fortanete and Villarroya de los Pinares, between which lies the Cabrero viewpoint [7], the IGN calculated totality between 20:30:38 and 20:32:18 peninsular time, 1 min 40 s, with the Sun 5° above the horizon [1]. The solar cycle had already passed its maximum: the smoothed sunspot average peaked in October 2024, at 160.9, and the August 2026 average was 76.0, still provisional [3]. Predictive Science published a prediction of the corona [4] with a model that assimilates the solar magnetic field in near real time, already tested at the 2024 eclipse [5]. According to the press, the Raman Research Institute's model got the large streamers right and missed a finer one, near the south pole [6]. There is no peer-reviewed study yet [4]."
    ],
    "refs": [
     {
@@ -3090,19 +3088,6 @@
      "n": 7,
      "own": true,
      "status": "datos propios"
-    },
-    {
-     "n": 8,
-     "text": {
-      "es": "IGN. «Curiosidades y eclipses futuros».",
-      "en": "IGN. «Curiosidades y eclipses futuros» (Curiosities and future eclipses)."
-     },
-     "url": "https://eclipses.ign.es/curiosidades-y-eclipses-futuros.html",
-     "status": "nota de prensa",
-     "status_note": {
-      "es": "institucional",
-      "en": "institutional"
-     }
     }
    ]
   },

@@ -36,11 +36,10 @@ for (const u of PAG) for (const movil of [false, true]) {
     const [clase, href, uno] = await p.ev(`(()=>{const f=document.querySelectorAll('.fi')[${i}],a=f.querySelectorAll('a');return [f.dataset.fi,a[0].href,a.length===1&&!a[0].querySelector('button,input,a')&&!!a[0].textContent.trim()]})()`);
     const r = [];
     for (const [s, x, y] of [['.fi-v', .5, .3], ['.fi-v', .1, .8], ['.fi-d', .3, .5], ['.fi-t', .9, .5], ['.fi-top', .5, .5]]) { await toca(p, await punto(p, i, s, x, y)); r.push(await nav(p) === href); }
-    const antes = await estado(p, i), q = [];
-    for (const [s, x, y] of [['.fi-mando', .8, .5], ['.fi-mando', .004, .5], ['.fi-mando', .3, .04], ['.fi-mando', .12, .9]]) { await toca(p, await punto(p, i, s, x, y)); q.push(await nav(p) === ''); }
-    const des = await estado(p, i);
+    const antes = await estado(p, i), q = [], pasa = [];      // where it starts depends on the hour and the night: any tap that moves it will do
+    for (const [s, x, y] of [['.fi-mando', .8, .5], ['.fi-mando', .004, .5], ['.fi-mando', .3, .04], ['.fi-mando', .12, .9]]) { await toca(p, await punto(p, i, s, x, y)); q.push(await nav(p) === ''); pasa.push(await estado(p, i)); }
     ok(uno && r.every(Boolean), `${clase}: un solo enlace y la ficha navega (${r.filter(Boolean).length}/5)`);
-    ok(q.every(Boolean) && (clase === 'paleta' || antes !== des), `${clase}: el mando no navega (${q.filter(Boolean).length}/4) y se mueve (${antes} -> ${des})`);
+    ok(q.every(Boolean) && (clase === 'paleta' || pasa.some(v => v !== antes)), `${clase}: el mando no navega (${q.filter(Boolean).length}/4) y se mueve (${antes} -> ${pasa.join(', ')})`);
     if (movil) { const h = await p.ev(`Math.min(...[...document.querySelectorAll('.fi')[${i}].querySelectorAll('.fi-r,.fi-b')].map(e=>e.getBoundingClientRect().height))`); ok(h >= 44, `${clase}: mando de ${h} px`); continue; }
     const a = await punto(p, i, '.fi-v', .3, .5); await raton(p, a, [a[0] + 90, a[1] + 4]); ok(await nav(p) === '', `${clase}: arrastrar sobre la imagen no navega`);
     await p.ev(`document.querySelectorAll('.fi')[${i}].querySelector('.fi-a').focus()`);
@@ -65,6 +64,11 @@ for (const u of PAG) for (const movil of [false, true]) {
 for (const u of PAG) {
   console.log(`\n2 · huérfanas · ${u}`);
   const p = await b.pagina(); await p.ir(u, 1500);
+  for (const w of [1440, 1920, 3414]) {      // the sliders of a row share one line: a note of two lines pushes its slider up
+    await p.S('Emulation.setDeviceMetricsOverride', { width: w, height: 900, deviceScaleFactor: 1, mobile: false }); await sleep(120);
+    const filas = await p.ev(`(()=>{const F={};for(const f of document.querySelectorAll('.fichas-r > .fi')){const m=f.querySelector('.fi-r');if(!m)continue;const k=Math.round(f.getBoundingClientRect().top+scrollY);(F[k]=F[k]||[]).push(Math.round(m.getBoundingClientRect().bottom+scrollY))}return Object.values(F)})()`);
+    ok(filas.some(f => f.length > 1) && filas.every(f => Math.max(...f) - Math.min(...f) < 2), `${w}: los mandos de cada fila, a la misma altura (${filas.map(f => f.join(' ')).join(' · ')})`);
+  }
   for (const n of [5, 6, 7, 8]) {
     await p.ev(`(()=>{const g=document.querySelector('.fichas-r'),f=[...g.children];while(g.children.length>${n})g.lastElementChild.remove();while(g.children.length<${n})g.append(f[g.children.length%f.length].cloneNode(true))})()`);
     const malos = []; let cols = '';

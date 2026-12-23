@@ -30,7 +30,7 @@ Las rutas `nerpio:…` cuelgan de la carpeta de originales escrita en `tools/atl
 - **CabraSpace Web**: el «antes» es el máster lineal visto con AutoSTF; el «después», gradiente ABE, neutralizar fondo y AutoGHS, pulsados en la página.
 - **Astro Forecast**: `ahora.json` y `noche.json`. Techos caducados a los 75 minutos y previsión a las 12 horas: «sin dato».
 - **AutoGHS**: máster lineal reducido, guardado en asinh a 8 bits, con el fondo de los tres canales igualado. Lo estira `autoghs.js`, pasada a pasada.
-- **Contaminación lumínica**: estrellas del Bright Star Catalogue hasta V 5,8. Límite por clase de Bortle: el centro del intervalo de cada una (`BORTLE` en `fichas.py`).
+- **Contaminación lumínica**: estrellas del Bright Star Catalogue hasta V 5,8. Límite por clase de Bortle: el centro del intervalo de cada una y, en la 9, su tope (`BORTLE` en `fichas.py`, con sus fuentes). Se lee al pasar por el mando.
 - **PixelMath-teca**: las fórmulas se comprueban contra `pixelmath.html` al generar; si alguna cambia, `build_atlas.py` se para y lo dice.
 
 ## Añadir una herramienta
