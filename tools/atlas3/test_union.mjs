@@ -17,23 +17,12 @@ const SPY = `addEventListener('pagereveal',e=>{window.__r={vt:!!e.viewTransition
 
 const chrome = await launch();
 try {
-  // 1. the veil of the engraving has the colour of the sheet in every mode (inside the frame of a plate the tokens are those of charcoal)
-  for (const page of ['cielo-m82.html', 'index.html']) {
-    const t = await chrome.tab();
-    await t.go(BASE + page);
-    for (const mode of ['papel', '', 'night-vision']) {
-      const [veil, sheet] = await t.ev(`(()=>{document.body.classList.remove('papel','night-vision');${mode ? `document.body.classList.add('${mode}');` : ''}
-        const c=e=>getComputedStyle(e).getPropertyValue('--bg').trim(),d=document.createElement('i');d.style.color=c(document.body);document.body.append(d);
-        const r=[getComputedStyle(document.querySelector('.grab-velo')).backgroundColor,getComputedStyle(d).color];d.remove();return r})()`);
-      check(`veil · ${page} · ${mode || 'carbon'}`, veil === sheet, `${veil} on ${sheet}`);
-    }
-    await t.close();
-  }
-
-  // 2. from the list to a plate: the photo is paired with its card only if it can already be seen
-  for (const [page, paired] of [['cielo-m82.html', false], ['cielo-pk164.html', false], ['transito-tres2b-2026-09-06.html', true]]) {
+  // 1. from the list to a plate: the photo is paired with its card only if it can already be seen
+  // (the flight is on no published plate: its sample takes the place of the plate in the list)
+  for (const [page, paired, instead] of [['cielo-m82.html', true], ['cielo-pk164.html', true], ['borrador-m82-vuelo.html', false, 'cielo-m82.html'], ['transito-tres2b-2026-09-06.html', true]]) {
     const t = await chrome.tab({ init: SPY });
     await t.go(BASE + 'observaciones.html');
+    if (instead) await t.ev(`document.querySelectorAll('a[data-vt][href="${instead}"]').forEach(a=>{a.href='${page}'})`);
     const sel = `a[data-vt][href="${page}"]`;
     await t.ev(`document.querySelector('${sel}').scrollIntoView({block:'center',behavior:'instant'})`);
     await sleep(500);
@@ -44,7 +33,7 @@ try {
     await t.close();
   }
 
-  // 3. back to the eclipse, in totality: the corona stays tied to the window
+  // 2. back to the eclipse, in totality: the corona stays tied to the window
   {
     const t = await chrome.tab({ init: SPY });
     await t.go(BASE + 'eclipse-2026.html');
@@ -60,7 +49,7 @@ try {
     await t.close();
   }
 
-  // 4. Escape closes only what is on top
+  // 3. Escape closes only what is on top
   {
     const t = await chrome.tab({ w: 900 });
     await t.go(BASE + 'transito-tres2b-2026-09-06.html');

@@ -557,8 +557,8 @@ a.bit-f:focus-visible .bit-a { transform: translateX(4px); }
 .det > .panel:first-child { grid-column: 1; position: relative; top: auto; }
 /* sin texto pero con referencias (modo «relato»: el texto va arriba, junto a la foto): referencias a la izquierda, ficha a la derecha */
 @media (min-width: 1081px) {
-  .det > .panel:first-child:not(:last-child) { grid-column: 2; position: sticky; top: 28px; }
-  .det > .panel:first-child ~ .refs { grid-row: 1 / span 2; }
+  .det > .panel:first-child:where(:not(:last-child)) { grid-column: 2; position: sticky; top: 28px; }
+  .det > :where(.panel:first-child) ~ .refs { grid-row: 1 / span 2; }
 }
 .det .col > :first-child { margin-top: 0; }
 .det .prosa { max-width: 32em; }                  /* ~65 caracteres por linea (medido: 72-75 a todo el ancho de la columna) */

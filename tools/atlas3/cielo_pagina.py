@@ -1,9 +1,8 @@
 """
-The four ways a deep-sky plate can open (Atlas III, proposals 1, 2, 5 and 6), and the strip of the home page.
+The three ways a deep-sky plate can open (Atlas III, proposals 2, 5 and 6).
 
-    grabado  the photo arrives as an engraving; the cursor or the finger uncovers it, and what is uncovered stays uncovered
+    relato   the photo stays put and the story goes by beside it, one step at a time (the one Nino prefers)
     vuelo    from the naked-eye sky down to the photo, in its real place, size and rotation
-    relato   the photo stays put and the story goes by beside it, one step at a time
     hoja     from 1900 px up, the sheet unfolds: photo, story, notes and ficha on the first screen
 
 obs/observaciones.json chooses with "modo". Nothing here knows any object: everything comes from its entry and its files.
@@ -18,7 +17,7 @@ import os
 import re
 import sys
 
-MODOS = ("grabado", "vuelo", "relato", "hoja")
+MODOS = ("relato", "vuelo", "hoja")
 BASE = "atlas/cielo-base.json"
 INVITE = re.compile(r"\s*(Pulsa para ver el campo completo|Click (?:to see|for) the full field)\.?\s*$", re.I)      # = lupa.js
 
@@ -39,8 +38,6 @@ def falta(b, o, modo):
     if o.get("kind") != "deep-sky" or not o.get("media") or o["media"][0].get("type") != "image":
         return "solo para láminas de cielo profundo con una foto delante"
     m = o["media"][0]
-    if modo == "grabado":
-        return "" if _file(b, o.get("grabado")) else "falta el grabado"
     if modo == "vuelo":
         if not _file(b, o.get("cielo")) or not _file(b, BASE):
             return f"falta cielo.json o {BASE}"
@@ -111,33 +108,12 @@ def _lupa(b, m, vista=""):
     return f' href="{m.get("full", m["src"])}" target="_blank" rel="noopener"{a}' + (f' data-vista="{vista}"' if vista else "")
 
 
-# Runs while the page is being read, right inside its figure: the photo is covered before the first paint, and only if there is JavaScript.
-VELA = ("<script>(function(f){var v='';try{v=localStorage.getItem('cabra:desvelado:'+f.dataset.slug)}catch(e){}"
-        "f.classList.add(v==='1'?'is-visto':'is-velo')})(document.currentScript.parentNode)</script>")
-
-
-def grabado_fig(b, o, lang, cls, link, tail, lazy=False):
-    """Engraving over photo. The same piece on the plate and on the home page; both share the memory (data-slug)."""
-    T, m = b.T, o["media"][0]
-    img = (f'<img src="{m["src"]}" alt="{_alt(b, m, o, lang)}"{b.wh(b.img_size(m["src"]))} draggable="false"'
-           f'{" loading=" + chr(34) + "lazy" + chr(34) if lazy else " fetchpriority=" + chr(34) + "high" + chr(34)}>')
-    return (f'<figure class="grab-f {cls}" data-slug="{o["slug"]}" data-grabado="{o["grabado"]}">{VELA}\n'
-            f'      <a class="lam-marco" draggable="false"{link}><span class="grab-caja">{img}<span class="grab-velo" aria-hidden="true"></span></span></a>\n'
-            f'      <div class="grab-m"><span class="grab-ayuda fell">{T("Pasa el cursor o el dedo: la foto está debajo.", "Move the cursor or a finger over it: the photo is underneath.")(lang)}</span>'
-            f'<button type="button" class="btn-linea grab-abre">{T("Revelar la foto", "Reveal the photo")(lang)}</button>'
-            f'<button type="button" class="grab-cierra">{T("Volver a ver el grabado", "See the engraving again")(lang)}</button></div>\n'
-            f'      {tail}\n    </figure>')
-
-
 def entrada(b, o, lang, modo, links=()):
     """The main figure of the plate for its mode (it takes the place of plate_figures()'s)."""
     T, esc, m = b.T, b.esc, o["media"][0]
     vt = f' data-vt="{o["slug"]}"'
     cap = (m.get("caption") or {}).get(lang) or ""
     full = m.get("full") or m["src"]
-    if modo == "grabado":
-        fig = grabado_fig(b, o, lang, "lam-natural lam-natural--foto", _lupa(b, m), _pie(b, cap))
-        return fig.replace("<figure ", f"<figure{vt} ", 1)
     if modo == "hoja":
         # below 1900 px the plate of always (the crop); from there on, the whole field, edge to edge
         return (f'<figure class="lam-natural lam-natural--foto"{vt}>\n'
@@ -191,28 +167,3 @@ def _marca(k, w, h):
             tips.append(f'<path class="punta" d="M{wing(.5)}L{n(x)} {n(y)}L{wing(-.5)}"></path>')
         return f'<path d="M{"L".join(f"{n(x)} {n(y)}" for x, y in pts)}"></path>' + "".join(tips)
     raise ValueError(f"marca de tipo desconocido: {t}")
-
-
-# ---------------------------------------------------------------- home page
-def franja_de(b, obs):
-    """The newest plate with an engraving (obs comes newest first), or None."""
-    return next((o for o in obs if o.get("grabado") and not falta(b, o, "grabado")), None)
-
-
-def franja(b, obs, lang):
-    """The strip under the chart of Capricornus: that plate, covered by its engraving. Empty if no plate has one."""
-    o = franja_de(b, obs)
-    if not o:
-        return ""
-    T, href = b.T, b.fname(b.obs_page(o), lang)
-    fig = grabado_fig(b, o, lang, "franja-f", f' href="{href}"', "", lazy=True)
-    lam = T(f"Lám. {o['_lam']}", f"Pl. {o['_lam']}")(lang)
-    return (f'<section class="franja" aria-labelledby="t-franja">\n  {fig}\n  <div class="franja-tx">\n'
-            f'    <span class="caps">{T("Del buril a la placa", "From burin to plate")(lang)} · {lam}</span>\n'
-            f'    <h2 class="tit-2" id="t-franja">{b.title_h1(o, lang)}</h2>\n'
-            f'    <p>{T("El grabado está hecho a partir de la propia foto. Descúbrela.", "The engraving is made from the photo itself. Uncover it.")(lang)}</p>\n'
-            f'    <a class="lnk" href="{href}">{T("Abrir la lámina", "Open the plate")(lang)}{b.ARROW}</a>\n  </div>\n</section>\n{b.FILETE}\n')
-
-
-def franja_recursos(b, obs):
-    return piezas(b, ("cielo-grabado", True, True)) if franja_de(b, obs) else ("", "")

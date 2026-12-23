@@ -29,6 +29,7 @@ import dso_cielo as C  # noqa: E402
 import dso_fotos as F  # noqa: E402
 import dso_modos as M  # noqa: E402
 import preparar_dso  # noqa: E402
+from atlas3 import cielo_pagina  # noqa: E402
 import publish_from_inbox as P  # noqa: E402
 
 OBS = json.load(open(os.path.join(ROOT, "obs", "observaciones.json"), encoding="utf-8"))
@@ -77,18 +78,25 @@ class Pasos(unittest.TestCase):
         self.assertEqual(M.errores_pasos(o, borrador=True), [])
 
 
-class Recomendar(unittest.TestCase):
-    def rec(self, usados, posibles=M.MODOS):
-        return M.recomendar("x", [{"slug": f"s{i}", "kind": "deep-sky", "modo": m} for i, m in enumerate(usados)], posibles)
+class Norma(unittest.TestCase):
+    """What Nino decided on 23-XII-2026 (CLAUDE.md, «Láminas de cielo profundo»)."""
 
-    def test_no_repite_la_anterior_y_va_a_la_menos_usada(self):
-        self.assertEqual(self.rec(["grabado", "vuelo"]), "relato")
-        self.assertEqual(self.rec(["vuelo", "relato", "hoja"]), "grabado")
-        self.assertEqual(self.rec(["grabado", "vuelo", "relato", "hoja"]), "grabado")
-        self.assertEqual(self.rec(["vuelo", "relato", "hoja", "grabado", "vuelo", "relato", "hoja"], ("hoja", "vuelo")), "vuelo")
-        self.assertEqual(self.rec(["relato", "relato", "hoja", "hoja", "vuelo", "vuelo", "grabado"]), "relato")   # least used, but the last one
-        self.assertEqual(self.rec(["hoja"], ("hoja",)), "hoja")
-        self.assertIsNone(self.rec(["hoja"], ()))
+    def test_tres_maneras_y_ningun_grabado(self):
+        self.assertEqual(M.MODOS, ("relato", "vuelo", "hoja"))
+        self.assertEqual(cielo_pagina.MODOS, M.MODOS)
+        for o in OBS:
+            if o["kind"] == "deep-sky":
+                self.assertIn(o.get("modo"), M.MODOS, o["slug"])
+            self.assertNotIn("grabado", json.dumps([o.get("files"), list(o), list(o.get("ajustes") or {})]), o["slug"])
+
+    def test_se_recomienda_el_relato_y_nunca_otro_en_su_lugar(self):
+        find = lambda v: os.path.join(ROOT, v)
+        texto, posibles, rec = M.pregunta(M82, OBS, find)
+        self.assertEqual((posibles, rec), (["relato", "vuelo", "hoja"], "relato"))
+        self.assertIn("Recomendada: relato.", texto)
+        texto, posibles, rec = M.pregunta(dict(M82, pasos=M.proponer_pasos(M82["story"])), OBS, find)      # no titles yet
+        self.assertEqual((posibles, rec), (["vuelo", "hoja"], None))
+        self.assertIn("en cuanto tenga lo que le falta", texto)
 
 
 class Astrometria(unittest.TestCase):
@@ -193,7 +201,7 @@ class Publicador(unittest.TestCase):
         with open(os.path.join(self.tmp, "obs", "observaciones.json"), "w", encoding="utf-8", newline="\n") as f:
             f.write(P.dump(self.obs))
 
-    def paquete(self, slug="m82", de="m82", quitar=("modo", "grabado", "cielo", "pasos", "ajustes"), **extra):
+    def paquete(self, slug="m82", de="m82", quitar=("modo", "cielo", "pasos", "ajustes"), **extra):
         """A raw package, as a program would leave it: photos and texts, nothing derived."""
         d = os.path.join(self.tmp, "inbox", slug)
         os.makedirs(d)
@@ -233,8 +241,9 @@ class Publicador(unittest.TestCase):
                 antes = self.leer("obs", "observaciones.json")
                 code, out = self.publicar(tty=tty)
                 self.assertEqual(code, P.PREGUNTAR)
-                self.assertIn("PREGUNTAR A NINO: ¿De cuál de las 4 maneras", out)
-                for t in ("1 · grabado", "2 · vuelo", "5 · relato", "6 · hoja", "falta la solución astrométrica", "Recomendada para alternar: hoja"):
+                self.assertIn("PREGUNTAR A NINO: ¿De cuál de las 3 maneras", out)
+                for t in ("1 · relato", "2 · vuelo", "3 · hoja", "falta el título", "falta la solución astrométrica", "Recomendada: relato, en cuanto",
+                          "muestras_dso.py inbox/ngc1"):
                     self.assertIn(t, out)
                 self.assertTrue(os.path.isdir(d))
                 self.assertFalse(os.path.exists(os.path.join(self.tmp, "inbox", "_rechazados")))
@@ -249,12 +258,26 @@ class Publicador(unittest.TestCase):
 
     def test_en_la_terminal_se_elige(self):
         self.paquete("ngc1")
-        code, out = self.publicar(tty=True, respuestas=["vuelo", "1"])          # «vuelo» is not possible: asked again
+        code, out = self.publicar(tty=True, respuestas=["vuelo", "", "3"])      # «vuelo» is not possible, and Enter chooses nothing: asked again
         self.assertEqual(code, 0, out)
+        self.assertEqual(out.count("Ese no vale."), 2)
         o = self.data["ngc1"]
-        self.assertEqual((o["modo"], o["grabado"], o["media"][0]["full"]), ("grabado", "obs/ngc1/grabado.webp", "obs/ngc1/full.jpg"))
-        self.assertTrue(os.path.isfile(os.path.join(self.tmp, "obs", "ngc1", "grabado.webp")))
+        self.assertEqual((o["modo"], o["media"][0]["full"]), ("hoja", "obs/ngc1/full.jpg"))
+        self.assertTrue(os.path.isfile(os.path.join(self.tmp, "obs", "ngc1", "full.jpg")))
         self.assertNotIn("cielo", o)
+
+    def test_intro_es_el_relato_si_esta_listo(self):
+        self.paquete("ngc1", pasos=copy.deepcopy(M82["pasos"]))
+        code, out = self.publicar(tty=True, respuestas=[""])
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.data["ngc1"]["modo"], "relato")
+
+    def test_el_grabado_ya_no_entra(self):
+        for extra in ({"modo": "grabado"}, {"modo": "hoja", "grabado": "crop.jpg"}):
+            with self.subTest(extra=extra):
+                self.paquete("ngc1", **extra)
+                self.assertEqual(self.publicar()[0], 1)
+                self.assertNotIn("ngc1", self.data)
 
     def test_modo_que_no_admite_espera(self):
         d = self.paquete("ngc1", modo="vuelo")
@@ -269,13 +292,13 @@ class Publicador(unittest.TestCase):
 
     def test_reemplazar_con_la_misma_foto_conserva_lo_derivado(self):
         d = self.paquete(_publicador={"reemplazar": True}, subtitle={"es": "nuevo", "en": "new"})
-        nombres = ("grabado.webp", "cielo.json", "original.jpg", "crop-800.jpg")
+        nombres = ("cielo.json", "original.jpg", "crop-800.jpg")
         antes = {n: self.leer("obs", "m82", n) for n in nombres}
         code, out = self.publicar()
         self.assertEqual(code, 0, out)
         self.assertFalse(os.path.isdir(d))
         o, viejo = self.data["m82"], M82
-        for k in ("modo", "grabado", "cielo", "pasos", "ajustes", "media"):
+        for k in ("modo", "cielo", "pasos", "ajustes", "media"):
             self.assertEqual(o.get(k), viejo[k], k)
         self.assertEqual(o["subtitle"]["es"], "nuevo")
         self.assertEqual({n: self.leer("obs", "m82", n) for n in nombres}, antes)
@@ -287,26 +310,15 @@ class Publicador(unittest.TestCase):
             im = Image.open(os.path.join(d, n))
             im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             im.save(os.path.join(d, n), quality=90)
-        viejo = self.leer("obs", "m82", "grabado.webp")
         code, out = self.publicar()
         self.assertEqual(code, 0, out)
         o = self.data["m82"]
-        self.assertEqual(o["modo"], "grabado")
-        self.assertNotEqual(self.leer("obs", "m82", "grabado.webp"), viejo)
+        self.assertEqual(o["modo"], "relato")
         self.assertNotIn("cielo", o)                         # the old solution is not true of this photo
         self.assertFalse(os.path.exists(os.path.join(self.tmp, "obs", "m82", "cielo.json")))
         self.assertNotIn("orig", o["media"][0])
-        self.assertNotIn("ajustes", o)                       # neither the crop nor the centre and angle of the old engraving
+        self.assertNotIn("ajustes", o)                       # the framing of the old one
         self.assertIn("revisa que el foco", out)
-
-
-    def test_otra_foto_con_el_mismo_encuadre_conserva_los_ajustes(self):
-        d = self.paquete(_publicador={"reemplazar": True})
-        with Image.open(os.path.join(d, "crop.jpg")) as im:
-            im = im.point(lambda v: int(255 * (v / 255) ** .8))
-        im.save(os.path.join(d, "crop.jpg"), quality=90)
-        self.assertEqual(self.publicar()[0], 0)
-        self.assertEqual(self.data["m82"]["ajustes"]["grabado"], M82["ajustes"]["grabado"])
 
     def test_lote_mixto_y_transito(self):
         """A plate waits and a transit goes on: published as always, and the exit code still asks."""
@@ -344,7 +356,7 @@ class Publicador(unittest.TestCase):
     def test_pasos_que_no_son_el_relato_esperan(self):
         pasos = copy.deepcopy(M82["pasos"])
         pasos[0]["es"]["p"] += " Sobra."
-        self.paquete("ngc1", modo="grabado", pasos=pasos)
+        self.paquete("ngc1", modo="hoja", pasos=pasos)
         code, out = self.publicar()
         self.assertEqual(code, P.PREGUNTAR)
         self.assertIn("no son el relato", out)
@@ -370,6 +382,34 @@ class Publicador(unittest.TestCase):
             self.solver.side_effect = C.SinRed("503")
             self.assertIn("cielo", preparar_dso.preparar(ob, partes=("cielo",), log=lambda *_: None))
             self.assertEqual((os.path.isfile(os.path.join(carpeta, "cielo.json")), "cielo" in ob.o), (queda, queda))
+
+
+class Muestras(unittest.TestCase):
+    def test_un_paquete_del_buzon_se_ve_en_las_tres_maneras(self):
+        """What Nino needs to choose: the pages of an object that is not published yet, with its own photos."""
+        from atlas3 import muestras_dso as S
+        d = tempfile.mkdtemp(prefix="buzon-", dir=os.path.join(ROOT, "obs"))              # inside the site: the pages link to it
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
+        o = copy.deepcopy(M82)
+        o["slug"] = "ngc1"
+        for q in [o] + o["media"]:
+            for k in ("thumb", "og", "cielo", "src", "full", "orig"):
+                if q.get(k):
+                    shutil.copy2(os.path.join(ROOT, q[k]), d)
+                    q[k] = os.path.basename(q[k])
+        with open(os.path.join(d, "ficha.json"), "w", encoding="utf-8") as f:
+            json.dump(o, f)
+        pages = {}
+        with mock.patch.object(S.b, "write", pages.__setitem__), contextlib.redirect_stdout(io.StringIO()):
+            S.main([d])
+        self.assertEqual(sorted(pages), ["borrador-ngc1-hoja.html", "borrador-ngc1-relato.html", "borrador-ngc1-vuelo.html"])
+        rel = f"obs/{os.path.basename(d)}"
+        for name, html in pages.items():
+            self.assertIn(f'src="{rel}/', html, name)
+            self.assertIn("noindex", html, name)
+        self.assertIn(f'data-cielo="{rel}/cielo.json"', pages["borrador-ngc1-vuelo.html"])
+        with self.assertRaises(SystemExit):
+            S.main(["no-existe"])
 
 
 class Indice(unittest.TestCase):
@@ -406,16 +446,17 @@ MUTACIONES = [
     ("atlas3/dso_modos.py", ' or " ".join(fa) != a.strip() or " ".join(fb) != b.strip():', ":"),
     ("preparar_dso.py", "isinstance(ex, C.SinRed) and not ob.foto_nueva", "False"),
     ("preparar_dso.py", "and not ob.foto_nueva and", "and"),
-    ("publish_from_inbox.py", "(same_field if k == \"recorte\" else framing)", "k != \"recorte\""),
-    ("publish_from_inbox.py", "[0, 1]) > 0.97", "[0, 1]) > 1.97"),
+    ("publish_from_inbox.py", '            ficha["ajustes"] = old["ajustes"]', "            pass"),
+    ("publish_from_inbox.py", '    if ficha.get("grabado") is not None:', "    if False:"),
     ("publish_from_inbox.py", '"diff", "HEAD",', '"diff",'),
     ("publish_from_inbox.py", 'errors += dso_modos.errores_pasos(', "dso_modos.errores_pasos("),
     ("publish_from_inbox.py", "    except OSError as ex:\n        shutil.rmtree(aside", "    except KeyError as ex:\n        shutil.rmtree(aside"),
     ("atlas3/dso_cielo.py", "if not (0 <= x <= W and 0 <= y <= H):", "if False:"),
     ("preparar_dso.py", "    with Image.open(path) as im:\n        return im.convert(\"RGB\")", "    global im\n    im = Image.open(path)\n    return im"),
     ("atlas3/dso_modos.py", "        if a != b:", "        if len(a) > 2 * len(b):"),
-    ("atlas3/dso_modos.py", "cand.remove(ult[-1])", "pass"),
-    ("atlas3/dso_modos.py", "ult.count(m), -hace(m)", "-ult.count(m), -hace(m)"),
+    ("atlas3/dso_modos.py", "PREFERIDO if PREFERIDO in posibles else None", "posibles[0] if posibles else None"),
+    ("atlas3/dso_modos.py", 'PREFERIDO = "relato"', 'PREFERIDO = "hoja"'),
+    ("atlas3/dso_modos.py", 'MODOS = ("relato", "vuelo", "hoja")', 'MODOS = ("relato", "vuelo", "hoja", "grabado")'),
     ("atlas3/dso_modos.py", 'if not hay(o.get("cielo")):', "if False:"),
     ("atlas3/dso_cielo.py", "sim &= np.sign(det2) == paridad", "pass"),
     ("atlas3/dso_cielo.py", 'or sol["casadas"] < 5 * azar', ""),

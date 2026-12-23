@@ -6,7 +6,7 @@ Un paquete es una carpeta  inbox/<slug>/  con:
                  con los ficheros nombrados sin ruta ("curva.png", no "obs/<slug>/curva.png").
                  Opcional: "_publicador": {"reemplazar": true} para sustituir una
                  observación que ya está en la web (sin eso, un slug repetido se rechaza).
-                 Cielo profundo: además "modo" (grabado, vuelo, relato u hoja), que elige Nino. Ver abajo.
+                 Cielo profundo: además "modo" (relato, vuelo u hoja), que elige Nino. Ver abajo.
   - los ficheros que nombra la ficha (imágenes, vídeo y, en un tránsito, curva.json: tools/atlas3/transitos.py).
 
 Uso, desde la raíz del repo:
@@ -19,7 +19,7 @@ Qué hace con cada paquete:
   - no válido  -> no toca la web; el paquete va a inbox/_rechazados/ con MOTIVO.txt
   - cielo profundo sin "modo", o con uno que no admite -> lo pregunta en la terminal; si no hay terminal, sale con código 3 y un
                    texto «PREGUNTAR A NINO: …». El paquete se queda en inbox/ (no es un rechazo) y los demás siguen su curso.
-Antes de preguntar prepara lo que falte (grabado, cielo, pasos) con tools/preparar_dso.py. Al reemplazar una lámina con la MISMA foto
+Antes de preguntar prepara lo que falte (cielo, pasos) con tools/preparar_dso.py. Al reemplazar una lámina con la MISMA foto
 se conservan sus derivados, sus pasos y su modo; si la foto cambia, se rehacen.
 Después ejecuta los tres comandos de siempre (build_atlas, sync_nav, seo_inject), comprueba que
 cada página nueva existe, y enseña qué ha cambiado. NUNCA sube solo: eso es --subir.
@@ -135,9 +135,10 @@ def validate(pkg_dir, ficha, known_slugs, published=()):
     e += transitos.errores_paquete(pkg_dir, ficha)
     if ficha.get("modo") is not None and (ficha.get("kind") != "deep-sky" or ficha["modo"] not in dso_modos.MODOS):
         e.append(f"'modo' es solo de cielo profundo y debe ser uno de {dso_modos.MODOS}")
-    for k in ("grabado", "cielo"):
-        if ficha.get(k) is not None and ficha[k] not in files:
-            e.append(f"'{k}' = {ficha[k]!r} no está en 'files'")
+    if ficha.get("cielo") is not None and ficha["cielo"] not in files:
+        e.append(f"'cielo' = {ficha['cielo']!r} no está en 'files'")
+    if ficha.get("grabado") is not None:
+        e.append("'grabado': los grabados hechos a partir de la foto se retiraron el 23-12-2026; quita el campo y su fichero")
     listed = set(files)
     extra = sorted(set(os.listdir(pkg_dir)) - listed - {"ficha.json"})
     if extra:
@@ -184,7 +185,7 @@ def to_site_paths(ficha):
     o = {k: v for k, v in ficha.items() if not k.startswith("_")}
     o["files"] = [f"{slug}/{n}" for n in ficha["files"]]
     web = lambda n: f"obs/{slug}/{n}"
-    for k in ("thumb", "og", "grabado", "cielo"):
+    for k in ("thumb", "og", "cielo"):
         if o.get(k):
             o[k] = web(o[k])
     o["media"] = [{k: web(v) if k in ("src", "poster", "full", "orig") and v else v for k, v in m.items()} for m in ficha["media"]]
@@ -207,20 +208,6 @@ def same_file(a, b):
     try:
         return filecmp.cmp(a, b, shallow=False)
     except OSError:
-        return False
-
-
-def same_framing(a, b):
-    """The same picture processed again, or another framing? Correlation of the two at 160 px: a reprocess gives > 0.99, a 40 px shift 0.90."""
-    try:
-        import numpy as np
-        from PIL import Image
-        v = []
-        for p in (a, b):
-            with Image.open(p) as im:
-                v.append((im.width / im.height, np.log(np.asarray(im.convert("L").resize((160, 120), Image.BOX), float) + 8).ravel()))
-        return abs(v[0][0] / v[1][0] - 1) < 0.01 and float(np.corrcoef(v[0][1], v[1][1])[0, 1]) > 0.97
-    except (ImportError, OSError):
         return False
 
 
@@ -247,17 +234,9 @@ def inherit(pkg, ficha, old):
         ficha["pasos"] = old["pasos"]
         if not same_photo:
             print(f"  AVISO {ficha['slug']}: la foto cambia; revisa que el foco y las marcas de los pasos sigan en su sitio")
-    if not ficha.get("ajustes") and old.get("ajustes"):
-        # centre, angle and radii of the engraving are those of the old framing
-        framing = same_photo or bool(was.get("src")) and same_framing(in_pkg(new.get("src") or ""), on_site(was["src"]))
-        ficha["ajustes"] = {k: v for k, v in old["ajustes"].items() if (same_field if k == "recorte" else framing)}
-        if not framing:
-            print(f"  AVISO {ficha['slug']}: cambia el encuadre; el grabado se hace con la trama por defecto, míralo")
-        if not ficha["ajustes"]:
-            del ficha["ajustes"]
-    if same_photo and old.get("grabado"):
-        take(ficha, "grabado", old["grabado"])
     if same_field:
+        if not ficha.get("ajustes") and old.get("ajustes"):
+            ficha["ajustes"] = old["ajustes"]           # the framing of the crop, in pixels of the original
         if old.get("cielo") and ficha.get("coords") == old.get("coords"):
             take(ficha, "cielo", old["cielo"])
         if was.get("orig"):
@@ -267,7 +246,7 @@ def inherit(pkg, ficha, old):
 
 def prepare(pkg, ficha):
     """Makes with preparar_dso.py the derived data the package still lacks. What cannot be made only closes its mode."""
-    parts = [p for p in ("grabado", "cielo", "pasos") if not ficha.get(p)]
+    parts = [p for p in ("cielo", "pasos") if not ficha.get(p)]
     if not parts:
         return
     print(f"{ficha['slug']}: preparo {', '.join(parts)}")
@@ -284,10 +263,10 @@ def ask_mode(ficha, texto, posibles, rec):
     if not posibles or not (sys.stdin and sys.stdin.isatty()):
         return None
     print("\n" + texto)
-    num = {"1": "grabado", "2": "vuelo", "5": "relato", "6": "hoja"}
+    num = {str(i): m for i, m in enumerate(dso_modos.MODOS, 1)}
     while True:
         try:
-            r = input(f"  Modo ({', '.join(posibles)}; Intro = {rec}): ").strip().lower()
+            r = input(f"  Modo ({', '.join(posibles)}{f'; Intro = {rec}' if rec else ''}): ").strip().lower()
         except EOFError:                            # NUL counts as a terminal on Windows, but nobody answers
             return None
         r = num.get(r, r) or rec
@@ -315,7 +294,8 @@ def settle_mode(pkg, ficha, data, check_only):
         texto = f"Pide el modo «{ficha['modo']}», pero {dso_modos.admite(ficha, find)[ficha['modo']]}.\n{texto}"
     r = None if check_only else ask_mode(ficha, texto, posibles, rec)
     if r is None:
-        return texto + (f"\n  Con su respuesta:  python tools/preparar_dso.py inbox/{ficha['slug']} --solo pasos --modo <modo>   y vuelve a publicar.")
+        return texto + (f"\n  Para que las vea:   python tools/atlas3/muestras_dso.py inbox/{ficha['slug']}   (escribe borrador-{ficha['slug']}-<modo>.html)"
+                        f"\n  Con su respuesta:  python tools/preparar_dso.py inbox/{ficha['slug']} --solo pasos --modo <modo>   y vuelve a publicar.")
     items = [(k, v) for k, v in ficha.items() if k != "modo"]
     ficha.clear()
     for k, v in items:

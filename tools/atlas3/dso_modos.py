@@ -1,5 +1,6 @@
 """
-The four ways a deep-sky plate can open («modo»), which ones an object admits, and which one is next.
+The three ways a deep-sky plate can open («modo»), which ones an object admits, and the question for Nino.
+«relato» is the one he prefers; he chooses for every object (23-XII-2026). The engraving made from the photo was withdrawn that day: it does not come back.
 
 Stdlib only: publish_from_inbox.py and check_relatos.py import it, and they must run without numpy.
 Paths: `find(name)` receives the value written in the entry (bare name in a package, 'obs/<slug>/x' on the site)
@@ -9,14 +10,13 @@ import json
 import os
 import re
 
-MODOS = ("grabado", "vuelo", "relato", "hoja")
+MODOS = ("relato", "vuelo", "hoja")
+PREFERIDO = "relato"
 QUE_ES = {
-    "grabado": "1 · grabado: recibe un grabado y al bajar se desvela la foto; una vez desvelada, se queda.",
+    "relato": "1 · relato: la foto se queda quieta y cada frase señala su sitio.",
     "vuelo": "2 · vuelo: empieza en el cielo a simple vista y se acerca hasta la foto.",
-    "relato": "5 · relato: la foto se queda quieta y cada frase señala su sitio.",
-    "hoja": "6 · hoja: en pantalla ancha la lámina se abre entera, con foto, relato y notas a la vez.",
+    "hoja": "3 · hoja: en pantalla ancha la lámina se abre entera, con foto, relato y notas a la vez.",
 }
-VENTANA = 8              # how many of the latest deep-sky plates count for the alternation
 MARCAS = {"circulo": ("cx", "cy", "r"), "elipse": ("cx", "cy", "rx", "ry", "ang"), "linea": ("puntos",)}
 
 # A sentence ends at . ! ? (or at the «[n].» of a call) and the next one starts with a capital or an opening sign.
@@ -123,7 +123,6 @@ def admite(o, find):
     m0 = next((m for m in o.get("media") or [] if isinstance(m, dict) and m.get("type") == "image"), {})
     story = o.get("story") or {}
     r = {}
-    r["grabado"] = None if hay(o.get("grabado")) else "falta el grabado (grabado.webp)"
     if not hay(o.get("cielo")):
         r["vuelo"] = "falta la solución astrométrica (cielo.json)"
     else:
@@ -134,28 +133,16 @@ def admite(o, find):
     return r
 
 
-def recomendar(slug, publicadas, posibles):
-    """Least used among the latest deep-sky plates, never the previous one if there is any other choice.
-    `publicadas` in publication order. Ties: the one not used for longest, then the order of MODOS."""
-    usados = [x.get("modo") for x in publicadas if x.get("kind") == "deep-sky" and x.get("slug") != slug and x.get("modo") in MODOS]
-    ult = usados[-VENTANA:]
-    cand = [m for m in MODOS if m in posibles]
-    if len(cand) > 1 and ult and ult[-1] in cand:
-        cand.remove(ult[-1])
-    hace = lambda m: next((i for i, x in enumerate(reversed(usados)) if x == m), len(usados) + 1)
-    return min(cand, key=lambda m: (ult.count(m), -hace(m), MODOS.index(m))) if cand else None
-
-
 def pregunta(o, publicadas, find):
-    """(text to show, admitted modes, recommended one)."""
+    """(text to show, admitted modes, the preferred one or None if the object does not admit it yet)."""
     adm = admite(o, find)
     posibles = [m for m in MODOS if adm[m] is None]
-    rec = recomendar(o.get("slug"), publicadas, posibles)
+    rec = PREFERIDO if PREFERIDO in posibles else None
     usados = [f"{x['slug']} = {x['modo']}" for x in publicadas if x.get("kind") == "deep-sky" and x.get("modo") in MODOS and x.get("slug") != o.get("slug")][-4:]
-    lines = [f"¿De cuál de las 4 maneras se sube «{(o.get('title') or {}).get('es') or o.get('slug')}»?"]
+    lines = [f"¿De cuál de las 3 maneras se sube «{(o.get('title') or {}).get('es') or o.get('slug')}»?"]
     for m in MODOS:
         lines.append("  " + QUE_ES[m] + ("" if adm[m] is None else f"\n      NO SE PUEDE TODAVÍA: {adm[m]}"))
     if usados:
         lines.append("  Las últimas: " + ", ".join(usados) + ".")
-    lines.append(f"  Recomendada para alternar: {rec}." if rec else "  Ahora mismo no admite ninguna.")
+    lines.append(f"  Recomendada: {PREFERIDO}." if rec else f"  Recomendada: {PREFERIDO}, en cuanto tenga lo que le falta. Ahora mismo admite: {', '.join(posibles) or 'ninguna'}.")
     return "\n".join(lines), posibles, rec

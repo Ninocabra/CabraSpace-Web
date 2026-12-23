@@ -329,9 +329,11 @@ def same_file(a, b):
 
 
 # ---------------------------------------------------------------- observations
-def load_obs():
+def load_obs(extra=()):
+    """extra: plates not published yet (the samples of a package, tools/atlas3/muestras_dso.py); each replaces the one with its slug."""
     p = os.path.join(ROOT, "obs", "observaciones.json")
     data = json.load(open(p, encoding="utf-8"))
+    data = [o for o in data if o["slug"] not in {e["slug"] for e in extra}] + list(extra)
     data.sort(key=lambda o: o.get("date_iso") or "", reverse=True)
     # plate numbers (Lám. I, II…) in chronological order, stable over time; _n is the same number, for the
     # previous / next links of each plate
@@ -590,7 +592,6 @@ def build_home(lang, obs):
   </figure>
 </section>
 {FILETE}
-{cielo_pagina.franja(ATLAS, obs, lang)}
 <section class="sec sec--1" aria-labelledby="t-herr">
   <div class="wrap">
     <div class="herr-zona herr-zona--fi">
@@ -669,9 +670,8 @@ def build_home(lang, obs):
     title = T("CabraSpace · Fotografía y medidas del cielo", "CabraSpace · Photographing and measuring the sky")(lang)
     desc = T("Astrofotografía de cielo profundo, tránsitos de exoplanetas y el eclipse de 2026 desde AstroCamp, y herramientas web gratuitas para procesar y planificar.",
              "Deep-sky astrophotography, exoplanet transits and the 2026 eclipse from AstroCamp, plus free web tools to process and plan.")(lang)
-    franja_head, franja_js = cielo_pagina.franja_recursos(ATLAS, obs)
     head, tag = pieza("herramientas")
-    return page(lang, "index.html", title, desc, body, extra_head=franja_head + head, extra_js=js + franja_js + tag, interior="a2", main_extra=" data-meridiano")
+    return page(lang, "index.html", title, desc, body, extra_head=head, extra_js=js + tag, interior="a2", main_extra=" data-meridiano")
 
 
 SERIE_TEXT = {  # paragraph of the featured series on Observations, by slug (from the page before F3)

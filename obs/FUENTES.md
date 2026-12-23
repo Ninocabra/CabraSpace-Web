@@ -9,7 +9,7 @@ la carpeta `obs/` de este repositorio.
 - Origen: `E:\ASTRO Sin Procesar\Observatorio Nerpio\Imagenes\M82\WBPP2\Images\M82_Final_4.tif` (5378x3440 RGB)
   -> `m82/full.jpg` (2400 px lado largo), `m82/crop.jpg` (1600x1200, centrado por blur+argmax, verificado visualmente), `m82/thumb.jpg` (800x600)
 - 22-XII-2026: rehechos con `tools/preparar_dso.py` desde el mismo TIFF, con el mismo encuadre y JPEG q94 4:4:4 (la versión anterior se partía en
-  bloques al aclarar las sombras), más `m82/original.jpg` a tamaño completo (JPEG q96), `grabado.webp` y `cielo.json` (Gaia DR3, archivo de la ESA).
+  bloques al aclarar las sombras), más `m82/original.jpg` a tamaño completo (JPEG q96) y `cielo.json` (Gaia DR3, archivo de la ESA).
 - Nombres de fichero de la carpeta `Images/` (Color_Nebulae.tif, HA_Nebulae.tif, OIII_Nebulae.tif, SII_Nebulae.tif, L_MAS.tif, O_Stars_.tif, RGB_stars_GHS.tif, RGB_stars_SST.tif, M82_Final_1..4.tif) -> campo `facts.filtros_paletas` en `observaciones.json`
 
 ## PK 164+31.1 (obs/pk164/)

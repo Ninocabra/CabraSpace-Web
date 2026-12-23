@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// prueba_cielo.mjs - the four entries of a deep-sky plate, used as a visitor would (Node >= 22, no dependencies, headless Chrome).
+// prueba_cielo.mjs - the three entries of a deep-sky plate, used as a visitor would (Node >= 22, no dependencies, headless Chrome).
 //
 //   python tools/atlas3/muestras_dso.py        (it needs the samples borrador-<slug>-<modo>.html)
 //   python -m http.server 8814                 (in another terminal, from the root of the repo)
@@ -54,61 +54,6 @@ async function open(w, h, touch) {
   };
   return p;
 }
-// alpha of the engraving at a point of the picture (0 = the photo shows, 255 = covered)
-const ALPHA = `(u,v)=>{const c=document.querySelector('.grab-caja canvas');return c?c.getContext('2d').getImageData(Math.floor(u*c.width),Math.floor(v*c.height),1,1).data[3]:-1}`;
-const BOX = `(()=>{const f=document.querySelector('.grab-f'),b=f.querySelector('.grab-caja').getBoundingClientRect();return{x:b.left,y:b.top,w:b.width,h:b.height,velo:f.classList.contains('is-velo'),mem:localStorage['cabra:desvelado:${SLUG}']||''}})()`;
-
-async function grabado() {
-  const p = await open(1440, 1000);
-  await p.go(page('grabado')); await p.ev('scrollTo(0,420)'); await sleep(300);
-  let b = await p.ev(BOX);
-  check('grabado: recibe tapado', b.velo && await p.ev(`(${ALPHA})(.3,.3)`) === 255, `velo ${b.velo}`);
-  for (let i = 0; i <= 20; i++) await p.mouse('mouseMoved', b.x + b.w * (.2 + .02 * i), b.y + b.h * .3);
-  await p.mouse('mouseMoved', 20, 20); await sleep(900);
-  const at = async () => [await p.ev(`(${ALPHA})(.3,.3)`), await p.ev(`(${ALPHA})(.5,.3)`), await p.ev(`(${ALPHA})(.4,.75)`)];
-  let a = await at();
-  check('grabado: el rastro sigue tras salir el cursor', a[0] === 0 && a[1] === 0 && a[2] === 255, `alfa en el rastro ${a[0]}, ${a[1]}; fuera ${a[2]}`);
-  await p.go(page('grabado')); a = await at();
-  check('grabado: el rastro sigue tras recargar', a[0] === 0 && a[1] === 0 && a[2] === 255, `alfa en el rastro ${a[0]}, ${a[1]}; fuera ${a[2]}`);
-  await p.ev('scrollTo(0,420)'); await sleep(300); b = await p.ev(BOX);
-  let rows = 0;
-  for (let v = .12; v < .95 && (await p.ev(BOX)).velo && (await p.ev(BOX)).mem !== '1'; v += .13, rows++) for (let i = 0; i <= 25; i++) await p.mouse('mouseMoved', b.x + b.w * (.05 + .036 * i), Math.min(990, b.y + b.h * v));
-  await sleep(1400); b = await p.ev(BOX);
-  check('grabado: se abre solo hacia el 40 %', !b.velo && b.mem === '1' && rows >= 2 && rows <= 5, `tras ${rows} pasadas de lado a lado (cada una, un 13-16 % de la lámina); memoria «${b.mem}»`);
-  await p.go(page('grabado')); b = await p.ev(BOX);
-  check('grabado: desvelada, desvelada se queda', !b.velo, `al volver, velo ${b.velo}`);
-  await p.ev('scrollTo(0,420)'); await sleep(300); b = await p.ev(BOX);
-  await p.click(b.x + b.w / 2, b.y + b.h / 2); await sleep(600);
-  check('grabado: ya desvelada, pulsar abre la lupa', await p.ev(`!!document.querySelector('dialog.lupa[open]')`), 'dialog abierto');
-  await p.ev(`document.querySelector('dialog.lupa').close();document.querySelector('.grab-cierra').click()`); await sleep(500);
-  const again = await p.ev(BOX);
-  await p.ev(`document.querySelector('.grab-f .lam-marco').focus()`);
-  await p.s('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' }); await p.s('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
-  await sleep(1300); b = await p.ev(BOX);
-  check('grabado: se puede volver a ver, y Enter lo desvela sin abrir la lupa', again.velo && !b.velo && !await p.ev(`!!document.querySelector('dialog.lupa[open]')`), `velo ${again.velo} -> ${b.velo}`);
-  await p.done('grabado');
-  // home page: same memory
-  const q = await open(1440, 1000);
-  await q.go('index.html', 800); await q.ev(`document.querySelector('.franja').scrollIntoView()`); await sleep(1200); b = await q.ev(BOX);
-  const slug = await q.ev(`document.querySelector('.grab-f').dataset.slug`);
-  await q.click(b.x + b.w / 2, b.y + b.h / 2); await sleep(1400);
-  const here = await q.ev('location.pathname'), after = await q.ev(`({v:document.querySelector('.grab-f').classList.contains('is-velo'),m:localStorage['cabra:desvelado:${slug}']})`);
-  await q.go(`borrador-${slug}-grabado.html`); const lam = await q.ev(`document.querySelector('.grab-f').classList.contains('is-velo')`);
-  check('portada: un clic desvela, y la lámina ya lo sabe', b.velo && !after.v && after.m === '1' && !lam && here.endsWith('index.html'), `portada ${b.velo} -> ${after.v}; lámina ${slug} con velo: ${lam}`);
-  await q.done('portada');
-  // a finger
-  const t = await open(390, 844, true);
-  await t.go(page('grabado')); await t.ev(`document.querySelector('.grab-f').scrollIntoView({block:'center'})`); await sleep(400);
-  b = await t.ev(BOX); const y0 = await t.ev('scrollY');
-  await t.swipe(b.x + b.w / 2, b.y + b.h * .85, b.x + b.w / 2, b.y + b.h * .85 - 260);
-  const y1 = await t.ev('scrollY');
-  check('grabado: el dedo en vertical desplaza la página', y1 - y0 > 150, `${Math.round(y1 - y0)} px con un gesto de 260`);
-  await t.ev(`document.querySelector('.grab-f').scrollIntoView({block:'center'})`); await sleep(400); b = await t.ev(BOX); const y2 = await t.ev('scrollY');
-  await t.swipe(b.x + b.w * .1, b.y + b.h * .5, b.x + b.w * .9, b.y + b.h * .52);
-  check('grabado: el dedo en horizontal descubre', await t.ev(`(${ALPHA})(.6,.51)`) === 0 && Math.abs(await t.ev('scrollY') - y2) < 2, `alfa ${await t.ev(`(${ALPHA})(.6,.51)`)}, desplazamiento ${await t.ev('scrollY') - y2} px`);
-  await t.done('grabado con el dedo');
-}
-
 const SLIDE = v => `(()=>{const z=document.querySelector('.vuelo-z input');z.value=${v};z.dispatchEvent(new Event('input'))})()`;
 async function vuelo() {
   // The solution is linear (contract of cielo.json) and the optics are not: towards the edges a few px are the lens, so they are printed, not judged.
@@ -164,7 +109,7 @@ async function vuelo() {
 }
 
 async function relato() {
-  for (const [w, h] of [[390, 844], [390, 640], [360, 740], [1440, 900], [3414, 1271]]) {
+  for (const [w, h] of [[390, 844], [390, 640], [360, 740], [1100, 800], [1440, 900], [1920, 1080], [3414, 1271]]) {
     const p = await open(w, h, w < 700);
     await p.go(page('relato'));
     // every 25 px, from the moment the photo sticks until the last step leaves: how much TEXT of the active step can be read
@@ -176,6 +121,14 @@ async function relato() {
         n++;seen.add(li.indexOf(on));if(px>=20)ok++;else wrong.push(Math.round(y));min=Math.min(min,px)}
       return{n,ok,min,wrong:wrong.slice(0,8),seen:seen.size,li:li.length}})()`);
     check(`relato ${w} × ${h}: el paso activo se lee siempre`, r.ok === r.n && r.n > 10 && r.seen === r.li, `${r.ok} de ${r.n} posiciones, mínimo ${Math.round(r.min)} px de texto entero a la vista, ${r.seen} de ${r.li} pasos llegan a activarse${r.wrong.length ? ' · mal en ' + r.wrong : ''}`);
+    // the technical details, the steps, the references and the photo never lie one on another, wherever the page is
+    const over = await p.ev(`(async()=>{const vis=e=>{const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()},bad=new Set(),H=document.documentElement.scrollHeight-innerHeight;
+      const photo=document.querySelector('.rel-f .lam-marco'),panel=document.querySelector('.det > .panel'),steps=[...document.querySelectorAll('.rel-pasos :is(h2,p)')],refs=[...document.querySelectorAll('.det > .refs li')];
+      const hit=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2;
+      for(let k=0;k<=30;k++){scrollTo({top:H*k/30,behavior:'instant'});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const P=panel.getBoundingClientRect(),F=photo.getBoundingClientRect();
+        if(hit(P,F))bad.add('ficha y foto');if(steps.some(e=>hit(P,vis(e))))bad.add('ficha y pasos');if(refs.some(e=>hit(P,vis(e))))bad.add('ficha y referencias');if(refs.some(e=>hit(F,vis(e))))bad.add('foto y referencias')}
+      return refs.length?[...bad]:['no hay referencias que mirar']})()`);
+    check(`relato ${w}: nada se pisa`, !over.length, over.join(', ') || '31 posiciones de la página');
     if (w >= 1000) {
       const off = await p.ev(`(async()=>{const li=[...document.querySelectorAll('.rel-pasos > li')],bad=[];for(const[i,e]of li.entries()){const a=e.querySelector('h2').getBoundingClientRect().top,b=e.querySelector('p').getBoundingClientRect().bottom;scrollBy({top:(a+b)/2-innerHeight/2,behavior:'instant'});await new Promise(r=>setTimeout(r,120));if(!e.classList.contains('on'))bad.push(i+1)}return bad})()`);
       check(`relato ${w}: el paso centrado es el activo`, !off.length, off.length ? 'no lo son: ' + off : 'todos');
@@ -205,13 +158,13 @@ async function hoja() {
 async function anchos() {
   for (const w of [360, 390, 768, 1024, 1440, 1900, 1920, 2560, 2600, 3414]) {
     const p = await open(w, w > 3000 ? 1271 : 900, w < 700), over = [];
-    for (const f of [...['grabado', 'vuelo', 'relato', 'hoja'].map(page), 'index.html']) { await p.go(f, 500); const d = await p.ev('document.documentElement.scrollWidth-innerWidth'); if (d > 0) over.push(`${f} +${d}`); }
-    check(`ancho ${w}: sin desborde`, !over.length, over.join(', ') || '5 páginas');
+    for (const f of [...['relato', 'vuelo', 'hoja'].map(page), 'index.html']) { await p.go(f, 500); const d = await p.ev('document.documentElement.scrollWidth-innerWidth'); if (d > 0) over.push(`${f} +${d}`); }
+    check(`ancho ${w}: sin desborde`, !over.length, over.join(', ') || '4 páginas');
     await p.done(`ancho ${w}`);
   }
 }
 
-try { for (const f of { grabado: [grabado], vuelo: [vuelo], relato: [relato], hoja: [hoja], anchos: [anchos] }[arg('solo')] || [grabado, vuelo, relato, hoja, anchos]) await f(); } catch (e) { bad++; console.log('FALLO la prueba no ha podido seguir:', e.message); }
+try { for (const f of { relato: [relato], vuelo: [vuelo], hoja: [hoja], anchos: [anchos] }[arg('solo')] || [relato, vuelo, hoja, anchos]) await f(); } catch (e) { bad++; console.log('FALLO la prueba no ha podido seguir:', e.message); }
 try { await send('Browser.close'); } catch { /* already gone */ }
 await sleep(800); proc.kill();
 try { rmSync(dir, { recursive: true, force: true }); } catch { /* Windows still holds it */ }

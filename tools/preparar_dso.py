@@ -1,17 +1,16 @@
 """
-Prepara un objeto de cielo profundo para las cuatro maneras de abrir su lámina, de una vez.
+Prepara un objeto de cielo profundo para las tres maneras de abrir su lámina, de una vez.
 
-    python tools/preparar_dso.py <slug | carpeta de inbox> [--original foto.tif] [--modo grabado|vuelo|relato|hoja]
-                                 [--solo fotos,grabado,cielo,pasos] [--rehacer]
+    python tools/preparar_dso.py <slug | carpeta de inbox> [--original foto.tif] [--modo relato|vuelo|hoja]
+                                 [--solo fotos,cielo,pasos] [--rehacer]
 
 Con un slug trabaja sobre lo publicado (obs/<slug>/ y observaciones.json); con una carpeta, sobre un paquete que aún
 está en inbox/ (su ficha.json). Escribe:
   fotos    con --original: full.jpg (2400 px), crop.jpg (1600x1200), thumb.jpg y original.jpg. El encuadre es el del crop.jpg
            que haya; si no hay, se centra en el objeto. Sin --original no toca las fotos que ya existen.
-  grabado  grabado.webp, la máscara del grabado, con la trama de "ajustes": {"grabado": {…}} de la ficha (dso_grabado.py)
   cielo    cielo.json: dónde cae la foto en el cielo, resuelto con Gaia DR3 a partir de "coords"
   pasos    propuesta de "pasos" con el relato partido por frases, para poner a mano título, foco y marca
-Lo que falla se dice y no impide lo demás. Al final dice qué maneras admite el objeto y cuál toca para alternar.
+Lo que falla se dice y no impide lo demás. Al final dice qué maneras admite el objeto.
 Sin --rehacer, los pasos que siguen casando con el relato se respetan. Necesita Pillow, numpy y scipy.
 """
 import argparse
@@ -26,7 +25,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "atlas3"))
 import dso_modos  # noqa: E402
 
 OBS_JSON = os.path.join(ROOT, "obs", "observaciones.json")
-PARTES = ("fotos", "grabado", "cielo", "pasos")
+PARTES = ("fotos", "cielo", "pasos")
 FOTOS = ("full.jpg", "crop.jpg", "thumb.jpg", "original.jpg")
 
 
@@ -135,16 +134,6 @@ def hacer_fotos(ob, original, log):
         log(f"  AVISO: la ficha anuncia un tamaño que no es el del original ({im.width} × {im.height} px)")
 
 
-def hacer_grabado(ob, log):
-    import dso_grabado as D
-    aj = (ob.o.get("ajustes") or {}).get("grabado")
-    ink = D.tinta(leer(ob.ruta(ob.foto()["src"])), aj)
-    b = D.guardar(ink, os.path.join(ob.carpeta, "grabado.webp"))
-    poner_tras(ob.o, "grabado", ob.valor("grabado.webp"), "media")
-    ob.anotar("grabado.webp")
-    log(f"  grabado: trama «{(aj or D.DEFECTO)['trama']}», {b / 1024:.0f} KB" + ("" if aj else " (trama por defecto: míralo y ajústala en 'ajustes.grabado')"))
-
-
 def hacer_cielo(ob, log):
     import dso_cielo as C
     import dso_fotos as F
@@ -175,7 +164,7 @@ def hacer_cielo(ob, log):
         ob.o.pop("cielo", None)
         ob.quitar("cielo.json")
         raise
-    poner_tras(ob.o, "cielo", ob.valor("cielo.json"), "grabado" if "grabado" in ob.o else "media")
+    poner_tras(ob.o, "cielo", ob.valor("cielo.json"), "media")
     ob.anotar("cielo.json")
     log(f"  cielo: {len(c['estrellas'])} estrellas alrededor, {os.path.getsize(path) / 1024:.0f} KB")
 
@@ -196,7 +185,7 @@ def hacer_pasos(ob, rehacer, log):
 
 def preparar(ob, original=None, partes=PARTES, rehacer=False, log=print):
     """Runs the parts asked for; returns {part: reason} of those that failed. The entry is changed in memory."""
-    hacer = {"fotos": lambda: hacer_fotos(ob, original, log), "grabado": lambda: hacer_grabado(ob, log),
+    hacer = {"fotos": lambda: hacer_fotos(ob, original, log),
              "cielo": lambda: hacer_cielo(ob, log), "pasos": lambda: hacer_pasos(ob, rehacer, log)}
     fallos = {}
     for p in partes:

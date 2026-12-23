@@ -1,5 +1,5 @@
-/* CabraSpace · Atlas III — deep-sky plates that open in one of the four modes: what they share, the WIDE layouts, and all of «hoja»
-   (which is only layout). <main class="cielo cielo--grabado|vuelo|relato|hoja">, written by tools/atlas3/cielo_pagina.py.
+/* CabraSpace · Atlas III — deep-sky plates that open in one of the three modes: what they share, the WIDE layouts, and all of «hoja»
+   (which is only layout). <main class="cielo cielo--relato|vuelo|hoja">, written by tools/atlas3/cielo_pagina.py.
    Up to 1899 px the plate keeps the layout of atlas2.css. From 1900 px on the sheet takes the whole window (.hoja has
    max-width: 1880px everywhere else; here it is broken on purpose) and `.cielo-lam` becomes ONE grid: its wrappers dissolve with
    display: contents, so header, photo, story, ficha and references are placed by area without changing the markup or its order. */
@@ -32,12 +32,6 @@
   /* ---- hoja: photo · text; with room, the references go to a margin of their own and everything is on the first screen */
   .cielo--hoja .cielo-lam { grid-template: "foto cab" auto "foto rel" auto "foto ficha" auto "foto refs" 1fr / minmax(0, 56fr) minmax(0, 44fr); }
 
-  /* ---- grabado: the crop is 4:3 and is shown whole */
-  .cielo--grabado .cielo-lam { grid-template: "foto cab" auto "foto rel" auto "foto ficha" auto "foto refs" 1fr / min(58%, calc(var(--alto) * 4 / 3)) minmax(0, 1fr); }
-  .cielo--grabado .cielo-lam .lam-natural .lam-marco { display: flex; align-items: center; }
-  .cielo--grabado .cielo-lam .grab-caja { width: 100%; }
-  .cielo--grabado .cielo-lam .grab-m { position: absolute; right: 18px; bottom: 18px; margin: 0; padding: 6px 6px 6px 18px; border: 1px solid var(--line); background: var(--bg); }
-
   /* ---- vuelo: the sky takes three quarters; title and ficha beside it, story and references under it */
   .cielo--vuelo .cielo-lam { grid-template: "cab foto" auto "ficha foto" 1fr "refs rel" auto / minmax(0, 27fr) minmax(0, 73fr); padding: 0 0 clamp(40px, 3vw, 72px) var(--aire); }
   .cielo--vuelo .cielo-lam .lam-natural { position: relative; display: flex; flex-direction: column; border-right: 0; border-left: 1px solid var(--c2); background: none; }
@@ -68,11 +62,6 @@
   .cielo--hoja .cielo-lam .ficha { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 36px; justify-content: space-between; }
   .cielo--hoja .cielo-lam .ficha > div { display: block; padding: 0; border: 0; }
   .cielo--hoja .cielo-lam .ficha dd { text-align: left; }
-
-  /* a triptych: title and ficha · the plate · story and references */
-  .cielo--grabado .cielo-lam { grid-template: "cab foto rel" auto "ficha foto refs" 1fr / minmax(0, 1fr) calc(var(--alto) * 4 / 3) minmax(0, 1fr); padding-left: var(--aire); }
-  .cielo--grabado .cielo-lam .lam-natural { border-left: 1px solid var(--c2); }
-  .cielo--grabado .cielo-lam .col { padding-top: 44px; }
 
   .cielo--relato .cielo-lam { grid-template: "foto cab ficha" auto "foto pasos refs" auto "foto rel refs" 1fr / minmax(0, 60fr) minmax(0, 24fr) minmax(0, 16fr); }
   .cielo--relato .cielo-lam .det > .panel { margin-top: 44px; }

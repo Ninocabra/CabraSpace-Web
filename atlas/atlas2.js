@@ -217,7 +217,7 @@
     return all.indexOf(lastLink) >= 0 ? lastLink : all.filter(function (a) { return visible(a); })[0] || null;
   }
   function name(el, vt) {
-    if (!el || !visible(el) || el.closest('.is-velo, .is-vuelo')) return false;      // still under its engraving, or not reached by the flight: it would be given away
+    if (!el || !visible(el) || el.closest('.is-vuelo')) return false;      // not reached by the flight yet: it would be given away
     [].forEach.call(document.querySelectorAll('[style*="view-transition-name"]'), function (o) { o.style.viewTransitionName = ''; });   // never two names at once (R17)
     el.style.viewTransitionName = HERO;
     var off = function () { el.style.viewTransitionName = ''; };
