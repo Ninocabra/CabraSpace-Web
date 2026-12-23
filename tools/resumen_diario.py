@@ -18,6 +18,7 @@ Si alguna fuente de noticias ha dejado de responder, añade la sección «Fuente
 Variables de entorno: GMAIL_APP_PASSWORD (obligatoria para enviar), RESUMEN_USER y RESUMEN_TO.
 """
 import os
+import re
 import sys
 import json
 import html
@@ -227,7 +228,8 @@ def send(subject, body_html, user, to, password, body_text=None, digest_id=None,
             last = e
             # Sin datos de la contraseña: los registros de Actions de este repo son públicos.
             hint = "" if len(password) == 16 else " · la contraseña guardada NO tiene 16 letras (no parece de aplicación)"
-            print(f"Error enviando (intento {attempt}): {type(e).__name__}: {e}{hint}")
+            reason = re.sub(r"[^\s'\"<>]+@[^\s'\"<>,)]+", "<dirección>", str(e))      # hay errores SMTP que la llevan
+            print(f"Error enviando (intento {attempt}): {type(e).__name__}: {reason}{hint}")
             if attempt == 1:
                 import time
                 time.sleep(8)

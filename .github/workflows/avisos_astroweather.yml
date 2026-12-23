@@ -45,5 +45,10 @@ jobs:
           git add tools/avisos_astroweather_estado.json
           git diff --staged --quiet && exit 0
           git commit -q -m "🤖 Avisos de AstroWeather [$(date +'%Y-%m-%d %H:%M')]"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          # Si esto no sube, la próxima pasada repite el correo: se insiste casi cinco minutos.
+          for espera in 5 15 30 60 90 90; do
+            git pull --rebase -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep "$espera"
+          done
           exit 1

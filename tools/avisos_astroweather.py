@@ -48,14 +48,20 @@ RESOLVED_H = 72
 AT_ONCE = ("fuente:", "clave:", "examen", "parado", "sin_comprobar", "informe", "general")
 REMINDER_DAYS = 7
 LEVELS = ("ok", "aviso", "rojo")
+OK = {"nivel": "ok"}
 RED = "#a63d2f"
 
 SENSORS = {"techo": "Techo de AstroCamp", "cloudwatcher": "CloudWatcher (detector de nubes)",
            "estacion": "Estación meteorológica de AstroCamp", "fotometro": "Fotómetro (brillo del cielo)",
            "allsky": "Cámara de todo el cielo"}
+# Un trabajo puede traer varias fuentes, y cada una se cuenta aparte: que una lleve días callada no puede
+# tapar que hoy se calle otra. Las que comparten título salen juntas en una línea del correo.
+FEEDS = {"ecmwf": "Modelo europeo (ECMWF)", "ecmwf_025": "Modelo europeo, malla de 25 km",
+         "icon": "Modelo alemán (ICON)", "gfs": "Modelo estadounidense (GFS)", "meteofrance": "Modelo francés",
+         "aerosol": "Polvo y aerosoles (CAMS)", "aerosol_especies": "Aerosoles por especies (CAMS)"}
 JOBS = {"polvo": "Sensor de polvo de AstroCamp", "aemet": "AEMET, resumen diario",
         "aemet_horario": "AEMET, datos por horas", "ensemble": "Previsión europea por conjuntos (EPS)",
-        "weathernext": "WeatherNext (Google)", "forecast": "Modelos de previsión", "aerosol": "Polvo y aerosoles (CAMS)",
+        "weathernext": "WeatherNext (Google)", "forecast": "Modelos de previsión",
         "prediccion": "Nuestra previsión", "publicar": "Previsión de la noche que pinta la web",
         "sombra": "Fórmula nueva en pruebas"}
 PARTS = {"nota": "Acierto de la previsión", "sensores": "Sensores", "fuentes": "Fuentes de datos",
@@ -79,12 +85,7 @@ def _health_problems(health):
         if level == "ok":
             return
         reason = str((block if isinstance(block, dict) else {}).get("motivo") or "sin explicación")
-        old = found.get(key)
-        if old:     # tres estaciones de AEMET son un trabajo: una línea, con el peor nivel
-            old["nivel"] = max(old["nivel"], level, key=LEVELS.index)
-            old["veces"] += 1
-        else:
-            found[key] = {"nivel": level, "titulo": title, "motivo": reason, "veces": 1}
+        found[key] = {"nivel": level, "titulo": title, "motivo": reason}
 
     for name, part in health.items():
         if not isinstance(part, dict):
@@ -98,12 +99,14 @@ def _health_problems(health):
         if name == "fuentes":
             for source, block in (part.get("calladas") or {}).items():
                 job = (block.get("trabajo") if isinstance(block, dict) else None) or source
-                add(f"fuente:{job}", JOBS.get(job, job), block)
+                add(f"fuente:{source}", FEEDS.get(source) or JOBS.get(job, source), block)
         elif name == "credenciales":
             for secret, block in (part.get("claves") or {}).items():
                 add(f"clave:{secret}", f"Clave de {secret.split('_')[0]}", block)
-        elif name == "formulas" and isinstance(part.get("examen"), dict):
-            add("examen", "Examen de las fórmulas", part["examen"])
+        elif name == "formulas":        # el examen y el resto se calculan aparte: pueden fallar los dos
+            add("examen", "Examen de las fórmulas", part.get("examen", OK))
+            add(name, title, part)
+            continue
         if len(found) == before:        # el trozo entero está mal y ninguna de sus piezas lo explica
             add(name, title, part)
     if not found:                       # el nivel general manda: si dice que algo falla, algo se cuenta
@@ -112,13 +115,13 @@ def _health_problems(health):
 
 
 def problems(ahora, marcador, noche, now):
-    """{clave: {nivel, titulo, motivo, veces}} con todo lo que falla ahora mismo."""
+    """{clave: {nivel, titulo, motivo}} con todo lo que falla ahora mismo."""
     found = {}
     health = marcador.get("salud") if isinstance(marcador, dict) else None
     if isinstance(health, dict) and "nivel" in health:
         found.update(_health_problems(health))
     else:
-        found["informe"] = {"nivel": "rojo", "titulo": "Informe de salud", "veces": 1,
+        found["informe"] = {"nivel": "rojo", "titulo": "Informe de salud",
                             "motivo": "el programa no publica un informe que se pueda leer"}
     try:
         read = datetime.fromisoformat(ahora["leido_utc"])
@@ -127,7 +130,7 @@ def problems(ahora, marcador, noche, now):
     except (KeyError, TypeError, ValueError):
         stopped = "la última publicación no lleva una hora que se pueda leer"
     if stopped:
-        found["parado"] = {"nivel": "rojo", "titulo": "El programa está parado", "motivo": stopped, "veces": 1}
+        found["parado"] = {"nivel": "rojo", "titulo": "El programa está parado", "motivo": stopped}
     blind = []
     for night in (noche.get("noches") or []) if isinstance(noche, dict) else []:
         hours = night.get("horas") or []
@@ -135,7 +138,7 @@ def problems(ahora, marcador, noche, now):
         if count:
             blind.append(f"noche del {night.get('noche')}: {count} de {len(hours)} horas")
     if blind:
-        found["sin_comprobar"] = {"nivel": "aviso", "titulo": "Horas sin comprobar si es seguro abrir", "veces": 1,
+        found["sin_comprobar"] = {"nivel": "aviso", "titulo": "Horas sin comprobar si es seguro abrir",
                                   "motivo": "falta algún dato de viento, lluvia o tormenta; " + "; ".join(blind)}
     return found
 
@@ -209,7 +212,9 @@ def step(state, current, now):
         elif gone is None:
             items[key].update(ausente_desde=_stamp(now), rojo_desde=None)
         elif now - gone >= timedelta(hours=RESOLVED_H):
-            news["arregladas"].append(items.pop(key)["titulo"])
+            title = items.pop(key)["titulo"]
+            if title not in news["arregladas"]:
+                news["arregladas"].append(title)
     last = _when(state.get("ultimo_correo"))
     news["recordatorio"] = (any(p["nivel"] == "rojo" and items[k]["avisado"] for k, p in current.items())
                             and last is not None and now - last >= timedelta(days=REMINDER_DAYS))
@@ -232,21 +237,25 @@ def _count(n, one, many):
 
 
 def subject(news, current):
-    fresh = news["nuevas"] + news["peores"]
+    fresh, pending = _groups(news, current)
     if fresh:
-        head = _count(len(fresh), "fallo nuevo", "fallos nuevos") if len(fresh) > 1 else current[fresh[0]]["titulo"]
-        return f"AstroWeather · {head}"
+        return f"AstroWeather · {fresh[0]['titulo'] if len(fresh) == 1 else f'{len(fresh)} fallos nuevos'}"
     if news["arregladas"]:
         head = (f"arreglado: {news['arregladas'][0]}" if len(news["arregladas"]) == 1
                 else f"{len(news['arregladas'])} fallos arreglados")
         return f"AstroWeather · {head}"
-    return f"AstroWeather · {_count(len(current), 'fallo sigue', 'fallos siguen')} sin arreglar"
+    return f"AstroWeather · {_count(len(pending), 'fallo sigue', 'fallos siguen')} sin arreglar"
 
 
 def _groups(news, current):
+    """(lo nuevo o peor, lo que sigue), del más grave al menos. Las tres estaciones de AEMET son una línea."""
     fresh = news["nuevas"] + news["peores"]
-    worst_first = sorted(current, key=lambda k: (-LEVELS.index(current[k]["nivel"]), current[k]["titulo"]))
-    return ([k for k in worst_first if k in fresh], [k for k in worst_first if k not in fresh])
+    parts = ({}, {})
+    for key in sorted(current, key=lambda k: (-LEVELS.index(current[k]["nivel"]), current[k]["titulo"], k)):
+        problem = current[key]
+        line = parts[key not in fresh].setdefault((problem["nivel"], problem["titulo"]), {**problem, "veces": 0})
+        line["veces"] += 1
+    return [list(part.values()) for part in parts]
 
 
 def _line(problem):
@@ -256,9 +265,9 @@ def _line(problem):
 
 def render_text(news, current):
     out = []
-    for title, keys in zip(("NUEVO O PEOR", "SIGUE PENDIENTE"), _groups(news, current)):
-        if keys:
-            out += [title] + [f"- [{current[k]['nivel']}] {current[k]['titulo']}: {_line(current[k])}" for k in keys] + [""]
+    for title, group in zip(("NUEVO O PEOR", "SIGUE PENDIENTE"), _groups(news, current)):
+        if group:
+            out += [title] + [f"- [{p['nivel']}] {p['titulo']}: {_line(p)}" for p in group] + [""]
     if news["arregladas"]:
         out += ["ARREGLADO"] + [f"- {t}" for t in news["arregladas"]] + [""]
     if not current:
@@ -289,9 +298,9 @@ def render_html(news, current):
              f'<div style="font:12px/1 {font};letter-spacing:.18em;color:{rd.GOLD};text-transform:uppercase">'
              f'CabraSpace · AstroWeather</div>'
              f'<h1 style="font-weight:normal;font-size:24px;margin:8px 0 4px">{e(title[:1].upper() + title[1:])}</h1>']
-    for title, keys in (("Nuevo o peor", fresh), ("Sigue pendiente", pending)):
-        if keys:
-            parts.append(heading(title) + "".join(row(current[k]) for k in keys))
+    for title, group in (("Nuevo o peor", fresh), ("Sigue pendiente", pending)):
+        if group:
+            parts.append(heading(title) + "".join(map(row, group)))
     if news["arregladas"]:
         parts.append(heading("Arreglado") + "".join(
             f'<div style="font:14px/1.6 {font};color:#3d3830">{e(t)}</div>' for t in news["arregladas"]))
@@ -352,8 +361,12 @@ def main(argv=None, now=None):
             print("ERROR: falta GMAIL_APP_PASSWORD; no se envía.")
             return 1
         user, to = address()
-        rd.send(subject(news, listed), render_html(news, listed), user, to, password, render_text(news, listed),
-                sender="CabraSpace AstroWeather")
+        try:
+            rd.send(subject(news, listed), render_html(news, listed), user, to, password, render_text(news, listed),
+                    sender="CabraSpace AstroWeather")
+        except Exception as e:      # sin traza: la de un destinatario rechazado lleva su dirección
+            print(f"ERROR: el correo no ha salido ({type(e).__name__}); se reintenta en la próxima pasada.")
+            return 1
         new_state["ultimo_correo"] = _stamp(now)
         print("Correo enviado.")
     if new_state != state:

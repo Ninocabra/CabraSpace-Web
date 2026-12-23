@@ -7,6 +7,7 @@ import copy
 import io
 import json
 import os
+import smtplib
 import sys
 import tempfile
 import unittest
@@ -51,7 +52,7 @@ def look(report=None, read="2026-12-23T21:31:36+00:00", noche=None, now=NOW):
 
 
 def one(level="aviso", title="X"):
-    return {"k": {"nivel": level, "titulo": title, "motivo": "m", "veces": 1}}
+    return {"k": {"nivel": level, "titulo": title, "motivo": "m"}}
 
 
 def after(state, current, hours):
@@ -68,11 +69,19 @@ class ProblemTests(unittest.TestCase):
         self.assertEqual(found["sensor:cloudwatcher"]["nivel"], "rojo")
         self.assertIn("CloudWatcher", found["sensor:cloudwatcher"]["titulo"])
 
-    def test_las_tres_estaciones_de_un_trabajo_son_una_linea_con_el_peor_nivel(self):
-        calladas = {"a": silent("aemet_horario"), "b": silent("aemet_horario", "rojo"), "c": silent("polvo")}
-        found = look(health(fuentes={"nivel": "rojo", "motivo": "3", "calladas": calladas}))
-        self.assertEqual(sorted(found), ["fuente:aemet_horario", "fuente:polvo"])
-        self.assertEqual((found["fuente:aemet_horario"]["nivel"], found["fuente:aemet_horario"]["veces"]), ("rojo", 2))
+    def test_cada_fuente_callada_se_cuenta_aparte_con_su_motivo(self):
+        """`forecast` trae cinco modelos: que uno lleve días callado no puede tapar que hoy se calle otro."""
+        calladas = {"meteofrance": silent("forecast", "aviso", "A"), "ecmwf": silent("forecast", "rojo", "B"),
+                    "publicar": silent("publicar", "rojo", "C"), "nueva": silent("otro", "aviso", "D")}
+        found = look(health(fuentes={"nivel": "rojo", "motivo": "4", "calladas": calladas}))
+        self.assertEqual({k: (p["nivel"], p["titulo"], p["motivo"]) for k, p in found.items()}, {
+            "fuente:meteofrance": ("aviso", "Modelo francés", "A"),
+            "fuente:ecmwf": ("rojo", "Modelo europeo (ECMWF)", "B"),
+            "fuente:publicar": ("rojo", "Previsión de la noche que pinta la web", "C"),
+            "fuente:nueva": ("aviso", "nueva", "D")})
+        first = {k: found[k] for k in ("fuente:meteofrance",)}
+        state, _ = av.step(EMPTY, first, NOW)
+        self.assertEqual(av.step(state, found, NOW)[1]["nuevas"], ["fuente:ecmwf", "fuente:publicar", "fuente:nueva"])
 
     def test_una_clave_caducada(self):
         claves = {"AEMET_API_KEY": {"nivel": "rojo", "motivo": "caduco"}}
@@ -84,6 +93,9 @@ class ProblemTests(unittest.TestCase):
         for part in ("nota", "sensores", "fuentes", "credenciales", "allsky_corte", "curva_techo"):
             self.assertEqual(list(look(health(**{part: dict(broken)}))), [part], part)
         self.assertEqual(list(look(health(formulas={"publicada": "x", "examen": dict(broken)}))), ["examen"])
+        self.assertEqual(list(look(health(formulas={**broken, "examen": dict(OK)}))), ["formulas"])
+        self.assertEqual(list(look(health(formulas={**broken, "examen": dict(broken)}))), ["examen", "formulas"])
+        self.assertEqual(list(look(health(formulas={"publicada": "x"}))), [])
 
     def test_un_trozo_nuevo_que_este_guion_no_conoce_tampoco(self):
         self.assertEqual(list(look(health(satelite={"nivel": "aviso", "motivo": "?"}))), ["satelite"])
@@ -218,13 +230,16 @@ class MailTests(unittest.TestCase):
         self.assertEqual(av.subject(reminder, two), "AstroWeather · 2 fallos siguen sin arreglar")
 
     def test_el_cuerpo_lo_cuenta_todo_y_escapa(self):
-        current = {**one("rojo", "A <b>"), "z": {"nivel": "aviso", "titulo": "Vieja", "motivo": "m&m", "veces": 3}}
+        old = {"nivel": "aviso", "titulo": "Vieja", "motivo": "m&m"}
+        current = {**one("rojo", "A <b>"), "x": old, "y": {**old, "motivo": "otra"}, "z": {**old, "motivo": "otra"}}
         news = {"nuevas": ["k"], "peores": [], "arregladas": ["Polvo"], "recordatorio": False}
         page, text = av.render_html(news, current), av.render_text(news, current)
         self.assertIn("A &lt;b&gt;", page)
         self.assertNotIn("A <b>", page)
         self.assertIn("m&amp;m (y 2 más del mismo origen)", page)
         self.assertLess(page.index("Nuevo o peor"), page.index("Sigue pendiente"))
+        self.assertEqual((page.count("Vieja"), text.count("Vieja")), (1, 1))
+        self.assertEqual(av.subject({**news, "nuevas": ["x", "y", "z"]}, current), "AstroWeather · Vieja")
         for word in ("NUEVO O PEOR", "SIGUE PENDIENTE", "ARREGLADO", "Vieja", "Polvo"):
             self.assertIn(word, text)
         self.assertIn("No queda ningún fallo", av.render_text({**news, "nuevas": []}, {}))
@@ -271,10 +286,10 @@ class RunTests(unittest.TestCase):
 
     def test_si_el_correo_no_sale_se_reintenta(self):
         def broken(*a, **k):
-            raise OSError("sin conexión")
-        with self.assertRaises(OSError):
-            self.go(0, send=broken)
+            raise smtplib.SMTPRecipientsRefused({"alguien@ejemplo.org": (550, b"no")})
+        self.assertEqual(self.go(0, send=broken), 1)
         self.assertFalse(os.path.exists(self.path))
+        self.assertNotIn("@", self.log.getvalue())
         self.assertEqual(self.go(0, password=""), 1)
         self.assertFalse(os.path.exists(self.path))
         self.go(3)
@@ -312,6 +327,18 @@ class RunTests(unittest.TestCase):
 
 
 class NetworkTests(unittest.TestCase):
+    def test_un_rechazo_de_gmail_no_escribe_la_direccion_en_el_registro(self):
+        for error in (smtplib.SMTPRecipientsRefused({"alguien@ejemplo.org": (550, b"5.1.1 no existe")}),
+                      smtplib.SMTPSenderRefused(530, b"5.7.0 <alguien@ejemplo.org>", "alguien@ejemplo.org")):
+            log, server = io.StringIO(), mock.MagicMock()
+            server.return_value.__enter__.return_value.sendmail.side_effect = error
+            with mock.patch.object(av.rd.smtplib, "SMTP", server), mock.patch("time.sleep"), \
+                    contextlib.redirect_stdout(log), self.assertRaises(smtplib.SMTPException):
+                av.rd.send("a", "b", "alguien@ejemplo.org", "alguien@ejemplo.org", "x" * 16)
+            self.assertNotIn("alguien", log.getvalue())
+            self.assertIn("5.", log.getvalue())             # la razón sí, que es la que sirve
+            self.assertIn("<dirección>", log.getvalue())
+
     def test_sin_red_la_pasada_falla_a_la_tercera(self):
         with mock.patch.object(av.urllib.request, "urlopen", side_effect=OSError("x")) as net:
             with self.assertRaisesRegex(RuntimeError, "ahora.json: OSError"):
