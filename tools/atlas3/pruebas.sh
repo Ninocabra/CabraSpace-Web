@@ -23,6 +23,7 @@ run relatos python -X utf8 tools/check_relatos.py ${RELATOS:+--relatos "$RELATOS
 run dso python -X utf8 tools/atlas3/test_dso.py &
 run sol bash -c 'python -X utf8 tools/atlas3/test_sol.py && echo done' &
 run catalogo python -X utf8 tools/test_scripts_catalogo.py &
+run perfiles node tools/atlas3/test_perfil_chrome.mjs &
 for t in bitacora coffeebreak_slug curacion filtro_equipo integracion_equipo revision_equipo salud_fuentes tiendas; do
   run $t python -X utf8 tools/test_$t.py &
 done

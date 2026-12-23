@@ -4,12 +4,11 @@
 //   before = the image just loaded, seen with the viewer's AutoSTF;
 //   after  = gradient (ABE) -> background neutralisation -> AutoGHS -> unsharp mask, applied one by one.
 // Usage: node csw_par.mjs <linear.fits> <before.png> <after.png> ['{"grado":2,"iters":6,...}']      (called by fichas.py)
-import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lanzar } from './perfil_chrome.mjs';
 
 const [fits, outA, outB, opt = '{}'] = process.argv.slice(2);
 if (!outB) { console.error('uso: csw_par.mjs linear.fits antes.png despues.png [json]'); process.exit(2); }
@@ -24,8 +23,8 @@ const server = createServer((q, r) => {
   catch { r.writeHead(404); r.end(); }
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
-const port = 9400 + Math.floor(Math.random() * 400), prof = mkdtempSync(join(tmpdir(), 'cswpar-'));
-const chrome = spawn(CHROME, ['--headless=new', '--no-first-run', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
+const port = 9400 + Math.floor(Math.random() * 400);
+const { cerrar } = lanzar('cswpar-', CHROME, ['--headless=new', '--no-first-run', `--remote-debugging-port=${port}`, 'about:blank']);
 let code = 0;
 try {
   let ws, id = 0; const pend = new Map();
@@ -77,5 +76,5 @@ try {
   await stf(false); await sleep(800); await save(outB);
   console.log('par hecho con CabraSpace Web:', JSON.stringify(o));
 } catch (e) { console.error('csw_par:', e.message); code = 1; }
-finally { chrome.kill(); server.close(); await sleep(600); try { rmSync(prof, { recursive: true, force: true }); } catch { /* Windows frees it later */ } }
+finally { server.close(); await cerrar(); }
 process.exit(code);

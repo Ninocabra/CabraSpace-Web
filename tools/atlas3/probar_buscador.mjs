@@ -2,18 +2,17 @@
 //   node tools/atlas3/probar_buscador.mjs --base http://localhost:8812/ [--captures carpeta] [--solo interaccion|paginas|capturas] [--parte 1/4: one share of the pages]
 // Mira: «/» en todas las páginas, no en un campo de texto, sí en un deslizador; Escape devuelve el foco; 0 KB de índice antes de abrir;
 // la sección puesta en cada catálogo; «Ver los N en la lista» deja N en la lista; anclas de las fórmulas; milisegundos por tecla.
-import { spawn } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lanzar } from './perfil_chrome.mjs';
 
 const arg = k => { const i = process.argv.indexOf('--' + k); return i < 0 ? null : process.argv[i + 1]; };
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), BASE = arg('base') || 'http://localhost:8812/', CAP = arg('captures'), SOLO = arg('solo');
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const port = 9900 + Math.floor(Math.random() * 90), prof = mkdtempSync(join(tmpdir(), 'buscador-'));
-const proc = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--mute-audio', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
+const port = 9900 + Math.floor(Math.random() * 90);
+const { cerrar } = lanzar('buscador-', CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--mute-audio', `--remote-debugging-port=${port}`, 'about:blank']);
 let lastErrs = [], ws, id = 0; const wait = new Map(), subs = new Set();
 const send = (method, params = {}, sessionId) => new Promise((ok, no) => { const k = ++id; setTimeout(() => { if (wait.delete(k)) no(new Error('sin respuesta en 20 s: ' + method + ' ' + JSON.stringify(params).slice(0, 200))); }, 20000).unref(); wait.set(k, [ok, no]); ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) })); });
 for (let i = 0; i < 80 && !ws; i++) {
@@ -187,7 +186,6 @@ try {
   }
 } catch (e) { bad++; console.log('INTERRUMPIDA ' + e.stack + '\nerrores de la página: ' + lastErrs.join(' | ')); } finally {
   console.log(`${n} comprobaciones, ${bad} fallos`);
-  await send('Browser.close').catch(() => {}); proc.kill(); await sleep(400);
-  try { rmSync(prof, { recursive: true, force: true }); } catch { /* Chrome still holds it */ }
+  await send('Browser.close').catch(() => {}); await cerrar();
 }
 process.exit(bad ? 1 : 0);

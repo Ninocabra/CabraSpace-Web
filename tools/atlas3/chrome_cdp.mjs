@@ -1,14 +1,12 @@
 // Headless Chrome over DevTools for the tests of the tool cards (no dependencies): abrir() -> { pagina(options), cerrar() }.
-import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { writeFileSync } from 'node:fs';
+import { lanzar } from './perfil_chrome.mjs';
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 export const BASE = process.env.BASE || 'http://localhost:8818/';
 export async function abrir(extra = []) {
-  const port = 9950 + Math.floor(Math.random() * 40), prof = mkdtempSync(join(tmpdir(), 'herr-'));
-  const proc = spawn(process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--hide-scrollbars', '--no-first-run', '--mute-audio', ...extra,
-    `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
+  const port = 9950 + Math.floor(Math.random() * 40);
+  const { cerrar } = lanzar('herr-', process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--hide-scrollbars', '--no-first-run', '--mute-audio', ...extra,
+    `--remote-debugging-port=${port}`, 'about:blank']);
   let ws, id = 0; const pend = new Map(), subs = new Set();
   for (let i = 0; i < 80 && !ws; i++) { await sleep(150); try { const v = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json(); ws = new WebSocket(v.webSocketDebuggerUrl); await new Promise((a, b) => { ws.onopen = a; ws.onerror = b; }); } catch { ws = null; } }
   ws.onmessage = m => { const d = JSON.parse(m.data); if (d.id) { const p = pend.get(d.id); pend.delete(d.id); d.error ? p[1](new Error(d.error.message)) : p[0](d.result); } else for (const s of subs) s(d); };
@@ -37,5 +35,5 @@ export async function abrir(extra = []) {
     P.cerrar = () => send('Target.closeTarget', { targetId });
     return P;
   }
-  return { pagina, cerrar: async () => { try { await send('Browser.close'); } catch {} await sleep(700); proc.kill(); try { rmSync(prof, { recursive: true, force: true }); } catch {} } };
+  return { pagina, cerrar: async () => { try { await send('Browser.close'); } catch {} await cerrar(); } };
 }

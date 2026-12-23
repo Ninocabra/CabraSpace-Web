@@ -3,10 +3,8 @@
 //   python -m http.server 8815 --directory <repo>          (another terminal, after build_atlas / sync_nav / seo_inject)
 //   node tools/atlas3/test_eclipse.mjs [--base http://localhost:8815/] [--page eclipse-2026.html] [--shots dir] [--size 1440x900,390x844,3414x1271]
 // Exit code 0 = everything passed, 1 = something failed, 2 = the test itself broke.
-import { spawn } from 'node:child_process';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { lanzar } from './perfil_chrome.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const BASE = arg('base', 'http://localhost:8815/'), PAGE = arg('page', 'eclipse-2026.html'), SHOTS = arg('shots', null);
@@ -15,8 +13,8 @@ const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const STEPS = 25;                       // positions of the scroll that are sampled
 
-const port = 20000 + Math.floor(Math.random() * 20000), prof = mkdtempSync(join(tmpdir(), 'ecl-'));
-const proc = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--mute-audio', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
+const port = 20000 + Math.floor(Math.random() * 20000);
+const { cerrar } = lanzar('ecl-', CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--mute-audio', `--remote-debugging-port=${port}`, 'about:blank']);
 let ws, id = 0; const pend = new Map(), errors = [];
 const send = (method, params = {}, sessionId) => new Promise((res, rej) => { if (ws.readyState !== 1) return rej(new Error('Chrome is gone')); pend.set(++id, { res, rej }); ws.send(JSON.stringify({ id, method, params, sessionId })); });
 async function connect() {
@@ -216,4 +214,4 @@ try {
   check(!errors.length, `no exceptions${errors.length ? ': ' + errors[0] : ''}`);
   console.log(`\n${passed} passed, ${failed} failed`); process.exitCode = failed ? 1 : 0;
 } catch (e) { console.error('BROKEN TEST:', e); process.exitCode = 2; }
-finally { try { ws?.close(); } catch { } proc.kill(); await sleep(400); try { rmSync(prof, { recursive: true, force: true }); } catch { } process.exit(); }
+finally { try { ws?.close(); } catch { } await cerrar(); process.exit(); }

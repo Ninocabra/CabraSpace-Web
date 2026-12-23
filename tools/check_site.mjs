@@ -16,11 +16,10 @@
 // --baseline: los fallos presentes en el JSON de linea base se listan como "conocidos" y no cuentan.
 // --captures: guarda <pagina>-1440.png, <pagina>-390.png y <pagina>-noche-1440.png (modo noche =
 //   localStorage 'night-vision'='enabled' antes de cargar). Las redirecciones (meta refresh) se listan y no se capturan.
-import { spawn } from 'node:child_process';
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, existsSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lanzar } from './atlas3/perfil_chrome.mjs';
 
 // ---------- argumentos ----------
 const argv = process.argv.slice(2), opt = {};
@@ -88,9 +87,8 @@ async function cssUrls(sheetUrl) {
 
 // ---------- Chrome / CDP ----------
 const port = 9300 + Math.floor(Math.random() * 600);
-const prof = mkdtempSync(join(tmpdir(), 'checksite-'));
-const proc = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--mute-audio',
-  `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
+const { cerrar } = lanzar('checksite-', CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--mute-audio',
+  `--remote-debugging-port=${port}`, 'about:blank']);
 
 let ws, nextId = 0; const pending = new Map(), listeners = new Set();
 function send(method, params = {}, sessionId) {
@@ -326,4 +324,4 @@ async function main() {
   process.exitCode = nNew ? 1 : 0;
 }
 main().catch(e => { console.error('FALLO del comprobador:', e); process.exitCode = 2; })
-  .finally(() => { try { ws?.close(); } catch { } proc.kill(); setTimeout(() => { try { rmSync(prof, { recursive: true, force: true }); } catch { } process.exit(process.exitCode ?? 0); }, 300); });
+  .finally(async () => { try { ws?.close(); } catch { } await cerrar(); process.exit(process.exitCode ?? 0); });

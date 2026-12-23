@@ -6,10 +6,7 @@
 //   node tools/atlas3/prueba_cielo.mjs [--base http://localhost:8814/] [--slug m82]
 //
 // Exit code 0 = everything passes. Every check prints what it measured, not only its verdict.
-import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { lanzar } from './perfil_chrome.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const BASE = arg('base', 'http://localhost:8814/'), SLUG = arg('slug', 'm82');
@@ -20,8 +17,8 @@ let bad = 0;
 const check = (name, ok, what) => { if (!ok) bad++; console.log(`${ok ? 'OK   ' : 'FALLO'} ${name}: ${what}`); };
 
 // ---------- Chrome
-const dir = mkdtempSync(join(tmpdir(), 'cielo-')), port = 9300 + Math.floor(Math.random() * 600);
-const proc = spawn(CHROME, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+const port = 9300 + Math.floor(Math.random() * 600);
+const { cerrar } = lanzar('cielo-', CHROME, ['--headless=new', `--remote-debugging-port=${port}`, '--no-first-run', '--hide-scrollbars', 'about:blank']);
 let ver;
 for (let i = 0; i < 60 && !ver; i++) { try { ver = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json(); } catch { await sleep(200); } }
 const ws = new WebSocket(ver.webSocketDebuggerUrl);
@@ -167,7 +164,6 @@ async function anchos() {
 
 try { for (const f of { relato: [relato], vuelo: [vuelo], hoja: [hoja], anchos: [anchos] }[arg('solo')] || [relato, vuelo, hoja, anchos]) await f(); } catch (e) { bad++; console.log('FALLO la prueba no ha podido seguir:', e.message); }
 try { await send('Browser.close'); } catch { /* already gone */ }
-await sleep(800); proc.kill();
-try { rmSync(dir, { recursive: true, force: true }); } catch { /* Windows still holds it */ }
+await cerrar();
 console.log(bad ? `\n${bad} fallos` : '\nTodo pasa');
 process.exit(bad ? 1 : 0);

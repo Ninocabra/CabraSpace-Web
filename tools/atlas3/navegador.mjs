@@ -1,15 +1,13 @@
 // navegador.mjs - headless Chrome through DevTools for the tests of the appearance (test_tema.mjs, contraste.mjs). Node >= 22, no dependencies.
-import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { writeFileSync } from 'node:fs';
+import { lanzar } from './perfil_chrome.mjs';
 
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export async function launch() {
-  const port = 9900 + Math.floor(Math.random() * 90), prof = mkdtempSync(join(tmpdir(), 'tema-'));
-  const proc = spawn(process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-    ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--mute-audio', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, 'about:blank'], { stdio: 'ignore' });
+  const port = 9900 + Math.floor(Math.random() * 90);
+  const { cerrar } = lanzar('tema-', process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--mute-audio', `--remote-debugging-port=${port}`, 'about:blank']);
   let ws, id = 0;
   const pending = new Map(), listeners = new Set();
   for (let i = 0; i < 80 && !ws; i++) {
@@ -20,7 +18,7 @@ export async function launch() {
       ws = w;
     } catch { /* not yet */ }
   }
-  if (!ws) { proc.kill(); throw new Error('Chrome did not start'); }
+  if (!ws) { await cerrar(); throw new Error('Chrome did not start'); }
   ws.onmessage = m => {
     const d = JSON.parse(m.data), p = pending.get(d.id);
     if (p) { pending.delete(d.id); d.error ? p.rej(new Error(p.method + ': ' + d.error.message)) : p.res(d.result); }
@@ -79,6 +77,6 @@ export async function launch() {
       async close() { try { await send('Target.closeTarget', { targetId }); await send('Target.disposeBrowserContext', { browserContextId }); } catch { /* gone */ } },
     };
   }
-  async function close() { try { await send('Browser.close'); } catch { /* closing */ } await sleep(400); proc.kill(); try { rmSync(prof, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* locked */ } }
+  async function close() { try { await send('Browser.close'); } catch { /* closing */ } await cerrar(); }
   return { tab, close };
 }
