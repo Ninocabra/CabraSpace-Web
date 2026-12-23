@@ -23,8 +23,11 @@ from atlas3 import cielo_pagina      # noqa: E402
 
 def del_buzon(folder):
     """The entry of a package, with its files where they are (inbox/<slug>/), as build_atlas.py wants them."""
-    rel = os.path.relpath(os.path.abspath(folder), b.ROOT).replace(os.sep, "/")
-    if rel.startswith("..") or os.path.isabs(rel):
+    try:
+        rel = os.path.relpath(os.path.abspath(folder), b.ROOT).replace(os.sep, "/")
+    except ValueError:                    # another drive
+        rel = ".."
+    if rel.startswith(".."):
         sys.exit(f"'{folder}' tiene que estar dentro de {b.ROOT}: las muestras enlazan sus fotos")
     with open(os.path.join(folder, "ficha.json"), encoding="utf-8") as f:
         o = json.load(f)

@@ -17,7 +17,8 @@ python tools/publish_from_inbox.py
 pregunta en la terminal; si no hay terminal sale con código 3 y un texto «PREGUNTAR A NINO: …», y el paquete se queda en `inbox/`.
 Recomienda siempre el relato. Si aún le falta algo (los títulos de los pasos), lo dice y no propone otra en su lugar.
 Al reemplazar una lámina con la misma foto se conservan sus derivados, sus pasos y su modo; si la foto cambia, se rehacen
-(y hay que revisar el foco y las marcas de los pasos).
+(y hay que revisar el foco y las marcas de los pasos). Si además cambia el encuadre, el foco y las marcas se quitan y el paquete espera en
+`inbox/` hasta que se pongan mirando la foto nueva.
 Con un slug publicado en vez de la carpeta, `preparar_dso.py` trabaja sobre `obs/<slug>/`.
 
 ### Qué se guarda

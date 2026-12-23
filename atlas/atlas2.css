@@ -556,7 +556,7 @@ a.bit-f:focus-visible .bit-a { transform: translateX(4px); }
 /* sin texto (una observacion sin relato ni notas): la ficha ocupa la primera columna, sin hueco delante */
 .det > .panel:first-child { grid-column: 1; position: relative; top: auto; }
 /* sin texto pero con referencias (modo «relato»: el texto va arriba, junto a la foto): referencias a la izquierda, ficha a la derecha */
-@media (min-width: 1081px) {
+@media not all and (max-width: 1080px) {
   .det > .panel:first-child:where(:not(:last-child)) { grid-column: 2; position: sticky; top: 28px; }
   .det > :where(.panel:first-child) ~ .refs { grid-row: 1 / span 2; }
 }

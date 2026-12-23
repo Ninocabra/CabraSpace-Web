@@ -20,7 +20,8 @@ Qué hace con cada paquete:
   - cielo profundo sin "modo", o con uno que no admite -> lo pregunta en la terminal; si no hay terminal, sale con código 3 y un
                    texto «PREGUNTAR A NINO: …». El paquete se queda en inbox/ (no es un rechazo) y los demás siguen su curso.
 Antes de preguntar prepara lo que falte (cielo, pasos) con tools/preparar_dso.py. Al reemplazar una lámina con la MISMA foto
-se conservan sus derivados, sus pasos y su modo; si la foto cambia, se rehacen.
+se conservan sus derivados, sus pasos y su modo; si la foto cambia, se rehacen. Si además cambia el encuadre, el foco y las marcas de
+los pasos se quitan y el paquete espera a que se pongan de nuevo.
 Después ejecuta los tres comandos de siempre (build_atlas, sync_nav, seo_inject), comprueba que
 cada página nueva existe, y enseña qué ha cambiado. NUNCA sube solo: eso es --subir.
 """
@@ -137,7 +138,8 @@ def validate(pkg_dir, ficha, known_slugs, published=()):
         e.append(f"'modo' es solo de cielo profundo y debe ser uno de {dso_modos.MODOS}")
     if ficha.get("cielo") is not None and ficha["cielo"] not in files:
         e.append(f"'cielo' = {ficha['cielo']!r} no está en 'files'")
-    if ficha.get("grabado") is not None:
+    ajustes = ficha.get("ajustes")
+    if ficha.get("grabado") is not None or isinstance(ajustes, dict) and "grabado" in ajustes:
         e.append("'grabado': los grabados hechos a partir de la foto se retiraron el 23-12-2026; quita el campo y su fichero")
     listed = set(files)
     extra = sorted(set(os.listdir(pkg_dir)) - listed - {"ficha.json"})
@@ -211,6 +213,20 @@ def same_file(a, b):
         return False
 
 
+def same_framing(a, b):
+    """The same picture processed again, or another framing? Correlation of the two at 160 px: a reprocess gives > 0.99, a 40 px shift 0.90."""
+    try:
+        import numpy as np
+        from PIL import Image
+        v = []
+        for p in (a, b):
+            with Image.open(p) as im:
+                v.append((im.width / im.height, np.log(np.asarray(im.convert("L").resize((160, 120), Image.BOX), float) + 8).ravel()))
+        return abs(v[0][0] / v[1][0] - 1) < 0.01 and float(np.corrcoef(v[0][1], v[1][1])[0, 1]) > 0.97
+    except (ImportError, OSError):
+        return False
+
+
 def inherit(pkg, ficha, old):
     """Replacing a plate: what the package does not bring and is still true comes from the published one. True if anything was taken."""
     before = dump(ficha)
@@ -232,8 +248,12 @@ def inherit(pkg, ficha, old):
         ficha["modo"] = old["modo"]                 # Nino already chose for this object
     if not ficha.get("pasos") and old.get("pasos") and same_story:
         ficha["pasos"] = old["pasos"]
-        if not same_photo:
+        if not same_photo and same_framing(in_pkg(new.get("src") or ""), on_site(was.get("src") or "")):
             print(f"  AVISO {ficha['slug']}: la foto cambia; revisa que el foco y las marcas de los pasos sigan en su sitio")
+        elif not same_photo:
+            # the old marks would point somewhere else; without «foco» the steps do not pass, so the package waits until somebody looks at the photo
+            ficha["pasos"] = [{k: v for k, v in p.items() if k not in ("foco", "marca")} for p in old["pasos"]]
+            print(f"  AVISO {ficha['slug']}: cambia el encuadre; pon en ficha.json el foco y la marca de cada paso, mirados sobre la foto nueva")
     if same_field:
         if not ficha.get("ajustes") and old.get("ajustes"):
             ficha["ajustes"] = old["ajustes"]           # the framing of the crop, in pixels of the original
@@ -386,7 +406,8 @@ def publish(check_only):
                 continue
             errors = validate(pkg, ficha, known, data)
             if ficha.get("pasos"):
-                errors += dso_modos.errores_pasos(ficha, borrador=ficha["modo"] != "relato")
+                modo = ficha.get("modo") or next(o.get("modo") for o in data if o["slug"] == ficha["slug"])      # --comprobar: the published one
+                errors += dso_modos.errores_pasos(ficha, borrador=modo != "relato")
             if errors:                                          # what was prepared or inherited is checked like the rest
                 wait.append((name, "El paquete no pasa la validación: " + "; ".join(errors)))
                 continue

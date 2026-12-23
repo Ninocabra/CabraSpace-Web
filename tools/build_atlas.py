@@ -97,7 +97,7 @@ ARROW = ICON["arrow"]
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "atlas2"))
 import carta_capricornio  # noqa: E402  (tools/atlas2/carta_capricornio.py: the animated figure, stdlib only here)
-from atlas3 import cielo_pagina  # noqa: E402  (tools/atlas3/cielo_pagina.py: the four entries of a deep-sky plate, and the strip of the home page)
+from atlas3 import cielo_pagina  # noqa: E402  (tools/atlas3/cielo_pagina.py: the three entries of a deep-sky plate)
 from atlas3 import herramientas  # noqa: E402  (tools/atlas3/herramientas.py: the tool cards of the home page and of Web tools)
 ATLAS = sys.modules[__name__]    # what cielo_pagina borrows its helpers from
 

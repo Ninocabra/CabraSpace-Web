@@ -273,8 +273,9 @@ class Publicador(unittest.TestCase):
         self.assertEqual(self.data["ngc1"]["modo"], "relato")
 
     def test_el_grabado_ya_no_entra(self):
-        for extra in ({"modo": "grabado"}, {"modo": "hoja", "grabado": "crop.jpg"}):
+        for extra in ({"modo": "grabado"}, {"modo": "hoja", "grabado": "crop.jpg"}, {"modo": "hoja", "ajustes": {"grabado": {"trama": "buril"}}}):
             with self.subTest(extra=extra):
+                shutil.rmtree(os.path.join(self.tmp, "inbox"), ignore_errors=True)
                 self.paquete("ngc1", **extra)
                 self.assertEqual(self.publicar()[0], 1)
                 self.assertNotIn("ngc1", self.data)
@@ -304,22 +305,52 @@ class Publicador(unittest.TestCase):
         self.assertEqual({n: self.leer("obs", "m82", n) for n in nombres}, antes)
         self.solver.assert_not_called()
 
+    def test_comprobar_un_reemplazo_con_pasos_y_sin_modo(self):
+        self.paquete(_publicador={"reemplazar": True}, pasos=copy.deepcopy(M82["pasos"]))
+        self.assertEqual(self.publicar(comprobar=True)[0], 0)
+        pasos = copy.deepcopy(M82["pasos"])
+        pasos[0]["es"]["t"] = ""                              # the published mode is «relato»: the titles are needed
+        shutil.rmtree(os.path.join(self.tmp, "inbox"))
+        self.paquete(_publicador={"reemplazar": True}, pasos=pasos)
+        self.assertEqual(self.publicar(comprobar=True)[0], P.PREGUNTAR)
+
     def test_reemplazar_con_otra_foto_rehace_lo_derivado(self):
         d = self.paquete(_publicador={"reemplazar": True})
         for n in ("crop.jpg", "full.jpg"):
             im = Image.open(os.path.join(d, n))
             im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             im.save(os.path.join(d, n), quality=90)
+        antes = self.leer("obs", "observaciones.json")
+        code, out = self.publicar()                          # the marks of the old framing would point somewhere else: it waits for new ones
+        self.assertEqual(code, P.PREGUNTAR, out)
+        self.assertIn("cambia el encuadre", out)
+        self.assertEqual(self.leer("obs", "observaciones.json"), antes)
+        ficha = json.loads(self.leer("inbox", "m82", "ficha.json"))
+        self.assertEqual([(p["es"], p["en"]) for p in ficha["pasos"]], [(p["es"], p["en"]) for p in M82["pasos"]])     # titles and text are kept
+        self.assertFalse([p for p in ficha["pasos"] if "foco" in p or "marca" in p])
+        for p in ficha["pasos"]:
+            p["foco"] = [.5, .5, 1]
+        with open(os.path.join(d, "ficha.json"), "w", encoding="utf-8") as f:
+            json.dump(ficha, f)
         code, out = self.publicar()
         self.assertEqual(code, 0, out)
         o = self.data["m82"]
         self.assertEqual(o["modo"], "relato")
+        self.assertFalse([p for p in o["pasos"] if "marca" in p])
         self.assertNotIn("cielo", o)                         # the old solution is not true of this photo
         self.assertFalse(os.path.exists(os.path.join(self.tmp, "obs", "m82", "cielo.json")))
         self.assertNotIn("orig", o["media"][0])
         self.assertNotIn("ajustes", o)                       # the framing of the old one
-        self.assertIn("revisa que el foco", out)
 
+    def test_la_misma_foto_reprocesada_conserva_las_marcas(self):
+        d = self.paquete(_publicador={"reemplazar": True})
+        with Image.open(os.path.join(d, "crop.jpg")) as im:
+            im = im.point(lambda v: int(255 * (v / 255) ** .8))
+        im.save(os.path.join(d, "crop.jpg"), quality=90)
+        code, out = self.publicar()
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.data["m82"]["pasos"], M82["pasos"])
+        self.assertIn("revisa que el foco", out)
     def test_lote_mixto_y_transito(self):
         """A plate waits and a transit goes on: published as always, and the exit code still asks."""
         espera = self.paquete("ngc1")
@@ -408,8 +439,13 @@ class Muestras(unittest.TestCase):
             self.assertIn(f'src="{rel}/', html, name)
             self.assertIn("noindex", html, name)
         self.assertIn(f'data-cielo="{rel}/cielo.json"', pages["borrador-ngc1-vuelo.html"])
+        self.assertIn(f'data-orig="{rel}/original.jpg"', pages["borrador-ngc1-relato.html"])
+        self.assertEqual([x["slug"] for x in S.b.load_obs([dict(M82, object="nuevo")]) if x["object"] == "nuevo" or x["slug"] == "m82"], ["m82"])
         with self.assertRaises(SystemExit):
             S.main(["no-existe"])
+        for root in (os.path.join(d, "otra"), "Q:/web"):     # a package outside the site, or on another drive: its photos could not be linked
+            with self.subTest(root=root), mock.patch.object(S.b, "ROOT", root), self.assertRaises(SystemExit):
+                S.del_buzon(d)
 
 
 class Indice(unittest.TestCase):
@@ -447,7 +483,14 @@ MUTACIONES = [
     ("preparar_dso.py", "isinstance(ex, C.SinRed) and not ob.foto_nueva", "False"),
     ("preparar_dso.py", "and not ob.foto_nueva and", "and"),
     ("publish_from_inbox.py", '            ficha["ajustes"] = old["ajustes"]', "            pass"),
-    ("publish_from_inbox.py", '    if ficha.get("grabado") is not None:', "    if False:"),
+    ("publish_from_inbox.py", '    if ficha.get("grabado") is not None or isinstance(ajustes, dict) and "grabado" in ajustes:', "    if False:"),
+    ("publish_from_inbox.py", ' or isinstance(ajustes, dict) and "grabado" in ajustes:', ":"),
+    ("publish_from_inbox.py", "[0, 1]) > 0.97", "[0, 1]) > 1.97"),
+    ("publish_from_inbox.py", "[0, 1]) > 0.97", "[0, 1]) > -1.97"),
+    ("publish_from_inbox.py", 'ficha.get("modo") or next(o.get("modo") for o in data if o["slug"] == ficha["slug"])', 'ficha.get("modo")'),
+    ("build_atlas.py", 'if o["slug"] not in {e["slug"] for e in extra}]', "]"),
+    ("atlas3/muestras_dso.py", '("src", "full", "orig", "poster")', '("src", "full", "poster")'),
+    ("atlas3/muestras_dso.py", '    if rel.startswith(".."):', "    if False:"),
     ("publish_from_inbox.py", '"diff", "HEAD",', '"diff",'),
     ("publish_from_inbox.py", 'errors += dso_modos.errores_pasos(', "dso_modos.errores_pasos("),
     ("publish_from_inbox.py", "    except OSError as ex:\n        shutil.rmtree(aside", "    except KeyError as ex:\n        shutil.rmtree(aside"),

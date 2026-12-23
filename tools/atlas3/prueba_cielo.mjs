@@ -126,7 +126,8 @@ async function relato() {
       const photo=document.querySelector('.rel-f .lam-marco'),panel=document.querySelector('.det > .panel'),steps=[...document.querySelectorAll('.rel-pasos :is(h2,p)')],refs=[...document.querySelectorAll('.det > .refs li')];
       const hit=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2;
       for(let k=0;k<=30;k++){scrollTo({top:H*k/30,behavior:'instant'});await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const P=panel.getBoundingClientRect(),F=photo.getBoundingClientRect();
-        if(hit(P,F))bad.add('ficha y foto');if(steps.some(e=>hit(P,vis(e))))bad.add('ficha y pasos');if(refs.some(e=>hit(P,vis(e))))bad.add('ficha y referencias');if(refs.some(e=>hit(F,vis(e))))bad.add('foto y referencias')}
+        if(hit(P,F))bad.add('ficha y foto');if(steps.some(e=>hit(P,vis(e))))bad.add('ficha y pasos');if(refs.some(e=>hit(P,vis(e))))bad.add('ficha y referencias');if(refs.some(e=>hit(F,vis(e))))bad.add('foto y referencias');
+        const S=steps.map(vis);if(refs.some(e=>{const r=vis(e);return S.some(s=>hit(s,r))}))bad.add('pasos y referencias')}
       return refs.length?[...bad]:['no hay referencias que mirar']})()`);
     check(`relato ${w}: nada se pisa`, !over.length, over.join(', ') || '31 posiciones de la página');
     if (w >= 1000) {
