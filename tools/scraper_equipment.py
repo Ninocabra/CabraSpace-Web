@@ -923,10 +923,11 @@ PRESS_BLOCKED_PUBLISHERS = {"motorvsmotor"}
 #                   conocida (o viene del canal oficial de la marca). Excluye foros/Reddit.
 #   4. «tipo»:      canal OFICIAL y relevante, pero la IA no lo clasifica como producto nuevo ni actualización
 #                   (tutorial, oferta, evento...), o no hay clasificación (IA caída o respuesta sin tipo).
+#   5. «repetido»:  vídeo de un YOUTUBER independiente sobre un modelo que la Bitácora ya cubre (Nino, 23-12-2026).
 # Lo que la IA ya decidió sobre una URL se recuerda (filtro_equipo.SeenMemory) y no se vuelve a preguntar.
 # NUNCA candidata: relleno (is_engagement_noise), tiendas/editores bloqueados, foros/Reddit (salvo «cuota»,
-# que ya pasó el estricto), duplicados de modelo ya cubierto (la repetición de lanzamientos es justo lo
-# que el estricto existe para evitar), y todo lo que no cita marca ni equipo.
+# que ya pasó el estricto), duplicados de modelo ya cubierto que vengan de prensa o de canales oficiales (la
+# repetición de lanzamientos es justo lo que el estricto existe para evitar), y todo lo que no cita marca ni equipo.
 # Ya no se leen (ver arriba); si alguien vuelve a añadir un foro, que no llegue a la IA ni a candidatas.
 FORUM_SOURCES = ("Stargazers Lounge", "Reddit r/astrophotography", "Reddit r/telescopes")
 CAND_MAX_AI = 8   # candidatas que se puntúan con Gemini por pasada (6 s entre llamadas)
@@ -984,7 +985,8 @@ def strict_prefilter_ok(item):
 
 def relaxed_reason(item, via, content_type=None):
     """Motivo (texto para el correo) por el que `item` es candidata, o None si no debe serlo.
-    via: 'cuota' | 'prefiltro' | 'ia' | 'tipo'. Para 'cuota' quien llama ya comprobó pre-filtro y dedup."""
+    via: 'cuota' | 'prefiltro' | 'ia' | 'tipo' | 'repetido' | 'tienda'. Para 'cuota' y 'repetido' quien llama ya
+    comprobó pre-filtro y dedup ('repetido' trae los modelos en item['repeats'])."""
     title = item['title']
     if via == 'tienda':     # lo primero: las tiendas ya traen su propio filtro (tiendas.is_noise)
         where = f"de {item['brand']} en {item['via']}" if item.get('via') else f"en la web oficial de {item['brand']}"
@@ -1005,6 +1007,8 @@ def relaxed_reason(item, via, content_type=None):
         return f"La IA lo descartó como no-novedad, pero cita {brand}" if brand else None
     if via == 'tipo':
         return fe.candidate_reason(content_type) if item.get('is_mfg', False) else None
+    if via == 'repetido' and fe.is_independent_youtuber(item):
+        return f"Vídeo de youtuber sobre un modelo que la Bitácora ya cubre: {item['repeats']}"
     return None
 
 
@@ -1340,6 +1344,31 @@ def main():
             offer(item, via, content_type, publish)
         seen.remember(item, reason)
 
+    def repeated(item, matched, firm=True, entry=None):
+        """Habla solo de modelos ya cubiertos: nunca se publica solo. El vídeo de un youtuber independiente se ofrece como
+        candidata; lo demás se descarta. `entry`: registro ya redactado. firm=False (no lo redactó la IA): no se recuerda,
+        así la próxima pasada lo vuelve a mirar."""
+        via = 'repetido' if fe.is_independent_youtuber(item) else None
+        if via:
+            entry_text = [entry.get('title_en'), entry.get('title_es'), *(entry.get('tags') or [])] if entry else []
+            item['repeats'] = fe.readable_models(matched, " · ".join(map(str, [item['title'], *entry_text])))
+        if firm:
+            reject(item, 'duplicado', via, publish=entry)
+        elif via:
+            offer(item, via, publish=entry)
+
+    def covered_models(item):
+        """Los modelos del titular de un youtuber, si todos están ya cubiertos («s30pro, s50pro»); si no, None."""
+        models = fe.extract_models(item['title'], item['source'])
+        return ", ".join(sorted(models)) if fe.is_independent_youtuber(item) and models and models <= known_models else None
+
+    def offer_covered_video(item):
+        """Vídeo que el pre-filtro tira porque su titular no trae ninguna palabra clave, aunque solo nombre modelos ya
+        cubiertos («Askar N160: Fast & Sharp», «Seestar S30 Pro vs S50 Pro»): también es un repetido."""
+        covered = covered_models(item)
+        if covered:
+            repeated(item, covered)
+
     def wrap_up():
         curated = cand_doc is None or close_candidates()
         # La foto de las tiendas avanza SOLO si sus candidatas quedaron guardadas: si no, se perderían para siempre.
@@ -1367,17 +1396,24 @@ def main():
 
     def offer_skipped(item):
         """Item que el run no llegó a evaluar por un cupo: candidata «cuota» si habría pasado el estricto; si el
-        estricto lo habría descartado igualmente, se le aplica el criterio relajado de prensa («prefiltro»)."""
-        if viable_strict(item):
-            offer(item, 'cuota')
-        elif item.get('is_press', False) and not strict_prefilter_ok(item):
-            offer(item, 'prefiltro')
-
-    def viable_strict(item):
-        """¿Habría llegado a la IA por el camino estricto? (para las descartadas solo por cupo)"""
+        estricto lo habría descartado igualmente, se le aplica el criterio relajado de prensa («prefiltro») o el
+        de los youtubers («repetido»: con 3 días de ventana puede no haber otra pasada que llegue a mirarlo)."""
+        if is_engagement_noise(item['title'], is_official_youtube=item.get('is_mfg', False) and item.get('is_youtube', False)):
+            return
         if not strict_prefilter_ok(item):
-            return False
-        return not repeats_known_product(item)[0]
+            if item.get('is_press', False):
+                offer(item, 'prefiltro')
+            else:
+                offer_covered_video(item)
+            return
+        is_dup, matched_m = repeats_known_product(item)
+        covered = covered_models(item)
+        if not is_dup and covered:      # el titular no lo anuncia: puede ser una actualización, lo dirá la IA si hay otra pasada
+            repeated(item, covered, firm=False)
+        elif not is_dup:
+            offer(item, 'cuota')
+        elif fe.is_independent_youtuber(item):     # los demás repetidos, como siempre: ni se ofrecen ni se recuerdan aquí
+            repeated(item, matched_m)
 
     def repeats_known_product(item):
         """Deduplicación por modelo ANTES de la IA, consciente del origen: un anuncio OFICIAL solo se descarta si el
@@ -1572,13 +1608,14 @@ def main():
         elif not is_mfg:
             if not strict_prefilter_ok(item):
                 print(f"Skipping off-topic candidate (pre-filtered): '{item['title']}' from {item['source']}")
+                offer_covered_video(item)
                 continue
 
         # Check if candidate is a duplicate product introduction
         is_dup, matched_m = repeats_known_product(item)
         if is_dup:
             print(f"Skipping duplicate product introduction (pre-filtered): '{item['title']}' matches known model '{matched_m}'")
-            reject(item, 'duplicado')
+            repeated(item, matched_m)
             continue
 
         print(f"\nProcessing new candidate: '{item['title']}' from {item['source']} ({item['date']})")
@@ -1672,8 +1709,7 @@ def main():
                                                   known_models_official if is_mfg else known_models, content_type)
         if is_dup:
             print(f"Skipping duplicate product entry (post-filtered): '{processed_item['title_en']}' only references known models '{matched_m}'")
-            if ai_decided:
-                reject(item, 'duplicado')
+            repeated(item, matched_m, firm=ai_decided, entry=processed_item)
             continue
 
         updates_to_add.append(processed_item)

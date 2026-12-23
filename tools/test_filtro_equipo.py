@@ -152,6 +152,54 @@ class ModelTests(unittest.TestCase):
             self.assertEqual(fe.extract_models(text), want, text)
         self.assertEqual(fe.extract_models("Draco review", "Dwarflab (YouTube)"), {"draco"})
 
+    def test_newton_de_askar_y_enfocador_waf(self):
+        """N160 y N210 también son nebulosas de la Nube Grande de Magallanes; WAF, un cortafuegos web."""
+        yt = "Askar / Sharpstar (YouTube)"
+        for text, ctx, want in (
+                ("Askar N160: Almost TOO FAST!", "", {"n160"}), ("Askar N160 & N210 Demonstration Video", "", {"n160", "n210"}),
+                ("Sharpstar's new N210", "", {"n210"}), ("Astro News: Seestar S50 Pro, Askar N210", "", {"s50pro", "n210"}),
+                ("N160 In-Depth Review", yt, {"n160"}), ("N210", "Askar N210 Telescopio", {"n210"}),
+                ("The Orion Nebula with the Askar N160", "", {"n160"}),                  # marca delante: es el telescopio
+                ("Askar WAF vs ZWO EAF vs Sesto Senso 3", "", {"waf", "sestosenso3"}), ("WAF Demonstration", yt, {"waf"}),
+                # nada de esto es un producto
+                ("N160 en la Nube de Magallanes", "", set()), ("N160 review", "", set()), ("N44 with ZWO ASI2600", "", {"asi2600"}),
+                ("Cloudflare WAF bypass", "", set()), ("N44 and N159", "Askar", set()), ("Askar N159", "", set()),
+                # la nebulosa, fotografiada con un Askar: la marca está en el titular o en las etiquetas
+                ("N160 nebula in the LMC", "Askar 130PHQ", set()), ("N160 with my Askar 130PHQ", "", set()),
+                ("N160 con el FRA400", "Askar", {"fra400"}),
+                ("Tarantula and N160, Askar FRA600", "", {"fra600"}),
+                # revisión del 23-12: la marca detrás, u otras cosas en el titular, no quitan que sea el telescopio...
+                ("Probando el N160 de Askar con mi ZWO ASI2600", "", {"n160", "asi2600"}),
+                ("El nuevo N160 de Askar: Nebulosa de Orión", "", {"n160"}), ("Askar nuevos N160 y N210", "", {"n160", "n210"}),
+                ("Askar N160 - N210: Orion Nebula", "", {"n160", "n210"}), ("Askar N160 vs Askar 103APO", "", {"n160"}),
+                ("N160 First Light with ZWO ASI2600", yt, {"n160", "asi2600"}), ("N160 First Light: Orion Nebula", yt, {"n160"}),
+                ("El N160 de Askar en la Nube de Magallanes", "", {"n160"}),
+                ("N160 First Light — Askar's Fastest Scope Yet", "Nebula Photos", {"n160"}),         # el canal, no el objeto
+                ("N160 First Light with ZWO ASI2600", "Askar", {"n160", "asi2600"}),
+                ("N160 Review with Askar WAF", "", {"n160", "waf"}), ("N210 with the Askar 0.8x Reducer", "", {"n210"}),
+                ("Askar Newtoniano N160: Nube de Magallanes", "", {"n160"}), ("Askar 103APO vs N160", "", {"n160"}),
+                ("Testing the N160, a 160mm Newtonian", "Askar 160mm", {"n160"}),
+                # ... y otro telescopio de Askar en el titular dice que N160 es lo fotografiado
+                ("Askar 130PHQ: N160 in 12 hours", "", set()), ("Con mi Askar FRA400: N160", "", {"fra400"}),
+                ("N160 with my Askar", "Astrobackyard", set()), ("Nebulosa N160 en 12 horas", "Askar", set()),
+                ("N160 in 12 hours", "Askar 71F", set())):
+            self.assertEqual(fe.extract_models(text, ctx), want, text)
+
+    def test_modelos_askar_en_una_entrada(self):
+        self.assertEqual(fe.entry_models(entry("In-Depth Review: a fast Newtonian", ["Askar", "N160"])), {"n160"})
+        self.assertEqual(fe.entry_models(entry("Deep into the Tarantula region", ["Askar", "N160"])), set())
+        self.assertEqual(fe.entry_models(entry("N160 with my Askar 130PHQ", ["Askar", "N160"])), set())
+        self.assertEqual(fe.entry_models(entry("N160 in 12 hours", ["Askar"], title_es="Nebulosa N160 en 12 horas")), set())
+        self.assertEqual(fe.entry_models(entry("The Askar N160 on the Tarantula Nebula", ["Askar", "N160"])), {"n160"})
+        known = fe.extract_known_models([entry("Askar N160 & N210: which one?", ["Askar"])])
+        self.assertEqual(known, {"n160", "n210"})
+        self.assertTrue(fe.is_duplicate_product_introduction("Introducing the Askar N160", known)[0])
+        self.assertFalse(fe.is_duplicate_product_introduction("First look at N160 in the Large Magellanic Cloud", known)[0])
+
+    def test_modelos_como_los_escribe_el_titular(self):
+        self.assertEqual(fe.readable_models("dwarfmini, s30pro", "Seestar S30 Pro vs DWARF Mini"), "DWARF Mini, S30 Pro")
+        self.assertEqual(fe.readable_models("s30pro", "Seestar S30 Profile"), "S30PRO")       # no a media palabra
+
     def test_origin_web_app_pasa_la_dedup(self):
         known = fe.extract_known_models([entry("Celestron unveils Origin", ["Celestron Origin", "Dr. Sasse"])], "official")
         self.assertIn("origin", known)
@@ -334,6 +382,153 @@ class MemoryTests(Pipeline):
             mem.remember(item("otra"), "duplicado")
             self.assertRaises(OSError, mem.save)
         self.assertEqual(len(self.remembered()), 5)
+
+
+class RepeatedVideoTests(Pipeline):
+    """Vídeos de youtubers sobre un modelo ya cubierto: candidatas, nunca publicados solos (Nino, 23-12-2026)."""
+    REASON = "Vídeo de youtuber sobre un modelo que la Bitácora ya cubre: "
+    BEFORE = "Unboxing the ZWO Seestar S30 Pro"          # lo caza la dedup previa a la IA
+    AFTER = "ZWO Seestar S30 Pro after six months"       # sin verbo de anuncio: lo caza la posterior
+
+    def setUp(self):
+        super().setUp()
+        self.write_db([entry("ZWO launches Seestar S30 Pro", ["S30 Pro"])])
+        self.before = self.run_main([], None)
+
+    def video(self, title, source="Un youtuber", **kw):
+        return item(title, source, "reviewer", is_youtube=True, **kw)
+
+    def assertOffered(self, it, db, models="S30 Pro"):
+        self.assertEqual(db, self.before)
+        self.assertEqual(self.candidates()[it["title"]]["reason"], self.REASON + models)
+        self.assertEqual(self.candidates()[it["title"]]["publish"]["source_type"], "reviewer")
+
+    def test_antes_de_la_ia_y_segunda_pasada(self):
+        it = self.video(self.BEFORE)
+        for _ in range(2):
+            self.assertOffered(it, self.run_main([it], None))
+            self.assertEqual(self.asked, [])
+            self.assertEqual(self.remembered(), {it["url"]: "duplicado"})
+        self.assertEqual(len(self.candidates()), 1)
+
+    def test_despues_de_la_ia_y_segunda_pasada(self):
+        it = self.video(self.AFTER)
+        finish = se.finish_curation
+        with mock.patch.object(se, "finish_curation", side_effect=finish) as closing:
+            self.assertOffered(it, self.run_main([it], lambda t, _: answer("review", summary_es="redactado por la IA")))
+            self.assertEqual(len(self.asked), 1)
+        self.assertEqual(len(closing.call_args[0][1]), 1)
+        self.run_main([it], None)
+        self.assertEqual(self.asked, [])
+        self.assertEqual(len(self.candidates()), 1)
+
+    def test_aprovecha_el_registro_redactado(self):
+        """Sin la clave de Gemini nadie vuelve a redactar la candidata: lo que queda es lo que escribió Groq."""
+        it = self.video(self.AFTER)
+        self.assertOffered(it, self.run_main([it], lambda t, _: answer("review", summary_es="redactado"), keys=("GROQ",)))
+        self.assertEqual(self.candidates()[it["title"]]["publish"]["summary_es"], "redactado")
+
+    def test_modelo_que_solo_nombra_la_ia(self):
+        it = self.video("Is this smart telescope worth it?")
+        self.assertOffered(it, self.run_main([it], lambda t, _: answer("review", title_en="The S30 Pro, reviewed")))
+        self.setUp()
+        self.assertOffered(it, self.run_main([it], lambda t, _: answer("review", title_en="Worth it?", title_es="El S30 Pro, a fondo")))
+
+    def test_sin_ia_se_ofrece_y_se_reintenta(self):
+        it = self.video(self.AFTER)
+        self.assertOffered(it, self.run_main([it], lambda t, _: http_error(500)))
+        self.assertEqual(self.remembered(), {})
+
+    def test_por_cupo(self):
+        it, other = self.video(self.BEFORE), self.video("Celestron NexStar thoughts")
+        for limit in ("MAX_OTHER_ITEMS", "MAX_ITEMS_TO_PROCESS"):
+            with self.subTest(limit), mock.patch.object(se, limit, 0):
+                self.setUp()
+                for _ in range(2):
+                    self.assertOffered(it, self.run_main([it, other], None))
+                    self.assertEqual(self.remembered(), {it["url"]: "duplicado"})
+                self.assertIn("límite", self.candidates()[other["title"]]["reason"])
+                self.assertEqual(len(self.candidates()), 2)
+        with mock.patch.object(se, "MAX_OTHER_ITEMS", 0):       # sin verbo de anuncio: mismo motivo, pero sin darlo por decidido
+            self.setUp()
+            it = self.video(self.AFTER)
+            self.assertOffered(it, self.run_main([it], None))
+            self.assertEqual(self.remembered(), {})
+        self.assertIn(it["url"], self.run_main([it], lambda t, _: answer("update")))        # era una actualización (la candidata la quita el resumen)
+
+    def test_titular_sin_palabras_clave(self):
+        """El pre-filtro no conoce Seestar ni Askar: «Seestar S30 Pro vs S50 Pro» se perdía sin llegar a la dedup."""
+        it = self.video("Seestar S30 Pro: six months later")
+        lost = [self.video("Seestar S99 Pro: six months later"), self.video("Seestar S30 Pro next to my Bambu P2S"),
+                self.video("Six months later"), item("Seestar S30 Pro: a year on", "Un foro", "reviewer")]
+        for i in [it, *lost]:
+            self.assertFalse(se.strict_prefilter_ok(i), i["title"])
+        for limit in (0, 5):
+            with self.subTest(limit), mock.patch.object(se, "MAX_ITEMS_TO_PROCESS", limit):
+                self.setUp()
+                for _ in range(2):
+                    self.assertOffered(it, self.run_main([it, *lost], None))
+                    self.assertEqual(self.asked, [])
+                    self.assertEqual(self.remembered(), {it["url"]: "duplicado"})
+                self.assertEqual(list(self.candidates()), [it["title"]])
+
+    def test_prensa_oficiales_y_foros_repetidos_siguen_sin_ofrecerse(self):
+        db = [entry("ZWO launches Seestar S30 Pro", ["S30 Pro"], content_type="new_product")]
+        others = [item("ZWO Seestar S30 Pro smart telescope tested", "Space", "press"),
+                  item("Introducing the Seestar S30 Pro", "ZWO (YouTube)", is_youtube=True), item("ZWO launches the S30 Pro", "ZWO"),
+                  item("Unboxing my ZWO Seestar S30 Pro", "Un foro", "reviewer")]
+        for limits in ({}, {"MAX_ITEMS_TO_PROCESS": 0}, {"MAX_PRESS_ITEMS": 0, "MAX_OTHER_ITEMS": 0}):
+            with self.subTest(limits), mock.patch.multiple(se, **limits or {"MAX_OTHER_ITEMS": 5}):
+                self.setUp()
+                self.write_db(db)
+                self.assertEqual(self.run_main(others, lambda t, _: answer("new_product")), self.before)
+                self.assertEqual(self.candidates(), {})
+                if "MAX_ITEMS_TO_PROCESS" in limits:                              # lo que no cupo no se da por decidido
+                    self.assertEqual(self.remembered(), {})
+        after = [item("ZWO telescope tested", "Space", "press"), item("ZWO telescope", "ZWO (YouTube)", is_youtube=True)]
+        self.assertEqual(self.run_main(after, lambda t, _: answer("new_product", title_en="Seestar S30 Pro")), self.before)
+        self.assertEqual(len(self.asked), 2)
+        self.assertEqual(self.candidates(), {})
+
+    def test_relleno_no_se_ofrece(self):
+        it = self.video(self.BEFORE + " #shorts")
+        for limit in (0, 5):
+            with self.subTest(limit), mock.patch.object(se, "MAX_ITEMS_TO_PROCESS", limit):
+                self.setUp()                                       # sin esto la segunda vuelta lo salta por recordado
+                self.run_main([it], None)
+                self.assertEqual((self.candidates(), self.remembered()), ({}, {}))
+                self.assertEqual("Skipping engagement" in self.log, limit == 5)
+
+    def test_fuente_silenciada(self):
+        cu.save_json(self.decisions, {"decisions": [
+            {"date": day(1), "title": "t", "url": f"https://ex.com/{i}", "source": "Un youtuber", "decision": "rechazada"}
+            for i in range(cu.SRC_MIN_DECISIONS)]})
+        muted, heard = self.video(self.BEFORE), self.video("First look: ZWO Seestar S30 Pro", "Otro youtuber")
+        self.assertOffered(heard, self.run_main([muted, heard], None))
+        self.assertNotIn(muted["title"], self.candidates())
+        self.assertIn(muted["url"], self.remembered())
+
+    def test_lo_ya_decidido_por_correo_no_vuelve(self):
+        it = self.video(self.BEFORE)
+        cu.save_json(self.decisions, {"decisions": [
+            {"date": day(1), "title": "t", "url": it["url"], "source": "Un youtuber", "decision": "rechazada"}]})
+        self.run_main([it], None)
+        self.assertEqual(self.candidates(), {})
+
+    def test_sin_candidatas_disponibles_no_se_pierde(self):
+        a, b = self.video(self.BEFORE), self.video(self.AFTER)
+        with open(self.cands, "w", encoding="utf-8") as f:
+            f.write("{roto")
+        self.assertEqual(self.run_main([a, b], lambda t, _: answer("review")), self.before)
+        self.assertEqual(self.remembered(), {})
+        os.remove(self.cands)                                                     # arreglado: la siguiente pasada los ofrece
+        db = self.run_main([a, b], lambda t, _: answer("review"))
+        for it in (a, b):
+            self.assertOffered(it, db)
+
+    def test_una_actualizacion_de_un_modelo_cubierto_se_sigue_publicando(self):
+        it = self.video("New firmware for the ZWO Seestar S30 Pro")
+        self.assertIn(it["url"], self.run_main([it], lambda t, _: answer("update")))
 
 
 class CatalogTests(unittest.TestCase):

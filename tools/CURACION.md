@@ -36,14 +36,17 @@ se publicó** y cumple una (`relaxed_reason`):
 
 4. **tipo** — viene del canal oficial de una marca, pero la IA dice que no es una novedad (tutorial, oferta, evento,
    análisis) o no supo clasificarlo. De lo oficial solo se publican solos `new_product` y `update` (`filtro_equipo.decide`).
-5. **tienda** — producto nuevo en la web oficial de una marca o en un distribuidor (Antlia, iOptron) (`tools/tiendas.py`, marcas en `tools/tiendas_fuentes.json`).
+5. **repetido** — vídeo de un youtuber independiente (los de `creadores.json`) sobre un modelo que la Bitácora ya cubre
+   (Nino, 23-12-2026). El motivo dice qué modelo es. Por esta vía nunca se publica solo. La prensa, los foros y los canales
+   oficiales que repiten modelo se siguen descartando.
+6. **tienda** — producto nuevo en la web oficial de una marca o en un distribuidor (Antlia, iOptron) (`tools/tiendas.py`, marcas en `tools/tiendas_fuentes.json`).
    Siempre llega al correo: la IA no puede descartarlo y rechazar varios no silencia esa tienda.
 
 En cada correo hay como mucho 3 por fuente mientras queden de otras. Lo ya decidido sobre una URL se recuerda 60 días en
 `tools/vistas_equipo.json` y no se vuelve a preguntar a la IA (un fallo de la IA no se recuerda: se reintenta).
 
 **Nunca** son candidatas: relleno (`is_engagement_noise`), editores/tiendas bloqueados, foros y Reddit (salvo
-«cupo»), duplicados de un modelo ya cubierto, ni nada sin marca ni equipo. Las marcas que son palabras de
+«cupo»), duplicados de un modelo ya cubierto (salvo los de youtubers, punto 5), ni nada sin marca ni equipo. Las marcas que son palabras de
 astronomía (Orion, Dwarf, Pier…) no cuentan como señal (`AMBIGUOUS_BRANDS`).
 
 ## Aprendizaje (fase 1)

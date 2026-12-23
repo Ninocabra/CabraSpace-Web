@@ -22,7 +22,7 @@ import curacion
 PRODUCT_NAMES = {
     "draco": ("dwarf",), "origin": ("celestron",), "stellavita": (), "stellina": (), "chatcosmos": (),
     "atlas": ("vaonis",), "hestia": ("vaonis",), "trinity": ("mlastro", "ml astro"),
-    "odyssey": ("unistellar",), "equinox": ("unistellar",),
+    "odyssey": ("unistellar",), "equinox": ("unistellar",), "waf": ("askar", "sharpstar"),
 }
 # Familias: el nombre solo no dice qué producto es; hace falta el número o el apellido (Vespera 3, Sidara Nano).
 PRODUCT_FAMILIES = (
@@ -45,11 +45,33 @@ _NOT_A_MODEL_RE = re.compile(
     r"(?:m\d{1,3}|(?:ngc|ic|ldn|lbn|vdb|abell|arp|ugc|pgc|hd|hip|wr|toi|kepler)\d+|n\d{2,4}|b\d{1,3}"
     r"|dr\d+|gen\d+|mk\d|v\d+|ver\d+|rc\d+|f\d+|phd\d?|usb\d?c?|ip\d+|imx\d+|cr\d+|covid\d+|win(?:dows)?\d+|python\d+"
     r"|iso\d+|bortle\d+|[a-z]{2,}20[2-9]\d|top\d+|part\d+|ep\d+|vol\d+|no\d+|day\d+|week\d+|jan\d*|feb\d*|dec\d*|q\d|h\d|o\d|s2|[a-z]\d)")
+# Los Newton N160 y N210 de Askar se llaman igual que nebulosas de la Nube Grande de Magallanes (N44, N159, N160...).
+# Lista cerrada y no «N + 3 cifras con la marca»: con la forma abierta, «N159 con mi Askar 103APO» inventaría un modelo.
+_ASKAR_N = {"n160", "n210"}
+_ASKAR_RE = re.compile(r"\b(?:askar|sharpstar)")
+_ASKAR_N_NAMED_RE = re.compile(     # el titular lo llama por su marca: «Askar's new N160 & N210», «el N160 de Askar»
+    r"\b(?:askar|sharpstar)(?:['’]s)?[\s:]+(?:(?:new|nuevos?|newton\w*|\d{2,3}[a-z]*\s+vs\.?|n-?(?:160|210)|and|y|vs\.?|[&,/+–-])\s*)*?n-?(?:160|210)\b"
+    r"|\bn-?(?:160|210)\s+(?:de|by|from)\s+(?:askar|sharpstar)\b")
+_N_IS_NEBULA_RE = re.compile(       # habla de la nebulosa, o nombra OTRO telescopio de Askar con el que se fotografió
+    r"magall?an|magellan|tar[aá]ntula|doradus|supernova|\b[ls]mc\b|\bh\s?ii\b"
+    r"|\bn[eé]bul\w*\s+n-?(?:160|210)\b|\bn-?(?:160|210)\s+n[eé]bul|\b(?:fra|sqa|fma|acl)\d{2,3}|\b\d{2,3}(?:phq|apo)\b"
+    r"|\b(?:askar|sharpstar)(?:['’]s)?\s+(?!\d+\s?mm|20\d\d\b)\d{2,3}[a-z]*\b"
+    r"|\bn-?(?:160|210)\b.*\b(?:with|using|through|con|usando|desde)\b.*\b(?:askar|sharpstar)\W*$", re.M)
 _NOISE_RE = re.compile(r"https?://\S+|\bsh\s?2-\d+|\bf\s?/\s?\d+(?:\.\d+)?|\b[cp]/\d{4}\s?[a-z]\d+")
 
 
 def _squash(s):
     return re.sub(r"[^a-z0-9]", "", s)
+
+
+def _is_askar_n(text, context):
+    """¿El N160/N210 que nombra `text` es el telescopio? Sí si va llamado por su marca. Si la marca solo está en otra parte
+    (la fuente, las etiquetas), hace falta que nada apunte a la nebulosa. No pretende acertar siempre: si falla, un vídeo
+    acaba en candidatas en vez de publicarse, o al revés."""
+    if _ASKAR_N_NAMED_RE.search(text):
+        return True
+    ctx = f"{text}\n{context}"      # salto de línea: el «con ... Askar» de la nebulosa no cruza del titular a la fuente
+    return bool(_ASKAR_RE.search(ctx)) and not _N_IS_NEBULA_RE.search(ctx)
 
 
 def extract_models(text, context=""):
@@ -61,7 +83,8 @@ def extract_models(text, context=""):
     found = set()
     for m in _CODE_RE.finditer(t):
         code = _squash(m.group(1))
-        if len(code) >= 3 and not _NOT_A_MODEL_RE.fullmatch(code):
+        if len(code) >= 3 and (not _NOT_A_MODEL_RE.fullmatch(code)
+                               or (code in _ASKAR_N and _is_askar_n(t, context.lower()))):
             found.add(code + _squash(m.group(2)))
     for name, rx in _NAME_RES.items():
         needs = PRODUCT_NAMES.get(name)
@@ -83,7 +106,20 @@ def entry_models(entry):
     if not found and entry.get("category_en") != "SOFTWARE":
         for tag in tags:
             found |= extract_models(tag, ctx)
+    if found & _ASKAR_N:           # que es la nebulosa puede decirlo solo el otro titular
+        titles = f"{entry.get('title_en')}\n{entry.get('title_es')}".lower()
+        if _N_IS_NEBULA_RE.search(titles) and not _ASKAR_N_NAMED_RE.search(titles):
+            found -= _ASKAR_N
     return found
+
+
+def readable_models(label, text):
+    """Los modelos de `label` («s30pro, waf») tal como los escribe `text` («S30 Pro, WAF»), para el correo."""
+    out = []
+    for key in label.split(", "):
+        m = re.search(r"(?<!\w)" + r"[\s-]*".join(map(re.escape, key)) + r"(?!\w)", text, re.I)
+        out.append(re.sub(r"\s+", " ", m.group(0)) if m else key.upper())
+    return ", ".join(out)
 
 
 _ANNOUNCE_RE = re.compile(r"\b(?:introduc\w+|unveil\w*|announc\w+|launch\w*|releases|new|meet|arrives?|first look)\b")
@@ -184,6 +220,11 @@ def normalize_content_type(value):
     """Uno de CONTENT_TYPES, o None si falta o no se reconoce (se trata con prudencia, no se adivina)."""
     v = re.sub(r"[\s-]+", "_", value.strip().lower()) if isinstance(value, str) else None
     return v if v in CONTENT_TYPES else None
+
+
+def is_independent_youtuber(item):
+    """Canal de YouTube que no es de una marca ni prensa (los de creadores.json)."""
+    return bool(item.get("is_youtube")) and not item.get("is_mfg") and not item.get("is_press")
 
 
 def is_software_release(item):
