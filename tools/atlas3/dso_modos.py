@@ -84,7 +84,8 @@ def errores_pasos(o, borrador=False):
         m = p.get("marca")
         if m is not None:
             t = m.get("tipo") if isinstance(m, dict) else None
-            if t not in MARCAS or set(m) != {"tipo", *MARCAS[t]}:
+            extra = {"flechas"} if t == "linea" and isinstance(m.get("flechas"), bool) else set()      # an arrow at both ends
+            if t not in MARCAS or set(m) - extra != {"tipo", *MARCAS[t]}:
                 e.append(f"paso {i}: 'marca' debe ser {' o '.join(k + ' ' + str(list(v)) for k, v in MARCAS.items())}")
             elif t == "linea":
                 pts = m["puntos"]

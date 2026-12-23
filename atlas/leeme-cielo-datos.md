@@ -31,7 +31,7 @@ Con un slug publicado en vez de la carpeta, `preparar_dso.py` trabaja sobre `obs
 | `ajustes.grabado` | trama y parámetros del grabado: `disco`, `buril`, `anillos` o `punteado` (ver `tools/atlas3/dso_grabado.py`) |
 
 `marca`, todo en fracciones de crop.jpg (x y `r`, `rx`, `ry` del ANCHO; y del ALTO; `ang` en grados, sentido horario):
-`{"tipo":"circulo","cx","cy","r"}` · `{"tipo":"elipse","cx","cy","rx","ry","ang"}` · `{"tipo":"linea","puntos":[[x,y],[x,y],…]}`.
+`{"tipo":"circulo","cx","cy","r"}` · `{"tipo":"elipse","cx","cy","rx","ry","ang"}` · `{"tipo":"linea","puntos":[[x,y],[x,y],…]}`, con `"flechas":true` si sale hacia los dos lados.
 Solo se marca lo que se ve en la foto.
 
 `atlas/cielo-base.json` (lo escribe `tools/atlas3/cielo_base.py`): el cielo a simple vista. `estrellas` es una lista plana de enteros

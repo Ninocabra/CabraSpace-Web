@@ -48,10 +48,16 @@ class Pasos(unittest.TestCase):
             self.assertTrue(check_relatos.check_pasos([o])[0])
 
     def test_marca_y_foco_fuera_de_la_foto(self):
-        for i, k, v in ((1, "marca", {"tipo": "circulo", "cx": 1.4, "cy": .5, "r": .1}), (1, "marca", {"tipo": "cuadro"}), (0, "foco", [.5, .5, 0])):
+        for i, k, v in ((1, "marca", {"tipo": "circulo", "cx": 1.4, "cy": .5, "r": .1}), (1, "marca", {"tipo": "cuadro"}), (0, "foco", [.5, .5, 0]),
+                        (1, "marca", {"tipo": "circulo", "cx": .4, "cy": .5, "r": .1, "flechas": True}),
+                        (1, "marca", {"tipo": "linea", "puntos": [[.1, .1], [.2, .2]], "flechas": "no"})):
             o = copy.deepcopy(M82)
             o["pasos"][i][k] = v
             self.assertTrue(M.errores_pasos(o), (k, v))
+        for flechas in ({}, {"flechas": True}):
+            o = copy.deepcopy(M82)
+            o["pasos"][1]["marca"] = {"tipo": "linea", "puntos": [[.1, .1], [.2, .2]], **flechas}
+            self.assertEqual(M.errores_pasos(o), [])
 
     def test_frases(self):
         self.assertEqual(M.frases("Según J. P. Phillips et al. Es raro [1]. Está a 3,5 Mpc [2, inf.]. ¿Y luego? Nada."),
