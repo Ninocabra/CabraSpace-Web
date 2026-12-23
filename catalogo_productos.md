@@ -8,7 +8,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ### ACCESSORIES
 - **Actualizaciones Generales / Revisiones:**
-  - [Askar WAF vs ZWO EAF vs Sesto Senso 3: ¿Qué Autoc Closer Deberías Comprar?](https://www.youtube.com/watch?v=e451HuLv148) (2026-08-25)
+  - [Askar WAF vs ZWO EAF vs Sesto Senso 3: ¿Qué Enfocador automático Deberías Comprar?](https://www.youtube.com/watch?v=e451HuLv148) (2026-08-25)
   - [Demostración de la Curva de Autenfoque de Askar con NINA](https://www.youtube.com/watch?v=zrXrnTt7EE0) (2026-08-10)
   - [Presentación del focuser automático WAF de Askar](https://www.youtube.com/watch?v=KKe6wz0bM9Y) (2026-08-05)
 - **Modelo: SQA106**
@@ -56,7 +56,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ### GENERAL
 - **Actualizaciones Generales / Revisiones:**
-  - [La Eclips Solar Total de Agosto de 2026: Guía para Observadores](https://www.celestron.com/blogs/news/pursuing-the-shadow-the-august-2026-total-solar-eclipse) (2026-07-01)
+  - [El eclipse Solar Total de Agosto de 2026: Guía para Observadores](https://www.celestron.com/blogs/news/pursuing-the-shadow-the-august-2026-total-solar-eclipse) (2026-07-01)
 
 ### TELESCOPES
 - **Modelo: C90**
@@ -69,7 +69,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: Inspire 100AZ**
   - [El Celestron Inspire 100AZ, el primer telescopio para principiantes, ahora en oferta](https://news.google.com/rss/articles/CBMi6gFBVV95cUxPZTl0S2plVHFiQVRZUy03a05ZdE5ERG91MnpJX0JkVjU3Y2docjVMNjNNQ3lpN09pTndsaVN1cUhYU0VldW5pYkFKcWp2NzdicXVCWEpRMVJPSmtGRXIwamlYUWEtT2tRWGhBb3hRdzlfbjd0WHNlcFpTTjZENl95NmlfbTFnb0hyb2R3U1RUMW10OFlTOHNSSHdieGJBVWZtUVAwSlItT3FzYzQySjVJcGpjMTVhaG42VHFySWZWTE9ONi0wM0J1T1Nld0dtcWlvU2hwWWtZcnY4Tmdrd20zVklvRjZPZHNtekE?oc=5) (2026-11-27)
 - **Modelo: RASA 6**
-  - [Nuevo Astrográfo Celestron RASA 6](https://stargazerslounge.com/topic/431636-new-celestron-rasa-6-astrograph/) (2026-09-14)
+  - [Nuevo Astrógrafo Celestron RASA 6](https://stargazerslounge.com/topic/431636-new-celestron-rasa-6-astrograph/) (2026-09-14)
 
 ## DwarfLab
 
@@ -165,7 +165,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Actualizaciones Generales / Revisiones:**
   - [N.I.N.A.: ¿La secuencia de astrofotografía definitiva?](https://www.youtube.com/watch?v=vvw6vlE553I) (2026-12-19)
   - [PixInsight 1725: Dos grandes aciertos y una idea muy extraña](https://www.youtube.com/watch?v=3AJGHisck7c) (2026-12-18)
-  - [Script de PixInsight para eliminar manquellas de polvo](https://www.youtube.com/watch?v=U4yjHVJ8w2E) (2026-12-18)
+  - [Script de PixInsight para eliminar motas de polvo](https://www.youtube.com/watch?v=U4yjHVJ8w2E) (2026-12-18)
   - [PixInsight 1723: Gaia DR4, scripts rotos y una nueva prueba de extracción de estrellas](https://www.youtube.com/watch?v=xcOsw_Uv5Tg) (2026-12-12)
   - [PixInsight 1.9.6 Build 1723: eliminación de estrellas integrada y nuevo Blink](https://www.youtube.com/watch?v=Jn7eKlsLTjU) (2026-12-08)
   - [Presentan una guía exhaustiva de PixInsight con más de 330 herramientas explicadas](https://www.youtube.com/watch?v=hWp3dG8RQ38) (2026-12-05)
@@ -324,11 +324,11 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ### EYEPIECES
 - **Actualizaciones Generales / Revisiones:**
-  - [Takahashi lanza nuevos oculares eyecuativo TOE de 58°](https://stargazerslounge.com/topic/447288-takahashi-released-new-toe-25mm-58%C2%B0toe-33mm-58%C2%B0toe-40mm-58%C2%B0-eyepieces/) (2026-08-05)
+  - [Takahashi lanza nuevos oculares TOE de 58°](https://stargazerslounge.com/topic/447288-takahashi-released-new-toe-25mm-58%C2%B0toe-33mm-58%C2%B0toe-40mm-58%C2%B0-eyepieces/) (2026-08-05)
 
 ### TELESCOPES
 - **Modelo: Epsilon 180 ED**
-  - [Análisis del astrografo Takahashi Epsilon 180 ED f/2.8](https://stargazerslounge.com/topic/450235-takahashi-epsilon-180-ed-f28-newt-astrograph/) (2026-11-14)
+  - [Análisis del astrógrafo Takahashi Epsilon 180 ED f/2.8](https://stargazerslounge.com/topic/450235-takahashi-epsilon-180-ed-f28-newt-astrograph/) (2026-11-14)
 
 ## Touptek
 
