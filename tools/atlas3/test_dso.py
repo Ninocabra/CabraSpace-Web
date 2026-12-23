@@ -523,7 +523,11 @@ def una(f, a, b):
     """(line to print, detected?) of one mutation, in its own copy."""
     tmp = tempfile.mkdtemp(prefix="mut-")
     try:
-        shutil.copytree(TOOLS, os.path.join(tmp, "tools"), ignore=shutil.ignore_patterns("__pycache__", "cache", "og", "atlas2", "*.json"))
+        shutil.copytree(TOOLS, os.path.join(tmp, "tools"), ignore=shutil.ignore_patterns("__pycache__", "cache", "og"))
+        for n in os.listdir(ROOT):                       # what build_atlas.py reads to write a page
+            if n.endswith(".json"):
+                shutil.copy2(os.path.join(ROOT, n), tmp)
+        shutil.copytree(os.path.join(ROOT, "atlas"), os.path.join(tmp, "atlas"), ignore=shutil.ignore_patterns("*.webm", "*.mp4", "sp"))
         for s in ("m82", "pk164"):
             shutil.copytree(os.path.join(ROOT, "obs", s), os.path.join(tmp, "obs", s))
         shutil.copy2(os.path.join(ROOT, "obs", "observaciones.json"), os.path.join(tmp, "obs"))
