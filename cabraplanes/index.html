@@ -8,15 +8,25 @@
     <link rel="icon" href="/cabraplanes/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/cabraplanes/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="apple-mobile-web-app-title" content="CabraPlanes" />
-    <!-- The web's fonts and Atlas II sheets, from the site root (vite.marco.ts fills this from the web's NAV-AUTO copy). -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Before anything of the web reads «night-vision» (tema.js in MARCO:head, or the older inline script, MARCO:noche) and
+         before the first paint (R24): night mode saved by an older version of the app
+         («cabraplanes:night» = true, or the oldest «night» = true if the one-time key migration never ran) becomes the web's
+         own «night-vision», only if the web has none yet (a «disabled» set on purpose stays). A «cabraplanes:night» = false is
+         written too, as «disabled», before the key goes: otherwise a leftover oldest «night» = true would turn night mode on
+         at a later visit, against that choice (review H8). The generic «night» is only read (a generic key cannot be proven
+         ours: src/app/settings.ts). If a write fails, the prefixed key stays and the next visit tries again. -->
+    <script id="cp-noche-antigua">try { var cpOld = localStorage.getItem('cabraplanes:night'), cpOwn = cpOld !== null; if (!cpOwn && localStorage.getItem('cabraplanes:migrated') === null) cpOld = localStorage.getItem('night'); if (localStorage.getItem('night-vision') === null) { if (cpOld === 'true') localStorage.setItem('night-vision', 'enabled'); else if (cpOwn && cpOld === 'false') localStorage.setItem('night-vision', 'disabled'); } localStorage.removeItem('cabraplanes:night'); } catch (e) {}</script>
+    <!-- The web's fonts, sheets and theme script, from the site root (vite.marco.ts fills this from the web's NAV-AUTO copy). -->
+    <script src="/atlas/tema.js?v=20261223a"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap">
-<link rel="stylesheet" href="/atlas/atlas2-marco.css?v=20261204f">
-<link rel="stylesheet" href="/atlas/atlas2.css?v=20261204f">
+<link rel="stylesheet" href="/atlas/atlas2-marco.css?v=20261223a">
+<link rel="stylesheet" href="/atlas/pieza-buscador.css?v=20261223a">
+<link rel="stylesheet" href="/atlas/atlas2.css?v=20261223a">
     <title>CabraPlanes · Aviones por delante del Sol y la Luna</title>
     <meta name="description" content="Te avisa minutos antes de que un avión cruce el Sol o la Luna y calcula a qué horas pasan por tu cámara, con las aerovías y tu ubicación." />
     <link rel="canonical" href="https://cabraspace.com/cabraplanes/" />
@@ -37,20 +47,12 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","url":"https://cabraspace.com/cabraplanes/","name":"CabraPlanes · Aviones por delante del Sol y la Luna","description":"Te avisa minutos antes de que un avión cruce el Sol o la Luna y calcula a qué horas pasan por tu cámara, con las aerovías y tu ubicación.","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","@id":"https://cabraspace.com/#website","name":"CabraSpace","url":"https://cabraspace.com/"}}</script>
-    <script type="module" crossorigin src="/cabraplanes/assets/main-Jpp2Voxg.js"></script>
-    <link rel="stylesheet" crossorigin href="/cabraplanes/assets/main-B7pZblfD.css">
+    <script type="module" crossorigin src="/cabraplanes/assets/geoid_world-CrMJ0jk8.js"></script>
+    <script type="module" crossorigin src="/cabraplanes/assets/main-56PfHzYm.js"></script>
+    <link rel="stylesheet" crossorigin href="/cabraplanes/assets/main-zBiS-3jb.css">
   <link rel="manifest" href="/cabraplanes/manifest.webmanifest"></head>
   <body>
-    <!-- Before the web's night script (MARCO:noche) and the first paint (R24): night mode saved by an older version of the app
-         («cabraplanes:night» = true, or the oldest «night» = true if the one-time key migration never ran) becomes the web's
-         own «night-vision», only if the web has none yet (a «disabled» set on purpose stays). A «cabraplanes:night» = false is
-         written too, as «disabled», before the key goes: otherwise a leftover oldest «night» = true would turn night mode on
-         at a later visit, against that choice (review H8). The generic «night» is only read (a generic key cannot be proven
-         ours: src/app/settings.ts). If a write fails, the prefixed key stays and the next visit tries again. -->
-    <script id="cp-noche-antigua">try { var cpOld = localStorage.getItem('cabraplanes:night'), cpOwn = cpOld !== null; if (!cpOwn && localStorage.getItem('cabraplanes:migrated') === null) cpOld = localStorage.getItem('night'); if (localStorage.getItem('night-vision') === null) { if (cpOld === 'true') localStorage.setItem('night-vision', 'enabled'); else if (cpOwn && cpOld === 'false') localStorage.setItem('night-vision', 'disabled'); } localStorage.removeItem('cabraplanes:night'); } catch (e) {}</script>
-    <script>
-    if (localStorage.getItem('night-vision') === 'enabled') { document.body.classList.add('night-vision'); }
-  </script>
+    
     <div class="hoja" data-marco><div class="hoja-in">
   <header id="navbar" class="cab">
     <!-- NAV-AUTO: cabecera, cajón y pie generados por tools/sync_nav.py; editar ahí y re-ejecutar -->
@@ -58,30 +60,33 @@
     <svg class="cab-filtros" width="0" height="0" aria-hidden="true" focusable="false"><filter id="cb-noche" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.17 0.57 0.06 0 0  0.008 0.028 0.003 0 0  0 0 0 0 0  0 0 0 1 0"></feColorMatrix></filter></svg>
     <div class="cab-bar">
       <a href="/index.html" class="cab-logo" aria-label="CabraSpace, inicio"><img src="/atlas/img/logo-gold.png" alt="" width="30" height="36"><span>CabraSpace</span></a>
-      <nav class="cab-nav" aria-label="Principal"><a href="/observaciones.html" class="cab-l">Observaciones</a><a href="/bitacora.html" class="cab-l">Bitácora</a></nav>
+      <nav class="cab-nav" aria-label="Principal"><a href="/observaciones.html" class="cab-l">Observaciones</a><a href="/bitacora.html" class="cab-l">Bitácora</a><a href="/cabrascripts.html" class="cab-l">Scripts PixInsight</a></nav>
       <div class="cab-r">
         <a href="/herramientas.html" aria-current="true" class="cab-hw" aria-label="Herramientas web"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="3.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="3.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"></rect></svg><span>Herramientas web</span></a>
-        <button class="ic cab-noche" type="button" aria-label="Modo noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+        <button class="ic cab-buscar" type="button" aria-label="Buscar en toda la web" aria-haspopup="dialog" aria-keyshortcuts="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></button>
+        <div class="cab-tema"><button class="ic cab-tema-b" type="button" aria-label="Aspecto de la página" aria-haspopup="menu" aria-expanded="false" aria-controls="cab-tema-m"><i class="t-auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6M8 21h8"></path></svg></i><i class="t-papel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg></i><i class="t-carbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></i><i class="t-noche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4 16.6 5l2.4 4.2L6.4 16.6ZM16.6 5l1.7-1 2.4 4.2-1.7 1M12 13.6 8.6 21M12 13.6l3.4 7.4M12 13.6V21"></path></svg></i></button><div class="cab-tema-m" id="cab-tema-m" role="menu" aria-label="Aspecto de la página" hidden><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 5v3M4.6 9.6l2 1.6M19.4 9.6l-2 1.6M8 21h8"></path></svg><b>Automático</b><small></small></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="papel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg><b>Papel</b></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="carbon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><b>Carbón</b></button><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-tema="noche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.4 16.6 5l2.4 4.2L6.4 16.6ZM16.6 5l1.7-1 2.4 4.2-1.7 1M12 13.6 8.6 21M12 13.6l3.4 7.4M12 13.6V21"></path></svg><b>Noche</b></button></div></div>
         <span class="cab-lang" role="group" aria-label="Idioma"><a href="/cabraplanes/" lang="es" hreflang="es" aria-current="true">ES</a><span aria-hidden="true">·</span><a href="/cabraplanes/en/" lang="en" hreflang="en">EN</a></span>
         <button class="ic cab-burger" type="button" aria-label="Abrir menú" data-open="Abrir menú" data-close="Cerrar menú" aria-controls="atlas-drawer" aria-expanded="false"><svg class="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
       </div>
     </div>
     <div class="cab-cajon" id="atlas-drawer" hidden>
-      <nav aria-label="Secciones"><a href="/herramientas.html" aria-current="true" class="cab-cl"><i>I.</i><b>Herramientas web</b><small>Úsalas ahora · sin instalar</small></a><a href="/observaciones.html" class="cab-cl"><i>II.</i><b>Observaciones</b><small>Fotografía · Medidas</small></a><a href="/bitacora.html" class="cab-cl"><i>III.</i><b>Bitácora</b><small>Novedades</small></a></nav>
+      <button class="cab-cl cab-buscar" type="button" aria-haspopup="dialog"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5 21 21"></path></svg></i><b>Buscar</b><small>En toda la web</small></button>
+      <nav aria-label="Secciones"><a href="/herramientas.html" aria-current="true" class="cab-cl"><i>I.</i><b>Herramientas web</b><small>Úsalas ahora · sin instalar</small></a><a href="/observaciones.html" class="cab-cl"><i>II.</i><b>Observaciones</b><small>Fotografía · Medidas</small></a><a href="/bitacora.html" class="cab-cl"><i>III.</i><b>Bitácora</b><small>Novedades</small></a><a href="/cabrascripts.html" class="cab-cl"><i>IV.</i><b>Scripts PixInsight</b><small>Para instalar en PixInsight</small></a></nav>
       <div class="cab-cajon-pie"><span class="cab-lang" role="group" aria-label="Idioma"><a href="/cabraplanes/" lang="es" hreflang="es" aria-current="true">ES</a><span aria-hidden="true">·</span><a href="/cabraplanes/en/" lang="en" hreflang="en">EN</a></span></div>
     </div>
     <div class="filete" aria-hidden="true"></div>
   </header>
     <!-- Served as HTML, before any JavaScript (jury J12): the page header of the web's tools (atlas2.css .pag-cab), as
-         astroforecast.html. Visible texts of this block: here; the app's own texts: src/app/texts.ts. -->
+         astroforecast.html, but compact (theme.css .pag-cab--campo): the tool itself must be on the first screen. Visible texts of
+         this block: here; the app's own texts: src/app/texts.ts. -->
     <main id="contenido" tabindex="-1">
       <div class="wrap pag-wrap">
         <div class="pag-cab pag-cab--campo">
           <div class="pag-tx">
-            <a class="miga" href="/herramientas.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Herramientas web</a>
+            <a class="miga" href="/herramientas.html"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg><span>Herramientas web</span></a>
             <p class="cartela cartela--l26">Tabula I <i>·</i> Nº I<span class="cartela-l"> <i>·</i> Aviones en tránsito</span></p>
             <h1 class="tit-1">Cabra<em class="gi">Planes</em></h1>
-            <p class="entradilla">Aviones por delante del <b>Sol</b> y de la <b>Luna</b>: te avisa minutos antes del paso y te dice a qué horas cruzan las aerovías.</p>
+            <p class="entradilla">Aviones por delante del <b>Sol</b> y de la <b>Luna</b>: te avisa minutos antes del paso<span class="ent-l"> y te dice a qué horas cruzan las aerovías</span>.</p>
           </div>
           <div class="pag-grab"><span class="grab grab-transito" aria-hidden="true"></span></div>
         </div>
@@ -96,10 +101,11 @@
         <figure><blockquote class="pie-cita" lang="la">Caelum videre.</blockquote><figcaption><p class="pie-tr">Contemplar el cielo.</p><span class="caps pie-src">Ovidio · Metamorfosis I, 85 · trad. Francisco Crivell, 1805</span></figcaption></figure>
         <div class="pie-enl"><a class="btn-linea" href="https://www.youtube.com/@CabraSpace" target="_blank" rel="noopener noreferrer">YouTube · @CabraSpace</a><a class="btn-linea" href="mailto:info@cabraspace.com">Contacto</a></div>
       </div>
-      <div class="pie-base"><span class="pie-marca"><img src="/atlas/img/logo-gold.png" alt="" width="22" height="26"><span class="caps">CabraSpace · MMXXVI</span></span><nav class="pie-nav" aria-label="Pie de página"><a href="/herramientas.html" aria-current="true">Herramientas web</a><a href="/observaciones.html">Observaciones</a><a href="/bitacora.html">Bitácora</a></nav></div>
+      <div class="pie-base"><span class="pie-marca"><img src="/atlas/img/logo-gold.png" alt="" width="22" height="26"><span class="caps">CabraSpace · MMXXVI</span></span><nav class="pie-nav" aria-label="Pie de página"><a href="/herramientas.html" aria-current="true">Herramientas web</a><a href="/observaciones.html">Observaciones</a><a href="/bitacora.html">Bitácora</a><a href="/cabrascripts.html">Scripts PixInsight</a></nav></div>
     </div>
   </footer>
   </div></div><!-- /hoja -->
-    <script src="/atlas/atlas2.js?v=20261204f"></script>
+    <script src="/atlas/atlas2.js?v=20261223a"></script>
+<script src="/atlas/pieza-buscador.js?v=20261223a" defer></script>
   </body>
 </html>
