@@ -77,6 +77,14 @@ body.night-vision .category-tab.active { background: rgba(196, 33, 22, .1); box-
 body.night-vision .category-tab.active .category-count { background: rgba(196, 33, 22, .2); }
 body.papel .category-tab.active .category-count { color: var(--tx); }   /* oro sobre oro al 20 %: 3,6:1 en papel */
 body.night-vision canvas, body.night-vision .aw-franja .barra, body.night-vision .aw-timeline .track { filter: url(#cb-noche); }
+body.night-vision .aw-panel canvas { filter: url(#cb-noche) brightness(.55); }      /* con Luna la boveda es casi toda clara: un disco rojo vivo quita la adaptacion a la oscuridad */
+@media (max-width: 640px) {      /* en movil el deslizador del mapa de nubes se quedaba en 20 px: va en su propia linea, debajo de los botones */
+  .aw-tiempo { flex-wrap: wrap; row-gap: 14px; }
+  .aw-pista { order: 9; flex: 1 0 100%; }
+  .aw-rot.dia + .aw-marca + .aw-rot { display: none; }      /* «mié 23» pisaba el 06 */
+  .aw-buscador { flex-wrap: wrap; }
+  .aw-buscador > * { min-width: 0; max-width: 100%; }
+}
 
 /* ---------- 6i (14-11-2026): estados semanticos de Astro Forecast en modo noche ----------
    El verde de «Abierto», el rojo claro de «Cerrado» previsto, el ambar de «sin dato» y los puntos del semaforo (verde/ambar/rojo)

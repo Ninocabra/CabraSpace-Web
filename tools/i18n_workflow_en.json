@@ -1280,8 +1280,8 @@
     "en": "              <button class=\"piw-tool-btn\" id=\"btnToolZoomFit\" title=\"Fit image inside panel\">Fit</button>\n              <button class=\"piw-tool-btn\" id=\"btnToolZoomReset\" title=\"Zoom to 100%\">1:1</button>"
   },
   {
-    "es": "              Arrastra y suelta o haz clic en los canales de la barra lateral izquierda para cargar archivos astronómicos <strong>FITS, XISF o TIFF</strong> lineales de 16/32 bits, o imágenes PNG/JPG.",
-    "en": "              Drag and drop or click the channels on the left sidebar to load linear <strong>FITS, XISF or TIFF</strong> 16/32-bit astronomical files, or standard PNG/JPG images."
+    "es": "              Arrastra y suelta o haz clic en los canales del panel para cargar archivos astronómicos <strong>FITS, XISF o TIFF</strong> lineales de 16/32 bits, o imágenes PNG/JPG.",
+    "en": "              Drag and drop or click the channels in the panel to load linear <strong>FITS, XISF or TIFF</strong> 16/32-bit astronomical files, or standard PNG/JPG images."
   },
   {
     "es": "        </div>\n\n        <!-- Consola de logs -->",
@@ -1296,8 +1296,8 @@
     "en": "              <span>CabraSpace Web processing console <strong style=\"color:var(--gold-primary); font-size:0.75rem; margin-left:6px; background:rgba(207,171,74,0.12); padding:1px 5px; border-radius:3px; border:1px solid var(--gold-border);\">BETA</strong></span>\n              <button type=\"button\" id=\"btnConsoleClear\" class=\"piw-console-clear\">Clear</button>"
   },
   {
-    "es": "              <div class=\"piw-console-line\"><span class=\"time\">[09:21:35]</span><span class=\"info\">Listo para el procesado. Esperando entrada...</span></div>",
-    "en": "              <div class=\"piw-console-line\"><span class=\"time\">[09:21:35]</span><span class=\"info\">Ready for processing. Waiting for input...</span></div>"
+    "es": "              <div class=\"piw-console-line\"><span class=\"info\">Listo para el procesado. Esperando entrada...</span></div>",
+    "en": "              <div class=\"piw-console-line\"><span class=\"info\">Ready for processing. Waiting for input...</span></div>"
   },
   {
     "es": "        <!-- Exportación: PNG = lo que ves (8-bit); TIFF/FITS = los DATOS reales (16/32-bit) -->",

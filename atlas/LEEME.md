@@ -22,7 +22,7 @@ el publicador se para si falta y recomienda la que toca para alternar.
 Un sitio que deba seguir oscuro en papel (un visor, algo escrito sobre una foto) se añade a la lista «ISLA DE CARBON» de
 `atlas2-marco.css`, que sale tres veces. La escena del eclipse lee de esa hoja los colores de los tres modos.
 
-Pruebas de todo, con la web servida en local: `bash tools/atlas3/pruebas.sh http://localhost:<puerto>/` (unos 6 minutos).
+Pruebas de todo, con la web servida en local: `bash tools/atlas3/pruebas.sh http://localhost:<puerto>/` (unos 15 minutos).
 `tools/atlas3/test_transitos.py` es de pytest: ejecutado como un guion normal termina bien sin probar nada.
 
 ## Qué hay aquí

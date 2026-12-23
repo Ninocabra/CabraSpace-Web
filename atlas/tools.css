@@ -69,6 +69,10 @@ section.simulator-card { position: relative; }   /* la de AutoGHS no es sticky: 
 .piw-tool-btn, .piw-slot-btn, .piw-segment-btn { border-radius: 0 !important; }
 .piw-tabs-nav { border-radius: 0 !important; border-color: var(--line) !important; background: var(--pozo, #0d0a07) !important; }
 .piw-tab-btn { font-family: var(--a-sans) !important; }  /* su forma de flecha (clip-path) se respeta */
+/* seis pasos en una fila de 240 px obligaban a 8,5 px y se tocaban: dos filas de tres */
+.piw-tabs-nav { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4px; }
+.piw-tab-btn { min-width: 0 !important; font-size: 11px !important; padding: 9px 2px 9px 9px !important; }
+.piw-tab-btn:nth-child(3n+1) { margin-left: 0 !important; }
 
 /* estados que marca el JavaScript: se respetan encima de las cajas oscuras */
 .piw-channel-row.loaded { border-color: var(--gold) !important; background: rgba(var(--oro-rgb, 229, 181, 63), .07) !important; }

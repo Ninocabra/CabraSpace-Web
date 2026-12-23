@@ -84,7 +84,9 @@
     RULE.forEach(function (k) { var c = blend(blend(day[k], deep[k], dark), mine[k], own); c[3] *= 1 - total; out[k] = c; });
     // Text is not mixed (it would melt into the paper): ink or cream; they tie at 0.18
     var ink = night ? NIGHT : lum(out['--bg']) > 0.18 ? PAPER : CARBON;
-    INK.forEach(function (k) { out[k] = ink[k]; });
+    // near the tie not even the ink of each side is enough (3.9:1): there it goes to pure black or white (4.6:1)
+    var near = night ? 0 : clamp(1.6 - Math.abs(Math.log((lum(out['--bg']) + 0.05) / 0.23)) / 0.5, 0, 1), pure = ink === PAPER ? [0, 0, 0, 1] : [255, 255, 255, 1];
+    INK.forEach(function (k) { out[k] = near && k !== '--ink' ? blend(ink[k], pure, near) : ink[k]; });
     ALL.forEach(function (k) { out[k] = css(out[k]); });
     [B, nav, moon].forEach(function (e) { if (e) e.style.backgroundColor = e === nav && total ? 'transparent' : out['--bg']; });
     // Only the background needs every shade; the rest follows in 16 steps

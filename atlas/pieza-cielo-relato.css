@@ -9,7 +9,7 @@ body.papel .rel { --sobre: var(--ink); }
 .rel-mv { position: absolute; inset: 0; display: block; transform-origin: 0 0; }
 .rel-mv svg { display: none; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--sobre); }
 .rel-mv svg * { stroke-width: calc(2px / var(--z, 1)); stroke-dasharray: calc(7px / var(--z, 1)) calc(6px / var(--z, 1)); vector-effect: non-scaling-stroke; }
-.rel-mv svg path { stroke-dasharray: none; }
+.rel-mv svg .punta { stroke-dasharray: none; }
 .rel.is-rel .rel-mv { inset: auto; left: 0; top: 0; transition: transform 1.1s var(--ease); }
 .rel.is-rel .rel-mv svg { display: block; }
 .rel-mv g { opacity: 0; transition: opacity .5s .25s; }

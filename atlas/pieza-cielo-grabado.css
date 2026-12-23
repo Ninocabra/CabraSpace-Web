@@ -40,5 +40,11 @@ body.papel .grab-f { --tinta: var(--tx); }
   .franja-f .grab-m { position: absolute; right: 18px; bottom: 18px; z-index: 1; padding: 6px 6px 6px 18px; min-height: 0; border: 1px solid var(--line); background: var(--bg); }
   .franja-f .grab-m:has(.grab-cierra) { max-width: calc(100% - 36px); }
 }
-@media (min-width: 2400px) { .franja-tx .tit-2 { font-size: 72px; } .franja-tx p { font-size: 20px; } }
+/* wide sheet: the text starts where .wrap starts (100% is the 40 % column) */
+@media (min-width: 1600px) {
+  .franja { grid-template-columns: 40fr 60fr; }
+  .franja-f .lam-marco { height: clamp(440px, 36vw, 780px); }      /* never taller than the picture (4:3) is wide */
+  .franja-tx { padding-right: 32px; padding-left: calc((100% / .4 - var(--wrap)) / 2 + var(--gx)); }
+}
+@media (min-width: 2400px) { .franja-tx .tit-2 { font-size: 66px; } .franja-tx p { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) { .grab-f.is-llega canvas { animation: none; } }

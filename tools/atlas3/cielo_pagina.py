@@ -13,6 +13,7 @@ build_atlas.py calls it with itself as the first argument (`b`): its helpers (T,
 there is no second copy of them and no circular import.
 """
 import json
+import math
 import os
 import re
 import sys
@@ -182,7 +183,13 @@ def _marca(k, w, h):
         g = f' transform="rotate({k["ang"]:g} {n(k["cx"] * w)} {n(k["cy"] * h)})"' if k.get("ang") else ""
         return f'<ellipse cx="{n(k["cx"] * w)}" cy="{n(k["cy"] * h)}" rx="{n(k["rx"] * w)}" ry="{n(k["ry"] * w)}"{g}></ellipse>'
     if t == "linea":
-        return f'<path d="M{"L".join(f"{n(x * w)} {n(y * h)}" for x, y in k["puntos"])}"></path>'
+        pts = [(x * w, y * h) for x, y in k["puntos"]]
+        tips = []
+        for (x, y), (u, v) in ((pts[0], pts[1]), (pts[-1], pts[-2])) if k.get("flechas") else ():        # it goes out on both sides
+            a = math.atan2(v - y, u - x)
+            wing = lambda s: f"{n(x + w * .017 * math.cos(a + s))} {n(y + w * .017 * math.sin(a + s))}"      # noqa: E731, B023
+            tips.append(f'<path class="punta" d="M{wing(.5)}L{n(x)} {n(y)}L{wing(-.5)}"></path>')
+        return f'<path d="M{"L".join(f"{n(x)} {n(y)}" for x, y in pts)}"></path>' + "".join(tips)
     raise ValueError(f"marca de tipo desconocido: {t}")
 
 
