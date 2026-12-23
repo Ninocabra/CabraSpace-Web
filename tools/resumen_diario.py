@@ -198,11 +198,11 @@ def render(new, today, cands=None, digest_id=None, problems=None):
     return "".join(parts)
 
 
-def send(subject, body_html, user, to, password, body_text=None, digest_id=None):
+def send(subject, body_html, user, to, password, body_text=None, digest_id=None, sender="CabraSpace Bitácora"):
     msg = MIMEMultipart("alternative")
     # formataddr: con el nombre «Bitácora» (no ASCII), concatenar f"... <{user}>" hacía que Python codificara
     # TODO el valor, dirección incluida, dentro de una sola palabra codificada: el From quedaba sin dirección real.
-    msg["Subject"], msg["From"], msg["To"] = subject, email.utils.formataddr(("CabraSpace Bitácora", user)), to
+    msg["Subject"], msg["From"], msg["To"] = subject, email.utils.formataddr((sender, user)), to
     if digest_id:
         # El lector de respuestas descarta cualquier correo con esta cabecera (es el propio resumen) y
         # busca el token CB-... en Asunto / In-Reply-To / References para saber a qué resumen contestan.
