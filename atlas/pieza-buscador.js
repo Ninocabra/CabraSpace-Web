@@ -21,7 +21,7 @@
       l: function (n) { return n === 1 ? 'See it in the list' : 'See the ' + n + ' in the list'; }, a: function (n) { return 'See all (' + n + ')'; } }
   };
   var campo = D.querySelector('input[data-indice]');
-  var L, T, M, I, dlg, inp, tag, est, res, sec = '', cur = -1, movido = false, vuelve = null, motorP, datosP, faltan = 0, R = null;
+  var L, T, M, I, dlg, inp, tag, est, res, sec = '', cur = -1, movido = false, vuelve = null, previo = null, motorP, datosP, faltan = 0, R = null;
 
   function lista(s, q) { return BASE + PAG[s] + (L === 'en' ? '-en' : '') + '.html#q=' + encodeURIComponent(q); }
   function lengua() { L = /^en/i.test(D.documentElement.lang) ? 'en' : 'es'; T = TXT[L]; }
@@ -66,8 +66,11 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener('keydown', tecla);
     dlg.addEventListener('close', function () {
-      var o = vuelve; vuelve = null;
-      if (o && o.isConnected) o.focus({ preventScroll: true });
+      // this event comes a moment after closing. Open again already: «vuelve» belongs to the new time. And the focus is moved only from where
+      // the browser left it, never from where the visitor has gone
+      if (dlg.open) return;
+      var o = vuelve, a = D.activeElement; vuelve = null;
+      if (o && o.isConnected && (a === previo || a === D.body || dlg.contains(a))) o.focus({ preventScroll: true });
     });
     res.addEventListener('mousemove', function (e) { var o = e.target.closest('[role=option]'); if (o && !o.classList.contains('is-on')) marca(ops().indexOf(o), true); });
     res.addEventListener('click', function (e) {
@@ -94,7 +97,7 @@
   function abre(o) {
     if (dlg && dlg.open) return;
     if (!dlg) { lengua(); monta(); }
-    vuelve = o.vuelve || D.activeElement; sec = o.sec || '';
+    previo = D.activeElement; vuelve = o.vuelve || previo; sec = o.sec || '';
     if (o.q != null) inp.value = o.q;
     etiqueta(); dlg.showModal(); if (dlg.mide) dlg.mide();
     inp.focus(); if (o.fin) inp.setSelectionRange(inp.value.length, inp.value.length); else inp.select();

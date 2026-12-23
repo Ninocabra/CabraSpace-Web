@@ -90,6 +90,10 @@ try {
       if (abre) { await p.key('Escape'); ok(await p.ev(FOCO) === z, z + ': el foco no vuelve'); }
     }
     ok(await p.ev("z1.value") === '/', 'la barra no se escribe en el campo');
+    // whoever moves on right after closing is not pulled back: «close» arrives a moment later
+    await sleep(150); await p.ev('z4.focus()'); await p.key('/'); await p.until(OPEN); await sleep(150);
+    await p.ev("document.querySelector('dialog.bus').close(),z5.focus()"); await sleep(120);
+    ok(await p.ev(FOCO) === 'z5', 'cerrar el buscador quita el foco a quien ya se ha ido a otro sitio');
     // typed at once, before the index has arrived
     await p.go('observaciones.html'); await p.key('/'); await p.type('eclipse'); await p.until(LISTO);
     ok(await p.ev("document.querySelector('.bus input').value") === 'eclipse', 'se pierden las teclas pulsadas mientras carga');
@@ -113,6 +117,8 @@ try {
     p = await tab('observaciones.html', { w: 390, h: 844, touch: true });
     await p.click('.cab-r .cab-buscar'); ok(await p.until(OPEN), 'la lupa no abre'); await p.key('Escape'); ok(/cab-buscar/.test(await p.ev(FOCO)), 'el foco no vuelve a la lupa');
     await p.click('.cab-burger'); await p.click('#atlas-drawer .cab-buscar'); ok(await p.until(OPEN), 'la línea del cajón no abre');
+    // closed and open again before «close» arrives: it still knows where to go back to
+    await sleep(150); await p.ev("document.querySelector('dialog.bus').close(),document.querySelector('.cab-burger').click(),document.querySelector('#atlas-drawer .cab-buscar').click()"); await sleep(150);
     ok(await p.ev("document.getElementById('atlas-drawer').hidden"), 'el cajón se queda abierto debajo'); await p.key('Escape'); ok(await p.until("/cab-burger/.test(document.activeElement.className)", 1000), 'el foco no vuelve al botón del cajón'); await p.close();
     // the five catalogues
     const CAT = [['equipamiento', 'searchInput', 'Equipo', 'Equipment', 'filtro', '.news-card', '#clearFiltersBtn'], ['novedades', 'searchInput', 'Software', 'Software', 'gaia', '.news-card', '#clearFiltersBtn'],

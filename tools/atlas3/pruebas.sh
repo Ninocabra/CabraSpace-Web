@@ -12,14 +12,14 @@ half() { echo "$P" | awk -v k="$1" 'NR % 2 == k' | paste -sd,; }
 run() {
   local n=$1 r f; shift
   "$@" > "$O/$n.txt" 2>&1; r=$?
-  f=$(grep -cE "FALLO |FAIL |Traceback" "$O/$n.txt")
+  f=$(grep -cE "FALLO[ :]|FAIL |Traceback" "$O/$n.txt")
   [ -s "$O/$n.txt" ] || f="no output"
   if [ "$r" = 0 ] && [ "$f" = 0 ]; then echo "ok    $n"; else echo "FAIL  $n · exit $r · $f"; cp "$O/$n.txt" "$O/$n.bad"; fi
 }
 
+run indice node tools/atlas3/test_indice.mjs      # it measures its speed: alone
 run transitos python -X utf8 -m pytest -q tools/atlas3/test_transitos.py &
 run relatos python -X utf8 tools/check_relatos.py ${RELATOS:+--relatos "$RELATOS"} &
-run indice node tools/atlas3/test_indice.mjs &
 run dso python -X utf8 tools/atlas3/test_dso.py &
 run sol bash -c 'python -X utf8 tools/atlas3/test_sol.py && echo done' &
 run catalogo python -X utf8 tools/test_scripts_catalogo.py &
@@ -43,5 +43,5 @@ run eclipse-es node tools/atlas3/test_eclipse.mjs --base "$B"
 run eclipse-en node tools/atlas3/test_eclipse.mjs --base "$B" --page eclipse-2026-en.html
 
 bad=$(ls "$O"/*.bad 2> /dev/null)
-if [ -n "$bad" ]; then echo; grep -hE "FALLO |FAIL |Error" $bad | cut -c1-260 | head -30; exit 1; fi
+if [ -n "$bad" ]; then echo; grep -hE "FALLO[ :]|FAIL |Error" $bad | cut -c1-260 | head -30; exit 1; fi
 echo "ALL OK"
