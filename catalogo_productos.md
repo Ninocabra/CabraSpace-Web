@@ -299,6 +299,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 ### TELESCOPES
 - **Modelo: MK127**
   - [SVBONY MK127 + SC571CC: Un equipo compacto de cielo profundo ensamblado](https://www.youtube.com/watch?v=p79AsdwipG0) (2026-08-27)
+- **Modelo: SV242**
+  - [Svbony presenta el SV242 y una guía de regalos navideños](https://www.youtube.com/watch?v=AgEKr0prbtc) (2026-12-24)
 - **Modelo: SV48P**
   - [Telescopio Svbony SV48P: Observación visual y astrofotografía](https://www.youtube.com/shorts/X-zaYwA2O1s) (2026-11-26)
 - **Modelo: SV503**
