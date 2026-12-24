@@ -285,6 +285,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
   - [SVBONY SA207 Pro 8x42: ¿Los mejores binoculares APO de gama media?](https://www.youtube.com/watch?v=KSEdfys7CFA) (2026-12-16)
 - **Modelo: SV225**
   - [Presentación del Kit Visual Ultraportátil SVBONY: Montura SV225 y Telescopio MK105](https://www.youtube.com/watch?v=nZBfKjHkVXI) (2026-09-16)
+- **Modelo: SV242**
+  - [Svbony presenta el SV242, un enfocador electrónico con Wi-Fi](https://www.youtube.com/watch?v=AgEKr0prbtc) (2026-12-24)
 - **Modelo: SV530**
   - [Uso del Telescopio Svbony SV530 con Cámaras DSLR para Astrofotografía](https://www.youtube.com/watch?v=mYyyXz1bGQg) (2026-10-03)
 - **Modelo: SV535**
@@ -299,8 +301,6 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 ### TELESCOPES
 - **Modelo: MK127**
   - [SVBONY MK127 + SC571CC: Un equipo compacto de cielo profundo ensamblado](https://www.youtube.com/watch?v=p79AsdwipG0) (2026-08-27)
-- **Modelo: SV242**
-  - [Svbony presenta el SV242 y una guía de regalos navideños](https://www.youtube.com/watch?v=AgEKr0prbtc) (2026-12-24)
 - **Modelo: SV48P**
   - [Telescopio Svbony SV48P: Observación visual y astrofotografía](https://www.youtube.com/shorts/X-zaYwA2O1s) (2026-11-26)
 - **Modelo: SV503**
