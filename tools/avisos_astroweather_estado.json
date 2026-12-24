@@ -1,0 +1,55 @@
+{
+ "incidencias": {
+  "clave:AEMET_API_KEY": {
+   "ausente_desde": null,
+   "avisado": "rojo",
+   "desde": "2026-12-24T06:39:30+00:00",
+   "rojo_desde": "2026-12-24T06:39:30+00:00",
+   "titulo": "Clave de AEMET"
+  },
+  "fuente:aemet_diario": {
+   "ausente_desde": null,
+   "avisado": "aviso",
+   "desde": "2026-12-24T06:39:30+00:00",
+   "rojo_desde": null,
+   "titulo": "AEMET, resumen diario"
+  },
+  "fuente:aemet_horario_7066Y": {
+   "ausente_desde": null,
+   "avisado": "aviso",
+   "desde": "2026-12-24T06:39:30+00:00",
+   "rojo_desde": null,
+   "titulo": "AEMET, datos por horas"
+  },
+  "fuente:aemet_horario_7067Y": {
+   "ausente_desde": null,
+   "avisado": "aviso",
+   "desde": "2026-12-24T06:39:30+00:00",
+   "rojo_desde": null,
+   "titulo": "AEMET, datos por horas"
+  },
+  "fuente:aemet_horario_7072Y": {
+   "ausente_desde": null,
+   "avisado": "aviso",
+   "desde": "2026-12-24T06:39:30+00:00",
+   "rojo_desde": null,
+   "titulo": "AEMET, datos por horas"
+  },
+  "fuente:polvo": {
+   "ausente_desde": null,
+   "avisado": "aviso",
+   "desde": "2026-12-24T06:39:30+00:00",
+   "rojo_desde": null,
+   "titulo": "Sensor de polvo de AstroCamp"
+  },
+  "sensor:cloudwatcher": {
+   "ausente_desde": null,
+   "avisado": null,
+   "desde": "2026-12-24T06:39:30+00:00",
+   "rojo_desde": null,
+   "titulo": "CloudWatcher (detector de nubes)"
+  }
+ },
+ "ultimo_correo": "2026-12-24T06:39:30+00:00",
+ "version": 1
+}
