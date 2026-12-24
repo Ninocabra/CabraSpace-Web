@@ -39,11 +39,11 @@
       "prefer": "/us/",
       "title_strip": "\\s*[-|]\\s*DWARFLAB\\s*$"
     },
-    {"brand": "Takahashi", "kind": "sitemap", "host": "takahashi-europe.com", "min": 30, "product": "^/catalog/(?:[^/]+/)+([^/]+)/?$", "title_strip": "\\s*-\\s*Takahashi Europe\\s*$"},
+    {"brand": "Takahashi", "kind": "sitemap", "host": "takahashi-europe.com", "min": 200, "product": "^/(?:catalog/(?:[^/]+/)+|references/)(?!en/?$)([^/]+?)(?:/en)?/?$", "title_strip": "\\s*-\\s*Takahashi Europe\\s*$"},
     {"brand": "QHYCCD", "kind": "sitemap", "host": "www.qhyccd.com", "path": "/en/sitemap.xml", "min": 80, "product": "^/([^/]+)/?$", "exclude": "^/(tag|author|category|uncategorized|astrophotography-gallery|fr|ja|css|fonts|pdf_download|product|reviews)(/|$)|gallery|black-friday|sale|security-advisory|warranty|notice|review", "title_strip": "\\s*\\|\\s*QHYCCD\\s*$"},
     {"brand": "Pegasus Astro", "kind": "wordpress", "host": "pegasusastro.com", "type": "products", "min": 35},
     {"brand": "Rainbow Astro", "kind": "sitemap", "host": "www.rainbowastro.com", "path": "/page-sitemap.xml", "min": 8, "product": "^/(?!ko/)([^/]+)/?$", "exclude": "download|contact|dealer|faq|tutorial|blog|news|software|accessories|about|cart|checkout|account|shop", "title_strip": "\\s*-\\s*Rainbow Astro\\s*$"},
-    {"brand": "Baader Planetarium", "kind": "sitemap", "host": "www.baader-planetarium.com", "path": "/sitemap/bp/en/sitemap.xml", "min": 600, "product": "^/en/([^/]+)\\.html$", "titles": false},
+    {"brand": "Baader Planetarium", "kind": "sitemap", "host": "www.baader-planetarium.com", "path": "/sitemap/bp/en/sitemap.xml", "min": 700, "product": "^/en/(blog/[^/]+(?=/$)|[^/]+(?=\\.html$))", "titles": false},
     {"brand": "Sky-Watcher (global)", "kind": "sitemap", "host": "www.skywatcher.com", "path": "/post/advertisement/", "html": true, "min": 25, "product": "^/post/advertisement/([^/]+)/?$", "titles": false},
     {"brand": "Optolong", "kind": "sitemap", "host": "www.optolong.com", "path": "/cms/column/index/id/7.html", "html": true, "min": 8, "product": "^/cms/document/detail/id/(\\d+)\\.html$", "title_strip": "-Optolong Optics Co.*$"},
     {"brand": "Antlia", "kind": "shopify", "host": "khanscope.com", "path": "/collections/antlia-astronomy-filters/products.json", "min": 15, "via": "Khan Scope (distribuidor)"},

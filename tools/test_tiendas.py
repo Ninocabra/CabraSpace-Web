@@ -520,10 +520,13 @@ class RealConfig(Base):
                                    "/privacy/Alliance/", "/product-select/equipment-wizard/", "/de-de/blog/"]),
         "www.sharpstar-optics.com": (["/Products_1/UF300.html", "/Products_2/153.html"],
                                      ["/Products/53.html", "/product_detail_1_1/53.html", "/tagdetail/1.html", "/Products.html"]),
-        "takahashi-europe.com": (["/catalog/telescopes/refractors/fc-76/"], ["/", "/news/x", "/catalog/"]),
+        "takahashi-europe.com": (["/catalog/telescopes/refractors/fc-76/", "/references/TKA31584/en"],
+                                 ["/", "/news/x", "/catalog/", "/references/", "/references"]),
         "www.qhyccd.com": (["/minicam8-imx585/"], ["/fr/minicam8/", "/tag/x/", "/warranty/", "/black-friday-2026/"]),
         "www.rainbowastro.com": (["/rst-300/"], ["/ko/rst-300/", "/download/", "/contact-us/"]),
-        "www.baader-planetarium.com": (["/en/t-2-bbhs-diagonal.html"], ["/en/", "/de/x.html", "/en/blog/x.html"]),
+        "www.baader-planetarium.com": (["/en/t-2-bbhs-diagonal.html", "/en/blog/product-news-april-2026/"],
+                                       ["/en/", "/de/x.html", "/en/blog/x.html", "/en/blog/", "/en/blog/tag/moravian/",
+                                        "/en/blog/mapped-posts/iac-atlas-p-new-generation/", "/en/x/"]),
         "www.skywatcher.com": (["/post/advertisement/heliostar-150ha"], ["/post/advertisement/", "/product/x"]),
         "www.optolong.com": (["/cms/document/detail/id/612.html"], ["/cms/column/index/id/7.html"]),
         "www.dwarflab.com": (["/us/products/draco-smart-telescope"], ["/us/products", "/us/collections/accessories"]),
@@ -545,6 +548,16 @@ class RealConfig(Base):
                 body = "<!DOCTYPE html>" + "".join(f"<a class='x' href='{p}#top'>t</a>" for p in yes + no)
             recs = t.read_sitemap(sources[host], t._Client(lambda u, to: (body.encode(), {}), time.monotonic() + 9))
             self.assertEqual([r["url"] for r in recs], [f"https://{host}{p}" for p in yes])
+
+    def test_product_identity(self):
+        """La ficha en inglés y sin idioma son la misma; la del blog y la del producto con el mismo nombre, no."""
+        sources = {s["host"]: s for s in t.load_sources()}
+        for host, paths, keys in (("takahashi-europe.com", ["/references/OU060/en", "/references/OU060", "/references/en", "/catalog/a/fc-76/en",
+                                                             "/catalog/a/toa-130/"], ["ou060", "fc-76", "toa-130"]),
+                                  ("www.baader-planetarium.com", ["/en/blog/part-1/", "/en/part-1.html"], ["blog/part-1", "part-1"])):
+            body = "<urlset>" + "".join(f"<url><loc>https://{host}{p}</loc></url>" for p in paths) + "</urlset>"
+            recs = t.read_sitemap(sources[host], t._Client(lambda u, to: (body.encode(), {}), time.monotonic() + 9))
+            self.assertEqual([(r["keys"], r["slug"]) for r in recs], [([k], k.rsplit("/", 1)[-1]) for k in keys])
 
     def test_every_catalogue_is_asked_at_its_own_path(self):
         asked = []

@@ -459,7 +459,7 @@ class RepeatedVideoTests(Pipeline):
     def test_titular_sin_palabras_clave(self):
         """El pre-filtro no conoce Seestar ni Askar: «Seestar S30 Pro vs S50 Pro» se perdía sin llegar a la dedup."""
         it = self.video("Seestar S30 Pro: six months later")
-        lost = [self.video("Seestar S99 Pro: six months later"), self.video("Seestar S30 Pro next to my Bambu P2S"),
+        lost = [self.video("Seestar S30 Pro next to my Bambu P2S"),
                 self.video("Six months later"), item("Seestar S30 Pro: a year on", "Un foro", "reviewer")]
         for i in [it, *lost]:
             self.assertFalse(se.strict_prefilter_ok(i), i["title"])
@@ -471,6 +471,55 @@ class RepeatedVideoTests(Pipeline):
                     self.assertEqual(self.asked, [])
                     self.assertEqual(self.remembered(), {it["url"]: "duplicado"})
                 self.assertEqual(list(self.candidates()), [it["title"]])
+
+    def test_modelo_que_la_bitacora_no_tiene(self):
+        """El pre-filtro no conoce ArcBlue, WarpAstron ni Askar: sus vídeos se perdían en silencio (medido el 23-12-2026)."""
+        offered = {"ArcBlue C42 First Look": "C42", "WarpAstron WD-20E: Absolute Encoder. Absolute Precision?": "WD-20E",
+                   "5 Months With the Askar 131F: Why It Became My Favorite Scope": "Askar 131F",
+                   "Askar FRA 300 in the field": "Askar FRA 300", "Seestar S99 Pro next to the S30 Pro": "S99 Pro",
+                   "Askar 131F vs Seestar S30 Pro": "Askar 131F", "A month with Askar's 131F": "Askar 131F",
+                   "Askar 131F: First Light on HH1": "Askar 131F", "Askar 120 has landed": "Askar 120"}
+        lost = [self.video(t) for t in (
+            "Bambu Lab P2S 3D Printer with AMS2 Pro Unboxing", "6 Easy 3D Printed Parts for the P2S",
+            "Estuve a punto de PERDERLO TODO | UGREEN NAS DXP4800 GT", "Motion of HH1 and HH2 in NGC 1999 (2011-2026)",
+            "The Bow Shock of Pulsar J0437-4715", "ASTROMAX QUANTUM: THE MIDDLE FEELS BEST!! #zwo #seestars50",
+            "First Prints with the P2S #3dprinting #bambulabp2s #p2s", "Askar 2026 lineup", "Seestar 100 hours on M31",
+            "RTX5090 vs M4 for BlurX", "DSO Hunt: PK164", "SN2026abc in M101", "AR4299 crosses the disk",
+            "Seestar 12 months later", "Seestar did 12 galaxies", "Seestar 60 seconds vs 10 seconds", "Askar 10 tips for beginners", "Imaging RCW86",
+            "Massive X10 Solar Flare Hits Earth!", "Capturing Comet C2025 A6", "Astrophotography on the S25 Ultra!",
+            "Creality K1C for Astro Parts", "SEESTAR AND 40 GALAXIES",
+            "Milky Way Shootout - Seestar vs. Full Rig", "YOUR SEESTAR COLORS ARE WRONG!! EASY FIX", "Six months later",
+            "ArcBlue C42 giveaway")] + [item("ArcBlue C42: a year on", "Un foro", "reviewer")]
+        videos = [self.video(t) for t in offered]
+        for i in videos + lost:
+            self.assertFalse(se.strict_prefilter_ok(i), i["title"])
+        for limit in ("MAX_ITEMS_TO_PROCESS", "MAX_OTHER_ITEMS", None):
+            with self.subTest(limit), mock.patch.multiple(se, **{limit or "MAX_DB_SIZE": 0 if limit else 250}):
+                self.setUp()
+                for _ in range(2):
+                    self.assertEqual(self.run_main(videos + lost, None), self.before)
+                    self.assertEqual((self.asked, self.remembered()), ([], {v["url"]: "modelo_nuevo" for v in videos}))
+                    self.assertEqual(len(cu.load_candidatas(self.cands)["candidates"]), len(offered))
+                self.assertEqual({t: c["reason"] for t, c in self.candidates().items()},
+                                 {t: "Vídeo de youtuber sobre un modelo que la Bitácora no tiene: " + m for t, m in offered.items()})
+
+    def test_modelo_rechazado_no_se_publica_si_cambia_el_titular(self):
+        it = self.video("ArcBlue C42 First Look", url="https://yt.test/v1")
+        self.run_main([it], None)
+        os.remove(self.cands)                                   # el dueño ya contestó que no
+        renamed = self.video("ArcBlue C42 Smart Telescope First Look", url=it["url"])
+        self.assertTrue(se.strict_prefilter_ok(renamed))
+        self.assertEqual(self.run_main([renamed], lambda t, _: answer("review")), self.before)
+        self.assertEqual((self.asked, self.candidates()), ([], {}))
+
+    def test_modelo_sin_codigo_que_ya_se_conoce(self):
+        self.assertEqual(se.unknown_models("Askar FRA 300 in the field", "Un youtuber", {"fra300"}), "")
+        self.assertEqual(se.unknown_models("Askar 131F and Askar 71F", "Un youtuber", {"71f"}), "Askar 131F")
+
+    def test_motivo_de_una_entrada_de_blog(self):
+        for url, reason in (("https://x.test/en/blog/news-1/", "Entrada nueva en el blog de Baader"),
+                            ("https://x.test/en/part-1.html", "Producto nuevo en la web oficial de Baader")):
+            self.assertEqual(se.relaxed_reason({"title": "x", "url": url, "brand": "Baader"}, "tienda"), reason)
 
     def test_prensa_oficiales_y_foros_repetidos_siguen_sin_ofrecerse(self):
         db = [entry("ZWO launches Seestar S30 Pro", ["S30 Pro"], content_type="new_product")]

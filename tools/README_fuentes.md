@@ -27,6 +27,8 @@ El feed RSS de YouTube **solo** funciona con el ID `UC...`, no con el `@handle`.
 ## Marcas sin canal oficial vigilado (a 22-12-2026)
 
 Ya están: iOptron, Baader Planetarium, Bresser y Optolong (YouTube); Askar / Sharpstar (un canal conjunto).
+Optolong: hasta el 24-12-2026 se leía por error `UC85vsvmySOJb-sMZP8z8lxA` («Astro Space», un canal brasileño ajeno).
+Takahashi: donde anuncia es `takahashijapan.jp/feed/`, pero su robots.txt veta los programas de IA y el robot resume con IA: no se lee.
 
 Pendientes (complétalos con el método de arriba):
 
@@ -55,6 +57,7 @@ Planewave no se ha retirado: `planewave.com/feed/` redirige a una tienda (HTML) 
 `https://observable.space/feed/?post_type=news` (mucho contenido corporativo; lo filtra la IA).
 Lunt (blog) se mantiene aunque su única entrada es de 16-04-2025: es la única fuente oficial que queda de la marca.
 QHYCCD (YouTube) se mantiene: último vídeo 08-07-2025; cumple los 18 meses el 08-01-2027.
+QHYCCD Astro (YouTube) es su canal nuevo, añadido el 24-12-2026 (un vídeo, de 28-01-2026).
 
 Probados y **no añadidos** (no son noticias de producto de astrofotografía): Vixen (`global.vixen.co.jp/en/feed/`,
 avisos de mantenimiento; último producto en 2023), Atik (`atik-cameras.com/feed/`, guías de sensores, historia e

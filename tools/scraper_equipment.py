@@ -924,6 +924,8 @@ PRESS_BLOCKED_PUBLISHERS = {"motorvsmotor"}
 #   4. «tipo»:      canal OFICIAL y relevante, pero la IA no lo clasifica como producto nuevo ni actualización
 #                   (tutorial, oferta, evento...), o no hay clasificación (IA caída o respuesta sin tipo).
 #   5. «repetido»:  vídeo de un YOUTUBER independiente sobre un modelo que la Bitácora ya cubre (Nino, 23-12-2026).
+#   6. «modelo»:    vídeo de un YOUTUBER independiente que el pre-filtro tira por no conocer la marca, pero nombra un
+#                   modelo que la Bitácora no tiene: «ArcBlue C42 First Look», «Askar 131F» (Nino, 24-12-2026).
 # Lo que la IA ya decidió sobre una URL se recuerda (filtro_equipo.SeenMemory) y no se vuelve a preguntar.
 # NUNCA candidata: relleno (is_engagement_noise), tiendas/editores bloqueados, foros/Reddit (salvo «cuota»,
 # que ya pasó el estricto), duplicados de modelo ya cubierto que vengan de prensa o de canales oficiales (la
@@ -944,6 +946,30 @@ _SPACE_MISSION_WORDS = ["nasa", "spacex", "starship", "rocket", "mission", "sate
                         "artemis", "orbit", "lander", "cohete", "misión"]
 _AMATEUR_CONTEXT = ["astrophotograph", "astrofotograf", "astroimag", "backyard", "amateur", "smart telescope",
                     "telescopio inteligente", "deep-sky", "deep sky", "cielo profundo", "stargaz", "aficionad"]
+
+
+# Vídeos con código de modelo que no son de equipo: impresoras 3D, informática, móviles. Parte de los 273 vídeos medidos el
+# 23-12-2026; si se cuela otro, lo puntúa la IA y decide el dueño.
+_NOT_GEAR_VIDEO_RE = re.compile(r"3d[\s-]?print|\bbambu|\bcreality\b|\bnas\b|\brtx\s?\d|\bs2\d\s+ultra\b", re.I)
+# Objetos del cielo con pinta de modelo: Herbig-Haro, planetarias, púlsares, manchas y fulguraciones solares, supernovas, cometas
+_SKY_CODE_RE = re.compile(r"\b(?:(?:hh|pk|rcw)\s?\d+|(?:j|ar|sn|c)\s?\d{4}\w*|[cmx]\d+(?:\.\d)?(?=.*\bflares?\b))", re.I)
+# «131F» o «FRA 300» no parecen un código por sí solos: valen justo detrás de la marca, si no son un año, una duración ni una
+# cuenta. Bastan EXTRA_BRANDS: con una marca de fabricantes.json el vídeo ya pasa el pre-filtro.
+_SIZE_AFTER_BRAND_RE = re.compile(r"\b(" + "|".join(EXTRA_BRANDS) + r")(?:['’]s)?\s+((?-i:(?!AND|FOR|WITH|VS|IN|ON|AT|Y\b|CON)[A-Z]{1,4}\s+)?(?!20\d\d\b)\d{2,}[a-z]*)\b(?!\s*(?:%|(?:h|hours?|horas?|nights?|noches?|days?|d[ií]as?"
+                     r"|weeks?|semanas?|months?|meses|years?|años|min\w*|s|sec\w*|segundos?|subs?|frames?|tips|trucos)\b))", re.I)
+
+
+def unknown_models(title, source, known):
+    """Modelos que nombra el titular de un vídeo y no están en `known`, para el correo («C42», «Askar 131F»); "" si ninguno."""
+    if _NOT_GEAR_VIDEO_RE.search(title):        # con sus hashtags: a veces solo ellos dicen de qué va («#3dprinting»)
+        return ""
+    title = _SKY_CODE_RE.sub(" ", re.sub(r"#\w+", " ", title))
+    models = fe.extract_models(title, source) - known
+    found = [fe.readable_models(", ".join(sorted(models)), title)] if models else []
+    for m in _SIZE_AFTER_BRAND_RE.finditer(title):
+        if re.sub(r"\s", "", m.group(2)).lower() not in known:
+            found.append(f"{m.group(1)} {m.group(2)}")
+    return ", ".join(found)
 
 
 def brand_in_title(title):
@@ -985,11 +1011,13 @@ def strict_prefilter_ok(item):
 
 def relaxed_reason(item, via, content_type=None):
     """Motivo (texto para el correo) por el que `item` es candidata, o None si no debe serlo.
-    via: 'cuota' | 'prefiltro' | 'ia' | 'tipo' | 'repetido' | 'tienda'. Para 'cuota' y 'repetido' quien llama ya
-    comprobó pre-filtro y dedup ('repetido' trae los modelos en item['repeats'])."""
+    via: 'cuota' | 'prefiltro' | 'ia' | 'tipo' | 'repetido' | 'modelo' | 'tienda'. Para 'cuota', 'repetido' y 'modelo'
+    quien llama ya comprobó pre-filtro y dedup (los modelos, en item['repeats'] e item['unknown'])."""
     title = item['title']
     if via == 'tienda':     # lo primero: las tiendas ya traen su propio filtro (tiendas.is_noise)
         where = f"de {item['brand']} en {item['via']}" if item.get('via') else f"en la web oficial de {item['brand']}"
+        if "/blog/" in item['url']:
+            return f"Entrada nueva en el blog de {item['brand']}"
         return (f"Producto nuevo {where}"
                 + (" (la Bitácora ya habla de ese modelo)" if item.get('covered') else ""))
     if is_engagement_noise(title, is_official_youtube=item.get('is_mfg', False) and item.get('is_youtube', False)):
@@ -1009,6 +1037,8 @@ def relaxed_reason(item, via, content_type=None):
         return fe.candidate_reason(content_type) if item.get('is_mfg', False) else None
     if via == 'repetido' and fe.is_independent_youtuber(item):
         return f"Vídeo de youtuber sobre un modelo que la Bitácora ya cubre: {item['repeats']}"
+    if via == 'modelo':
+        return f"Vídeo de youtuber sobre un modelo que la Bitácora no tiene: {item['unknown']}"
     return None
 
 
@@ -1362,11 +1392,17 @@ def main():
         models = fe.extract_models(item['title'], item['source'])
         return ", ".join(sorted(models)) if fe.is_independent_youtuber(item) and models and models <= known_models else None
 
-    def offer_covered_video(item):
-        """Vídeo que el pre-filtro tira porque su titular no trae ninguna palabra clave, aunque solo nombre modelos ya
-        cubiertos («Askar N160: Fast & Sharp», «Seestar S30 Pro vs S50 Pro»): también es un repetido."""
+    def offer_dropped_video(item):
+        """Vídeo de youtuber que el pre-filtro tira porque su titular no trae ninguna palabra clave, aunque nombre un modelo: si
+        la Bitácora no lo tiene («ArcBlue C42 First Look») se ofrece como nuevo; si no («Seestar S30 Pro vs S50 Pro»), es un
+        repetido. Los dos se recuerdan: si luego cambia el titular, no se publica solo lo que el dueño ya rechazó."""
+        if not fe.is_independent_youtuber(item):
+            return
+        item['unknown'] = unknown_models(item['title'], item['source'], known_models)
         covered = covered_models(item)
-        if covered:
+        if item['unknown']:
+            reject(item, 'modelo_nuevo', 'modelo')
+        elif covered:
             repeated(item, covered)
 
     def wrap_up():
@@ -1397,14 +1433,14 @@ def main():
     def offer_skipped(item):
         """Item que el run no llegó a evaluar por un cupo: candidata «cuota» si habría pasado el estricto; si el
         estricto lo habría descartado igualmente, se le aplica el criterio relajado de prensa («prefiltro») o el
-        de los youtubers («repetido»: con 3 días de ventana puede no haber otra pasada que llegue a mirarlo)."""
+        de los youtubers («repetido» o «modelo»: con 3 días de ventana puede no haber otra pasada que llegue a mirarlo)."""
         if is_engagement_noise(item['title'], is_official_youtube=item.get('is_mfg', False) and item.get('is_youtube', False)):
             return
         if not strict_prefilter_ok(item):
             if item.get('is_press', False):
                 offer(item, 'prefiltro')
             else:
-                offer_covered_video(item)
+                offer_dropped_video(item)
             return
         is_dup, matched_m = repeats_known_product(item)
         covered = covered_models(item)
@@ -1608,7 +1644,7 @@ def main():
         elif not is_mfg:
             if not strict_prefilter_ok(item):
                 print(f"Skipping off-topic candidate (pre-filtered): '{item['title']}' from {item['source']}")
-                offer_covered_video(item)
+                offer_dropped_video(item)
                 continue
 
         # Check if candidate is a duplicate product introduction

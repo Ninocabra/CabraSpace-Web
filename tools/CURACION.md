@@ -39,8 +39,10 @@ se publicó** y cumple una (`relaxed_reason`):
 5. **repetido** — vídeo de un youtuber independiente (los de `creadores.json`) sobre un modelo que la Bitácora ya cubre
    (Nino, 23-12-2026). El motivo dice qué modelo es. Por esta vía nunca se publica solo. La prensa, los foros y los canales
    oficiales que repiten modelo se siguen descartando.
-6. **tienda** — producto nuevo en la web oficial de una marca o en un distribuidor (Antlia, iOptron) (`tools/tiendas.py`, marcas en `tools/tiendas_fuentes.json`).
-   Siempre llega al correo: la IA no puede descartarlo y rechazar varios no silencia esa tienda.
+6. **modelo** — vídeo de un youtuber independiente que el pre-filtro tira porque no conoce la marca, pero que nombra un
+   modelo que la Bitácora no tiene («ArcBlue C42 First Look»; Nino, 24-12-2026). No entran impresoras 3D ni objetos celestes.
+7. **tienda** — producto nuevo en la web oficial de una marca o en un distribuidor (Antlia, iOptron) (`tools/tiendas.py`, marcas en `tools/tiendas_fuentes.json`).
+   De Baader entra también su blog, donde anuncia las novedades. Siempre llega al correo: la IA no puede descartarlo y rechazar varios no silencia esa tienda.
 
 En cada correo hay como mucho 3 por fuente mientras queden de otras. Lo ya decidido sobre una URL se recuerda 60 días en
 `tools/vistas_equipo.json` y no se vuelve a preguntar a la IA (un fallo de la IA no se recuerda: se reintenta).
