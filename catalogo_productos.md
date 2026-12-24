@@ -8,21 +8,23 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ### ACCESSORIES
 - **Actualizaciones Generales / Revisiones:**
-  - [Askar WAF vs ZWO EAF vs Sesto Senso 3: ¿Qué Enfocador automático Deberías Comprar?](https://www.youtube.com/watch?v=e451HuLv148) (2026-08-25)
   - [Demostración de la Curva de Autenfoque de Askar con NINA](https://www.youtube.com/watch?v=zrXrnTt7EE0) (2026-08-10)
-  - [Presentación del focuser automático WAF de Askar](https://www.youtube.com/watch?v=KKe6wz0bM9Y) (2026-08-05)
-- **Modelo: SQA106**
-  - [Video Demostrativo del Askar WAF: Cómo Instalar el WAF (Ejemplo con SQA106)](https://www.youtube.com/watch?v=7y95ZS5r9lU) (2026-08-07)
 - **Modelo: SQA70 Pro**
   - [Noticias de Astrofotografía: Askar SQA70 Pro, SEESTAR S30 Plus, Touptek ATLAS SH20 y más](https://www.youtube.com/watch?v=kCM9gZ1qYfQ) (2026-11-24)
+- **Modelo: WAF**
+  - [Askar WAF vs ZWO EAF vs Sesto Senso 3: ¿Qué Enfocador automático Deberías Comprar?](https://www.youtube.com/watch?v=e451HuLv148) (2026-08-25)
+  - [Video Demostrativo del Askar WAF: Cómo Instalar el WAF (Ejemplo con SQA106)](https://www.youtube.com/watch?v=7y95ZS5r9lU) (2026-08-07)
+  - [Presentación del focuser automático WAF de Askar](https://www.youtube.com/watch?v=KKe6wz0bM9Y) (2026-08-05)
 
 ### TELESCOPES
 - **Actualizaciones Generales / Revisiones:**
+  - [Análisis a fondo del Askar N160: ¿Un Newton de alto valor F3.4?](https://www.youtube.com/watch?v=vyTPlmoWHEk) (2026-08-19)
+  - [Análisis Profundo del Askar N160: ¿Un Telescopio Newtoniano F3.4 de Gran Valor?](https://www.youtube.com/watch?v=kvtT0upxdW4) (2026-08-11)
+- **Modelo: N160**
   - [Askar N160: ¡Casi Demasiado Rápido!](https://www.youtube.com/watch?v=lNYTKhR1Kvg) (2026-10-09)
   - [Video de demostración de los Askar N160 y N210: ¿Qué reflector Newton de gran apertura elegir?](https://www.youtube.com/watch?v=6ba0GKdDPeY) (2026-08-21)
-  - [Análisis a fondo del Askar N160: ¿Un Newton de alto valor F3.4?](https://www.youtube.com/watch?v=vyTPlmoWHEk) (2026-08-19)
+- **Modelo: N210**
   - [Presentación del Telescopio Askar N210](https://www.youtube.com/watch?v=gPf8nHhGvWE) (2026-08-19)
-  - [Análisis Profundo del Askar N160: ¿Un Telescopio Newtoniano F3.4 de Gran Valor?](https://www.youtube.com/watch?v=kvtT0upxdW4) (2026-08-11)
 - **Modelo: SQA70pro**
   - [Askar presenta el telescopio refractor SQA70pro](https://www.youtube.com/watch?v=T5Qhe64C5r8) (2026-11-11)
 - **Modelo: UF300**
