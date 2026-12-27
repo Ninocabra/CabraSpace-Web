@@ -374,6 +374,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ### ACCESSORIES
 - **Actualizaciones Generales / Revisiones:**
+  - [Binoculares Unistellar Envision AR: El Gadget Más Genial de 2026](https://news.google.com/rss/articles/CBMi3gFBVV95cUxNY3huS3F1WWZxa2RJM2lfQXd0TmJ3WW40ZWhmNEhvZEI0bVEwZ2tlTHNCVjUtUDBtaDM1a2dEV0xXbldOY1Y4ZUV3b1pITV8tNGhFVXhueEpsR0JocnpEUUhZNVlZQXNVSU1oRmxYdGZjQTl4eXVCTHI0Qmx0TjYwbmFpRF96N3p4LXhXWlFzVjF4WnFvX2JFM2JRcWtyaEZ4SjNWZXBweHRSNkRXX0xMTVlyMWMyZG1tWGtwYzFfelRjbWRINXg2enJnclhDbTR3NURPZldHU1RBV081b3c?oc=5) (2026-12-27)
   - [Los binoculares Unistellar Envision AR, el gadget más genial de 2026 que llevó la observación de estrellas a otro nivel](https://news.google.com/rss/articles/CBMilgFBVV95cUxObXhkTUdjdEdhR0tVNVhRY1pKODlsekp6bXVLU1V0bnFXU2NTbHdJcEdqQzVPQTVUMVAyN2lGelNnclkxU2NuNW4wMFg2Zk44N1FUSmNETjZKMTFZRERZeDNTNmlCQ1ZRNTFaYUlHVjJxeDlfc29Lc3dFajUzU0lfR012QzRFS21DNklUVm1sNUVtVDlTTmc?oc=5) (2026-12-27)
 
 ### TELESCOPES
