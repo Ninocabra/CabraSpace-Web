@@ -372,6 +372,10 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ## Unistellar
 
+### ACCESSORIES
+- **Actualizaciones Generales / Revisiones:**
+  - [Los binoculares Unistellar Envision AR, el gadget más genial de 2026 que llevó la observación de estrellas a otro nivel](https://news.google.com/rss/articles/CBMilgFBVV95cUxObXhkTUdjdEdhR0tVNVhRY1pKODlsekp6bXVLU1V0bnFXU2NTbHdJcEdqQzVPQTVUMVAyN2lGelNnclkxU2NuNW4wMFg2Zk44N1FUSmNETjZKMTFZRERZeDNTNmlCQ1ZRNTFaYUlHVjJxeDlfc29Lc3dFajUzU0lfR012QzRFS21DNklUVm1sNUVtVDlTTmc?oc=5) (2026-12-27)
+
 ### TELESCOPES
 - **Modelo: Seestar S50 Pro**
   - [Comparativa: Seestar S50 Pro vs Dwarf Draco vs Vaonis Atlas](https://www.youtube.com/shorts/pqtQIxmlkUs) (2026-10-31)
