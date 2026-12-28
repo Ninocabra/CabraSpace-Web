@@ -264,6 +264,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ### SOFTWARE
 - **Actualizaciones Generales / Revisiones:**
+  - [Stellarium lanza la versión 26.4 con correcciones y nuevas funciones](https://github.com/Stellarium/stellarium/releases/tag/v26.4) (2026-12-28)
   - [Stellarium Lanza la Versión 26.3 con Nuevas Funciones y Mejoras](https://github.com/Stellarium/stellarium/releases/tag/v26.3) (2026-09-28)
 
 ## Svbony
