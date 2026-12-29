@@ -190,6 +190,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ### TELESCOPES
 - **Actualizaciones Generales / Revisiones:**
+  - [Mi telescopio favorito para imágenes de galaxias… ¡pero no es para todos!](https://www.youtube.com/watch?v=bbR_QGA_wuA) (2026-12-29)
   - [Guía para elegir un telescopio inteligente](https://www.youtube.com/watch?v=UQTzxmiVY70) (2026-12-06)
   - [Los Mejores Telescopios para Principiantes (Mis 4 Favoritos)](https://www.youtube.com/watch?v=-0owjCiBb98) (2026-11-24)
   - [El Futuro de la Astrofotografía: Telescopios Inteligentes](https://www.youtube.com/watch?v=r3GS68Ysf34) (2026-11-15)
