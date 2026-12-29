@@ -176,7 +176,7 @@
       sinTrazaTitulo: 'De dónde sale esta curva',
       sinTraza: 'El motor lo puntúa, pero su recorrido no viaja en el fichero: solo los mejores de la noche lo llevan. La curva de altura y la separación a la Luna se calculan aquí, con el mismo tiempo sidéreo que la cúpula. Por eso el detalle de cada instante dice a qué altura está y qué cielo hay, pero no cuánto rinde ni qué lo limita.',
       horasQueTitulo: 'Qué son estas horas',
-      horasQueSon: 'No son las horas que el objeto pasa sobre el horizonte: son las que RINDEN. Cada instante vale entre 0 y 1 según lo que le dejan el fondo de cielo, la altura, el seeing y el polvo o la bruma del aire, y luego se suman — dos horas malas pueden valer menos que una buena, y lo que sale son horas equivalentes a una hora de referencia de este sitio. «Si despeja» significa dando el cielo por despejado, sin descontar la probabilidad de nubes: es el techo de la noche para este objeto. Un cero no es un fallo de la cuenta — es que ni despejando del todo cuaja, y la frase de debajo dice qué lo impide.',
+      horasQueSon: 'No son las horas que el objeto pasa sobre el horizonte: son las que RINDEN. Cada instante rinde más o menos según lo que le dejan el fondo de cielo, la altura, el seeing y el polvo o la bruma del aire: el 100 % es lo que da una hora de referencia de este sitio, y con un seeing mejor de lo habitual los objetos con detalle fino pueden superarlo. Luego se suman — dos horas malas pueden valer menos que una buena, y lo que sale son horas equivalentes a esa hora de referencia. «Si despeja» significa dando el cielo por despejado, sin descontar la probabilidad de nubes: es el techo de la noche para este objeto. Un cero no es un fallo de la cuenta — es que ni despejando del todo cuaja, y la frase de debajo dice qué lo impide.',
       coordenadas: 'coordenadas',
       clave: 'Qué color es qué cielo',
       claveTitulo: 'Cómo se lee la bóveda',
@@ -340,7 +340,7 @@
       sinTrazaTitulo: 'Where this curve comes from',
       sinTraza: 'The engine does score it, but its track does not travel in the file: only the best of the night carry one. The altitude curve and the Moon separation are computed here, from the same sidereal time as the dome. That is why the per-moment detail gives altitude and sky but no yield and no limiting factor.',
       horasQueTitulo: 'What these hours are',
-      horasQueSon: 'Not the hours the target spends above the horizon: the hours it YIELDS. Every moment is worth between 0 and 1 depending on what the sky background, the altitude, the seeing and any dust or haze in the air allow, and those are then added up — two poor hours can be worth less than one good one, and the result is hours equivalent to one reference hour at this site. “If it clears” means taking the sky as clear, without discounting the chance of cloud: it is the ceiling of the night for this target. A zero is not a broken sum — it means it does not come through even under a fully clear sky, and the line below says what stops it.',
+      horasQueSon: 'Not the hours the target spends above the horizon: the hours it YIELDS. Every moment yields more or less depending on what the sky background, the altitude, the seeing and any dust or haze in the air allow: 100 % is what a reference hour at this site gives, and when the seeing is better than usual, targets with fine detail can exceed it. Those moments are then added up — two poor hours can be worth less than one good one, and the result is hours equivalent to that reference hour. “If it clears” means taking the sky as clear, without discounting the chance of cloud: it is the ceiling of the night for this target. A zero is not a broken sum — it means it does not come through even under a fully clear sky, and the line below says what stops it.',
       coordenadas: 'coordinates',
       clave: 'Which colour is which sky',
       claveTitulo: 'How to read the dome',
@@ -363,6 +363,30 @@
         ['transparencia media', 'medium transparency: fine for narrowband, not for deep broadband'],
         ['transparencia pobre', 'poor transparency'],
         ['calima', 'dust haze: milky sky, less contrast and faint targets do not build up']
+      ],
+      /* Las frases de `_reason` (targets.py) que explican el veredicto de cada objeto. Van aqui y no en
+         el JSON con `_en` porque son mil objetos por noche con una docena de frases. Cada patron casa la
+         frase ENTERA: si el motor la cambia, sale en castellano, nunca una traduccion a medias. */
+      porque: [
+        [/^no sube de (\d+) grados esta noche$/, 'it does not rise above $1° tonight'],
+        [/^la Luna pasa a (\d+) grados: imposible para SB extremo$/,
+          'the Moon passes $1° away: impossible for extremely low surface brightness'],
+        [/^calima: los objetos extensos y débiles no cuajan$/,
+          'dust haze: extended, faint targets do not come through'],
+        [/^seeing desfavorable: los detalles finos se pierden$/, 'poor seeing: fine detail is lost'],
+        [/^en OIII el cielo no llega a ([\d.]+) mag\/arcsec2 esta noche: las planetarias grandes no cuajan$/,
+          'in OIII the sky does not reach $1 mag/arcsec² tonight: large planetary nebulae do not come through'],
+        [/^el cielo no baja de ([\d.]+) mag\/arcsec2 esta noche: esta clase no cuaja$/,
+          'the sky does not get as dark as $1 mag/arcsec² tonight: this class does not come through'],
+        [/^poca altura o cielo demasiado brillante para rendir$/, 'too low, or the sky too bright, to yield much'],
+        [/^([\d.]+) h equivalentes en OIII si despeja, ya contado el aerosol, que pide ([\d.]+) veces el tiempo de una noche sin él: mejor otra$/,
+          '$1 equivalent hours in OIII if it clears, aerosol already counted: it takes $2 times as long as on a night without it; better another night'],
+        [/^([\d.]+) h equivalentes si despeja$/, '$1 equivalent hours if it clears'],
+        [/^([\d.]+) h equivalentes en OIII si despeja$/, '$1 equivalent hours in OIII if it clears'],
+        [/^([\d.]+) h equivalentes si despeja, ya descontado el (\d+) % que quita el aerosol$/,
+          '$1 equivalent hours if it clears, after the $2% taken by aerosol'],
+        [/^([\d.]+) h equivalentes en OIII si despeja, ya descontado el (\d+) % que quita el aerosol$/,
+          '$1 equivalent hours in OIII if it clears, after the $2% taken by aerosol']
       ]
     }
   };
@@ -1088,6 +1112,16 @@
     var ingles = LANG === 'en' ? obj[campo + '_en'] : null;
     return (ingles === undefined || ingles === null || ingles === '')
       ? (obj[campo] || '') : ingles;
+  }
+
+  /* El porque del veredicto llega solo en castellano; `t.porque` son sus traducciones. Sin tabla, o con
+     una frase que no conoce, el texto del motor tal cual. */
+  function porqueEn(texto, t) {
+    var tabla = t.porque || [];
+    for (var i = 0; i < tabla.length; i++) {
+      if (tabla[i][0].test(texto)) { return texto.replace(tabla[i][0], tabla[i][1]); }
+    }
+    return texto;
   }
 
   function semaforo(fila) {
@@ -2487,7 +2521,7 @@
       (objeto.externo ? '<p class="aw-externo">' + esc(t.sinPuntuar) + '</p>' : '') +
       // El porqué del veredicto, que es lo que se ha venido a leer cuando el
       // veredicto es malo: «el cielo no baja de 20.0 mag/arcsec2 esta noche».
-      (objeto.porque ? '<p class="aw-porque">' + esc(objeto.porque) + '</p>' : '') +
+      (objeto.porque ? '<p class="aw-porque">' + esc(porqueEn(objeto.porque, t)) + '</p>' : '') +
       '<div class="aw-detail" data-detalle="' + esc(objeto.nombre) + '"></div>' +
     '</div>';
   }
