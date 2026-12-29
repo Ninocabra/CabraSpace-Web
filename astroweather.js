@@ -104,12 +104,13 @@
       afuera: 'Mirar afuera',
       afueraTitulo: 'Tres ventanas, y cada una contesta otra cosa',
       afueraNota: 'Las dos de arriba son MEDIDA y la de abajo es MODELO, y no conviene mezclarlas. ' +
-        'La cámara dice qué hay sobre el observatorio ahora mismo, con segundos de retraso. El satélite ' +
+        'La cámara dice qué había sobre el observatorio en su última foto, y debajo pone de cuándo es: ' +
+        'llega una cada media hora, más o menos. El satélite ' +
         'dice qué hay sobre 800 km alrededor, con unos veinte minutos, que es lo que tarda EUMETSAT en ' +
         'procesar la imagen. El mapa no dice qué hay: dice qué se espera — y es la única de las tres ' +
         'que se puede equivocar.',
       sitio: 'AstroCamp',
-      vistaPropia: 'Previsión', vistaCamara: 'En directo',
+      vistaPropia: 'Previsión', vistaCamara: 'Última foto',
       mapaAhora: 'ahora', mapaReproducir: 'Reproducir', mapaPausar: 'Pausar',
       fuentePrevisto: 'Lo que se ESPERA · ECMWF',
       mapaNoche: 'Ir a la noche', mapaOscura: 'oscuridad astronómica',
@@ -132,18 +133,21 @@
         'ámbar, rachas por encima de 30 km/h, donde el guiado sufre en focal larga; rojo, por encima de ' +
         '40, donde el techo cierra. Apuntan con el viento medio y se pintan con la racha: la dirección la ' +
         'marca el flujo, pero lo que cierra el techo es el golpe.',
-      camaraAlt: 'Cámara todo-cielo de AstroCamp, en directo',
+      camaraAlt: 'Última foto de la cámara todo-cielo de AstroCamp',
       camaraTitulo: 'Esto es la comprobación, no la previsión',
-      camaraNota: 'La cámara todo-cielo del propio observatorio, en directo y refrescada cada minuto. ' +
-        'La hora escrita arriba a la derecha es UTC y la pone la cámara, no esta página: si alguna vez se ' +
-        'queda congelada, la propia imagen lo dice. Es la forma más directa de auditar el panel entero — ' +
-        'si hay nube, se ve, y no hay que creerse ningún número.',
-      camaraPie: '<b>La cámara.</b> Todo-cielo de AstroCamp (Nerpio), en directo.' +
-        '<span class="aw-hora" id="aw-cam-hora"></span>',
-      camaraHora: 'Fotograma de las {h} UTC · hace {m} min',
-      camaraCongelada: 'Fotograma de las {h} UTC · la cámara llevaba {m} min sin refrescar',
-      camaraVieja: 'Fotograma de las {h} UTC · leído hace {m} min',
-      camaraCaida: 'La cámara no responde ahora mismo.',
+      camaraNota: 'La cámara todo-cielo del propio observatorio. No es vídeo ni va al minuto: recogemos ' +
+        'una foto cada media hora, más o menos, y algunas veces pasa hora y media entre dos. Debajo está la ' +
+        'hora de la foto que ves y cuánto hace. Esa hora la pone la cámara, no esta página, y es la misma ' +
+        'que va escrita arriba a la derecha de la imagen, en UTC. Si pasan seis horas sin foto nueva, se ' +
+        'quita: un cielo tan viejo ya no dice nada del de ahora. Es la forma más directa de auditar el ' +
+        'panel entero — si había nube, se ve, y no hay que creerse ningún número.',
+      camaraPie: '<b>La cámara.</b> Todo-cielo de AstroCamp (Nerpio), una foto cada media hora, más o menos.',
+      camaraHora: 'Foto de las {h} UTC · hace {m}',
+      camaraCongelada: 'Foto de las {h} UTC, hace {m} · la cámara no da otra más nueva',
+      camaraMuda: 'Foto de las {h} UTC, hace {m} · la cámara no ha contestado después',
+      camaraAtrasada: 'Foto de las {h} UTC, hace {m} · no ha llegado otra desde entonces',
+      camaraRetirada: 'No hay foto reciente de la cámara. La última es del {d} a las {h} UTC.',
+      camaraCaida: 'Ahora mismo no llega la foto de la cámara.',
       elegir: 'Qué quieres apuntar',
       recoTitulo: 'Recomendados para esta noche', evaluados: 'evaluados', alt: 'alt',
       clases: { narrowband: 'Banda estrecha', normal: 'Banda ancha normal',
@@ -267,12 +271,13 @@
       afuera: 'Look outside',
       afueraTitulo: 'Three windows, each answering something different',
       afueraNota: 'The top two are MEASUREMENT and the bottom one is MODEL, and they should not be read ' +
-        'alike. The camera says what is over the observatory right now, seconds behind. The satellite says ' +
+        'alike. The camera says what was over the observatory in its latest photo, with its age written ' +
+        'below: one arrives roughly every half hour. The satellite says ' +
         'what is over 800 km around it, about twenty minutes behind — the time EUMETSAT takes to process ' +
         'the image. The map does not say what is there: it says what is expected, and it is the only one ' +
         'of the three that can be wrong.',
       sitio: 'AstroCamp',
-      vistaPropia: 'Forecast', vistaCamara: 'Live',
+      vistaPropia: 'Forecast', vistaCamara: 'Latest photo',
       mapaAhora: 'now', mapaReproducir: 'Play', mapaPausar: 'Pause',
       fuentePrevisto: 'What is EXPECTED · ECMWF',
       mapaNoche: 'Jump to the night', mapaOscura: 'astronomical darkness',
@@ -296,18 +301,22 @@
         '30 km/h, where guiding suffers at long focal length; red, above 40, where the roof closes. They ' +
         'point with the mean wind and are coloured by the gust: the flow sets the direction, but it is ' +
         'the gust that closes the roof.',
-      camaraAlt: 'AstroCamp all-sky camera, live',
+      camaraAlt: 'Latest photo from the AstroCamp all-sky camera',
       camaraTitulo: 'This is the check, not the forecast',
-      camaraNota: 'The observatory’s own all-sky camera, live and refreshed every minute. The timestamp ' +
-        'burned into the top right is UTC and comes from the camera, not from this page: if it ever freezes, ' +
-        'the image itself says so. It is the most direct way to audit the whole panel — if there is cloud, ' +
-        'you can see it, and you do not have to believe any number.',
-      camaraPie: '<b>The camera.</b> AstroCamp all-sky (Nerpio, Spain), live.' +
-        '<span class="aw-hora" id="aw-cam-hora"></span>',
-      camaraHora: 'Frame from {h} UTC · {m} min ago',
-      camaraCongelada: 'Frame from {h} UTC · the camera had not refreshed for {m} min',
-      camaraVieja: 'Frame from {h} UTC · read {m} min ago',
-      camaraCaida: 'The camera is not responding right now.',
+      camaraNota: 'The observatory’s own all-sky camera. It is not video and not up to the minute: we collect ' +
+        'one photo roughly every half hour, and now and then an hour and a half goes by between two. Below it ' +
+        'you have the time of the photo you are looking at and how long ago that was. That time comes from ' +
+        'the camera, not from this page, and it is the one burned into the top right of the image, in UTC. ' +
+        'After six hours without a new photo it is taken down: a sky that old says nothing about the one ' +
+        'above now. It is the most direct way to audit the whole panel — if there was cloud, you can see ' +
+        'it, and you do not have to believe any number.',
+      camaraPie: '<b>The camera.</b> AstroCamp all-sky (Nerpio, Spain), one photo roughly every half hour.',
+      camaraHora: 'Photo from {h} UTC · {m} ago',
+      camaraCongelada: 'Photo from {h} UTC, {m} ago · the camera is not giving a newer one',
+      camaraMuda: 'Photo from {h} UTC, {m} ago · the camera has not answered since',
+      camaraAtrasada: 'Photo from {h} UTC, {m} ago · no other has arrived since',
+      camaraRetirada: 'There is no recent photo from the camera. The last one is from {d} at {h} UTC.',
+      camaraCaida: 'The camera photo is not coming through right now.',
       elegir: 'What do you want to shoot',
       recoTitulo: 'Recommended for tonight', evaluados: 'scored', alt: 'alt',
       clases: { narrowband: 'Narrowband', normal: 'Plain broadband',
@@ -1275,25 +1284,24 @@
      HTTPS en el puerto 85 con un certificado AUTOFIRMADO: comprobado el
      21-09-2026 con openssl, `verify error num=18: self-signed certificate`, y
      ademas el CN es `acallsky.local`, que ni siquiera es el nombre del host.
-     Son dos fallos de validacion a la vez, y un <img> no tiene manera de
-     saltarselos: ningun navegador lo va a cargar. `curl` sin `-k` tampoco. Por
-     eso pasa por un proxy de imagenes, que es lo mismo que hace el colector
-     con `verify=False` desde Python, solo que aqui el que no valida es el
-     proxy y no el visitante.
+     Un <img> no tiene manera de saltarse eso: ningun navegador lo va a cargar.
 
-     Y EL SELLO DE MINUTO NO ES UN CAPRICHO: el equipo responde a `latest.jpg`
-     -- un fichero cuyo contenido cambia cada pocos segundos -- con
-     `Cache-Control: max-age=7776000`, noventa dias. Sin cambiar la URL, el
-     navegador de quien visita la pagina ensenaria el cielo del dia que entro
-     por primera vez. Es la misma marca redondeada que usa `arrancar()` para la
-     prevision, aqui a un minuto en vez de a cinco.
+     Y POR UN INTERMEDIARIO GRATUITO TAMPOCO (N11, 29-12-2026). Hasta entonces
+     pasaba por images.weserv.nl, que un dia dejo de aceptar puertos raros y
+     contesto 404 "hostname unresolvable": la pagina decia "la camara no
+     responde" y la camara estaba perfectamente. Ahora la foto la recoge el
+     motor, que ya habla con la camara en cada pasada, y la deja en la rama
+     `camara` del repo de datos (`webcamera.py` en el motor). Se pierde el
+     refresco de cada minuto y por eso la pagina lo dice: una foto cada media
+     hora, mas o menos, con su hora debajo.
 
-     Si el proxy o la camara caen no se inventa nada: se queda el ultimo
-     fotograma bueno, y como la camara le quema la hora UTC encima, la propia
-     imagen confiesa su edad sin que esta pagina tenga que medirla. */
-  var ALLSKY_ORIGEN = 'ssl:com2.astrocamp.es:85/indi-allsky/images/latest.jpg';
-  var ALLSKY_PROXY = 'https://images.weserv.nl/?url=';
-  var ALLSKY_MS = 60000;
+     `camara.json` nombra la foto y dice cuando la tomo la camara. El nombre de
+     cada foto lleva su hora, asi que la imagen y la hora de debajo no pueden
+     ser de dos pasadas distintas. */
+  var URL_CAMARA = 'https://raw.githubusercontent.com/Ninocabra/' +
+    'CabraSpace-AstroWeather-Data/camara/';
+  // Mirar cada minuto si hay otra cuesta 300 bytes, y de paso corre la edad.
+  var CAMARA_MS = 60000;
 
   // Las coordenadas del sitio. Se quedan aunque Windy se haya ido: las usa el
   // recorte de respaldo de las bases cuando el campo de nubes no llega.
@@ -1309,11 +1317,6 @@
   // veinte segundos. A 350 y saltando horas enteras aquello era un pase de
   // diapositivas.
   var MAPA_PASO_MS = 110;
-
-  function urlAllsky() {
-    return ALLSKY_PROXY + encodeURIComponent(ALLSKY_ORIGEN) +
-      '&w=1100&q=82&output=jpg&n=' + Math.floor(Date.now() / ALLSKY_MS);
-  }
 
   /* Dos filas, y el corte entre ellas es el que separa lo MEDIDO de lo
      PREVISTO. Arriba, a dos columnas, las dos miradas de ahora: desde el suelo
@@ -1348,12 +1351,14 @@
           '<div class="aw-tabs"><span class="aw-tab fija">' +
             esc(t.vistaCamara) + '</span></div>' +
           '<div class="aw-frame aw-eye">' +
-            '<img id="aw-allsky" src="' + esc(urlAllsky()) + '" alt="' +
-            esc(t.camaraAlt) + '" decoding="async" referrerpolicy="no-referrer">' +
+            // Sin `src` y escondida: la pone `montarCamara` cuando sabe cual es.
+            '<img id="aw-allsky" alt="' + esc(t.camaraAlt) +
+            '" decoding="async" style="visibility:hidden">' +
           '</div>' +
           '<figcaption class="aw-cap">' + t.camaraPie +
             '<span class="aw-info izq" tabindex="0">?<span class="aw-pop"><b>' +
             esc(t.camaraTitulo) + '</b>' + esc(t.camaraNota) + '</span></span>' +
+            '<span class="aw-hora" id="aw-cam-hora"></span>' +
           '</figcaption>' +
         '</figure>' +
         '<figure class="aw-pane">' +
@@ -1413,34 +1418,21 @@
     return [r.width, r.height];
   }
 
-  /* Cambia el `src` solo cuando la nueva imagen YA esta decodificada. A pelo
-     deja el hueco vacio los segundos que tarda en bajar, y un parpadeo
-     periodico se nota mucho mas que la imagen vieja que sustituye. Si la
-     descarga falla, `onload` no llega y se queda la anterior, que es lo
-     correcto: vale mas el ultimo cielo real que un hueco negro. */
-  function intercambiar(img, url) {
-    var previa = new Image();
-    previa.onload = function () { img.src = previa.src; };
-    previa.src = url;
-  }
-
-  // Un fallo mudo parece un fallo nuestro: si la imagen no llega, el hueco
-  // dice por que en vez de quedarse negro sin explicacion.
-  function vigilar(img, mensaje) {
-    var marco = img.parentNode;
-    img.addEventListener('error', function () {
-      if (marco.querySelector('.aw-caida')) { return; }
-      img.style.visibility = 'hidden';
-      var aviso = document.createElement('div');
+  // Un fallo mudo parece un fallo nuestro: si no hay imagen que ensenar, el
+  // hueco dice por que en vez de quedarse negro. Sin mensaje, vuelve la imagen.
+  function avisarEnMarco(img, mensaje) {
+    var marco = img.parentNode, aviso = marco.querySelector('.aw-caida');
+    img.style.visibility = mensaje ? 'hidden' : '';
+    if (!mensaje) {
+      if (aviso) { marco.removeChild(aviso); }
+      return;
+    }
+    if (!aviso) {
+      aviso = document.createElement('div');
       aviso.className = 'aw-caida';
-      aviso.textContent = mensaje;
       marco.appendChild(aviso);
-    });
-    img.addEventListener('load', function () {
-      img.style.visibility = '';
-      var caido = marco.querySelector('.aw-caida');
-      if (caido) { marco.removeChild(caido); }
-    });
+    }
+    aviso.textContent = mensaje;
   }
 
   /* EL MAPA. Tres capas que tienen que cuadrar al pixel: las bases sin nubes
@@ -1452,102 +1444,117 @@
      nube.
 
      Desde que se retiro Windy no queda un solo tercero que cargue al abrir la
-     pagina salvo los que sirven pixeles: NASA para el fondo, el proxy de la
-     camara, y nuestro propio repo de datos. */
+     pagina salvo la NASA, que sirve el fondo, y nuestro propio repo de datos. */
   function hhmmUtc(d) {
     return ('0' + d.getUTCHours()).slice(-2) + ':' +
            ('0' + d.getUTCMinutes()).slice(-2);
   }
 
-  /* La hora del fotograma sale de `ahora.json`, o sea del MOTOR, y no de la
-     cabecera de la imagen. La imagen llega por un proxy -- el certificado de
-     la camara no lo acepta ningun navegador -- y lo que el proxy sella es
-     cuando la bajo EL: medido el 21-09-2026, nueve segundos de diferencia.
-     Nueve segundos dan igual mientras todo funcione, y un reloj sirve justo
-     para cuando no funciona: con la camara congelada el proxy seguiria
-     diciendo "hace 0 minutos" sobre la imagen de anoche.
+  /* DE CUANDO ES LA FOTO, y si hay que avisar. La hora es siempre la de la foto
+     QUE SE ESTA VIENDO y la pone la camara (`tomada_utc`); nunca la de la
+     descarga ni la de otra foto. Las dos cosas pasaron en septiembre: un pie
+     que decia "hace 10 min" bajo una foto de hace uno, y un "la camara lleva 32
+     minutos sin refrescar" cuando los 32 minutos eran de NUESTRA lectura.
 
-     DOS RELOJES Y NO UNO, y la diferencia importa porque el primer aviso que
-     dio esta pagina fue FALSO. Decia "la camara lleva 32 minutos sin
-     refrescar" y la camara estaba perfectamente: su ultimo fotograma era de
-     hacia medio minuto. Lo que tenia 32 minutos era NUESTRA LECTURA -- el
-     colector publica `ahora.json` cada pocos minutos y a veces se retrasa --,
-     asi que el aviso le estaba echando la culpa a la camara del retraso del
-     que la lee.
+     Por eso los motivos van separados, y manda el que se supo mas tarde:
 
-     Se arregla separando las dos edades, que ya viajan las dos en el fichero:
+       muda       en una lectura posterior a la foto no contesto. Lo dice
+                  `ahora.json`: `allsky_utc` vacio con `leido_utc` mas nuevo.
+       congelada  contesta, pero al leerla su foto ya tenia mas de 20 min.
+       atrasada   no hay otra y no se sabe si es la camara o es el motor, y la
+                  frase no le echa la culpa a nadie.
 
-       `leido_utc - allsky_utc`  cuanto de viejo estaba el fotograma CUANDO
-                                 miramos. Esto si es la camara, y no depende
-                                 de lo puntual que sea el colector.
-       `ahora - leido_utc`       cuanto hace que miramos. Esto somos nosotros.
-
-     Solo la primera enciende el aviso rojo. La segunda cambia la frase para
-     decir que la informacion es vieja, que no es lo mismo ni de lejos. */
+     Los 120 min salen de medir 700 pasadas (del 10 al 29-12-2026): la mediana
+     entre dos es de 30 min, el 95 % cae por debajo de 91 y la mayor fue de 100.
+     Dos horas sin foto no es un retraso normal. Y a las seis se quita, con la
+     fecha de la ultima: es un criterio, no una medida. */
   var CAMARA_PARADA_MIN = 20;
-  var LECTURA_VIEJA_MIN = 25;
+  var CAMARA_ATRASADA_MIN = 120;
+  var CAMARA_RETIRADA_MIN = 360;
 
-  /* LA HORA TIENE QUE DESCRIBIR LA IMAGEN QUE HAY DEBAJO, y durante un rato
-     no lo hizo. El rotulo salia de `allsky_utc`, que viene del motor y por
-     tanto es tan viejo como la ultima publicacion -- diez minutos o mas --,
-     mientras que la imagen que se ensenia se baja en cada refresco y es de
-     hace segundos. Resultado: un pie que decia "hace 10 min" bajo una foto de
-     hace uno. Lo pillo Nino, no yo, y mirando la foto: "no estoy seguro de que
-     esto sea de hace diez minutos".
+  function fechaUtc(iso) {
+    var d = iso ? new Date(iso) : null;
+    return d && !isNaN(d.getTime()) ? d : null;
+  }
 
-     Asi que la hora del rotulo pasa a salir del `Last-Modified` de la imagen
-     QUE SE ESTA VIENDO. Sigue siendo la del proxy y no la de la camara -- son
-     segundos de diferencia --, pero es la de ESA imagen.
+  function estadoCamara(foto, sensores, ahora) {
+    if (!foto) { return { aviso: 'camaraCaida' }; }
+    var min = Math.max(0, Math.round((ahora - foto.tomada.getTime()) / 60000));
+    if (min >= CAMARA_RETIRADA_MIN) { return { aviso: 'camaraRetirada', min: min }; }
+    var leido = fechaUtc(sensores && sensores.leido_utc);
+    var rotulo = 'camaraHora';
+    if (leido && leido > foto.leida && !sensores.allsky_utc) {
+      rotulo = 'camaraMuda';
+    } else if (foto.leida - foto.tomada > CAMARA_PARADA_MIN * 60000) {
+      rotulo = 'camaraCongelada';
+    } else if (min >= CAMARA_ATRASADA_MIN) {
+      rotulo = 'camaraAtrasada';
+    }
+    return { rotulo: rotulo, alerta: rotulo !== 'camaraHora', min: min };
+  }
 
-     Y el aviso de camara parada se queda donde estaba, en la comparacion del
-     motor, porque ahi el proxy no sirve: con la camara congelada seguiria
-     sellando con la hora de ahora. Cada reloj para lo suyo. */
-  function horaDeLaImagen(url) {
-    return fetch(url, { method: 'HEAD' })
-      .then(function (r) {
-        var lm = r.ok ? r.headers.get('last-modified') : null;
-        var d = lm ? new Date(lm) : null;
-        return (d && !isNaN(d.getTime())) ? d : null;
+  function textoCamara(t, clave, foto, min) {
+    var frase = t[clave];
+    if (!foto) { return frase; }
+    return frase
+      .replace('{h}', hhmmUtc(foto.tomada))
+      .replace('{m}', min < 120 ? min + ' min' : Math.floor(min / 60) + ' h ' + min % 60 + ' min')
+      .replace('{d}', foto.tomada.toLocaleDateString(LANG === 'en' ? 'en-GB' : 'es-ES',
+        { timeZone: 'UTC', day: 'numeric', month: 'long' }));
+  }
+
+  // El indice, o null si no llega o no es lo que tiene que ser.
+  function leerCamara() {
+    return fetch(URL_CAMARA + 'camara.json?t=' + Math.floor(Date.now() / CAMARA_MS),
+                 { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var tomada = fechaUtc(j && j.tomada_utc), leida = fechaUtc(j && j.leida_utc);
+        if (!tomada || !leida || !/^camara_\d{8}T\d{6}Z\.jpg$/.test(j.foto)) { return null; }
+        return { url: URL_CAMARA + j.foto, tomada: tomada, leida: leida };
       })
       .catch(function () { return null; });
   }
 
-  function rotularCamara(caja, t, sensores, deLaImagen) {
-    var rot = caja.querySelector('#aw-cam-hora');
-    if (!rot) { return; }
-    var iso = sensores && sensores.allsky_utc;
-    var d = iso ? new Date(iso) : null;
-    if (deLaImagen) { d = deLaImagen; }
-    if (!d || isNaN(d.getTime())) { rot.textContent = ''; return; }
-    var leido = sensores && sensores.leido_utc ? new Date(sensores.leido_utc) : null;
-    if (leido && isNaN(leido.getTime())) { leido = null; }
+  function montarCamara(caja, t, datos) {
+    var ojo = caja.querySelector('#aw-allsky'), rot = caja.querySelector('#aw-cam-hora');
+    if (!ojo || !rot) { return; }
+    var foto = null;                    // la que se ESTA VIENDO, no la ultima pedida
 
-    /* El aviso de camara parada sigue saliendo del motor: es la unica fuente
-       que puede detectarlo, porque compara la hora de la camara con la de la
-       lectura. El proxy no sirve para eso -- con la camara congelada seguiria
-       sellando la hora de ahora -- pero si sirve, y mejor que nadie, para
-       decir de cuando es la imagen que se esta viendo. */
-    var cam = (sensores && sensores.allsky_utc) ? new Date(sensores.allsky_utc) : null;
-    if (cam && isNaN(cam.getTime())) { cam = null; }
-    var retraso = (leido && cam)
-      ? Math.max(0, Math.round((leido.getTime() - cam.getTime()) / 60000)) : null;
-    // Y la edad que se rotula es la de la imagen de debajo, no la del motor.
-    var nuestra = Math.max(0, Math.round((Date.now() - d.getTime()) / 60000));
-
-    var plantilla, minutos;
-    if (retraso !== null && retraso > CAMARA_PARADA_MIN) {
-      plantilla = t.camaraCongelada; minutos = retraso;
-      if (cam) { d = cam; }
-      rot.className = 'aw-hora alerta';
-    } else if (nuestra > LECTURA_VIEJA_MIN) {
-      plantilla = t.camaraVieja; minutos = nuestra;
-      rot.className = 'aw-hora';
-    } else {
-      plantilla = t.camaraHora; minutos = nuestra;
-      rot.className = 'aw-hora';
+    function pintar() {
+      var e = estadoCamara(foto, datos && datos.sensores, Date.now());
+      avisarEnMarco(ojo, e.aviso ? textoCamara(t, e.aviso, foto, e.min) : '');
+      rot.textContent = e.rotulo ? textoCamara(t, e.rotulo, foto, e.min) : '';
+      rot.className = e.alerta ? 'aw-hora alerta' : 'aw-hora';
     }
-    rot.textContent = plantilla
-      .replace('{h}', hhmmUtc(d)).replace('{m}', minutos);
+
+    function refrescar() {
+      leerCamara().then(function (nueva) {
+        // Sin indice, o con uno viejo de alguna cache: se queda la que hay, y
+        // su edad sigue corriendo.
+        if (!nueva || (foto && nueva.leida < foto.leida)) { pintar(); return; }
+        // La misma, o una que no se va a ensenar: no hay nada que descargar.
+        if (nueva.url === ojo.getAttribute('src') || estadoCamara(nueva, null, Date.now()).aviso) {
+          foto = nueva; pintar(); return;
+        }
+        // Se cambia cuando YA esta entera: a pelo dejaria el hueco vacio lo que
+        // tarde en bajar. Si falla, se queda la anterior con SU hora.
+        var previa = new Image();
+        previa.onload = function () {
+          if (foto && nueva.leida < foto.leida) { return; }
+          ojo.src = nueva.url; foto = nueva; pintar();
+        };
+        previa.onerror = pintar;
+        previa.src = nueva.url;
+      });
+    }
+    refrescar();
+    setInterval(refrescar, CAMARA_MS);
+    // Volver a la pestania es justo el momento en el que lo pegado es mas
+    // viejo: quien vuelve lo hace para mirar el cielo de AHORA.
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) { refrescar(); }
+    });
   }
 
   /* Las noches, sobre la barra de 48 horas. De esas 48, las que deciden si se
@@ -2036,33 +2043,7 @@
 
   function montarAfuera(caja, t, datos) {
     montarMapa(caja, t, datos);
-    rotularCamara(caja, t, datos && datos.sensores);
-
-    /* LA CAMARA. Sello de minuto y a correr; la hora va quemada en el pixel,
-       asi que la propia imagen confiesa su edad sin que la pagina la mida. */
-    var ojo = caja.querySelector('#aw-allsky');
-    if (ojo) { vigilar(ojo, t.camaraCaida); }
-
-    function refrescarCamara() {
-      if (!ojo) { return; }
-      var url = urlAllsky();
-      intercambiar(ojo, url);
-      // La hora, de la MISMA url que se acaba de pedir. El HEAD sale de cache
-      // -- es la imagen que el navegador ya tiene -- asi que no es una
-      // descarga mas, son unas cabeceras.
-      horaDeLaImagen(url).then(function (cuando) {
-        rotularCamara(caja, t, datos && datos.sensores, cuando);
-      });
-    }
-    refrescarCamara();
-
-    setInterval(refrescarCamara, ALLSKY_MS);
-    // Volver a la pestania es justo el momento en el que lo pegado es mas
-    // viejo: quien vuelve lo hace para mirar el cielo de AHORA.
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { return; }
-      refrescarCamara();
-    });
+    montarCamara(caja, t, datos);
   }
 
   // Los colores de las trazas. Son los del mockup del motor: elegidos para
@@ -3120,7 +3101,7 @@
     repintarTodo();
   }
 
-  /* LA CAMARA Y EL SATELITE NO DEPENDEN DEL MOTOR, asi que tampoco se caen con
+  /* LA CAMARA Y EL MAPA NO DEPENDEN DE `noche.json`, asi que tampoco se caen con
      el. Si `noche.json` no llega -- GitHub tosiendo, la red del visitante, una
      pasada a medio escribir -- lo que se pierde es la PREVISION; el cielo de
      ahora mismo se sigue pudiendo mirar, y es justo cuando mas falta hace no

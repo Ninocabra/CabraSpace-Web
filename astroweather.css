@@ -579,6 +579,8 @@
 /* Una camara parada NO puede leerse igual que una al dia: es la unica pega que
    el rotulo existe para cantar. */
 .aw-hora.alerta { color: #d8a53c; }
+/* En noche roja nada que no sea rojo: ahi avisa el brillo. */
+body.night-vision .aw-hora.alerta { color: #ff5a48; }
 #aw-hora-rot {
   flex: 0 0 auto;
   min-width: 7.5em;
@@ -634,6 +636,7 @@
 .aw-hora {
   display: block;
   margin-top: 2px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted, #777);
 }

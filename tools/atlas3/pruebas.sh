@@ -34,6 +34,7 @@ run tema node tools/atlas3/test_tema.mjs --base "$B" &
 run cielo-m82 node tools/atlas3/prueba_cielo.mjs --base "$B" --slug m82 &
 run cielo-pk164 node tools/atlas3/prueba_cielo.mjs --base "$B" --slug pk164 &
 run buscador node tools/atlas3/probar_buscador.mjs --base "$B" --solo interaccion &
+run camara node tools/atlas3/test_camara.mjs --base "$B" &
 run union node tools/atlas3/test_union.mjs --base "$B" &
 wait
 BASE=$B run fichas node tools/atlas3/prueba_fichas.mjs &
