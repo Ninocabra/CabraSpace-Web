@@ -362,7 +362,7 @@
         ['noche transparente', 'clear night'],
         ['transparencia media', 'medium transparency: fine for narrowband, not for deep broadband'],
         ['transparencia pobre', 'poor transparency'],
-        ['calima', 'dust haze: milky sky, the Moon hurts more and faint targets do not build up']
+        ['calima', 'dust haze: milky sky, less contrast and faint targets do not build up']
       ]
     }
   };
