@@ -166,6 +166,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 
 ### SOFTWARE
 - **Actualizaciones Generales / Revisiones:**
+  - [Calculadora de banda estrecha para la luz de luna de Adam Block](https://www.youtube.com/watch?v=pe5h5ejj47c) (2026-12-30)
   - [Mejora de mi guía de PixInsight: una nueva versión](https://www.youtube.com/watch?v=TYIBJ6kcC0Q) (2026-12-29)
   - [N.I.N.A.: ¿La secuencia de astrofotografía definitiva?](https://www.youtube.com/watch?v=vvw6vlE553I) (2026-12-19)
   - [PixInsight 1725: Dos grandes aciertos y una idea muy extraña](https://www.youtube.com/watch?v=3AJGHisck7c) (2026-12-18)
