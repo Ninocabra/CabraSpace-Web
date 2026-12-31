@@ -1,18 +1,5 @@
 [
   {
-    "youtube_id": "rfmWigz66v0",
-    "title_es": "Ciencia en un solo clic: Diagramas H-R en PixInsight",
-    "title_en": "Science with a Single Click: H-R Diagrams in PixInsight",
-    "summary_es": "Adam Block muestra cómo generar diagramas de Hertzsprung-Russell directamente en PixInsight, una herramienta que permite obtener información científica de color y magnitud estelar a partir de imágenes astronómicas procesadas. El vídeo explica el flujo de trabajo para importar, calibrar y analizar los datos estelares necesarios para construir el diagrama con apenas unos clics.",
-    "summary_en": "Adam Block demonstrates how to generate Hertzsprung-Russell diagrams directly within PixInsight, a tool that extracts scientific color and stellar magnitude information from processed astronomical images. The video explains the workflow for importing, calibrating, and analyzing stellar data to build the diagram with just a few clicks.",
-    "level": "AVANZADO",
-    "author": "Adam Block",
-    "length": "45:02",
-    "published_relative": "hace 1 a",
-    "views": 7430,
-    "url": "https://www.youtube.com/watch?v=rfmWigz66v0"
-  },
-  {
     "youtube_id": "ergLZMlkGE8",
     "title_es": "Explicación de la Herramienta GHS en PixInsight",
     "title_en": "Explanation of the GHS Tool in PixInsight",
@@ -22,47 +9,8 @@
     "author": "Adam Block",
     "length": "1:09:18",
     "published_relative": "hace 3 a",
-    "views": 47912,
+    "views": 47928,
     "url": "https://www.youtube.com/watch?v=ergLZMlkGE8"
-  },
-  {
-    "youtube_id": "td4Z4_fIQOE",
-    "title_es": "Un Nuevo Enfoque para el Procesado de Banda Estrecha en PixInsight",
-    "title_en": "A New Approach for Narrowband Processing in PixInsight",
-    "summary_es": "Este tutorial presenta una metodología innovadora para el procesamiento de imágenes de banda estrecha en PixInsight. Se exploran técnicas avanzadas para la combinación de canales, la reducción de ruido y la mejora de detalles en nebulosas, ofreciendo una perspectiva fresca a los flujos de trabajo tradicionales para lograr resultados superiores.",
-    "summary_en": "This tutorial introduces an innovative methodology for processing narrowband images in PixInsight. It explores advanced techniques for channel combination, noise reduction, and enhancing nebular details, offering a fresh perspective on traditional workflows to achieve superior results.",
-    "level": "AVANZADO",
-    "author": "Adam Block",
-    "length": "20:19",
-    "published_relative": "hace 2 a",
-    "views": 59981,
-    "url": "https://www.youtube.com/watch?v=td4Z4_fIQOE"
-  },
-  {
-    "youtube_id": "fdCFoUq-PY8",
-    "title_es": "Edición de máscaras en tiempo real con ImageBlend en PixInsight",
-    "title_en": "Real-Time Mask Editing with ImageBlend in PixInsight",
-    "summary_es": "Adam Block explica el uso del script ImageBlend de PixInsight para crear y ajustar máscaras de forma interactiva y en tiempo real. El vídeo muestra cómo visualizar los cambios en la máscara mientras se editan parámetros y curvas, agilizando la generación de máscaras precisas para el procesado. Se trata de una herramienta práctica de flujo de trabajo para mejorar el control y la eficiencia en la edición de máscaras.",
-    "summary_en": "Adam Block demonstrates PixInsight's ImageBlend script for creating and refining masks interactively in real time. The video shows how to preview mask changes while adjusting parameters and curves, streamlining the production of precise masks for image processing. It is a practical workflow tool for improving control and efficiency in mask editing.",
-    "level": "MEDIO",
-    "author": "Adam Block",
-    "length": "15:23",
-    "published_relative": "hace 4 m",
-    "views": 6281,
-    "url": "https://www.youtube.com/watch?v=fdCFoUq-PY8"
-  },
-  {
-    "youtube_id": "Q3V58wdVb1c",
-    "title_es": "Nuevo enfoque para el procesamiento LRGB en PixInsight",
-    "title_en": "A New Approach to LRGB Processing in PixInsight",
-    "summary_es": "Adam Block presenta un enfoque renovado para el procesamiento de imágenes LRGB en PixInsight, centrado en cómo combinar y equilibrar los canales de luminancia y color para obtener resultados más naturales. El vídeo explica el flujo de trabajo paso a paso, incluyendo el tratamiento de la luminancia, la gestión del color y las herramientas específicas de PixInsight utilizadas para la integración final.",
-    "summary_en": "Adam Block presents a refreshed approach to LRGB image processing in PixInsight, focusing on how to combine and balance luminance and color channels for more natural results. The video walks through the workflow step by step, covering luminance handling, color management, and the specific PixInsight tools used for final integration.",
-    "level": "AVANZADO",
-    "author": "Adam Block",
-    "length": "9:36",
-    "published_relative": "hace 2 a",
-    "views": 34137,
-    "url": "https://www.youtube.com/watch?v=Q3V58wdVb1c"
   },
   {
     "youtube_id": "1UXzsuuUetU",
@@ -78,6 +26,45 @@
     "url": "https://www.youtube.com/watch?v=1UXzsuuUetU"
   },
   {
+    "youtube_id": "Q3V58wdVb1c",
+    "title_es": "Nuevo enfoque para el procesamiento LRGB en PixInsight",
+    "title_en": "A New Approach to LRGB Processing in PixInsight",
+    "summary_es": "Adam Block presenta un enfoque renovado para el procesamiento de imágenes LRGB en PixInsight, centrado en cómo combinar y equilibrar los canales de luminancia y color para obtener resultados más naturales. El vídeo explica el flujo de trabajo paso a paso, incluyendo el tratamiento de la luminancia, la gestión del color y las herramientas específicas de PixInsight utilizadas para la integración final.",
+    "summary_en": "Adam Block presents a refreshed approach to LRGB image processing in PixInsight, focusing on how to combine and balance luminance and color channels for more natural results. The video walks through the workflow step by step, covering luminance handling, color management, and the specific PixInsight tools used for final integration.",
+    "level": "AVANZADO",
+    "author": "Adam Block",
+    "length": "9:36",
+    "published_relative": "hace 2 a",
+    "views": 34159,
+    "url": "https://www.youtube.com/watch?v=Q3V58wdVb1c"
+  },
+  {
+    "youtube_id": "fdCFoUq-PY8",
+    "title_es": "Edición de máscaras en tiempo real con ImageBlend en PixInsight",
+    "title_en": "Real-Time Mask Editing with ImageBlend in PixInsight",
+    "summary_es": "Adam Block explica el uso del script ImageBlend de PixInsight para crear y ajustar máscaras de forma interactiva y en tiempo real. El vídeo muestra cómo visualizar los cambios en la máscara mientras se editan parámetros y curvas, agilizando la generación de máscaras precisas para el procesado. Se trata de una herramienta práctica de flujo de trabajo para mejorar el control y la eficiencia en la edición de máscaras.",
+    "summary_en": "Adam Block demonstrates PixInsight's ImageBlend script for creating and refining masks interactively in real time. The video shows how to preview mask changes while adjusting parameters and curves, streamlining the production of precise masks for image processing. It is a practical workflow tool for improving control and efficiency in mask editing.",
+    "level": "MEDIO",
+    "author": "Adam Block",
+    "length": "15:23",
+    "published_relative": "hace 4 m",
+    "views": 6294,
+    "url": "https://www.youtube.com/watch?v=fdCFoUq-PY8"
+  },
+  {
+    "youtube_id": "td4Z4_fIQOE",
+    "title_es": "Un Nuevo Enfoque para el Procesado de Banda Estrecha en PixInsight",
+    "title_en": "A New Approach for Narrowband Processing in PixInsight",
+    "summary_es": "Este tutorial presenta una metodología innovadora para el procesamiento de imágenes de banda estrecha en PixInsight. Se exploran técnicas avanzadas para la combinación de canales, la reducción de ruido y la mejora de detalles en nebulosas, ofreciendo una perspectiva fresca a los flujos de trabajo tradicionales para lograr resultados superiores.",
+    "summary_en": "This tutorial introduces an innovative methodology for processing narrowband images in PixInsight. It explores advanced techniques for channel combination, noise reduction, and enhancing nebular details, offering a fresh perspective on traditional workflows to achieve superior results.",
+    "level": "AVANZADO",
+    "author": "Adam Block",
+    "length": "20:19",
+    "published_relative": "hace 2 a",
+    "views": 60023,
+    "url": "https://www.youtube.com/watch?v=td4Z4_fIQOE"
+  },
+  {
     "youtube_id": "ZmML4UekFMg",
     "title_es": "PixInsight: Transformación Exponencial",
     "title_en": "PixInsight: Exponential Transformation",
@@ -91,19 +78,6 @@
     "url": "https://www.youtube.com/watch?v=ZmML4UekFMg"
   },
   {
-    "youtube_id": "0XxB-sOFD0Q",
-    "title_es": "PixInsight: Script Mapeador de Color para Banda Estrecha",
-    "title_en": "PixInsight: Narrowband Color Mapper Script",
-    "summary_es": "Este tutorial se centra en el script \"Narrow band Colour Mapper\" de PixInsight, una herramienta esencial para la combinación de datos de banda estrecha. El video demuestra cómo mapear los canales Ha, OIII y SII a los canales RGB, facilitando la creación de imágenes a color y la aplicación de paletas personalizadas como la de Hubble. Es fundamental para lograr una interpretación de color precisa en la astrofotografía de banda estrecha.",
-    "summary_en": "This tutorial focuses on PixInsight's \"Narrow band Colour Mapper\" script, an essential tool for combining narrowband data. The video demonstrates how to map Ha, OIII, and SII channels to RGB channels, facilitating the creation of color images and the application of custom palettes like the Hubble Palette. It is crucial for achieving accurate color interpretation in narrowband astrophotography.",
-    "level": "MEDIO",
-    "author": "Adam Block",
-    "length": "32:28",
-    "published_relative": "hace 3 a",
-    "views": 20159,
-    "url": "https://www.youtube.com/watch?v=0XxB-sOFD0Q"
-  },
-  {
     "youtube_id": "iv-HmCG59D4",
     "title_es": "Combinación de L + RGB con ImageBlend en PixInsight - Adam Block [TAIC Corto]",
     "title_en": "Combining L + RGB with ImageBlend in PixInsight - Adam Block [TAIC Short]",
@@ -113,21 +87,21 @@
     "author": "TAIC",
     "length": "5:38",
     "published_relative": "hace 1 a",
-    "views": 4352,
+    "views": 4357,
     "url": "https://www.youtube.com/watch?v=iv-HmCG59D4"
   },
   {
-    "youtube_id": "j14lPwcNeeo",
-    "title_es": "PixInsight: Nuevo script de fusión de imágenes",
-    "title_en": "PixInsight: New Image Blending Script",
-    "summary_es": "Adam Block presenta un nuevo script de PixInsight diseñado para fusionar imágenes, explicando su propósito dentro del flujo de trabajo astrofotográfico. El vídeo muestra cómo configurar y aplicar el script para combinar tomas o canales de manera controlada. Se detallan los parámetros clave y las recomendaciones prácticas para obtener resultados limpios en la integración.",
-    "summary_en": "Adam Block introduces a new PixInsight script designed for blending images, explaining its purpose within the astrophotography workflow. The video demonstrates how to configure and apply the script to combine frames or channels in a controlled manner. Key parameters and practical recommendations are covered to achieve clean results during integration.",
-    "level": "MEDIO",
+    "youtube_id": "rfmWigz66v0",
+    "title_es": "Ciencia en un solo clic: Diagramas H-R en PixInsight",
+    "title_en": "Science with a Single Click: H-R Diagrams in PixInsight",
+    "summary_es": "Adam Block muestra cómo generar diagramas de Hertzsprung-Russell directamente en PixInsight, una herramienta que permite obtener información científica de color y magnitud estelar a partir de imágenes astronómicas procesadas. El vídeo explica el flujo de trabajo para importar, calibrar y analizar los datos estelares necesarios para construir el diagrama con apenas unos clics.",
+    "summary_en": "Adam Block demonstrates how to generate Hertzsprung-Russell diagrams directly within PixInsight, a tool that extracts scientific color and stellar magnitude information from processed astronomical images. The video explains the workflow for importing, calibrating, and analyzing stellar data to build the diagram with just a few clicks.",
+    "level": "AVANZADO",
     "author": "Adam Block",
-    "length": "22:41",
-    "published_relative": "hace 2 a",
-    "views": 20126,
-    "url": "https://www.youtube.com/watch?v=j14lPwcNeeo"
+    "length": "45:02",
+    "published_relative": "hace 1 a",
+    "views": 7439,
+    "url": "https://www.youtube.com/watch?v=rfmWigz66v0"
   },
   {
     "youtube_id": "6kyGA91uoIA",
@@ -143,6 +117,32 @@
     "url": "https://www.youtube.com/watch?v=6kyGA91uoIA"
   },
   {
+    "youtube_id": "df8ilkeGpKA",
+    "title_es": "Uso del script ImageBlend en PixInsight por Adam Block",
+    "title_en": "PixInsight's ImageBlend Script by Adam Block",
+    "summary_es": "Este video tutorial presentado por Adam Block explora en detalle el script ImageBlend en PixInsight para la combinación avanzada de imágenes astronómicas. Se analizan los parámetros clave y los flujos de trabajo prácticos para fusionar datos de diferentes canales o exposiciones de manera óptima.",
+    "summary_en": "This tutorial video presented by Adam Block explores in detail the ImageBlend script in PixInsight for advanced combination of astronomical images. Key parameters and practical workflows are analyzed to optimally blend data from different channels or exposures.",
+    "level": "MEDIO",
+    "author": "TAIC",
+    "length": "1:22:06",
+    "published_relative": "Emitido hace 1 a",
+    "views": 6996,
+    "url": "https://www.youtube.com/watch?v=df8ilkeGpKA"
+  },
+  {
+    "youtube_id": "j14lPwcNeeo",
+    "title_es": "PixInsight: Nuevo script de fusión de imágenes",
+    "title_en": "PixInsight: New Image Blending Script",
+    "summary_es": "Adam Block presenta un nuevo script de PixInsight diseñado para fusionar imágenes, explicando su propósito dentro del flujo de trabajo astrofotográfico. El vídeo muestra cómo configurar y aplicar el script para combinar tomas o canales de manera controlada. Se detallan los parámetros clave y las recomendaciones prácticas para obtener resultados limpios en la integración.",
+    "summary_en": "Adam Block introduces a new PixInsight script designed for blending images, explaining its purpose within the astrophotography workflow. The video demonstrates how to configure and apply the script to combine frames or channels in a controlled manner. Key parameters and practical recommendations are covered to achieve clean results during integration.",
+    "level": "MEDIO",
+    "author": "Adam Block",
+    "length": "22:41",
+    "published_relative": "hace 2 a",
+    "views": 20135,
+    "url": "https://www.youtube.com/watch?v=j14lPwcNeeo"
+  },
+  {
     "youtube_id": "S_1nXlzJspI",
     "title_es": "Procesamiento avanzado de polvo galáctico en PixInsight",
     "title_en": "Advanced Galactic Dust Processing in PixInsight",
@@ -152,7 +152,7 @@
     "author": "Adam Block",
     "length": "14:01",
     "published_relative": "hace 2 a",
-    "views": 19946,
+    "views": 19971,
     "url": "https://www.youtube.com/watch?v=S_1nXlzJspI"
   },
   {
@@ -165,60 +165,47 @@
     "author": "Adam Block",
     "length": "13:27",
     "published_relative": "hace 11 m",
-    "views": 9225,
+    "views": 9231,
     "url": "https://www.youtube.com/watch?v=NP0EXGbwo_I"
   },
   {
-    "youtube_id": "df8ilkeGpKA",
-    "title_es": "Uso del script ImageBlend en PixInsight por Adam Block",
-    "title_en": "PixInsight's ImageBlend Script by Adam Block",
-    "summary_es": "Este video tutorial presentado por Adam Block explora en detalle el script ImageBlend en PixInsight para la combinación avanzada de imágenes astronómicas. Se analizan los parámetros clave y los flujos de trabajo prácticos para fusionar datos de diferentes canales o exposiciones de manera óptima.",
-    "summary_en": "This tutorial video presented by Adam Block explores in detail the ImageBlend script in PixInsight for advanced combination of astronomical images. Key parameters and practical workflows are analyzed to optimally blend data from different channels or exposures.",
+    "youtube_id": "0XxB-sOFD0Q",
+    "title_es": "PixInsight: Script Mapeador de Color para Banda Estrecha",
+    "title_en": "PixInsight: Narrowband Color Mapper Script",
+    "summary_es": "Este tutorial se centra en el script \"Narrow band Colour Mapper\" de PixInsight, una herramienta esencial para la combinación de datos de banda estrecha. El video demuestra cómo mapear los canales Ha, OIII y SII a los canales RGB, facilitando la creación de imágenes a color y la aplicación de paletas personalizadas como la de Hubble. Es fundamental para lograr una interpretación de color precisa en la astrofotografía de banda estrecha.",
+    "summary_en": "This tutorial focuses on PixInsight's \"Narrow band Colour Mapper\" script, an essential tool for combining narrowband data. The video demonstrates how to map Ha, OIII, and SII channels to RGB channels, facilitating the creation of color images and the application of custom palettes like the Hubble Palette. It is crucial for achieving accurate color interpretation in narrowband astrophotography.",
+    "level": "MEDIO",
+    "author": "Adam Block",
+    "length": "32:28",
+    "published_relative": "hace 3 a",
+    "views": 20172,
+    "url": "https://www.youtube.com/watch?v=0XxB-sOFD0Q"
+  },
+  {
+    "youtube_id": "-1aD7xnL-QE",
+    "title_es": "Procesamiento de corrientes estelares galácticas en PixInsight",
+    "title_en": "Processing Galactic Stellar Streams in PixInsight",
+    "summary_es": "Este tutorial de Adam Block explora técnicas avanzadas de procesamiento en PixInsight enfocadas en revelar y realzar las débiles corrientes estelares galácticas. Se abordan estrategias especializadas de estirado, reducción de ruido y realce de contraste para manejar estructuras de muy bajo brillo superficial.",
+    "summary_en": "This tutorial by Adam Block explores advanced processing techniques in PixInsight focused on revealing and enhancing faint galactic stellar streams. It covers specialized stretching, noise reduction, and contrast enhancement strategies for handling very low surface brightness structures.",
+    "level": "AVANZADO",
+    "author": "Adam Block",
+    "length": "25:17",
+    "published_relative": "hace 5 a",
+    "views": 3727,
+    "url": "https://www.youtube.com/watch?v=-1aD7xnL-QE"
+  },
+  {
+    "youtube_id": "etZTo0rjQEY",
+    "title_es": "Técnica Re-Screen para Estrellas con ImageBlend por Adam Block",
+    "title_en": "Re-Screen Stars Technique with ImageBlend by Adam Block",
+    "summary_es": "Este tutorial de Adam Block explica cómo utilizar la herramienta ImageBlend en PixInsight para aplicar una técnica de mezcla de estrellas llamada Re-Screen. Aprenderás a integrar de manera precisa las estrellas procesadas de vuelta en la imagen de banda ancha o estrecha sin artefactos.",
+    "summary_en": "This tutorial by Adam Block explains how to use the ImageBlend tool in PixInsight to apply a star blending technique called Re-Screen. You will learn how to accurately integrate processed stars back into your broadband or narrowband image without artifacts.",
     "level": "MEDIO",
     "author": "TAIC",
-    "length": "1:22:06",
-    "published_relative": "Emitido hace 1 a",
-    "views": 6989,
-    "url": "https://www.youtube.com/watch?v=df8ilkeGpKA"
-  },
-  {
-    "youtube_id": "DQjs2yB_MAw",
-    "title_es": "Efecto Brillo Orton con ImageBlend en PixInsight",
-    "title_en": "PixInsight ImageBlend Orton Glow Effect",
-    "summary_es": "Este tutorial demuestra cómo utilizar la herramienta ImageBlend en PixInsight para crear el popular efecto de brillo Orton. Aprenderás a combinar capas de imagen para realzar el aspecto estético y onírico de tus astrofotografías. Es una técnica avanzada para añadir un toque artístico final al procesamiento de nebulosas y campos estelares.",
-    "summary_en": "This tutorial demonstrates how to use the ImageBlend tool in PixInsight to create the popular Orton glow effect. You will learn to combine image layers to enhance the aesthetic and dreamy look of your astrophotography. It is an advanced technique for adding a final artistic touch to nebula and star field processing.",
-    "level": "MEDIO",
-    "author": "Adam Block",
-    "length": "13:52",
-    "published_relative": "hace 2 a",
-    "views": 6575,
-    "url": "https://www.youtube.com/watch?v=DQjs2yB_MAw"
-  },
-  {
-    "youtube_id": "VUnH7ng0HyY",
-    "title_es": "Calibración de color espectrofotométrica en PixInsight: Parte 1 (Astrometría)",
-    "title_en": "Spectrophotometric Color Calibration in PixInsight: Part 1 (Astrometry)",
-    "summary_es": "Este video explica el proceso de astrometría necesario para la calibración de color espectrofotométrica en PixInsight. Aprende a resolver las coordenadas celestes de tus imágenes astronómicas utilizando bases de datos estelares para preparar el flujo de trabajo de calibración cromática.",
-    "summary_en": "This video explains the astrometry process required for spectrophotometric color calibration in PixInsight. Learn how to solve the celestial coordinates of your astronomical images using stellar databases to prepare the color calibration workflow.",
-    "level": "MEDIO",
-    "author": "Adam Block",
-    "length": "30:25",
-    "published_relative": "hace 4 a",
-    "views": 22205,
-    "url": "https://www.youtube.com/watch?v=VUnH7ng0HyY"
-  },
-  {
-    "youtube_id": "BEJrQh8hsM0",
-    "title_es": "NormalizeScaleGradient en PixInsight, parte 2: configuración",
-    "title_en": "PixInsight NormalizeScaleGradient Part 2: Setup",
-    "summary_es": "Adam Block continúa su serie sobre NormalizeScaleGradient en PixInsight, centrándose en esta segunda parte en la configuración correcta de los parámetros y el flujo de trabajo previo. Explica cómo preparar los datos y ajustar las opciones del proceso para normalizar la escala de gradientes entre exposiciones antes de la integración. El vídeo está dirigido a usuarios que ya conocen los fundamentos de la herramienta y buscan aplicar una configuración óptima.",
-    "summary_en": "Adam Block continues his series on NormalizeScaleGradient in PixInsight, focusing this second part on the correct setup of parameters and the preliminary workflow. He explains how to prepare the data and tune the process options to normalize gradient scale across exposures prior to integration. The video targets users already familiar with the tool's basics who want an optimal configuration.",
-    "level": "MEDIO",
-    "author": "Adam Block",
-    "length": "18:50",
-    "published_relative": "hace 5 a",
-    "views": 6045,
-    "url": "https://www.youtube.com/watch?v=BEJrQh8hsM0"
+    "length": "4:53",
+    "published_relative": "hace 1 a",
+    "views": 1572,
+    "url": "https://www.youtube.com/watch?v=etZTo0rjQEY"
   },
   {
     "youtube_id": "t_hU3cHkKHI",
@@ -230,7 +217,7 @@
     "author": "The Space Koala",
     "length": "20:09",
     "published_relative": "hace 1 a",
-    "views": 18483,
+    "views": 18509,
     "url": "https://www.youtube.com/watch?v=t_hU3cHkKHI"
   },
   {
@@ -243,7 +230,7 @@
     "author": "The Space Koala",
     "length": "28:58",
     "published_relative": "hace 10 m",
-    "views": 7359,
+    "views": 7370,
     "url": "https://www.youtube.com/watch?v=SpURP_TY7go"
   },
   {
@@ -256,7 +243,7 @@
     "author": "The Space Koala",
     "length": "35:43",
     "published_relative": "hace 1 a",
-    "views": 8585,
+    "views": 8596,
     "url": "https://www.youtube.com/watch?v=QdbwxvTMfA8"
   },
   {
@@ -269,7 +256,7 @@
     "author": "The Space Koala",
     "length": "37:06",
     "published_relative": "hace 2 a",
-    "views": 9749,
+    "views": 9758,
     "url": "https://www.youtube.com/watch?v=otVKIreU2i8"
   },
   {
@@ -282,7 +269,7 @@
     "author": "The Space Koala",
     "length": "15:30",
     "published_relative": "hace 1 a",
-    "views": 3634,
+    "views": 3639,
     "url": "https://www.youtube.com/watch?v=gO0Y4jmwZ38"
   },
   {
@@ -308,34 +295,8 @@
     "author": "The Space Koala",
     "length": "22:05",
     "published_relative": "hace 1 a",
-    "views": 8353,
+    "views": 8364,
     "url": "https://www.youtube.com/watch?v=ReD-7a_inzY"
-  },
-  {
-    "youtube_id": "dNhAjZKHWJ8",
-    "title_es": "Tutorial de apilamiento manual y procesamiento de mosaicos con PixInsight",
-    "title_en": "Manual Stacking and Mosaic Processing Tutorial with PixInsight",
-    "summary_es": "Este tutorial completo muestra cómo llevar tus datos de mosaico del Seestar al siguiente nivel mediante un flujo de trabajo de apilamiento manual en PixInsight. Aprende a alinear, integrar y procesar múltiples paneles para crear imágenes panorámicas de alta calidad.",
-    "summary_en": "This complete tutorial demonstrates how to take your Seestar mosaic data to the next level using a manual stacking workflow in PixInsight. Learn how to align, integrate, and process multiple panels to create high-quality panoramic images.",
-    "level": "AVANZADO",
-    "author": "The Space Koala",
-    "length": "26:16",
-    "published_relative": "hace 2 a",
-    "views": 41859,
-    "url": "https://www.youtube.com/watch?v=dNhAjZKHWJ8"
-  },
-  {
-    "youtube_id": "TYIBJ6kcC0Q",
-    "title_es": "Nueva Guía de Procesamiento en PixInsight",
-    "title_en": "Updated PixInsight Processing Guide",
-    "summary_es": "Este video presenta una guía y recursos actualizados diseñados para mejorar el flujo de trabajo en PixInsight. Explica nuevas herramientas y metodologías para optimizar el procesamiento de imágenes astronómicas.",
-    "summary_en": "This video introduces an updated guide and resources designed to improve the PixInsight workflow. It explains new tools and methodologies to optimize astronomical image processing.",
-    "level": "MEDIO",
-    "author": "View into Space",
-    "length": "9:40",
-    "published_relative": "hace 21 h",
-    "views": 1637,
-    "url": "https://www.youtube.com/watch?v=TYIBJ6kcC0Q"
   },
   {
     "youtube_id": "-kkpQcW3y_8",
@@ -347,8 +308,21 @@
     "author": "The Space Koala",
     "length": "32:47",
     "published_relative": "hace 1 a",
-    "views": 7240,
+    "views": 7245,
     "url": "https://www.youtube.com/watch?v=-kkpQcW3y_8"
+  },
+  {
+    "youtube_id": "dNhAjZKHWJ8",
+    "title_es": "Tutorial de apilamiento manual y procesamiento de mosaicos con PixInsight",
+    "title_en": "Manual Stacking and Mosaic Processing Tutorial with PixInsight",
+    "summary_es": "Este tutorial completo muestra cómo llevar tus datos de mosaico del Seestar al siguiente nivel mediante un flujo de trabajo de apilamiento manual en PixInsight. Aprende a alinear, integrar y procesar múltiples paneles para crear imágenes panorámicas de alta calidad.",
+    "summary_en": "This complete tutorial demonstrates how to take your Seestar mosaic data to the next level using a manual stacking workflow in PixInsight. Learn how to align, integrate, and process multiple panels to create high-quality panoramic images.",
+    "level": "AVANZADO",
+    "author": "The Space Koala",
+    "length": "26:16",
+    "published_relative": "hace 2 a",
+    "views": 41885,
+    "url": "https://www.youtube.com/watch?v=dNhAjZKHWJ8"
   },
   {
     "youtube_id": "98iQ9lyBiz4",
@@ -360,8 +334,21 @@
     "author": "The Space Koala",
     "length": "9:03",
     "published_relative": "hace 1 a",
-    "views": 4440,
+    "views": 4445,
     "url": "https://www.youtube.com/watch?v=98iQ9lyBiz4"
+  },
+  {
+    "youtube_id": "TYIBJ6kcC0Q",
+    "title_es": "Nueva Guía de Procesamiento en PixInsight",
+    "title_en": "Updated PixInsight Processing Guide",
+    "summary_es": "Este video presenta una guía y recursos actualizados diseñados para mejorar el flujo de trabajo en PixInsight. Explica nuevas herramientas y metodologías para optimizar el procesamiento de imágenes astronómicas.",
+    "summary_en": "This video introduces an updated guide and resources designed to improve the PixInsight workflow. It explains new tools and methodologies to optimize astronomical image processing.",
+    "level": "MEDIO",
+    "author": "View into Space",
+    "length": "9:40",
+    "published_relative": "hace 1 d",
+    "views": 2060,
+    "url": "https://www.youtube.com/watch?v=TYIBJ6kcC0Q"
   },
   {
     "youtube_id": "EQGWr34Fu0c",
@@ -373,7 +360,7 @@
     "author": "The Space Koala",
     "length": "27:30",
     "published_relative": "hace 2 a",
-    "views": 19809,
+    "views": 19833,
     "url": "https://www.youtube.com/watch?v=EQGWr34Fu0c"
   },
   {
@@ -386,7 +373,7 @@
     "author": "SetiAstro",
     "length": "11:04",
     "published_relative": "hace 3 m",
-    "views": 9356,
+    "views": 9372,
     "url": "https://www.youtube.com/watch?v=ov2L5AErUMQ"
   },
   {
@@ -399,21 +386,8 @@
     "author": "SetiAstro",
     "length": "8:39",
     "published_relative": "hace 2 a",
-    "views": 7282,
+    "views": 7296,
     "url": "https://www.youtube.com/watch?v=UpG6bj68VPw"
-  },
-  {
-    "youtube_id": "m5fvRdc9of4",
-    "title_es": "Blind Solver 2000: Una opción de placas fotográficas a ciegas para PixInsight",
-    "title_en": "Blind Solver 2000: Finally a Blind Platesolve Option for PixInsight",
-    "summary_es": "Este video presenta la herramienta Blind Solver 2000, un nuevo script diseñado para resolver placas astrométricas a ciegas directamente dentro del entorno de PixInsight. Explica cómo instalar y configurar la herramienta para solucionar problemas de alineación en imágenes difíciles que no tienen información previa de coordenadas.",
-    "summary_en": "This video introduces Blind Solver 2000, a new script designed to perform blind astrometric plate solving directly within the PixInsight environment. It explains how to install and configure the tool to solve alignment issues in difficult images that lack prior coordinate information.",
-    "level": "MEDIO",
-    "author": "SetiAstro",
-    "length": "8:30",
-    "published_relative": "hace 2 a",
-    "views": 7243,
-    "url": "https://www.youtube.com/watch?v=m5fvRdc9of4"
   },
   {
     "youtube_id": "p6m8sSCDGRM",
@@ -425,8 +399,21 @@
     "author": "SetiAstro",
     "length": "6:43",
     "published_relative": "hace 2 a",
-    "views": 4476,
+    "views": 4480,
     "url": "https://www.youtube.com/watch?v=p6m8sSCDGRM"
+  },
+  {
+    "youtube_id": "m5fvRdc9of4",
+    "title_es": "Blind Solver 2000: Una opción de placas fotográficas a ciegas para PixInsight",
+    "title_en": "Blind Solver 2000: Finally a Blind Platesolve Option for PixInsight",
+    "summary_es": "Este video presenta la herramienta Blind Solver 2000, un nuevo script diseñado para resolver placas astrométricas a ciegas directamente dentro del entorno de PixInsight. Explica cómo instalar y configurar la herramienta para solucionar problemas de alineación en imágenes difíciles que no tienen información previa de coordenadas.",
+    "summary_en": "This video introduces Blind Solver 2000, a new script designed to perform blind astrometric plate solving directly within the PixInsight environment. It explains how to install and configure the tool to solve alignment issues in difficult images that lack prior coordinate information.",
+    "level": "MEDIO",
+    "author": "SetiAstro",
+    "length": "8:30",
+    "published_relative": "hace 2 a",
+    "views": 7249,
+    "url": "https://www.youtube.com/watch?v=m5fvRdc9of4"
   },
   {
     "youtube_id": "YgrbbKUK89g",
@@ -438,34 +425,8 @@
     "author": "SetiAstro",
     "length": "7:21",
     "published_relative": "hace 11 m",
-    "views": 5382,
+    "views": 5386,
     "url": "https://www.youtube.com/watch?v=YgrbbKUK89g"
-  },
-  {
-    "youtube_id": "Bl3BK4DGaac",
-    "title_es": "Estiramiento de imágenes con SetiAstro Scripts para PixInsight",
-    "title_en": "Image Stretching with SetiAstro Scripts for PixInsight",
-    "summary_es": "El vídeo muestra cómo utilizar los scripts de SetiAstro para realizar un estiramiento de histograma en PixInsight, una alternativa automatizada a los métodos de estiramiento tradicionales. Se explica el flujo de trabajo para aplicar estas herramientas sobre imágenes astronómicas y obtener un resultado equilibrado sin recortar las sombras ni saturar las altas luces.",
-    "summary_en": "The video demonstrates how to use SetiAstro scripts to perform histogram stretching in PixInsight, an automated alternative to traditional stretching methods. It covers the workflow for applying these tools to astronomical images and achieving balanced results without clipping shadows or blowing out highlights.",
-    "level": "MEDIO",
-    "author": "Patriot Astro",
-    "length": "9:04",
-    "published_relative": "hace 2 a",
-    "views": 2292,
-    "url": "https://www.youtube.com/watch?v=Bl3BK4DGaac"
-  },
-  {
-    "youtube_id": "xASIu2tTL8s",
-    "title_es": "Máscaras de dibujo a mano alzada en PixInsight con el nuevo script FAME",
-    "title_en": "Freehand Draw Masks in PixInsight with the New FAME Script",
-    "summary_es": "El video presenta el nuevo script FAME de Seti Astro, que permite crear máscaras de dibujo a mano alzada directamente dentro de PixInsight. Se explica cómo generar máscaras personalizadas de forma interactiva para controlar con precisión dónde aplicar procesos y ajustes en la imagen. Es un tutorial práctico sobre una herramienta de enmascaramiento que amplía las capacidades nativas del programa.",
-    "summary_en": "The video introduces Seti Astro's new FAME script, which enables freehand mask drawing directly within PixInsight. It explains how to create custom masks interactively to precisely control where processes and adjustments are applied on the image. It is a practical tutorial on a masking tool that extends the program's native capabilities.",
-    "level": "MEDIO",
-    "author": "SetiAstro",
-    "length": "10:21",
-    "published_relative": "hace 2 a",
-    "views": 5385,
-    "url": "https://www.youtube.com/watch?v=xASIu2tTL8s"
   },
   {
     "youtube_id": "yu-GTofP0lA",
@@ -477,7 +438,7 @@
     "author": "SetiAstro",
     "length": "11:20",
     "published_relative": "hace 10 m",
-    "views": 4767,
+    "views": 4769,
     "url": "https://www.youtube.com/watch?v=yu-GTofP0lA"
   },
   {
@@ -490,8 +451,60 @@
     "author": "SetiAstro",
     "length": "13:42",
     "published_relative": "hace 2 a",
-    "views": 18889,
+    "views": 18918,
     "url": "https://www.youtube.com/watch?v=FkJKE-IWwTI"
+  },
+  {
+    "youtube_id": "SlU_6kEzWKw",
+    "title_es": "Actualización de Estiramiento Estadístico en PixInsight: Nuevas Funciones",
+    "title_en": "Statistical Stretch Update in PixInsight: New Features",
+    "summary_es": "Este video analiza las nuevas funciones y actualizaciones de la herramienta de estiramiento estadístico en PixInsight. Se explican los parámetros mejorados para lograr un procesado no lineal óptimo en astrofotografía.",
+    "summary_en": "This video reviews the new features and updates to the statistical stretch tool in PixInsight. Improved parameters for achieving optimal non-linear processing in astrophotography are explained.",
+    "level": "MEDIO",
+    "author": "SetiAstro",
+    "length": "14:23",
+    "published_relative": "hace 11 m",
+    "views": 6230,
+    "url": "https://www.youtube.com/watch?v=SlU_6kEzWKw"
+  },
+  {
+    "youtube_id": "xASIu2tTL8s",
+    "title_es": "Máscaras de dibujo a mano alzada en PixInsight con el nuevo script FAME",
+    "title_en": "Freehand Draw Masks in PixInsight with the New FAME Script",
+    "summary_es": "El video presenta el nuevo script FAME de Seti Astro, que permite crear máscaras de dibujo a mano alzada directamente dentro de PixInsight. Se explica cómo generar máscaras personalizadas de forma interactiva para controlar con precisión dónde aplicar procesos y ajustes en la imagen. Es un tutorial práctico sobre una herramienta de enmascaramiento que amplía las capacidades nativas del programa.",
+    "summary_en": "The video introduces Seti Astro's new FAME script, which enables freehand mask drawing directly within PixInsight. It explains how to create custom masks interactively to precisely control where processes and adjustments are applied on the image. It is a practical tutorial on a masking tool that extends the program's native capabilities.",
+    "level": "MEDIO",
+    "author": "SetiAstro",
+    "length": "10:21",
+    "published_relative": "hace 2 a",
+    "views": 5386,
+    "url": "https://www.youtube.com/watch?v=xASIu2tTL8s"
+  },
+  {
+    "youtube_id": "Bl3BK4DGaac",
+    "title_es": "Estiramiento de imágenes con SetiAstro Scripts para PixInsight",
+    "title_en": "Image Stretching with SetiAstro Scripts for PixInsight",
+    "summary_es": "El vídeo muestra cómo utilizar los scripts de SetiAstro para realizar un estiramiento de histograma en PixInsight, una alternativa automatizada a los métodos de estiramiento tradicionales. Se explica el flujo de trabajo para aplicar estas herramientas sobre imágenes astronómicas y obtener un resultado equilibrado sin recortar las sombras ni saturar las altas luces.",
+    "summary_en": "The video demonstrates how to use SetiAstro scripts to perform histogram stretching in PixInsight, an automated alternative to traditional stretching methods. It covers the workflow for applying these tools to astronomical images and achieving balanced results without clipping shadows or blowing out highlights.",
+    "level": "MEDIO",
+    "author": "Patriot Astro",
+    "length": "9:04",
+    "published_relative": "hace 2 a",
+    "views": 2293,
+    "url": "https://www.youtube.com/watch?v=Bl3BK4DGaac"
+  },
+  {
+    "youtube_id": "-50YtKhgmjw",
+    "title_es": "Procesamiento en PixInsight para principiantes: un recorrido básico",
+    "title_en": "Back to Basics: A Beginner's Walkthrough for Processing Your Image in PixInsight",
+    "summary_es": "Este tutorial está diseñado para principiantes y ofrece un recorrido guiado paso a paso sobre el flujo de trabajo esencial de procesamiento de imágenes en PixInsight. Aprenderás a utilizar herramientas fundamentales para la calibración, el estirado y el ajuste de color en astrofotografía.",
+    "summary_en": "This tutorial is designed for beginners, providing a guided, step-by-step walkthrough of the essential image processing workflow in PixInsight. You will learn how to use fundamental tools for calibration, stretching, and color adjustment in astrophotography.",
+    "level": "PRINCIPIANTE",
+    "author": "SetiAstro",
+    "length": "14:37",
+    "published_relative": "hace 2 a",
+    "views": 7139,
+    "url": "https://www.youtube.com/watch?v=-50YtKhgmjw"
   },
   {
     "youtube_id": "4Z1nHjoC-GU",
@@ -507,43 +520,17 @@
     "url": "https://www.youtube.com/watch?v=4Z1nHjoC-GU"
   },
   {
-    "youtube_id": "SlU_6kEzWKw",
-    "title_es": "Actualización de Estiramiento Estadístico en PixInsight: Nuevas Funciones",
-    "title_en": "Statistical Stretch Update in PixInsight: New Features",
-    "summary_es": "Este video analiza las nuevas funciones y actualizaciones de la herramienta de estiramiento estadístico en PixInsight. Se explican los parámetros mejorados para lograr un procesado no lineal óptimo en astrofotografía.",
-    "summary_en": "This video reviews the new features and updates to the statistical stretch tool in PixInsight. Improved parameters for achieving optimal non-linear processing in astrophotography are explained.",
+    "youtube_id": "hyijPH72S8o",
+    "title_es": "Sustracción de continuo totalmente automatizada con nuevo script en PixInsight",
+    "title_en": "Continuum Subtraction Fully Automated with New Script in PixInsight",
+    "summary_es": "Este video presenta un nuevo script automatizado para realizar la sustracción de continuo en astrofotografía utilizando PixInsight. Muestra paso a paso cómo simplificar este proceso avanzado para resaltar detalles en nebulosas de emisión de forma eficiente.",
+    "summary_en": "This video presents a new automated script for performing continuum subtraction in astrophotography using PixInsight. It demonstrates step-by-step how to simplify this advanced process to efficiently highlight details in emission nebulae.",
     "level": "MEDIO",
     "author": "SetiAstro",
-    "length": "14:23",
-    "published_relative": "hace 11 m",
-    "views": 6213,
-    "url": "https://www.youtube.com/watch?v=SlU_6kEzWKw"
-  },
-  {
-    "youtube_id": "-50YtKhgmjw",
-    "title_es": "Procesamiento en PixInsight para principiantes: un recorrido básico",
-    "title_en": "Back to Basics: A Beginner's Walkthrough for Processing Your Image in PixInsight",
-    "summary_es": "Este tutorial está diseñado para principiantes y ofrece un recorrido guiado paso a paso sobre el flujo de trabajo esencial de procesamiento de imágenes en PixInsight. Aprenderás a utilizar herramientas fundamentales para la calibración, el estirado y el ajuste de color en astrofotografía.",
-    "summary_en": "This tutorial is designed for beginners, providing a guided, step-by-step walkthrough of the essential image processing workflow in PixInsight. You will learn how to use fundamental tools for calibration, stretching, and color adjustment in astrophotography.",
-    "level": "PRINCIPIANTE",
-    "author": "SetiAstro",
-    "length": "14:37",
+    "length": "10:20",
     "published_relative": "hace 2 a",
-    "views": 7138,
-    "url": "https://www.youtube.com/watch?v=-50YtKhgmjw"
-  },
-  {
-    "youtube_id": "fSVIdDSviR4",
-    "title_es": "Volver a lo básico: Combinación de LRGB con Ha en PixInsight",
-    "title_en": "Back to Basics: LRGB and Ha Combination in PixInsight",
-    "summary_es": "Este tutorial paso a paso explica cómo integrar datos de banda estrecha de Hidrógeno-alfa (Ha) en una imagen LRGB utilizando PixInsight de manera sencilla. Se abren y procesan canales básicos manteniendo el flujo de trabajo accesible para quienes se inician en esta técnica de mezcla avanzada.",
-    "summary_en": "This step-by-step tutorial explains how to integrate Hydrogen-alpha (Ha) narrowband data into an LRGB image using PixInsight in a straightforward manner. Basic channels are processed while keeping the workflow accessible for those starting with this advanced blending technique.",
-    "level": "MEDIO",
-    "author": "SetiAstro",
-    "length": "23:26",
-    "published_relative": "hace 2 a",
-    "views": 20275,
-    "url": "https://www.youtube.com/watch?v=fSVIdDSviR4"
+    "views": 18579,
+    "url": "https://www.youtube.com/watch?v=hyijPH72S8o"
   },
   {
     "youtube_id": "yGyzK-_PbFY",
@@ -555,21 +542,8 @@
     "author": "Patriot Astro",
     "length": "18:54",
     "published_relative": "hace 9 m",
-    "views": 3153,
+    "views": 3154,
     "url": "https://www.youtube.com/watch?v=yGyzK-_PbFY"
-  },
-  {
-    "youtube_id": "AcXH_pq0Ci0",
-    "title_es": "Uso de ChatGPT para Automatizar Procesos en PixInsight",
-    "title_en": "Using ChatGPT to Automate PixInsight Processes",
-    "summary_es": "En este video se explora la integración de inteligencia artificial mediante ChatGPT para controlar y automatizar flujos de trabajo en PixInsight. Se analiza la viabilidad ética y técnica de delegar el procesamiento de imágenes astronómicas a scripts generados por IA.",
-    "summary_en": "This video explores the integration of artificial intelligence using ChatGPT to control and automate workflows in PixInsight. It discusses the ethical and technical feasibility of delegating astronomical image processing to AI-generated scripts.",
-    "level": "MEDIO",
-    "author": "View into Space",
-    "length": "16:14",
-    "published_relative": "hace 1 d",
-    "views": 8268,
-    "url": "https://www.youtube.com/watch?v=AcXH_pq0Ci0"
   },
   {
     "youtube_id": "MU3oXOvmOE0",
@@ -581,21 +555,21 @@
     "author": "Astrobackyard",
     "length": "34:14",
     "published_relative": "hace 8 m",
-    "views": 48656,
+    "views": 48782,
     "url": "https://www.youtube.com/watch?v=MU3oXOvmOE0"
   },
   {
-    "youtube_id": "hWp3dG8RQ38",
-    "title_es": "La guía de PixInsight que siempre quise: más de 330 herramientas explicadas",
-    "title_en": "The PixInsight Guide I Always Wanted: 330+ Tools Explained",
-    "summary_es": "El autor presenta una guía completa de PixInsight que documenta y explica más de 330 herramientas del programa. El vídeo recorre la estructura de esta guía, mostrando cómo organiza y describe cada herramienta para facilitar su consulta durante el procesamiento de imágenes astronómicas. Está orientado a ayudar a los usuarios a encontrar y comprender las funciones disponibles en PixInsight de forma más eficiente.",
-    "summary_en": "The author presents a comprehensive PixInsight guide that documents and explains over 330 tools within the software. The video walks through the guide's structure, showing how each tool is organized and described to make it easier to consult during astrophotography processing. It is aimed at helping users find and understand PixInsight's available functions more efficiently.",
+    "youtube_id": "V7YflDpAT8o",
+    "title_es": "Nueva técnica de procesamiento para astrofotografía de campo amplio",
+    "title_en": "New Processing Technique for Wide-Field Astrophotography",
+    "summary_es": "El video presenta una técnica de procesamiento para astrofotografía de campo amplio, cubriendo el flujo de trabajo en PixInsight para realzar la señal y el color en imágenes amplias. Se explican pasos de corrección y estirado de histograma orientados a paisajes nocturnos y grandes campos estelares.",
+    "summary_en": "The video presents a processing technique for wide-field astrophotography, covering the PixInsight workflow to enhance signal and color in wide images. It explains correction and histogram stretching steps aimed at nightscapes and large star fields.",
     "level": "MEDIO",
-    "author": "View into Space",
-    "length": "12:56",
-    "published_relative": "hace 3 sem.",
-    "views": 7654,
-    "url": "https://www.youtube.com/watch?v=hWp3dG8RQ38"
+    "author": "Astrobackyard",
+    "length": "11:45",
+    "published_relative": "hace 1 a",
+    "views": 112236,
+    "url": "https://www.youtube.com/watch?v=V7YflDpAT8o"
   },
   {
     "youtube_id": "M3wG45PUqCo",
@@ -624,19 +598,6 @@
     "url": "https://www.youtube.com/watch?v=u2Szezk7zBE"
   },
   {
-    "youtube_id": "Na2fHSXlgyI",
-    "title_es": "Nebulosa Flaming Star: procesado LRGB + Ha",
-    "title_en": "Flaming Star Nebula: LRGB + Ha Processing",
-    "summary_es": "Vídeo de procesado en PixInsight de la Nebulosa Flaming Star combinando tomas LRGB con datos de hidrógeno alfa. Se muestran flujos de trabajo para la integración y calibración de las tomas, el stretch y la combinación de la capa Ha con las tomas de color para potenciar el detalle y el contraste de las regiones más brillantes.",
-    "summary_en": "PixInsight processing session for the Flaming Star Nebula combining LRGB frames with hydrogen-alpha data. It covers the workflow for calibration and integration, stretching, and blending the Ha channel with the color data to enhance detail and contrast in the brightest regions.",
-    "level": "MEDIO",
-    "author": "Utah Desert Remote Observatories",
-    "length": "36:07",
-    "published_relative": "hace 2 sem.",
-    "views": 726,
-    "url": "https://www.youtube.com/watch?v=Na2fHSXlgyI"
-  },
-  {
     "youtube_id": "Ci99YzQ0RdE",
     "title_es": "Conceptos Básicos de PixInsight",
     "title_en": "PixInsight Basic Concepts",
@@ -648,32 +609,6 @@
     "published_relative": "hace 1 a",
     "views": 1005,
     "url": "https://www.youtube.com/watch?v=Ci99YzQ0RdE"
-  },
-  {
-    "youtube_id": "fAylZBAyOiU",
-    "title_es": "Procesado de la Nebulosa Cabeza de Caballo Azul en PixInsight y Photoshop",
-    "title_en": "Processing the Blue Horse Head Nebula in PixInsight and Photoshop",
-    "summary_es": "Este tutorial detalla el procesamiento de la Nebulosa Cabeza de Caballo Azul, explicando los pasos y técnicas aplicadas en PixInsight. Se complementan los ajustes con Photoshop para refinar la imagen final y lograr una representación de alta calidad de este complejo objeto.",
-    "summary_en": "This tutorial details the processing of the Blue Horse Head Nebula, explaining the steps and techniques applied in PixInsight. Adjustments are complemented with Photoshop to refine the final image and achieve a high-quality representation of this complex object.",
-    "level": "MEDIO",
-    "author": "Utah Desert Remote Observatories",
-    "length": "39:07",
-    "published_relative": "hace 4 a",
-    "views": 1367,
-    "url": "https://www.youtube.com/watch?v=fAylZBAyOiU"
-  },
-  {
-    "youtube_id": "1-QgcBVqVAo",
-    "title_es": "Procesamiento de imágenes solares en PixInsight",
-    "title_en": "Solar Image Processing in PixInsight",
-    "summary_es": "Este video aborda las técnicas específicas de procesamiento y calibración de imágenes solares utilizando las herramientas avanzadas de PixInsight. Se explican flujos de trabajo detallados para extraer el máximo detalle en la cromosfera y la fotosfera solar.",
-    "summary_en": "This video covers specific processing and calibration techniques for solar images using PixInsight's advanced tools. Detailed workflows are explained to extract maximum detail in the solar chromosphere and photosphere.",
-    "level": "MEDIO",
-    "author": "Utah Desert Remote Observatories",
-    "length": "40:47",
-    "published_relative": "hace 1 a",
-    "views": 1239,
-    "url": "https://www.youtube.com/watch?v=1-QgcBVqVAo"
   },
   {
     "youtube_id": "2J70fQJihzE",
@@ -689,17 +624,30 @@
     "url": "https://www.youtube.com/watch?v=2J70fQJihzE"
   },
   {
-    "youtube_id": "zEWTLBBBda4",
-    "title_es": "Instalación de iTelescope.Net",
-    "title_en": "iTelescope.Net Installation",
-    "summary_es": "Tutorial sobre cómo configurar e instalar iTelescope.Net, una plataforma de observación remota que permite acceder a telescopios en línea para la adquisición de imágenes astronómicas. Explica el proceso de instalación del software y la configuración inicial necesaria para conectar con los telescopios remotos y comenzar a capturar datos. Es útil para quienes desean integrar la captura remota con su flujo de trabajo de astrofotografía.",
-    "summary_en": "Tutorial on how to set up and install iTelescope.Net, a remote observatory platform that provides online access to telescopes for astronomical imaging. It covers the software installation process and the initial configuration needed to connect to remote telescopes and begin capturing data. Useful for those wanting to integrate remote imaging into their astrophotography workflow.",
-    "level": "PRINCIPIANTE",
+    "youtube_id": "fAylZBAyOiU",
+    "title_es": "Procesado de la Nebulosa Cabeza de Caballo Azul en PixInsight y Photoshop",
+    "title_en": "Processing the Blue Horse Head Nebula in PixInsight and Photoshop",
+    "summary_es": "Este tutorial detalla el procesamiento de la Nebulosa Cabeza de Caballo Azul, explicando los pasos y técnicas aplicadas en PixInsight. Se complementan los ajustes con Photoshop para refinar la imagen final y lograr una representación de alta calidad de este complejo objeto.",
+    "summary_en": "This tutorial details the processing of the Blue Horse Head Nebula, explaining the steps and techniques applied in PixInsight. Adjustments are complemented with Photoshop to refine the final image and achieve a high-quality representation of this complex object.",
+    "level": "MEDIO",
     "author": "Utah Desert Remote Observatories",
-    "length": "1:09",
-    "published_relative": "hace 3 a",
-    "views": 683,
-    "url": "https://www.youtube.com/watch?v=zEWTLBBBda4"
+    "length": "39:07",
+    "published_relative": "hace 4 a",
+    "views": 1368,
+    "url": "https://www.youtube.com/watch?v=fAylZBAyOiU"
+  },
+  {
+    "youtube_id": "Na2fHSXlgyI",
+    "title_es": "Nebulosa Flaming Star: procesado LRGB + Ha",
+    "title_en": "Flaming Star Nebula: LRGB + Ha Processing",
+    "summary_es": "Vídeo de procesado en PixInsight de la Nebulosa Flaming Star combinando tomas LRGB con datos de hidrógeno alfa. Se muestran flujos de trabajo para la integración y calibración de las tomas, el stretch y la combinación de la capa Ha con las tomas de color para potenciar el detalle y el contraste de las regiones más brillantes.",
+    "summary_en": "PixInsight processing session for the Flaming Star Nebula combining LRGB frames with hydrogen-alpha data. It covers the workflow for calibration and integration, stretching, and blending the Ha channel with the color data to enhance detail and contrast in the brightest regions.",
+    "level": "MEDIO",
+    "author": "Utah Desert Remote Observatories",
+    "length": "36:07",
+    "published_relative": "hace 2 sem.",
+    "views": 726,
+    "url": "https://www.youtube.com/watch?v=Na2fHSXlgyI"
   },
   {
     "youtube_id": "cB7T7KsVpQ4",
@@ -715,32 +663,6 @@
     "url": "https://www.youtube.com/watch?v=cB7T7KsVpQ4"
   },
   {
-    "youtube_id": "tUyFbiqrGLI",
-    "title_es": "Procesamiento de la Nebulosa del Corazón SHO+RGB en PixInsight",
-    "title_en": "Heart Nebula SHO+RGB Processing in PixInsight",
-    "summary_es": "Este video detalla el flujo de trabajo completo para combinar datos de banda estrecha SHO con estrellas RGB en la Nebulosa del Corazón utilizando PixInsight. Se abren herramientas avanzadas de estirado, combinación de canales y calibración de color para obtener una imagen final de alta calidad.",
-    "summary_en": "This video details the complete workflow for combining SHO narrow-band data with RGB stars in the Heart Nebula using PixInsight. Advanced stretching tools, channel combination, and color calibration are used to obtain a high-quality final image.",
-    "level": "MEDIO",
-    "author": "Utah Desert Remote Observatories",
-    "length": "15:15",
-    "published_relative": "hace 8 m",
-    "views": 506,
-    "url": "https://www.youtube.com/watch?v=tUyFbiqrGLI"
-  },
-  {
-    "youtube_id": "bT_dSfx0MFw",
-    "title_es": "Procesamiento SHO de doble banda estrecha de la Nebulosa del Velo en PixInsight",
-    "title_en": "Veil Nebula Dual-Band SHO Processing in PixInsight",
-    "summary_es": "Este video detalla el flujo de trabajo en PixInsight para procesar datos de la Nebulosa del Velo obtenidos con filtros de doble banda estrecha. Se explican las técnicas avanzadas para separar, combinar y calibrar los canales espectrales simulando una paleta SHO (Azufre, Hidrógeno-alfa y Oxígeno-III).",
-    "summary_en": "This video details the PixInsight workflow for processing Veil Nebula data captured with dual-band narrow-band filters. It explains advanced techniques to separate, combine, and calibrate spectral channels to simulate an SHO (Sulfur, Hydrogen-alpha, and Oxygen-III) palette.",
-    "level": "MEDIO",
-    "author": "Utah Desert Remote Observatories",
-    "length": "18:27",
-    "published_relative": "hace 5 m",
-    "views": 417,
-    "url": "https://www.youtube.com/watch?v=bT_dSfx0MFw"
-  },
-  {
     "youtube_id": "IIxMh9Hw5Ns",
     "title_es": "Añadiendo Nuevos Datos de WR134 en HOO usando PixInsight y Photoshop",
     "title_en": "Adding New Data from WR134 in HOO using PixInsight and Photoshop",
@@ -752,6 +674,32 @@
     "published_relative": "hace 3 a",
     "views": 411,
     "url": "https://www.youtube.com/watch?v=IIxMh9Hw5Ns"
+  },
+  {
+    "youtube_id": "zEWTLBBBda4",
+    "title_es": "Instalación de iTelescope.Net",
+    "title_en": "iTelescope.Net Installation",
+    "summary_es": "Tutorial sobre cómo configurar e instalar iTelescope.Net, una plataforma de observación remota que permite acceder a telescopios en línea para la adquisición de imágenes astronómicas. Explica el proceso de instalación del software y la configuración inicial necesaria para conectar con los telescopios remotos y comenzar a capturar datos. Es útil para quienes desean integrar la captura remota con su flujo de trabajo de astrofotografía.",
+    "summary_en": "Tutorial on how to set up and install iTelescope.Net, a remote observatory platform that provides online access to telescopes for astronomical imaging. It covers the software installation process and the initial configuration needed to connect to remote telescopes and begin capturing data. Useful for those wanting to integrate remote imaging into their astrophotography workflow.",
+    "level": "PRINCIPIANTE",
+    "author": "Utah Desert Remote Observatories",
+    "length": "1:09",
+    "published_relative": "hace 3 a",
+    "views": 683,
+    "url": "https://www.youtube.com/watch?v=zEWTLBBBda4"
+  },
+  {
+    "youtube_id": "1-QgcBVqVAo",
+    "title_es": "Procesamiento de imágenes solares en PixInsight",
+    "title_en": "Solar Image Processing in PixInsight",
+    "summary_es": "Este video aborda las técnicas específicas de procesamiento y calibración de imágenes solares utilizando las herramientas avanzadas de PixInsight. Se explican flujos de trabajo detallados para extraer el máximo detalle en la cromosfera y la fotosfera solar.",
+    "summary_en": "This video covers specific processing and calibration techniques for solar images using PixInsight's advanced tools. Detailed workflows are explained to extract maximum detail in the solar chromosphere and photosphere.",
+    "level": "MEDIO",
+    "author": "Utah Desert Remote Observatories",
+    "length": "40:47",
+    "published_relative": "hace 1 a",
+    "views": 1239,
+    "url": "https://www.youtube.com/watch?v=1-QgcBVqVAo"
   },
   {
     "youtube_id": "oUD_BoYyOUM",
@@ -767,134 +715,30 @@
     "url": "https://www.youtube.com/watch?v=oUD_BoYyOUM"
   },
   {
-    "youtube_id": "_PSZY2E7dck",
-    "title_es": "Procesamiento de Velo SHO y RGB con PiMagic en PixInsight",
-    "title_en": "Velo SHO and RGB Processing with PiMagic",
-    "summary_es": "En este tutorial se muestra el flujo de trabajo para procesar una imagen de la Nebulosa del Velo utilizando datos SHO y RGB mediante el script PiMagic en PixInsight. Se explican los pasos clave para la combinación y el realce de los datos de banda estrecha con las estrellas RGB de manera eficiente.",
-    "summary_en": "This tutorial demonstrates the workflow for processing a Veil Nebula image using SHO and RGB data through the PiMagic script in PixInsight. Key steps for combining and enhancing narrowband data with RGB stars efficiently are explained.",
+    "youtube_id": "bT_dSfx0MFw",
+    "title_es": "Procesamiento SHO de doble banda estrecha de la Nebulosa del Velo en PixInsight",
+    "title_en": "Veil Nebula Dual-Band SHO Processing in PixInsight",
+    "summary_es": "Este video detalla el flujo de trabajo en PixInsight para procesar datos de la Nebulosa del Velo obtenidos con filtros de doble banda estrecha. Se explican las técnicas avanzadas para separar, combinar y calibrar los canales espectrales simulando una paleta SHO (Azufre, Hidrógeno-alfa y Oxígeno-III).",
+    "summary_en": "This video details the PixInsight workflow for processing Veil Nebula data captured with dual-band narrow-band filters. It explains advanced techniques to separate, combine, and calibrate spectral channels to simulate an SHO (Sulfur, Hydrogen-alpha, and Oxygen-III) palette.",
     "level": "MEDIO",
     "author": "Utah Desert Remote Observatories",
-    "length": "21:01",
-    "published_relative": "hace 11 m",
-    "views": 655,
-    "url": "https://www.youtube.com/watch?v=_PSZY2E7dck"
+    "length": "18:27",
+    "published_relative": "hace 5 m",
+    "views": 417,
+    "url": "https://www.youtube.com/watch?v=bT_dSfx0MFw"
   },
   {
-    "youtube_id": "AmfaJXUuuWY",
-    "title_es": "Introducción a PiMagic Studio en PixInsight",
-    "title_en": "Introduction to PiMagic Studio",
-    "summary_es": "Este video ofrece una introducción completa al uso de PiMagic Studio, una herramienta y script avanzado diseñado para automatizar y optimizar flujos de trabajo en PixInsight. Se explican sus funciones principales para agilizar el procesamiento de imágenes astronómicas y mejorar los resultados de manera eficiente.",
-    "summary_en": "This video provides a comprehensive introduction to PiMagic Studio, an advanced tool and script designed to automate and optimize workflows in PixInsight. It explains its core functions to streamline astronomical image processing and improve results efficiently.",
+    "youtube_id": "tUyFbiqrGLI",
+    "title_es": "Procesamiento de la Nebulosa del Corazón SHO+RGB en PixInsight",
+    "title_en": "Heart Nebula SHO+RGB Processing in PixInsight",
+    "summary_es": "Este video detalla el flujo de trabajo completo para combinar datos de banda estrecha SHO con estrellas RGB en la Nebulosa del Corazón utilizando PixInsight. Se abren herramientas avanzadas de estirado, combinación de canales y calibración de color para obtener una imagen final de alta calidad.",
+    "summary_en": "This video details the complete workflow for combining SHO narrow-band data with RGB stars in the Heart Nebula using PixInsight. Advanced stretching tools, channel combination, and color calibration are used to obtain a high-quality final image.",
     "level": "MEDIO",
     "author": "Utah Desert Remote Observatories",
-    "length": "29:24",
-    "published_relative": "hace 1 a",
-    "views": 4526,
-    "url": "https://www.youtube.com/watch?v=AmfaJXUuuWY"
-  },
-  {
-    "youtube_id": "JePSJ5qkOKU",
-    "title_es": "TAIC Short: ¿Qué ocurre con mis flats?",
-    "title_en": "TAIC Short: What's Wrong With My Flats?",
-    "summary_es": "Análisis de los problemas más comunes que aparecen al adquirir y calibrar imágenes planas (flats), incluyendo histogramas, iluminación y posibles artefactos. Se explica cómo diagnosticar flats defectuosos y corregirlos dentro del flujo de procesado con PixInsight.",
-    "summary_en": "A look at the most common issues that arise when capturing and calibrating flat frames, including histograms, illumination and potential artifacts. It explains how to diagnose defective flats and correct them within a PixInsight processing workflow.",
-    "level": "PRINCIPIANTE",
-    "author": "TAIC",
-    "length": "5:41",
-    "published_relative": "hace 4 a",
-    "views": 3575,
-    "url": "https://www.youtube.com/watch?v=JePSJ5qkOKU"
-  },
-  {
-    "youtube_id": "IVixdDO5sF4",
-    "title_es": "Demostración de Procesamiento LRGB en PixInsight",
-    "title_en": "PixInsight LRGB Processing Demo",
-    "summary_es": "Este video ofrece una demostración completa del flujo de trabajo de procesamiento LRGB utilizando PixInsight. Se cubren técnicas esenciales para la calibración, combinación de canales y estiramiento no lineal de imágenes astronómicas.",
-    "summary_en": "This video provides a comprehensive demonstration of the LRGB processing workflow using PixInsight. Essential techniques for calibration, channel combination, and non-linear stretching of astronomical images are covered.",
-    "level": "MEDIO",
-    "author": "TAIC",
-    "length": "1:22:23",
-    "published_relative": "Emitido hace 2 a",
-    "views": 2986,
-    "url": "https://www.youtube.com/watch?v=IVixdDO5sF4"
-  },
-  {
-    "youtube_id": "ax9QnegDOqs",
-    "title_es": "Estirado de la Nebulosa de Orión con Generalized Hyperbolic Stretch por Adam Block",
-    "title_en": "Stretching the Orion Nebula with GHS by Adam Block",
-    "summary_es": "Este video muestra cómo utilizar la herramienta Generalized Hyperbolic Stretch (GHS) en PixInsight para estirar el brillo de la Nebulosa de Orión de manera controlada. El experto Adam Block explica el flujo de trabajo para realzar los detalles sutiles sin saturar las altas luces del núcleo.",
-    "summary_en": "This video demonstrates how to use the Generalized Hyperbolic Stretch (GHS) tool in PixInsight to control the stretch of the Orion Nebula. Expert Adam Block explains the workflow to enhance subtle details without blowing out the core highlights.",
-    "level": "MEDIO",
-    "author": "TAIC",
-    "length": "30:28",
-    "published_relative": "hace 2 a",
-    "views": 10265,
-    "url": "https://www.youtube.com/watch?v=ax9QnegDOqs"
-  },
-  {
-    "youtube_id": "T0VPinLuYrQ",
-    "title_es": "Máscara de corrección de color selectiva en PixInsight",
-    "title_en": "Selective Color Correction Mask in PixInsight",
-    "summary_es": "Este video corto explica cómo crear y utilizar máscaras de corrección de color selectiva en PixInsight para ajustar el balance cromático de regiones específicas de la imagen de astrofotografía. Se centra en el uso de herramientas de procesamiento avanzado para aislar y modificar tonos sin afectar al resto de la toma.",
-    "summary_en": "This short video explains how to create and use selective color correction masks in PixInsight to adjust the color balance of specific regions in an astrophotography image. It focuses on using advanced processing tools to isolate and modify tones without affecting the rest of the frame.",
-    "level": "MEDIO",
-    "author": "TAIC",
-    "length": "5:44",
-    "published_relative": "hace 1 a",
-    "views": 1656,
-    "url": "https://www.youtube.com/watch?v=T0VPinLuYrQ"
-  },
-  {
-    "youtube_id": "zj-HhAj_EVY",
-    "title_es": "Nuevas Herramientas de Creación de Máscaras en PixInsight",
-    "title_en": "New Mask-Making Tools in PixInsight",
-    "summary_es": "Este video explora las herramientas y técnicas más recientes para la creación de máscaras dentro de PixInsight. Se detallan metodologías avanzadas para aislar estructuras específicas en imágenes astronómicas y mejorar el flujo de trabajo de procesamiento.",
-    "summary_en": "This video explores the latest tools and techniques for mask creation within PixInsight. Advanced methodologies are detailed for isolating specific structures in astronomical images and improving the processing workflow.",
-    "level": "MEDIO",
-    "author": "TAIC",
-    "length": "1:05:05",
-    "published_relative": "Emitido hace 1 a",
-    "views": 3931,
-    "url": "https://www.youtube.com/watch?v=zj-HhAj_EVY"
-  },
-  {
-    "youtube_id": "ciK9DMJ-bkI",
-    "title_es": "Cómo manejar estrellas saturadas usando ImageBlend",
-    "title_en": "How to Handle Saturated Stars Using ImageBlend",
-    "summary_es": "Este video explica técnicas prácticas en PixInsight para controlar y corregir estrellas saturadas al combinar imágenes con la herramienta ImageBlend. Aprende a mitigar halos brillantes y a mejorar la estética general de tus astrofotografías procesadas.",
-    "summary_en": "This video explains practical techniques in PixInsight to control and correct saturated stars when combining images using the ImageBlend tool. Learn how to mitigate bright halos and improve the overall aesthetics of your processed astrophotographs.",
-    "level": "MEDIO",
-    "author": "TAIC",
-    "length": "10:14",
-    "published_relative": "hace 1 a",
-    "views": 1862,
-    "url": "https://www.youtube.com/watch?v=ciK9DMJ-bkI"
-  },
-  {
-    "youtube_id": "-CmCEKFPBTE",
-    "title_es": "Nuevo script NB Colour Mapper para PixInsight",
-    "title_en": "New NB Colour Mapper Script for PixInsight",
-    "summary_es": "Este video analiza el uso del script NB Colour Mapper en PixInsight, una herramienta diseñada para facilitar la combinación de paletas de color en imágenes de banda estrecha. Se explican los controles principales y un flujo de trabajo práctico para optimizar la representación cromática en nebulosas.",
-    "summary_en": "This video explores the use of the NB Colour Mapper script in PixInsight, a tool designed to simplify color palette combination in narrowband images. It explains the main controls and a practical workflow to optimize color representation in nebulae.",
-    "level": "MEDIO",
-    "author": "TAIC",
-    "length": "1:31:25",
-    "published_relative": "Emitido hace 3 a",
-    "views": 7683,
-    "url": "https://www.youtube.com/watch?v=-CmCEKFPBTE"
-  },
-  {
-    "youtube_id": "urcTP3IMg1I",
-    "title_es": "Mejor unión de mosaicos con el script Photometric Mosaic de PixInsight",
-    "title_en": "Better Stitching with PixInsight's Photometric Mosaic Script",
-    "summary_es": "El video explica cómo utilizar el script Photometric Mosaic en PixInsight para combinar imágenes astronómicas en mosaicos de manera eficiente. Se detallan las ventajas de este método frente a otras técnicas de unión, incluyendo la corrección de gradientes y la alineación fotométrica precisa. Es un tutorial técnico que muestra el flujo de trabajo paso a paso para lograr mosaicos de alta calidad.",
-    "summary_en": "The video explains how to use the Photometric Mosaic script in PixInsight to combine astronomical images into mosaics efficiently. It details the advantages of this method over other stitching techniques, including gradient correction and precise photometric alignment. It is a technical tutorial that shows the step-by-step workflow to achieve high-quality mosaics.",
-    "level": "MEDIO",
-    "author": "TAIC",
-    "length": "22:57",
-    "published_relative": "hace 4 a",
-    "views": 10762,
-    "url": "https://www.youtube.com/watch?v=urcTP3IMg1I"
+    "length": "15:15",
+    "published_relative": "hace 8 m",
+    "views": 506,
+    "url": "https://www.youtube.com/watch?v=tUyFbiqrGLI"
   },
   {
     "youtube_id": "4Zp5o1nS_r4",
@@ -910,30 +754,30 @@
     "url": "https://www.youtube.com/watch?v=4Zp5o1nS_r4"
   },
   {
-    "youtube_id": "etZTo0rjQEY",
-    "title_es": "Técnica Re-Screen para Estrellas con ImageBlend por Adam Block",
-    "title_en": "Re-Screen Stars Technique with ImageBlend by Adam Block",
-    "summary_es": "Este tutorial de Adam Block explica cómo utilizar la herramienta ImageBlend en PixInsight para aplicar una técnica de mezcla de estrellas llamada Re-Screen. Aprenderás a integrar de manera precisa las estrellas procesadas de vuelta en la imagen de banda ancha o estrecha sin artefactos.",
-    "summary_en": "This tutorial by Adam Block explains how to use the ImageBlend tool in PixInsight to apply a star blending technique called Re-Screen. You will learn how to accurately integrate processed stars back into your broadband or narrowband image without artifacts.",
-    "level": "MEDIO",
+    "youtube_id": "TV1Fm-zP7gs",
+    "title_es": "Optimiza tu flujo de trabajo con plantillas de proyectos en PixInsight",
+    "title_en": "Streamline Your Workflow with PixInsight Project Templates",
+    "summary_es": "Este video corto muestra cómo utilizar eficientemente las plantillas de proyectos en PixInsight para optimizar y agilizar el flujo de trabajo de procesamiento astrofotográfico. Se explica cómo guardar configuraciones y estructuras de proyectos predefinidas para ahorrar tiempo en sesiones futuras.",
+    "summary_en": "This short video demonstrates how to efficiently use project templates in PixInsight to optimize and streamline the astrophotography processing workflow. It explains how to save predefined configurations and project structures to save time in future sessions.",
+    "level": "PRINCIPIANTE",
     "author": "TAIC",
-    "length": "4:53",
-    "published_relative": "hace 1 a",
-    "views": 1573,
-    "url": "https://www.youtube.com/watch?v=etZTo0rjQEY"
+    "length": "18:20",
+    "published_relative": "hace 4 a",
+    "views": 1806,
+    "url": "https://www.youtube.com/watch?v=TV1Fm-zP7gs"
   },
   {
-    "youtube_id": "Cj033eQTuag",
-    "title_es": "Mejorar la nitidez de las imágenes con ImageBlend, por Adam Block",
-    "title_en": "Improving Image Sharpness with ImageBlend by Adam Block",
-    "summary_es": "Adam Block demuestra el uso del script ImageBlend de PixInsight para combinar dos versiones de una imagen y así mejorar la nitidez y la definición de los detalles. El tutorial explica cómo configurar las capas e intensidades de mezcla para resaltar la estructura fina sin introducir artefactos. Es una técnica práctica de procesamiento orientada a optimizar la agudeza en astrofotografía.",
-    "summary_en": "Adam Block demonstrates the PixInsight ImageBlend script to combine two versions of an image and improve sharpness and detail definition. The tutorial explains how to configure blend layers and intensities to enhance fine structure without introducing artifacts. It is a practical processing technique aimed at optimizing sharpness in astrophotography.",
+    "youtube_id": "bh05gPCk94w",
+    "title_es": "Manipulación de máscaras en PixInsight",
+    "title_en": "Mask Manipulation in PixInsight",
+    "summary_es": "Este video corto de The Astro Imaging Channel explica técnicas y métodos para la manipulación y el ajuste efectivo de máscaras dentro de PixInsight. Se abordan herramientas y flujos de trabajo prácticos para optimizar el enmascaramiento durante el procesado de imágenes astronómicas.",
+    "summary_en": "This short video from The Astro Imaging Channel explains techniques and methods for the effective manipulation and adjustment of masks within PixInsight. Practical tools and workflows are covered to optimize masking during astronomical image processing.",
     "level": "MEDIO",
     "author": "TAIC",
-    "length": "2:45",
-    "published_relative": "hace 1 a",
-    "views": 1963,
-    "url": "https://www.youtube.com/watch?v=Cj033eQTuag"
+    "length": "14:24",
+    "published_relative": "hace 4 a",
+    "views": 1507,
+    "url": "https://www.youtube.com/watch?v=bh05gPCk94w"
   },
   {
     "youtube_id": "5PpAzUHvcr4",
@@ -945,21 +789,99 @@
     "author": "TAIC",
     "length": "2:35",
     "published_relative": "hace 1 a",
-    "views": 1008,
+    "views": 1009,
     "url": "https://www.youtube.com/watch?v=5PpAzUHvcr4"
   },
   {
-    "youtube_id": "vbJ7qHRF61c",
-    "title_es": "Técnicas alternativas de reducción de ruido en PixInsight",
-    "title_en": "Alternative Noise Reduction Techniques in PixInsight",
-    "summary_es": "Este video tutorial explora diferentes metodologías y herramientas dentro de PixInsight para reducir el ruido en astrofotografía. Se analizan enfoques alternativos a los métodos tradicionales para mejorar la relación señal-ruido en imágenes astronómicas.",
-    "summary_en": "This tutorial video explores different methodologies and tools within PixInsight for reducing noise in astrophotography. Alternative approaches to traditional methods are analyzed to improve the signal-to-noise ratio in astronomical images.",
+    "youtube_id": "urcTP3IMg1I",
+    "title_es": "Mejor unión de mosaicos con el script Photometric Mosaic de PixInsight",
+    "title_en": "Better Stitching with PixInsight's Photometric Mosaic Script",
+    "summary_es": "El video explica cómo utilizar el script Photometric Mosaic en PixInsight para combinar imágenes astronómicas en mosaicos de manera eficiente. Se detallan las ventajas de este método frente a otras técnicas de unión, incluyendo la corrección de gradientes y la alineación fotométrica precisa. Es un tutorial técnico que muestra el flujo de trabajo paso a paso para lograr mosaicos de alta calidad.",
+    "summary_en": "The video explains how to use the Photometric Mosaic script in PixInsight to combine astronomical images into mosaics efficiently. It details the advantages of this method over other stitching techniques, including gradient correction and precise photometric alignment. It is a technical tutorial that shows the step-by-step workflow to achieve high-quality mosaics.",
     "level": "MEDIO",
     "author": "TAIC",
-    "length": "1:13:21",
+    "length": "22:57",
+    "published_relative": "hace 4 a",
+    "views": 10762,
+    "url": "https://www.youtube.com/watch?v=urcTP3IMg1I"
+  },
+  {
+    "youtube_id": "Cj033eQTuag",
+    "title_es": "Mejorar la nitidez de las imágenes con ImageBlend, por Adam Block",
+    "title_en": "Improving Image Sharpness with ImageBlend by Adam Block",
+    "summary_es": "Adam Block demuestra el uso del script ImageBlend de PixInsight para combinar dos versiones de una imagen y así mejorar la nitidez y la definición de los detalles. El tutorial explica cómo configurar las capas e intensidades de mezcla para resaltar la estructura fina sin introducir artefactos. Es una técnica práctica de procesamiento orientada a optimizar la agudeza en astrofotografía.",
+    "summary_en": "Adam Block demonstrates the PixInsight ImageBlend script to combine two versions of an image and improve sharpness and detail definition. The tutorial explains how to configure blend layers and intensities to enhance fine structure without introducing artifacts. It is a practical processing technique aimed at optimizing sharpness in astrophotography.",
+    "level": "MEDIO",
+    "author": "TAIC",
+    "length": "2:45",
+    "published_relative": "hace 1 a",
+    "views": 1964,
+    "url": "https://www.youtube.com/watch?v=Cj033eQTuag"
+  },
+  {
+    "youtube_id": "JePSJ5qkOKU",
+    "title_es": "TAIC Short: ¿Qué ocurre con mis flats?",
+    "title_en": "TAIC Short: What's Wrong With My Flats?",
+    "summary_es": "Análisis de los problemas más comunes que aparecen al adquirir y calibrar imágenes planas (flats), incluyendo histogramas, iluminación y posibles artefactos. Se explica cómo diagnosticar flats defectuosos y corregirlos dentro del flujo de procesado con PixInsight.",
+    "summary_en": "A look at the most common issues that arise when capturing and calibrating flat frames, including histograms, illumination and potential artifacts. It explains how to diagnose defective flats and correct them within a PixInsight processing workflow.",
+    "level": "PRINCIPIANTE",
+    "author": "TAIC",
+    "length": "5:41",
+    "published_relative": "hace 4 a",
+    "views": 3583,
+    "url": "https://www.youtube.com/watch?v=JePSJ5qkOKU"
+  },
+  {
+    "youtube_id": "ax9QnegDOqs",
+    "title_es": "Estirado de la Nebulosa de Orión con Generalized Hyperbolic Stretch por Adam Block",
+    "title_en": "Stretching the Orion Nebula with GHS by Adam Block",
+    "summary_es": "Este video muestra cómo utilizar la herramienta Generalized Hyperbolic Stretch (GHS) en PixInsight para estirar el brillo de la Nebulosa de Orión de manera controlada. El experto Adam Block explica el flujo de trabajo para realzar los detalles sutiles sin saturar las altas luces del núcleo.",
+    "summary_en": "This video demonstrates how to use the Generalized Hyperbolic Stretch (GHS) tool in PixInsight to control the stretch of the Orion Nebula. Expert Adam Block explains the workflow to enhance subtle details without blowing out the core highlights.",
+    "level": "MEDIO",
+    "author": "TAIC",
+    "length": "30:28",
+    "published_relative": "hace 2 a",
+    "views": 10277,
+    "url": "https://www.youtube.com/watch?v=ax9QnegDOqs"
+  },
+  {
+    "youtube_id": "ciK9DMJ-bkI",
+    "title_es": "Cómo manejar estrellas saturadas usando ImageBlend",
+    "title_en": "How to Handle Saturated Stars Using ImageBlend",
+    "summary_es": "Este video explica técnicas prácticas en PixInsight para controlar y corregir estrellas saturadas al combinar imágenes con la herramienta ImageBlend. Aprende a mitigar halos brillantes y a mejorar la estética general de tus astrofotografías procesadas.",
+    "summary_en": "This video explains practical techniques in PixInsight to control and correct saturated stars when combining images using the ImageBlend tool. Learn how to mitigate bright halos and improve the overall aesthetics of your processed astrophotographs.",
+    "level": "MEDIO",
+    "author": "TAIC",
+    "length": "10:14",
+    "published_relative": "hace 1 a",
+    "views": 1863,
+    "url": "https://www.youtube.com/watch?v=ciK9DMJ-bkI"
+  },
+  {
+    "youtube_id": "ptlC2EWtGv8",
+    "title_es": "Uso del script Photometric Mosaic en PixInsight",
+    "title_en": "Using the Photometric Mosaic Script in PixInsight",
+    "summary_es": "Este video especial analiza en detalle el funcionamiento del script Photometric Mosaic en PixInsight. Aprende a alinear y fusionar múltiples paneles de imágenes de astrofotografía manteniendo una calibración fotométrica precisa.",
+    "summary_en": "This special video provides a detailed look at how to use the Photometric Mosaic script in PixInsight. Learn how to align and blend multiple astrophotography image panels while maintaining accurate photometric calibration.",
+    "level": "MEDIO",
+    "author": "TAIC",
+    "length": "1:06:50",
     "published_relative": "Emitido hace 4 a",
-    "views": 2777,
-    "url": "https://www.youtube.com/watch?v=vbJ7qHRF61c"
+    "views": 1823,
+    "url": "https://www.youtube.com/watch?v=ptlC2EWtGv8"
+  },
+  {
+    "youtube_id": "HoaZk5tdksA",
+    "title_es": "Procesamiento para principiantes en PixInsight",
+    "title_en": "Beginner Processing in PixInsight",
+    "summary_es": "Este video presenta un flujo de trabajo básico utilizando PixInsight ideal para quienes se inician en el procesamiento de imágenes astronómicas. Se abordan herramientas fundamentales y conceptos esenciales para calibrar, integrar y estirar datos de astrofotografía.",
+    "summary_en": "This video presents a basic processing workflow using PixInsight ideal for those starting with astrophotography image processing. Fundamental tools and essential concepts for calibrating, integrating, and stretching astrophotography data are covered.",
+    "level": "PRINCIPIANTE",
+    "author": "TAIC",
+    "length": "1:12:29",
+    "published_relative": "Emitido hace 9 m",
+    "views": 1649,
+    "url": "https://www.youtube.com/watch?v=HoaZk5tdksA"
   },
   {
     "youtube_id": "qhrB1Uax-rk",
@@ -975,43 +897,17 @@
     "url": "https://www.youtube.com/watch?v=qhrB1Uax-rk"
   },
   {
-    "youtube_id": "ZJraFxPWj-Q",
-    "title_es": "Técnicas de Estiramiento en PixInsight por Adam Block",
-    "title_en": "Adam Block: Stretching Techniques in PixInsight",
-    "summary_es": "En este tutorial, el experto Adam Block profundiza en varias técnicas de estiramiento de histograma y funciones de transferencia en PixInsight. Se explican metodologías avanzadas para revelar detalles sutiles en nebulosas y galaxias sin quemar las altas luces ni saturar el fondo del cielo. Es un recurso fundamental para comprender el manejo no lineal de las imágenes astronómicas.",
-    "summary_en": "In this tutorial, expert Adam Block delves into various histogram stretching techniques and transfer functions in PixInsight. Advanced methodologies are explained to reveal subtle details in nebulae and galaxies without blowing out highlights or saturating the background sky. It is a fundamental resource for understanding the non-linear handling of astronomical images.",
+    "youtube_id": "T0VPinLuYrQ",
+    "title_es": "Máscara de corrección de color selectiva en PixInsight",
+    "title_en": "Selective Color Correction Mask in PixInsight",
+    "summary_es": "Este video corto explica cómo crear y utilizar máscaras de corrección de color selectiva en PixInsight para ajustar el balance cromático de regiones específicas de la imagen de astrofotografía. Se centra en el uso de herramientas de procesamiento avanzado para aislar y modificar tonos sin afectar al resto de la toma.",
+    "summary_en": "This short video explains how to create and use selective color correction masks in PixInsight to adjust the color balance of specific regions in an astrophotography image. It focuses on using advanced processing tools to isolate and modify tones without affecting the rest of the frame.",
     "level": "MEDIO",
     "author": "TAIC",
-    "length": "1:46:53",
-    "published_relative": "Emitido hace 3 a",
-    "views": 14532,
-    "url": "https://www.youtube.com/watch?v=ZJraFxPWj-Q"
-  },
-  {
-    "youtube_id": "Ag-LtfD4rzI",
-    "title_es": "El nuevo proceso NormalizeScaleGradient de PixInsight",
-    "title_en": "PixInsight's New NormalizeScaleGradient Process",
-    "summary_es": "Este video tutorial, presentado por Adam Block en el canal The Astro Imaging Channel, explora en detalle el nuevo proceso NormalizeScaleGradient en PixInsight. Se demuestra su funcionamiento para la normalización de imágenes, la escala y la corrección de gradientes de fondo de forma avanzada.",
-    "summary_en": "This tutorial video, presented by Adam Block on The Astro Imaging Channel, explores in detail the new NormalizeScaleGradient process in PixInsight. It demonstrates its functionality for image normalization, scaling, and advanced background gradient correction.",
-    "level": "AVANZADO",
-    "author": "TAIC",
-    "length": "1:36:59",
-    "published_relative": "Emitido hace 5 a",
-    "views": 4736,
-    "url": "https://www.youtube.com/watch?v=Ag-LtfD4rzI"
-  },
-  {
-    "youtube_id": "7ROtBql62sk",
-    "title_es": "Opciones de estiramiento en PixInsight por Warren Keller",
-    "title_en": "Stretching Options in PixInsight by Warren Keller",
-    "summary_es": "Este video detalla las diversas opciones y técnicas de estiramiento no lineal disponibles en PixInsight, impartidas por el experto Warren Keller. Se abordan herramientas clave para el procesamiento de imágenes astronómicas y la gestión del rango dinámico. Es una guía fundamental para dominar la transición de datos lineales a no lineales.",
-    "summary_en": "This video details the various non-linear stretching options and techniques available in PixInsight, taught by expert Warren Keller. Key tools for astronomical image processing and dynamic range management are covered. It serves as a fundamental guide to mastering the transition from linear to non-linear data.",
-    "level": "MEDIO",
-    "author": "TAIC",
-    "length": "1:25:24",
-    "published_relative": "Emitido hace 11 m",
-    "views": 2913,
-    "url": "https://www.youtube.com/watch?v=7ROtBql62sk"
+    "length": "5:44",
+    "published_relative": "hace 1 a",
+    "views": 1667,
+    "url": "https://www.youtube.com/watch?v=T0VPinLuYrQ"
   },
   {
     "youtube_id": "0Brsjiu1w2k",
@@ -1023,21 +919,21 @@
     "author": "View into Space",
     "length": "30:40",
     "published_relative": "hace 4 m",
-    "views": 7897,
+    "views": 7923,
     "url": "https://www.youtube.com/watch?v=0Brsjiu1w2k"
   },
   {
-    "youtube_id": "bDvCiRzP578",
-    "title_es": "Tutorial de PixInsight: Procesamiento Completo de la Nebulosa Cabeza de Caballo con Scripts Avanzados",
-    "title_en": "PixInsight Tutorial: Full Horsehead Nebula Processing with Cutting-Edge Scripts",
-    "summary_es": "Este tutorial detalla el flujo de trabajo completo para el procesamiento de la Nebulosa Cabeza de Caballo utilizando PixInsight. Se explican técnicas de calibración, integración y el uso de scripts modernos para la extracción de gradientes y la reducción de ruido.",
-    "summary_en": "This tutorial details the complete workflow for processing the Horsehead Nebula using PixInsight. It explains calibration and integration techniques, as well as the use of modern scripts for gradient extraction and noise reduction.",
+    "youtube_id": "hWp3dG8RQ38",
+    "title_es": "La guía de PixInsight que siempre quise: más de 330 herramientas explicadas",
+    "title_en": "The PixInsight Guide I Always Wanted: 330+ Tools Explained",
+    "summary_es": "El autor presenta una guía completa de PixInsight que documenta y explica más de 330 herramientas del programa. El vídeo recorre la estructura de esta guía, mostrando cómo organiza y describe cada herramienta para facilitar su consulta durante el procesamiento de imágenes astronómicas. Está orientado a ayudar a los usuarios a encontrar y comprender las funciones disponibles en PixInsight de forma más eficiente.",
+    "summary_en": "The author presents a comprehensive PixInsight guide that documents and explains over 330 tools within the software. The video walks through the guide's structure, showing how each tool is organized and described to make it easier to consult during astrophotography processing. It is aimed at helping users find and understand PixInsight's available functions more efficiently.",
     "level": "MEDIO",
     "author": "View into Space",
-    "length": "28:51",
-    "published_relative": "hace 9 m",
-    "views": 4930,
-    "url": "https://www.youtube.com/watch?v=bDvCiRzP578"
+    "length": "12:56",
+    "published_relative": "hace 3 sem.",
+    "views": 7688,
+    "url": "https://www.youtube.com/watch?v=hWp3dG8RQ38"
   },
   {
     "youtube_id": "HfTJfY3Enqk",
@@ -1049,8 +945,21 @@
     "author": "View into Space",
     "length": "13:48",
     "published_relative": "hace 7 m",
-    "views": 5056,
+    "views": 5062,
     "url": "https://www.youtube.com/watch?v=HfTJfY3Enqk"
+  },
+  {
+    "youtube_id": "AcXH_pq0Ci0",
+    "title_es": "Uso de ChatGPT para Automatizar Procesos en PixInsight",
+    "title_en": "Using ChatGPT to Automate PixInsight Processes",
+    "summary_es": "En este video se explora la integración de inteligencia artificial mediante ChatGPT para controlar y automatizar flujos de trabajo en PixInsight. Se analiza la viabilidad ética y técnica de delegar el procesamiento de imágenes astronómicas a scripts generados por IA.",
+    "summary_en": "This video explores the integration of artificial intelligence using ChatGPT to control and automate workflows in PixInsight. It discusses the ethical and technical feasibility of delegating astronomical image processing to AI-generated scripts.",
+    "level": "MEDIO",
+    "author": "View into Space",
+    "length": "16:14",
+    "published_relative": "hace 2 d",
+    "views": 8911,
+    "url": "https://www.youtube.com/watch?v=AcXH_pq0Ci0"
   },
   {
     "youtube_id": "CAqrZ44zW_Y",
@@ -1062,21 +971,21 @@
     "author": "View into Space",
     "length": "10:16",
     "published_relative": "hace 1 m",
-    "views": 10370,
+    "views": 10409,
     "url": "https://www.youtube.com/watch?v=CAqrZ44zW_Y"
   },
   {
-    "youtube_id": "Jn7eKlsLTjU",
-    "title_es": "PixInsight 1.9.6 Build 1723: Eliminación de estrellas integrada y un nuevo Blink",
-    "title_en": "PixInsight 1.9.6 Build 1723: Built-In Star Removal and a New Blink",
-    "summary_es": "El vídeo analiza las novedades de PixInsight 1.9.6 Build 1723, centrándose en la nueva herramienta de eliminación de estrellas integrada en el flujo de trabajo del programa. También revisa la versión renovada del proceso Blink para la inspección rápida de imágenes. Explica cómo aplicar estas funciones en el procesado de imágenes astronómicas.",
-    "summary_en": "The video reviews the new features in PixInsight 1.9.6 Build 1723, focusing on the newly built-in star removal tool integrated into the program's workflow. It also covers the revamped Blink process for quick image inspection. It explains how to apply these functions in astrophotography processing.",
+    "youtube_id": "bDvCiRzP578",
+    "title_es": "Tutorial de PixInsight: Procesamiento Completo de la Nebulosa Cabeza de Caballo con Scripts Avanzados",
+    "title_en": "PixInsight Tutorial: Full Horsehead Nebula Processing with Cutting-Edge Scripts",
+    "summary_es": "Este tutorial detalla el flujo de trabajo completo para el procesamiento de la Nebulosa Cabeza de Caballo utilizando PixInsight. Se explican técnicas de calibración, integración y el uso de scripts modernos para la extracción de gradientes y la reducción de ruido.",
+    "summary_en": "This tutorial details the complete workflow for processing the Horsehead Nebula using PixInsight. It explains calibration and integration techniques, as well as the use of modern scripts for gradient extraction and noise reduction.",
     "level": "MEDIO",
     "author": "View into Space",
-    "length": "17:05",
-    "published_relative": "hace 3 sem.",
-    "views": 12064,
-    "url": "https://www.youtube.com/watch?v=Jn7eKlsLTjU"
+    "length": "28:51",
+    "published_relative": "hace 9 m",
+    "views": 4944,
+    "url": "https://www.youtube.com/watch?v=bDvCiRzP578"
   },
   {
     "youtube_id": "U4yjHVJ8w2E",
@@ -1087,8 +996,8 @@
     "level": "MEDIO",
     "author": "View into Space",
     "length": "9:04",
-    "published_relative": "hace 11 d",
-    "views": 8889,
+    "published_relative": "hace 12 d",
+    "views": 9002,
     "url": "https://www.youtube.com/watch?v=U4yjHVJ8w2E"
   },
   {
@@ -1101,47 +1010,21 @@
     "author": "View into Space",
     "length": "7:37",
     "published_relative": "hace 2 m",
-    "views": 11630,
+    "views": 11672,
     "url": "https://www.youtube.com/watch?v=sIu3Wh6yLPo"
   },
   {
-    "youtube_id": "3AJGHisck7c",
-    "title_es": "PixInsight: Dos grandes avances y una idea muy extraña",
-    "title_en": "PixInsight 1725: Two Big Wins and One Very Strange Idea",
-    "summary_es": "En este video se exploran dos importantes actualizaciones y nuevas herramientas dentro de PixInsight, junto con una técnica de procesamiento inusual. Se analizan sus aplicaciones prácticas en el flujo de trabajo de astrofotografía para mejorar los resultados finales. Es un recorrido ideal para comprender nuevas funciones del software.",
-    "summary_en": "This video explores two major updates and new tools within PixInsight, along with an unusual processing technique. It analyzes their practical applications in the astrophotography workflow to improve final image results. It is an ideal overview for understanding new software features.",
+    "youtube_id": "Jn7eKlsLTjU",
+    "title_es": "PixInsight 1.9.6 Build 1723: Eliminación de estrellas integrada y un nuevo Blink",
+    "title_en": "PixInsight 1.9.6 Build 1723: Built-In Star Removal and a New Blink",
+    "summary_es": "El vídeo analiza las novedades de PixInsight 1.9.6 Build 1723, centrándose en la nueva herramienta de eliminación de estrellas integrada en el flujo de trabajo del programa. También revisa la versión renovada del proceso Blink para la inspección rápida de imágenes. Explica cómo aplicar estas funciones en el procesado de imágenes astronómicas.",
+    "summary_en": "The video reviews the new features in PixInsight 1.9.6 Build 1723, focusing on the newly built-in star removal tool integrated into the program's workflow. It also covers the revamped Blink process for quick image inspection. It explains how to apply these functions in astrophotography processing.",
     "level": "MEDIO",
     "author": "View into Space",
-    "length": "16:43",
-    "published_relative": "hace 11 d",
-    "views": 9672,
-    "url": "https://www.youtube.com/watch?v=3AJGHisck7c"
-  },
-  {
-    "youtube_id": "GgL4aWdhYng",
-    "title_es": "Comparativa de métodos de estirado: Veralux vs MAS vs Statistical Stretch 2.3",
-    "title_en": "Stretch Method Comparison: Veralux vs MAS vs Statistical Stretch 2.3",
-    "summary_es": "Este video analiza y compara tres populares métodos de estirado no lineal en PixInsight: Veralux, MAS y Statistical Stretch 2.3. Se evalúan sus efectos en la retención de estrellas, el contraste y la saturación del color para determinar cuál ofrece el mejor resultado en astrofotografía.",
-    "summary_en": "This video analyzes and compares three popular non-linear stretching methods in PixInsight: Veralux, MAS, and Statistical Stretch 2.3. Their effects on star retention, contrast, and color saturation are evaluated to determine which offers the best result in astrophotography.",
-    "level": "MEDIO",
-    "author": "View into Space",
-    "length": "37:42",
-    "published_relative": "hace 11 m",
-    "views": 8732,
-    "url": "https://www.youtube.com/watch?v=GgL4aWdhYng"
-  },
-  {
-    "youtube_id": "xcOsw_Uv5Tg",
-    "title_es": "Actualización de PixInsight: Gaia DR4, Scripts Rotos y Nueva Prueba de Extracción de Estrellas",
-    "title_en": "PixInsight Update: Gaia DR4, Broken Scripts and a Star Extraction Retest",
-    "summary_es": "Este video analiza las últimas actualizaciones de PixInsight, centrándose en la integración de Gaia DR4, problemas recientes con scripts obsoletos y una reevaluación de las herramientas de extracción de estrellas. Se discuten soluciones prácticas y el impacto de estos cambios en el flujo de trabajo de procesamiento astrofotográfico.",
-    "summary_en": "This video discusses the latest PixInsight updates, focusing on the integration of Gaia DR4, recent issues with broken scripts, and a re-evaluation of star extraction tools. Practical solutions and the impact of these changes on the astrophotography processing workflow are discussed.",
-    "level": "MEDIO",
-    "author": "View into Space",
-    "length": "17:07",
-    "published_relative": "hace 2 sem.",
-    "views": 9857,
-    "url": "https://www.youtube.com/watch?v=xcOsw_Uv5Tg"
+    "length": "17:05",
+    "published_relative": "hace 3 sem.",
+    "views": 12124,
+    "url": "https://www.youtube.com/watch?v=Jn7eKlsLTjU"
   },
   {
     "youtube_id": "7FtpC5fXTGA",
@@ -1166,21 +1049,21 @@
     "author": "View into Space",
     "length": "8:01",
     "published_relative": "hace 6 m",
-    "views": 8021,
+    "views": 8049,
     "url": "https://www.youtube.com/watch?v=jEPu_IkTSUM"
   },
   {
-    "youtube_id": "7hStXoH-ANM",
-    "title_es": "Novedades y Nuevas Funciones en PixInsight 1.9.6 Explicadas",
-    "title_en": "PixInsight 1.9.6 Features Explained",
-    "summary_es": "Este video analiza en detalle las nuevas características y actualizaciones introducidas en la versión 1.9.6 de PixInsight. Se explica el funcionamiento de las herramientas añadidas y cómo estas mejoras impactan en los flujos de trabajo de procesamiento de astrofotografía.",
-    "summary_en": "This video provides a detailed analysis of the new features and updates introduced in PixInsight version 1.9.6. It explains how the newly added tools work and how these improvements impact astrophotography processing workflows.",
+    "youtube_id": "3AJGHisck7c",
+    "title_es": "PixInsight: Dos grandes avances y una idea muy extraña",
+    "title_en": "PixInsight 1725: Two Big Wins and One Very Strange Idea",
+    "summary_es": "En este video se exploran dos importantes actualizaciones y nuevas herramientas dentro de PixInsight, junto con una técnica de procesamiento inusual. Se analizan sus aplicaciones prácticas en el flujo de trabajo de astrofotografía para mejorar los resultados finales. Es un recorrido ideal para comprender nuevas funciones del software.",
+    "summary_en": "This video explores two major updates and new tools within PixInsight, along with an unusual processing technique. It analyzes their practical applications in the astrophotography workflow to improve final image results. It is an ideal overview for understanding new software features.",
     "level": "MEDIO",
     "author": "View into Space",
-    "length": "15:56",
-    "published_relative": "hace 1 m",
-    "views": 26026,
-    "url": "https://www.youtube.com/watch?v=7hStXoH-ANM"
+    "length": "16:43",
+    "published_relative": "hace 12 d",
+    "views": 9791,
+    "url": "https://www.youtube.com/watch?v=3AJGHisck7c"
   },
   {
     "youtube_id": "-__fKdJ5wsg",
@@ -1192,21 +1075,60 @@
     "author": "View into Space",
     "length": "10:12",
     "published_relative": "hace 11 m",
-    "views": 6216,
+    "views": 6222,
     "url": "https://www.youtube.com/watch?v=-__fKdJ5wsg"
   },
   {
-    "youtube_id": "4cnSFUbo19E",
-    "title_es": "Tutorial definitivo de procesamiento en banda estrecha H-O-O con PixInsight y SPCC",
-    "title_en": "Definitive PixInsight H-O-O Narrowband Processing Tutorial Including SPCC",
-    "summary_es": "Tutorial completo de procesamiento de imágenes astronómicas en banda estrecha con la paleta H-O-O en PixInsight. Se abordan la combinación de los canales de hidrógeno y oxígeno, la corrección del color estelar mediante SPCC (Spectrophotometric Color Calibration) y el flujo de trabajo de estirado y ajustes tonales para obtener la imagen final.",
-    "summary_en": "A complete workflow for processing narrowband astrophotography with the H-O-O palette in PixInsight. It covers combining hydrogen and oxygen channels, applying SPCC (Spectrophotometric Color Calibration) for accurate star colors, and performing stretching and tonal adjustments to produce the final image.",
+    "youtube_id": "xcOsw_Uv5Tg",
+    "title_es": "Actualización de PixInsight: Gaia DR4, Scripts Rotos y Nueva Prueba de Extracción de Estrellas",
+    "title_en": "PixInsight Update: Gaia DR4, Broken Scripts and a Star Extraction Retest",
+    "summary_es": "Este video analiza las últimas actualizaciones de PixInsight, centrándose en la integración de Gaia DR4, problemas recientes con scripts obsoletos y una reevaluación de las herramientas de extracción de estrellas. Se discuten soluciones prácticas y el impacto de estos cambios en el flujo de trabajo de procesamiento astrofotográfico.",
+    "summary_en": "This video discusses the latest PixInsight updates, focusing on the integration of Gaia DR4, recent issues with broken scripts, and a re-evaluation of star extraction tools. Practical solutions and the impact of these changes on the astrophotography processing workflow are discussed.",
     "level": "MEDIO",
     "author": "View into Space",
-    "length": "53:53",
-    "published_relative": "hace 4 a",
-    "views": 17736,
-    "url": "https://www.youtube.com/watch?v=4cnSFUbo19E"
+    "length": "17:07",
+    "published_relative": "hace 2 sem.",
+    "views": 9934,
+    "url": "https://www.youtube.com/watch?v=xcOsw_Uv5Tg"
+  },
+  {
+    "youtube_id": "I6GmgVpBek4",
+    "title_es": "Tutorial de PixInsight: Seis nuevos scripts para mejorar el procesamiento de imágenes astronómicas",
+    "title_en": "PixInsight Tutorial: Six NEW PixInsight Scripts to Improve Astro Image Processing",
+    "summary_es": "Este video explora seis nuevos scripts diseñados para optimizar el flujo de trabajo en PixInsight. Aprenderás a utilizar estas herramientas avanzadas para mejorar la calidad y los detalles en tus imágenes astronómicas.",
+    "summary_en": "This video explores six new scripts designed to optimize your workflow in PixInsight. You will learn how to use these advanced tools to enhance quality and detail in your astronomical images.",
+    "level": "MEDIO",
+    "author": "View into Space",
+    "length": "20:26",
+    "published_relative": "hace 2 a",
+    "views": 10107,
+    "url": "https://www.youtube.com/watch?v=I6GmgVpBek4"
+  },
+  {
+    "youtube_id": "7hStXoH-ANM",
+    "title_es": "Novedades y Nuevas Funciones en PixInsight 1.9.6 Explicadas",
+    "title_en": "PixInsight 1.9.6 Features Explained",
+    "summary_es": "Este video analiza en detalle las nuevas características y actualizaciones introducidas en la versión 1.9.6 de PixInsight. Se explica el funcionamiento de las herramientas añadidas y cómo estas mejoras impactan en los flujos de trabajo de procesamiento de astrofotografía.",
+    "summary_en": "This video provides a detailed analysis of the new features and updates introduced in PixInsight version 1.9.6. It explains how the newly added tools work and how these improvements impact astrophotography processing workflows.",
+    "level": "MEDIO",
+    "author": "View into Space",
+    "length": "15:56",
+    "published_relative": "hace 2 m",
+    "views": 26068,
+    "url": "https://www.youtube.com/watch?v=7hStXoH-ANM"
+  },
+  {
+    "youtube_id": "GgL4aWdhYng",
+    "title_es": "Comparativa de métodos de estirado: Veralux vs MAS vs Statistical Stretch 2.3",
+    "title_en": "Stretch Method Comparison: Veralux vs MAS vs Statistical Stretch 2.3",
+    "summary_es": "Este video analiza y compara tres populares métodos de estirado no lineal en PixInsight: Veralux, MAS y Statistical Stretch 2.3. Se evalúan sus efectos en la retención de estrellas, el contraste y la saturación del color para determinar cuál ofrece el mejor resultado en astrofotografía.",
+    "summary_en": "This video analyzes and compares three popular non-linear stretching methods in PixInsight: Veralux, MAS, and Statistical Stretch 2.3. Their effects on star retention, contrast, and color saturation are evaluated to determine which offers the best result in astrophotography.",
+    "level": "MEDIO",
+    "author": "View into Space",
+    "length": "37:42",
+    "published_relative": "hace 11 m",
+    "views": 8734,
+    "url": "https://www.youtube.com/watch?v=GgL4aWdhYng"
   },
   {
     "youtube_id": "hLGjXJ3FxO0",
@@ -1218,7 +1140,7 @@
     "author": "Nebula Photos",
     "length": "59:38",
     "published_relative": "hace 3 a",
-    "views": 43671,
+    "views": 43694,
     "url": "https://www.youtube.com/watch?v=hLGjXJ3FxO0"
   },
   {
@@ -1235,17 +1157,30 @@
     "url": "https://www.youtube.com/watch?v=yY3oeHqsNb4"
   },
   {
-    "youtube_id": "o7rVbNz_Dgg",
-    "title_es": "Corrección de Color Selectiva Avanzada en PixInsight",
-    "title_en": "Advanced Selective Color Correction in PixInsight",
-    "summary_es": "Este tutorial explora técnicas avanzadas para realizar correcciones de color selectivas en imágenes astronómicas utilizando PixInsight. Se detallan flujos de trabajo específicos para manipular tonalidades individuales y mejorar la fidelidad cromática global de la nebulosa o galaxia sin afectar otras regiones.",
-    "summary_en": "This tutorial explores advanced techniques for performing selective color correction on astronomical images using PixInsight. Specific workflows are detailed to manipulate individual hues and improve the overall chromatic fidelity of the nebula or galaxy without affecting other regions.",
-    "level": "AVANZADO",
-    "author": "SetiAstro",
-    "length": "26:06",
-    "published_relative": "hace 2 a",
-    "views": 4499,
-    "url": "https://www.youtube.com/watch?v=o7rVbNz_Dgg"
+    "youtube_id": "RGf5zTUC2MQ",
+    "title_es": "Procesamiento de la Nebulosa de Orión (M42) con DSLR de principio a fin en PixInsight",
+    "title_en": "Orion Nebula (M42) with a DSLR, Start to Finish in PixInsight",
+    "summary_es": "Este tutorial paso a paso cubre el flujo de trabajo completo de procesamiento de astrofotografía utilizando PixInsight. Explica las técnicas de calibración, integración y estiramiento de datos obtenidos con una cámara DSLR para la Nebulosa de Orión.",
+    "summary_en": "This step-by-step tutorial covers the complete astrophotography processing workflow using PixInsight. It explains the calibration, integration, and data stretching techniques for DSLR data of the Orion Nebula.",
+    "level": "MEDIO",
+    "author": "Nebula Photos",
+    "length": "46:43",
+    "published_relative": "hace 8 a",
+    "views": 19921,
+    "url": "https://www.youtube.com/watch?v=RGf5zTUC2MQ"
+  },
+  {
+    "youtube_id": "OOo2NQjnvIg",
+    "title_es": "PixInsight para principiantes con Molly Wakeling",
+    "title_en": "PixInsight for Beginners with Molly Wakeling",
+    "summary_es": "Este video tutorial introduce a los principiantes al procesamiento de imágenes astronómicas utilizando PixInsight. Se explican los conceptos básicos de la interfaz, herramientas esenciales y el flujo de trabajo inicial para calibrar y apilar datos.",
+    "summary_en": "This video tutorial introduces beginners to astronomical image processing using PixInsight. It covers interface basics, essential tools, and the initial workflow for calibrating and stacking data.",
+    "level": "PRINCIPIANTE",
+    "author": "TAIC",
+    "length": "1:17:52",
+    "published_relative": "Emitido hace 7 a",
+    "views": 2473,
+    "url": "https://www.youtube.com/watch?v=OOo2NQjnvIg"
   },
   {
     "youtube_id": "lABqV-_7du0",
@@ -1257,8 +1192,21 @@
     "author": "Natural Portraits",
     "length": "19:54",
     "published_relative": "hace 2 a",
-    "views": 6078,
+    "views": 6080,
     "url": "https://www.youtube.com/watch?v=lABqV-_7du0"
+  },
+  {
+    "youtube_id": "Y9MdA_yA2QA",
+    "title_es": "Cómo proceso mis astrofotos en PixInsight",
+    "title_en": "How I process my astrophotographs in PixInsight",
+    "summary_es": "El video muestra el flujo de trabajo completo de procesamiento de imágenes astrofotográficas utilizando PixInsight. Se explican técnicas de apilado, corrección de gradientes, calibración de color y realce de detalles. El autor comparte su método personal para obtener resultados finales de alta calidad.",
+    "summary_en": "The video demonstrates a complete astrophotography image processing workflow using PixInsight. It covers stacking, gradient correction, color calibration, and detail enhancement techniques. The author shares his personal approach to achieving high-quality final results.",
+    "level": "MEDIO",
+    "author": "Natural Portraits",
+    "length": "26:30",
+    "published_relative": "hace 6 a",
+    "views": 42363,
+    "url": "https://www.youtube.com/watch?v=Y9MdA_yA2QA"
   },
   {
     "youtube_id": "CuvLys50ESU",
@@ -1274,17 +1222,30 @@
     "url": "https://www.youtube.com/watch?v=CuvLys50ESU"
   },
   {
-    "youtube_id": "Y9MdA_yA2QA",
-    "title_es": "Cómo proceso mis astrofotos en PixInsight",
-    "title_en": "How I process my astrophotographs in PixInsight",
-    "summary_es": "El video muestra el flujo de trabajo completo de procesamiento de imágenes astrofotográficas utilizando PixInsight. Se explican técnicas de apilado, corrección de gradientes, calibración de color y realce de detalles. El autor comparte su método personal para obtener resultados finales de alta calidad.",
-    "summary_en": "The video demonstrates a complete astrophotography image processing workflow using PixInsight. It covers stacking, gradient correction, color calibration, and detail enhancement techniques. The author shares his personal approach to achieving high-quality final results.",
+    "youtube_id": "NeY6Jt_x-Jk",
+    "title_es": "Curso de PixInsight: Técnicas Avanzadas de Procesamiento",
+    "title_en": "PixInsight Advanced Techniques Course",
+    "summary_es": "Presentación del curso especializado en técnicas avanzadas de procesamiento astrofotográfico utilizando PixInsight. Está dirigido a usuarios que buscan profundizar en flujos de trabajo complejos y optimizar los resultados de sus imágenes astronómicas.",
+    "summary_en": "Presentation of the specialized course on advanced astrophotography processing techniques using PixInsight. It is aimed at users seeking to delve into complex workflows and optimize the results of their astronomical images.",
+    "level": "AVANZADO",
+    "author": "Natural Portraits",
+    "length": "5:00",
+    "published_relative": "hace 2 a",
+    "views": 2852,
+    "url": "https://www.youtube.com/watch?v=NeY6Jt_x-Jk"
+  },
+  {
+    "youtube_id": "-uU2wuRosPM",
+    "title_es": "Procesamiento astrofotográfico con PixInsight: segunda emisión en directo",
+    "title_en": "Astrophotographic Processing with PixInsight: Second Live Stream",
+    "summary_es": "Emisión en directo dedicada al procesado de imágenes astrofotográficas con PixInsight. El autor muestra su flujo de trabajo en tiempo real, aplicando herramientas del programa sobre datos de astrofotografía y comentando los pasos habituales de procesado. Es útil para ver cómo se abordan distintos procesos y decisiones durante una sesión de edición real.",
+    "summary_en": "A live stream dedicated to processing astrophotographic images with PixInsight. The author demonstrates his workflow in real time, applying the program's tools to astrophotography data and commenting on the usual processing steps. Useful for seeing how different processes and decisions are handled during a real editing session.",
     "level": "MEDIO",
     "author": "Natural Portraits",
-    "length": "26:30",
-    "published_relative": "hace 6 a",
-    "views": 42362,
-    "url": "https://www.youtube.com/watch?v=Y9MdA_yA2QA"
+    "length": "1:57:08",
+    "published_relative": "Emitido hace 6 a",
+    "views": 35394,
+    "url": "https://www.youtube.com/watch?v=-uU2wuRosPM"
   },
   {
     "youtube_id": "aWzvILZcfms",
@@ -1313,32 +1274,6 @@
     "url": "https://www.youtube.com/watch?v=WxTTVy9MKMI"
   },
   {
-    "youtube_id": "-uU2wuRosPM",
-    "title_es": "Procesamiento astrofotográfico con PixInsight: segunda emisión en directo",
-    "title_en": "Astrophotographic Processing with PixInsight: Second Live Stream",
-    "summary_es": "Emisión en directo dedicada al procesado de imágenes astrofotográficas con PixInsight. El autor muestra su flujo de trabajo en tiempo real, aplicando herramientas del programa sobre datos de astrofotografía y comentando los pasos habituales de procesado. Es útil para ver cómo se abordan distintos procesos y decisiones durante una sesión de edición real.",
-    "summary_en": "A live stream dedicated to processing astrophotographic images with PixInsight. The author demonstrates his workflow in real time, applying the program's tools to astrophotography data and commenting on the usual processing steps. Useful for seeing how different processes and decisions are handled during a real editing session.",
-    "level": "MEDIO",
-    "author": "Natural Portraits",
-    "length": "1:57:08",
-    "published_relative": "Emitido hace 6 a",
-    "views": 35394,
-    "url": "https://www.youtube.com/watch?v=-uU2wuRosPM"
-  },
-  {
-    "youtube_id": "NeY6Jt_x-Jk",
-    "title_es": "Curso de PixInsight: Técnicas Avanzadas de Procesamiento",
-    "title_en": "PixInsight Advanced Techniques Course",
-    "summary_es": "Presentación del curso especializado en técnicas avanzadas de procesamiento astrofotográfico utilizando PixInsight. Está dirigido a usuarios que buscan profundizar en flujos de trabajo complejos y optimizar los resultados de sus imágenes astronómicas.",
-    "summary_en": "Presentation of the specialized course on advanced astrophotography processing techniques using PixInsight. It is aimed at users seeking to delve into complex workflows and optimize the results of their astronomical images.",
-    "level": "AVANZADO",
-    "author": "Natural Portraits",
-    "length": "5:00",
-    "published_relative": "hace 2 a",
-    "views": 2852,
-    "url": "https://www.youtube.com/watch?v=NeY6Jt_x-Jk"
-  },
-  {
     "youtube_id": "F8kAp3xG3Fo",
     "title_es": "Nueva versión del script Autopalette y otras novedades en PixInsight",
     "title_en": "New Autopalette Script Version and More Updates in PixInsight",
@@ -1348,21 +1283,8 @@
     "author": "Astrocitas",
     "length": "24:44",
     "published_relative": "hace 4 m",
-    "views": 1560,
+    "views": 1567,
     "url": "https://www.youtube.com/watch?v=F8kAp3xG3Fo"
-  },
-  {
-    "youtube_id": "IUbtwlttXkU",
-    "title_es": "Entrevista a Rogelio Bernal sobre DSPX y el futuro del procesado en astrofotografía",
-    "title_en": "Interview with Rogelio Bernal on DSPX and the Future of Astrophotography Processing",
-    "summary_es": "En este video se entrevista al reconocido astrofotógrafo Rogelio Bernal para discutir sobre DSPX y las nuevas tendencias en el procesado de imágenes astronómicas. Se abordan herramientas y metodologías avanzadas que están moldeando el futuro de los flujos de trabajo en PixInsight y software especializado. Es una charla ideal para comprender la evolución técnica en la reducción de ruido, extracción de gradientes y mejora de detalles.",
-    "summary_en": "This video features an interview with renowned astrophotographer Rogelio Bernal to discuss DSPX and emerging trends in astronomical image processing. It covers advanced tools and methodologies shaping the future of workflows in PixInsight and specialized software. The discussion provides valuable insights into technical evolution regarding noise reduction, gradient extraction, and detail enhancement.",
-    "level": "MEDIO",
-    "author": "Astrocitas",
-    "length": "1:16:05",
-    "published_relative": "hace 2 d",
-    "views": 5565,
-    "url": "https://www.youtube.com/watch?v=IUbtwlttXkU"
   },
   {
     "youtube_id": "L1pT3V5fR8s",
@@ -1374,34 +1296,21 @@
     "author": "Astrocitas",
     "length": "2:02:06",
     "published_relative": "Emitido hace 3 m",
-    "views": 3499,
+    "views": 3506,
     "url": "https://www.youtube.com/watch?v=L1pT3V5fR8s"
   },
   {
-    "youtube_id": "YoepS5KyOvo",
-    "title_es": "Agente inteligente de astrofotografía para PixInsight",
-    "title_en": "Intelligent Astrophotography Agent for PixInsight",
-    "summary_es": "El vídeo presenta un agente inteligente basado en IA diseñado para asistir en tareas de astrofotografía dentro de PixInsight. Se explora cómo esta herramienta automatiza o guía flujos de trabajo de procesamiento, ayudando al usuario a tomar decisiones técnicas durante la edición. Está orientado a aficionados que quieran integrar asistencia inteligente en su pipeline de PixInsight.",
-    "summary_en": "The video introduces an AI-based intelligent agent designed to assist with astrophotography tasks inside PixInsight. It explores how the tool automates or guides processing workflows, helping users make technical decisions during editing. It is aimed at astrophotographers looking to integrate intelligent assistance into their PixInsight pipeline.",
+    "youtube_id": "IUbtwlttXkU",
+    "title_es": "Entrevista a Rogelio Bernal sobre DSPX y el futuro del procesado en astrofotografía",
+    "title_en": "Interview with Rogelio Bernal on DSPX and the Future of Astrophotography Processing",
+    "summary_es": "En este video se entrevista al reconocido astrofotógrafo Rogelio Bernal para discutir sobre DSPX y las nuevas tendencias en el procesado de imágenes astronómicas. Se abordan herramientas y metodologías avanzadas que están moldeando el futuro de los flujos de trabajo en PixInsight y software especializado. Es una charla ideal para comprender la evolución técnica en la reducción de ruido, extracción de gradientes y mejora de detalles.",
+    "summary_en": "This video features an interview with renowned astrophotographer Rogelio Bernal to discuss DSPX and emerging trends in astronomical image processing. It covers advanced tools and methodologies shaping the future of workflows in PixInsight and specialized software. The discussion provides valuable insights into technical evolution regarding noise reduction, gradient extraction, and detail enhancement.",
     "level": "MEDIO",
     "author": "Astrocitas",
-    "length": "1:34:19",
-    "published_relative": "hace 1 m",
-    "views": 3154,
-    "url": "https://www.youtube.com/watch?v=YoepS5KyOvo"
-  },
-  {
-    "youtube_id": "ZBU8nKLKKbA",
-    "title_es": "Nuevas técnicas para mejorar estrellas en PixInsight",
-    "title_en": "New Techniques to Improve Stars in PixInsight",
-    "summary_es": "Este video explora técnicas avanzadas y herramientas modernas en PixInsight para el procesamiento y la reducción de estrellas en astrofotografía. Se abordan métodos para controlar el tamaño estelar, mejorar el color y mantener la naturalidad de los campos estelares frente a las nebulosas.",
-    "summary_en": "This video explores advanced techniques and modern tools in PixInsight for star processing and reduction in astrophotography. It covers methods to control star size, enhance color, and maintain the natural look of star fields against nebulae.",
-    "level": "MEDIO",
-    "author": "Astrocitas",
-    "length": "1:01:58",
-    "published_relative": "Emitido hace 3 a",
-    "views": 2211,
-    "url": "https://www.youtube.com/watch?v=ZBU8nKLKKbA"
+    "length": "1:16:05",
+    "published_relative": "hace 3 d",
+    "views": 6132,
+    "url": "https://www.youtube.com/watch?v=IUbtwlttXkU"
   },
   {
     "youtube_id": "IXi6AoBQTrM",
@@ -1413,21 +1322,21 @@
     "author": "Astrocitas",
     "length": "19:05",
     "published_relative": "hace 1 a",
-    "views": 2721,
+    "views": 2725,
     "url": "https://www.youtube.com/watch?v=IXi6AoBQTrM"
   },
   {
-    "youtube_id": "kybXa7oYf3E",
-    "title_es": "Cómo crear una Superluminancia en PixInsight",
-    "title_en": "How to Create a Super Luminance in PixInsight",
-    "summary_es": "Este tutorial explica el proceso avanzado para combinar múltiples conjuntos de datos y obtener una superluminancia de alta relación señal-ruido. Se detallan las técnicas de alineación, integración y calibración específicas dentro del entorno de PixInsight para maximizar los detalles sutiles en astrofotografía.",
-    "summary_en": "This tutorial explains the advanced process of combining multiple datasets to obtain a high signal-to-noise ratio super luminance. Specific alignment, integration, and calibration techniques within the PixInsight environment are detailed to maximize subtle details in astrophotography.",
+    "youtube_id": "YoepS5KyOvo",
+    "title_es": "Agente inteligente de astrofotografía para PixInsight",
+    "title_en": "Intelligent Astrophotography Agent for PixInsight",
+    "summary_es": "El vídeo presenta un agente inteligente basado en IA diseñado para asistir en tareas de astrofotografía dentro de PixInsight. Se explora cómo esta herramienta automatiza o guía flujos de trabajo de procesamiento, ayudando al usuario a tomar decisiones técnicas durante la edición. Está orientado a aficionados que quieran integrar asistencia inteligente en su pipeline de PixInsight.",
+    "summary_en": "The video introduces an AI-based intelligent agent designed to assist with astrophotography tasks inside PixInsight. It explores how the tool automates or guides processing workflows, helping users make technical decisions during editing. It is aimed at astrophotographers looking to integrate intelligent assistance into their PixInsight pipeline.",
     "level": "MEDIO",
     "author": "Astrocitas",
-    "length": "23:27",
-    "published_relative": "hace 1 a",
-    "views": 1207,
-    "url": "https://www.youtube.com/watch?v=kybXa7oYf3E"
+    "length": "1:34:19",
+    "published_relative": "hace 1 m",
+    "views": 3173,
+    "url": "https://www.youtube.com/watch?v=YoepS5KyOvo"
   },
   {
     "youtube_id": "YKbgAAj0P34",
@@ -1443,43 +1352,17 @@
     "url": "https://www.youtube.com/watch?v=YKbgAAj0P34"
   },
   {
-    "youtube_id": "BrcsTmowvdg",
-    "title_es": "Instalación, Uso y Novedades de DBXTRACT Versión 1.5",
-    "title_en": "Installation, Usage, and New Features of DBXTRACT Version 1.5",
-    "summary_es": "En este video se explica detalladamente el proceso de instalación y uso de la versión 1.5 de la herramienta DBXTRACT en PixInsight. Se exploran las nuevas funciones y mejoras implementadas en esta versión para la extracción de gradientes y fondo en imágenes astronómicas.",
-    "summary_en": "This video explains in detail the installation and usage process of version 1.5 of the DBXTRACT tool in PixInsight. It explores the new features and improvements implemented in this version for gradient and background extraction in astronomical images.",
+    "youtube_id": "kybXa7oYf3E",
+    "title_es": "Cómo crear una Superluminancia en PixInsight",
+    "title_en": "How to Create a Super Luminance in PixInsight",
+    "summary_es": "Este tutorial explica el proceso avanzado para combinar múltiples conjuntos de datos y obtener una superluminancia de alta relación señal-ruido. Se detallan las técnicas de alineación, integración y calibración específicas dentro del entorno de PixInsight para maximizar los detalles sutiles en astrofotografía.",
+    "summary_en": "This tutorial explains the advanced process of combining multiple datasets to obtain a high signal-to-noise ratio super luminance. Specific alignment, integration, and calibration techniques within the PixInsight environment are detailed to maximize subtle details in astrophotography.",
     "level": "MEDIO",
     "author": "Astrocitas",
-    "length": "35:08",
-    "published_relative": "hace 11 m",
-    "views": 2219,
-    "url": "https://www.youtube.com/watch?v=BrcsTmowvdg"
-  },
-  {
-    "youtube_id": "pgMb9lmM34M",
-    "title_es": "Cómo explorar una astrofotografía en PixInsight en busca de nuevos objetos",
-    "title_en": "How to Explore an Astrophotograph in PixInsight in Search of New Objects",
-    "summary_es": "En este tutorial se exploran las herramientas y metodologías en PixInsight para analizar imágenes astronómicas procesadas en busca de descubrimientos u objetos no catalogados previamente. Se detallan técnicas de visualización avanzada, uso de anotaciones y consulta de bases de datos astronómicas directamente desde el software.",
-    "summary_en": "This tutorial explores tools and methodologies in PixInsight to analyze processed astronomical images in search of discoveries or previously uncatalogued objects. Advanced visualization techniques, annotation tools, and querying astronomical databases directly from the software are detailed.",
-    "level": "MEDIO",
-    "author": "Astrocitas",
-    "length": "1:24:34",
-    "published_relative": "Emitido hace 1 a",
-    "views": 1710,
-    "url": "https://www.youtube.com/watch?v=pgMb9lmM34M"
-  },
-  {
-    "youtube_id": "y6w_saRzqBY",
-    "title_es": "Cómo medir la calidad de diferentes masters en astrofotografía",
-    "title_en": "How to Measure the Quality of Different Masters in Astrophotography",
-    "summary_es": "Este video explica cómo evaluar y comparar objetivamente la calidad de diferentes imágenes master apiladas utilizando herramientas estadísticas dentro de PixInsight. Se abordan métricas clave de calidad para determinar cuál master ofrece los mejores datos antes de proceder con el procesado final. Es una técnica útil para optimizar los flujos de trabajo de calibración y apilado.",
-    "summary_en": "This video explains how to objectively evaluate and compare the quality of different stacked master images using statistical tools within PixInsight. Key quality metrics are covered to determine which master offers the best data before proceeding with final processing. It is a useful technique to optimize calibration and stacking workflows.",
-    "level": "MEDIO",
-    "author": "Astrocitas",
-    "length": "20:19",
-    "published_relative": "hace 3 m",
-    "views": 1910,
-    "url": "https://www.youtube.com/watch?v=y6w_saRzqBY"
+    "length": "23:27",
+    "published_relative": "hace 1 a",
+    "views": 1207,
+    "url": "https://www.youtube.com/watch?v=kybXa7oYf3E"
   },
   {
     "youtube_id": "rnkCRPuEgiI",
@@ -1495,6 +1378,19 @@
     "url": "https://www.youtube.com/watch?v=rnkCRPuEgiI"
   },
   {
+    "youtube_id": "BrcsTmowvdg",
+    "title_es": "Instalación, Uso y Novedades de DBXTRACT Versión 1.5",
+    "title_en": "Installation, Usage, and New Features of DBXTRACT Version 1.5",
+    "summary_es": "En este video se explica detalladamente el proceso de instalación y uso de la versión 1.5 de la herramienta DBXTRACT en PixInsight. Se exploran las nuevas funciones y mejoras implementadas en esta versión para la extracción de gradientes y fondo en imágenes astronómicas.",
+    "summary_en": "This video explains in detail the installation and usage process of version 1.5 of the DBXTRACT tool in PixInsight. It explores the new features and improvements implemented in this version for gradient and background extraction in astronomical images.",
+    "level": "MEDIO",
+    "author": "Astrocitas",
+    "length": "35:08",
+    "published_relative": "hace 11 m",
+    "views": 2220,
+    "url": "https://www.youtube.com/watch?v=BrcsTmowvdg"
+  },
+  {
     "youtube_id": "HKS_jbdTOXQ",
     "title_es": "Cómo automatizar tu procesado en PixInsight usando iconos",
     "title_en": "How to Automate Your Processing in PixInsight Using Icons",
@@ -1504,21 +1400,8 @@
     "author": "Astrocitas",
     "length": "7:11",
     "published_relative": "hace 3 a",
-    "views": 1036,
+    "views": 1037,
     "url": "https://www.youtube.com/watch?v=HKS_jbdTOXQ"
-  },
-  {
-    "youtube_id": "O_Tnl3hE0gk",
-    "title_es": "Scripts de PixInsight para añadir señal H-alfa a una galaxia capturada en RGB",
-    "title_en": "PixInsight Scripts for Adding H-alpha Signal to an RGB Galaxy Image",
-    "summary_es": "El vídeo muestra cómo utilizar scripts de PixInsight para integrar datos de banda estrecha H-alfa en una imagen RGB de una galaxia, mejorando así las regiones de formación estelar. Explica el flujo de trabajo de combinación de canales y el ajuste de la señal H-alfa para que se integre de forma natural sin dominar la imagen.",
-    "summary_en": "The video demonstrates how to use PixInsight scripts to blend H-alpha narrowband data into an RGB galaxy image, enhancing star-forming regions. It covers the channel-combination workflow and how to tune the H-alpha signal so it integrates naturally without overpowering the image.",
-    "level": "MEDIO",
-    "author": "Astrocitas",
-    "length": "25:34",
-    "published_relative": "hace 2 a",
-    "views": 3444,
-    "url": "https://www.youtube.com/watch?v=O_Tnl3hE0gk"
   },
   {
     "youtube_id": "C46hRgXR2T8",
@@ -1530,8 +1413,21 @@
     "author": "Astrocitas",
     "length": "12:30",
     "published_relative": "hace 2 a",
-    "views": 2310,
+    "views": 2313,
     "url": "https://www.youtube.com/watch?v=C46hRgXR2T8"
+  },
+  {
+    "youtube_id": "y6w_saRzqBY",
+    "title_es": "Cómo medir la calidad de diferentes masters en astrofotografía",
+    "title_en": "How to Measure the Quality of Different Masters in Astrophotography",
+    "summary_es": "Este video explica cómo evaluar y comparar objetivamente la calidad de diferentes imágenes master apiladas utilizando herramientas estadísticas dentro de PixInsight. Se abordan métricas clave de calidad para determinar cuál master ofrece los mejores datos antes de proceder con el procesado final. Es una técnica útil para optimizar los flujos de trabajo de calibración y apilado.",
+    "summary_en": "This video explains how to objectively evaluate and compare the quality of different stacked master images using statistical tools within PixInsight. Key quality metrics are covered to determine which master offers the best data before proceeding with final processing. It is a useful technique to optimize calibration and stacking workflows.",
+    "level": "MEDIO",
+    "author": "Astrocitas",
+    "length": "20:19",
+    "published_relative": "hace 3 m",
+    "views": 1912,
+    "url": "https://www.youtube.com/watch?v=y6w_saRzqBY"
   },
   {
     "youtube_id": "SULtytDIKoY",
@@ -1547,17 +1443,17 @@
     "url": "https://www.youtube.com/watch?v=SULtytDIKoY"
   },
   {
-    "youtube_id": "pz9Ha3dvQ_A",
-    "title_es": "PixInsight 1.9.6: Vicent Peris presenta las novedades",
-    "title_en": "PixInsight 1.9.6: Vicent Peris Reveals All the New Features",
-    "summary_es": "Vicent Peris, desarrollador del equipo de PixInsight, presenta en detalle las novedades y mejoras introducidas en la versión 1.9.6. El vídeo repasa las nuevas herramientas, scripts y cambios en los flujos de trabajo que afectan al procesado de imágenes astronómicas.",
-    "summary_en": "Vicent Peris, a developer on the PixInsight team, presents in detail the new features and improvements introduced in version 1.9.6. The video reviews the new tools, scripts, and workflow changes that affect astrophotography image processing.",
+    "youtube_id": "ZBU8nKLKKbA",
+    "title_es": "Nuevas técnicas para mejorar estrellas en PixInsight",
+    "title_en": "New Techniques to Improve Stars in PixInsight",
+    "summary_es": "Este video explora técnicas avanzadas y herramientas modernas en PixInsight para el procesamiento y la reducción de estrellas en astrofotografía. Se abordan métodos para controlar el tamaño estelar, mejorar el color y mantener la naturalidad de los campos estelares frente a las nebulosas.",
+    "summary_en": "This video explores advanced techniques and modern tools in PixInsight for star processing and reduction in astrophotography. It covers methods to control star size, enhance color, and maintain the natural look of star fields against nebulae.",
     "level": "MEDIO",
-    "author": "Astrotivissa",
-    "length": "1:18:06",
-    "published_relative": "hace 1 m",
-    "views": 10074,
-    "url": "https://www.youtube.com/watch?v=pz9Ha3dvQ_A"
+    "author": "Astrocitas",
+    "length": "1:01:58",
+    "published_relative": "Emitido hace 3 a",
+    "views": 2217,
+    "url": "https://www.youtube.com/watch?v=ZBU8nKLKKbA"
   },
   {
     "youtube_id": "UIKeBB0eSXo",
@@ -1569,7 +1465,7 @@
     "author": "Astrotivissa",
     "length": "1:28:58",
     "published_relative": "hace 2 m",
-    "views": 11357,
+    "views": 11377,
     "url": "https://www.youtube.com/watch?v=UIKeBB0eSXo"
   },
   {
@@ -1582,8 +1478,21 @@
     "author": "Astrotivissa",
     "length": "1:13:22",
     "published_relative": "hace 1 a",
-    "views": 4958,
+    "views": 4968,
     "url": "https://www.youtube.com/watch?v=9jnEzl7P_Ho"
+  },
+  {
+    "youtube_id": "pz9Ha3dvQ_A",
+    "title_es": "PixInsight 1.9.6: Vicent Peris presenta las novedades",
+    "title_en": "PixInsight 1.9.6: Vicent Peris Reveals All the New Features",
+    "summary_es": "Vicent Peris, desarrollador del equipo de PixInsight, presenta en detalle las novedades y mejoras introducidas en la versión 1.9.6. El vídeo repasa las nuevas herramientas, scripts y cambios en los flujos de trabajo que afectan al procesado de imágenes astronómicas.",
+    "summary_en": "Vicent Peris, a developer on the PixInsight team, presents in detail the new features and improvements introduced in version 1.9.6. The video reviews the new tools, scripts, and workflow changes that affect astrophotography image processing.",
+    "level": "MEDIO",
+    "author": "Astrotivissa",
+    "length": "1:18:06",
+    "published_relative": "hace 1 m",
+    "views": 10112,
+    "url": "https://www.youtube.com/watch?v=pz9Ha3dvQ_A"
   },
   {
     "youtube_id": "nCotgssZ0Cs",
@@ -1599,19 +1508,6 @@
     "url": "https://www.youtube.com/watch?v=nCotgssZ0Cs"
   },
   {
-    "youtube_id": "D-GFvIQHCkg",
-    "title_es": "Flujo de trabajo en PixInsight: Simplifica y mejora tu procesado con este script",
-    "title_en": "PixInsight Workflow: Simplify and Improve Your Processing with This Script",
-    "summary_es": "Este video presenta un script que simplifica y optimiza el flujo de trabajo en PixInsight, permitiendo a los astrofotógrafos mejorar sus resultados. Se explica cómo usar la herramienta para automatizar pasos de procesamiento y obtener imágenes más limpias y detalladas.",
-    "summary_en": "This video introduces a script that simplifies and optimizes the PixInsight workflow, helping astrophotographers achieve better results. It explains how to use the tool to automate processing steps and produce cleaner, more detailed images.",
-    "level": "MEDIO",
-    "author": "Astrotivissa",
-    "length": "1:35:41",
-    "published_relative": "hace 5 m",
-    "views": 2474,
-    "url": "https://www.youtube.com/watch?v=D-GFvIQHCkg"
-  },
-  {
     "youtube_id": "bUVYD40YhYA",
     "title_es": "Corrección de gradientes en PixInsight: parámetros, uso y cuándo aplicarlos, con Vincent Peris",
     "title_en": "Gradient Correction in PixInsight: Parameters, Usage, and When to Apply Them, with Vincent Peris",
@@ -1625,6 +1521,32 @@
     "url": "https://www.youtube.com/watch?v=bUVYD40YhYA"
   },
   {
+    "youtube_id": "D-GFvIQHCkg",
+    "title_es": "Flujo de trabajo en PixInsight: Simplifica y mejora tu procesado con este script",
+    "title_en": "PixInsight Workflow: Simplify and Improve Your Processing with This Script",
+    "summary_es": "Este video presenta un script que simplifica y optimiza el flujo de trabajo en PixInsight, permitiendo a los astrofotógrafos mejorar sus resultados. Se explica cómo usar la herramienta para automatizar pasos de procesamiento y obtener imágenes más limpias y detalladas.",
+    "summary_en": "This video introduces a script that simplifies and optimizes the PixInsight workflow, helping astrophotographers achieve better results. It explains how to use the tool to automate processing steps and produce cleaner, more detailed images.",
+    "level": "MEDIO",
+    "author": "Astrotivissa",
+    "length": "1:35:41",
+    "published_relative": "hace 5 m",
+    "views": 2476,
+    "url": "https://www.youtube.com/watch?v=D-GFvIQHCkg"
+  },
+  {
+    "youtube_id": "bxoRaejN1g0",
+    "title_es": "Corrección de Gradientes Multiescala Vol. 2 con Cámaras a Color y Filtros Multibanda usando Mars 1.1.1",
+    "title_en": "Multiscale Gradient Correction Vol. 2 with Color Cameras and Multiband Filters using Mars 1.1.1",
+    "summary_es": "Este tutorial avanzado de PixInsight explora el uso de la herramienta Mars 1.1.1 para realizar la corrección de gradientes multiescala en imágenes obtenidas con cámaras a color y filtros multibanda. Se detallan los parámetros y flujos de trabajo necesarios para eliminar gradientes complejos de contaminación lumínica preservando la señal débil.",
+    "summary_en": "This advanced PixInsight tutorial explores the use of the Mars 1.1.1 tool to perform multiscale gradient correction on images acquired with color cameras and multiband filters. The parameters and workflows required to remove complex light pollution gradients while preserving faint signal are detailed.",
+    "level": "AVANZADO",
+    "author": "Astrotivissa",
+    "length": "51:35",
+    "published_relative": "hace 1 a",
+    "views": 2195,
+    "url": "https://www.youtube.com/watch?v=bxoRaejN1g0"
+  },
+  {
     "youtube_id": "LhdpCucCWxw",
     "title_es": "Procesado de astrofotografía OSC con filtros dualband",
     "title_en": "OSC Astrophotography Processing with Dualband Filters",
@@ -1634,7 +1556,7 @@
     "author": "Astrotivissa",
     "length": "25:48",
     "published_relative": "hace 2 a",
-    "views": 6675,
+    "views": 6676,
     "url": "https://www.youtube.com/watch?v=LhdpCucCWxw"
   },
   {
@@ -1651,19 +1573,6 @@
     "url": "https://www.youtube.com/watch?v=7esLGDpLWDU"
   },
   {
-    "youtube_id": "bxoRaejN1g0",
-    "title_es": "Corrección de Gradientes Multiescala Vol. 2 con Cámaras a Color y Filtros Multibanda usando Mars 1.1.1",
-    "title_en": "Multiscale Gradient Correction Vol. 2 with Color Cameras and Multiband Filters using Mars 1.1.1",
-    "summary_es": "Este tutorial avanzado de PixInsight explora el uso de la herramienta Mars 1.1.1 para realizar la corrección de gradientes multiescala en imágenes obtenidas con cámaras a color y filtros multibanda. Se detallan los parámetros y flujos de trabajo necesarios para eliminar gradientes complejos de contaminación lumínica preservando la señal débil.",
-    "summary_en": "This advanced PixInsight tutorial explores the use of the Mars 1.1.1 tool to perform multiscale gradient correction on images acquired with color cameras and multiband filters. The parameters and workflows required to remove complex light pollution gradients while preserving faint signal are detailed.",
-    "level": "AVANZADO",
-    "author": "Astrotivissa",
-    "length": "51:35",
-    "published_relative": "hace 1 a",
-    "views": 2194,
-    "url": "https://www.youtube.com/watch?v=bxoRaejN1g0"
-  },
-  {
     "youtube_id": "xJER1JYwqqY",
     "title_es": "Script para combinar estrellas NB a RGB en PixInsight y Seti Astro",
     "title_en": "NB to RGB Stars Script in PixInsight and Seti Astro",
@@ -1675,6 +1584,19 @@
     "published_relative": "hace 2 a",
     "views": 1766,
     "url": "https://www.youtube.com/watch?v=xJER1JYwqqY"
+  },
+  {
+    "youtube_id": "fQuc-Y1J994",
+    "title_es": "Procesamiento en PixInsight: Estirado Tradicional de Astrofotografías",
+    "title_en": "Processing with PixInsight: Traditional Astrophotography Stretching",
+    "summary_es": "Este tutorial aborda el proceso de estirado no lineal utilizando herramientas tradicionales en PixInsight. Se explican los conceptos fundamentales para transformar una imagen lineal a no lineal manteniendo el equilibrio tonal y minimizando la pérdida de detalles.",
+    "summary_en": "This tutorial covers the non-linear stretching process using traditional tools in PixInsight. It explains the fundamental concepts for transforming a linear image into a non-linear one while maintaining tonal balance and minimizing detail loss.",
+    "level": "PRINCIPIANTE",
+    "author": "Astrocity",
+    "length": "8:54",
+    "published_relative": "hace 3 a",
+    "views": 7285,
+    "url": "https://www.youtube.com/watch?v=fQuc-Y1J994"
   },
   {
     "youtube_id": "5BzIUEuBV2A",
@@ -1690,19 +1612,6 @@
     "url": "https://www.youtube.com/watch?v=5BzIUEuBV2A"
   },
   {
-    "youtube_id": "fQuc-Y1J994",
-    "title_es": "Procesamiento en PixInsight: Estirado Tradicional de Astrofotografías",
-    "title_en": "Processing with PixInsight: Traditional Astrophotography Stretching",
-    "summary_es": "Este tutorial aborda el proceso de estirado no lineal utilizando herramientas tradicionales en PixInsight. Se explican los conceptos fundamentales para transformar una imagen lineal a no lineal manteniendo el equilibrio tonal y minimizando la pérdida de detalles.",
-    "summary_en": "This tutorial covers the non-linear stretching process using traditional tools in PixInsight. It explains the fundamental concepts for transforming a linear image into a non-linear one while maintaining tonal balance and minimizing detail loss.",
-    "level": "PRINCIPIANTE",
-    "author": "Astrocity",
-    "length": "8:54",
-    "published_relative": "hace 3 a",
-    "views": 7284,
-    "url": "https://www.youtube.com/watch?v=fQuc-Y1J994"
-  },
-  {
     "youtube_id": "oai1zGfZK2E",
     "title_es": "10 cosas que amo y odio de PixInsight",
     "title_en": "10 Things I Love and Hate About PixInsight",
@@ -1712,7 +1621,7 @@
     "author": "Dylan O'Donnell",
     "length": "14:02",
     "published_relative": "hace 2 a",
-    "views": 17336,
+    "views": 17337,
     "url": "https://www.youtube.com/watch?v=oai1zGfZK2E"
   },
   {
@@ -1729,19 +1638,6 @@
     "url": "https://www.youtube.com/watch?v=SSFCB-WyXK4"
   },
   {
-    "youtube_id": "hZChjwHCd78",
-    "title_es": "Frames planos en astrofotografía: son más fáciles de lo que parecen (N.I.N.A. y PixInsight)",
-    "title_en": "Why Flat Frames Are Easier Than You Think (N.I.N.A. and PixInsight)",
-    "summary_es": "El vídeo explica cómo capturar correctamente frames planos con N.I.N.A. y cómo integrarlos en el flujo de trabajo de PixInsight. Cubre los conceptos básicos de la calibración con flats, las precauciones prácticas (enfoque, orientación de la cámara e iluminación uniforme) y la aplicación de estas tomas en el apilado y procesado final.",
-    "summary_en": "The video explains how to properly capture flat frames with N.I.N.A. and how to integrate them into a PixInsight processing workflow. It covers the basics of flat calibration, practical precautions (focus, camera orientation, even illumination), and how flats are applied during stacking and final processing.",
-    "level": "PRINCIPIANTE",
-    "author": "Dylan O'Donnell",
-    "length": "10:08",
-    "published_relative": "hace 2 a",
-    "views": 17696,
-    "url": "https://www.youtube.com/watch?v=hZChjwHCd78"
-  },
-  {
     "youtube_id": "J_EsH54XqjE",
     "title_es": "Rendimiento de PixInsight en iMac 5K frente a M8 Nebulosa Laguna",
     "title_en": "PixInsight Performance on iMac 5K vs M8 Lagoon Nebula",
@@ -1753,6 +1649,19 @@
     "published_relative": "hace 7 a",
     "views": 6642,
     "url": "https://www.youtube.com/watch?v=J_EsH54XqjE"
+  },
+  {
+    "youtube_id": "hZChjwHCd78",
+    "title_es": "Frames planos en astrofotografía: son más fáciles de lo que parecen (N.I.N.A. y PixInsight)",
+    "title_en": "Why Flat Frames Are Easier Than You Think (N.I.N.A. and PixInsight)",
+    "summary_es": "El vídeo explica cómo capturar correctamente frames planos con N.I.N.A. y cómo integrarlos en el flujo de trabajo de PixInsight. Cubre los conceptos básicos de la calibración con flats, las precauciones prácticas (enfoque, orientación de la cámara e iluminación uniforme) y la aplicación de estas tomas en el apilado y procesado final.",
+    "summary_en": "The video explains how to properly capture flat frames with N.I.N.A. and how to integrate them into a PixInsight processing workflow. It covers the basics of flat calibration, practical precautions (focus, camera orientation, even illumination), and how flats are applied during stacking and final processing.",
+    "level": "PRINCIPIANTE",
+    "author": "Dylan O'Donnell",
+    "length": "10:08",
+    "published_relative": "hace 2 a",
+    "views": 17697,
+    "url": "https://www.youtube.com/watch?v=hZChjwHCd78"
   },
   {
     "youtube_id": "GmEfgd0dGgw",
@@ -1768,6 +1677,19 @@
     "url": "https://www.youtube.com/watch?v=GmEfgd0dGgw"
   },
   {
+    "youtube_id": "m9t3aj_PpiU",
+    "title_es": "M42 Detrás de la imagen: flujo de trabajo en PixInsight y Photoshop",
+    "title_en": "M42 Behind the Image: PixInsight and Photoshop Workflow",
+    "summary_es": "El vídeo muestra el proceso completo de edición de la nebulosa de Orión (M42) combinando PixInsight y Photoshop. Explica las fases de apilado y procesado en PixInsight, así como el ajuste final y la mezcla de capas en Photoshop para resaltar el núcleo y las nubes de la nebulosa. Es un recorrido técnico por un flujo de trabajo híbrido aplicable a la astrofotografía de cielo profundo.",
+    "summary_en": "The video walks through the complete editing workflow for the Orion Nebula (M42), combining PixInsight and Photoshop. It covers stacking and processing stages in PixInsight, followed by final adjustments and layer blending in Photoshop to bring out the bright core and surrounding nebulosity. It presents a technical hybrid workflow applicable to deep-sky astrophotography.",
+    "level": "MEDIO",
+    "author": "Dylan O'Donnell",
+    "length": "35:25",
+    "published_relative": "hace 7 a",
+    "views": 38782,
+    "url": "https://www.youtube.com/watch?v=m9t3aj_PpiU"
+  },
+  {
     "youtube_id": "WTbZ5WhewCY",
     "title_es": "Uso del polvo del Hubble para mejorar tus astrofotografías: historia y tutorial",
     "title_en": "Using Hubble Drizzle to Improve Your Astrophotographs: History and Tutorial",
@@ -1779,19 +1701,6 @@
     "published_relative": "hace 7 a",
     "views": 29477,
     "url": "https://www.youtube.com/watch?v=WTbZ5WhewCY"
-  },
-  {
-    "youtube_id": "m9t3aj_PpiU",
-    "title_es": "M42 Detrás de la imagen: flujo de trabajo en PixInsight y Photoshop",
-    "title_en": "M42 Behind the Image: PixInsight and Photoshop Workflow",
-    "summary_es": "El vídeo muestra el proceso completo de edición de la nebulosa de Orión (M42) combinando PixInsight y Photoshop. Explica las fases de apilado y procesado en PixInsight, así como el ajuste final y la mezcla de capas en Photoshop para resaltar el núcleo y las nubes de la nebulosa. Es un recorrido técnico por un flujo de trabajo híbrido aplicable a la astrofotografía de cielo profundo.",
-    "summary_en": "The video walks through the complete editing workflow for the Orion Nebula (M42), combining PixInsight and Photoshop. It covers stacking and processing stages in PixInsight, followed by final adjustments and layer blending in Photoshop to bring out the bright core and surrounding nebulosity. It presents a technical hybrid workflow applicable to deep-sky astrophotography.",
-    "level": "MEDIO",
-    "author": "Dylan O'Donnell",
-    "length": "35:25",
-    "published_relative": "hace 7 a",
-    "views": 38780,
-    "url": "https://www.youtube.com/watch?v=m9t3aj_PpiU"
   },
   {
     "youtube_id": "4NHyxmN2Yog",
@@ -1807,19 +1716,6 @@
     "url": "https://www.youtube.com/watch?v=4NHyxmN2Yog"
   },
   {
-    "youtube_id": "dkVLdvtRxKY",
-    "title_es": "Usa Menos Datos para Obtener Mejores Imágenes Astronómicas",
-    "title_en": "Use Less Data - Get Better Space Photos",
-    "summary_es": "Este video explora técnicas de procesamiento de imágenes con PixInsight para optimizar conjuntos de datos más pequeños y obtener resultados superiores. Se discuten estrategias avanzadas de reducción de ruido, calibración y estirado para maximizar la relación señal-ruido sin depender de tiempos de integración masivos.",
-    "summary_en": "This video explores image processing techniques in PixInsight to optimize smaller datasets and achieve superior results. Advanced strategies for noise reduction, calibration, and stretching are discussed to maximize signal-to-noise ratio without relying on massive integration times.",
-    "level": "MEDIO",
-    "author": "Dylan O'Donnell",
-    "length": "10:53",
-    "published_relative": "hace 5 a",
-    "views": 25846,
-    "url": "https://www.youtube.com/watch?v=dkVLdvtRxKY"
-  },
-  {
     "youtube_id": "peO2vGTHBwQ",
     "title_es": "Tutorial de astrofotografía LRGB en PixInsight: el modo fácil",
     "title_en": "LRGB Astrophotography Tutorial in PixInsight: The Easy Way",
@@ -1829,21 +1725,8 @@
     "author": "Astrobackyard",
     "length": "16:37",
     "published_relative": "hace 1 a",
-    "views": 35970,
+    "views": 35987,
     "url": "https://www.youtube.com/watch?v=peO2vGTHBwQ"
-  },
-  {
-    "youtube_id": "V7YflDpAT8o",
-    "title_es": "Nueva técnica de procesamiento para astrofotografía de campo amplio",
-    "title_en": "New Processing Technique for Wide-Field Astrophotography",
-    "summary_es": "El video presenta una técnica de procesamiento para astrofotografía de campo amplio, cubriendo el flujo de trabajo en PixInsight para realzar la señal y el color en imágenes amplias. Se explican pasos de corrección y estirado de histograma orientados a paisajes nocturnos y grandes campos estelares.",
-    "summary_en": "The video presents a processing technique for wide-field astrophotography, covering the PixInsight workflow to enhance signal and color in wide images. It explains correction and histogram stretching steps aimed at nightscapes and large star fields.",
-    "level": "MEDIO",
-    "author": "Astrobackyard",
-    "length": "11:45",
-    "published_relative": "hace 1 a",
-    "views": 112163,
-    "url": "https://www.youtube.com/watch?v=V7YflDpAT8o"
   },
   {
     "youtube_id": "ph-cpjqlv0Q",
@@ -1855,20 +1738,7 @@
     "author": "Astrobackyard",
     "length": "32:53",
     "published_relative": "hace 5 a",
-    "views": 104487,
+    "views": 104494,
     "url": "https://www.youtube.com/watch?v=ph-cpjqlv0Q"
-  },
-  {
-    "youtube_id": "HoaZk5tdksA",
-    "title_es": "Procesamiento para principiantes en PixInsight",
-    "title_en": "Beginner Processing in PixInsight",
-    "summary_es": "Este video presenta un flujo de trabajo básico utilizando PixInsight ideal para quienes se inician en el procesamiento de imágenes astronómicas. Se abordan herramientas fundamentales y conceptos esenciales para calibrar, integrar y estirar datos de astrofotografía.",
-    "summary_en": "This video presents a basic processing workflow using PixInsight ideal for those starting with astrophotography image processing. Fundamental tools and essential concepts for calibrating, integrating, and stretching astrophotography data are covered.",
-    "level": "PRINCIPIANTE",
-    "author": "TAIC",
-    "length": "1:12:29",
-    "published_relative": "Emitido hace 9 m",
-    "views": 1649,
-    "url": "https://www.youtube.com/watch?v=HoaZk5tdksA"
   }
 ]
