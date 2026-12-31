@@ -213,6 +213,8 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 ## Primalucelab
 
 ### ACCESSORIES
+- **Modelo: EAGLE6 S**
+  - [Instalación del sistema PrimaLuceLab EAGLE6 S + SESTO SENSO 3 SC EdgeHD](https://www.youtube.com/watch?v=itLP0nZpBN0) (2026-12-31)
 - **Actualizaciones Generales / Revisiones:**
   - [PrimaLuceLab instala una estación de observatorio DUAL-COMPACT en Sri Lanka](https://www.primalucelab.com/blog/dual-compact-observatory-station-installed-in-sri-lanka/) (2026-12-09)
   - [PrimaLuceLab: De Italia al Universo](https://www.youtube.com/watch?v=dpfUsY2QTbk) (2026-11-12)
