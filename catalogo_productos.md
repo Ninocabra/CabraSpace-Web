@@ -355,6 +355,7 @@ Este documento contiene la lista de todos los productos de astrofotografía y ha
 - **Modelo: G3M**
   - [Nuevas Cámaras G3M / GPM de ToupTek](https://www.touptek-astro.com/cameras/g3m-gpm/) (2026-12-23)
 - **Actualizaciones Generales / Revisiones:**
+  - [ToupTek lanza cuatro nuevas cámaras de astronomía a partir de 719 dólares](https://news.google.com/rss/articles/CBMia0FVX3lxTFAxT1ZCYlRPQ1FoLW05Nkc3elVVQTJrY3k0OXdNLVhteFlzcEMtV1Exc2FTNjBoUVlmN3pSZVh1SG1kanRpYzFkNlNZR1BJTkFKOVJjYXZhMEFPS0ZUQnBVb2dxVERCM0NmUTNj?oc=5) (2027-01-02)
   - [Cámara ToupTek Astro: Herramienta Esencial para la Fotografía del Universo](https://www.youtube.com/shorts/YywiILPX9fs) (2026-09-20)
   - [Comparativa de cámaras ToupTek para diferentes objetivos astronómicos](https://www.youtube.com/shorts/wzLoYet_pzk) (2026-09-19)
   - [Presentación de la nueva serie SkyEye Plus de ToupTek](https://www.youtube.com/shorts/qcLCoQFmPq4) (2026-09-07)
